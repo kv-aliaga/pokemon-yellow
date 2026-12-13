@@ -455,6 +455,111 @@ CheckCanLearnMove:
 	scf
 	ret
 
+BuildPartyMonRelearnMoveList::
+; Build wItemList from the selected party mon's level-up moves up to its level.
+; Moves the Pokémon already knows are omitted. The count excludes Cancel ($ff).
+	xor a
+	ld [wItemList], a
+	ld hl, wPartySpecies
+	ld a, [wWhichPokemon]
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	ld hl, wPartyMon1Moves
+	ld a, [wWhichPokemon]
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld bc, MON_LEVEL - MON_MOVES
+	add hl, bc
+	ld a, [hl]
+	ld [wCurEnemyLevel], a
+	call GetMonLearnset
+	ld de, wItemList + 1 ; keep the next output slot across learnset iterations
+.learnsetLoop
+	ld a, [hli]
+	and a
+	jr z, .done
+	ld b, a
+	ld a, [wCurEnemyLevel]
+	cp b
+	jr c, .skipMove
+	ld a, [hli]
+	ld c, a
+	push hl
+	push bc ; preserve the move ID while bc is used as AddNTimes' offset
+	ld hl, wPartyMon1Moves
+	ld a, [wWhichPokemon]
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	pop bc ; restore the candidate move ID after using bc for AddNTimes
+	ld b, NUM_MOVES
+.knownMoveLoop
+	ld a, [hli]
+	cp c
+	jr z, .alreadyKnown
+	dec b
+	jr nz, .knownMoveLoop
+	ld a, [wItemList]
+	cp 14 ; 16 bytes: count, up to 14 move IDs, and Cancel ($ff)
+	jr nc, .alreadyKnown
+	ld a, c
+	ld [de], a
+	inc de
+	ld hl, wItemList
+	inc [hl]
+.alreadyKnown
+	pop hl
+	jr .learnsetLoop
+.skipMove
+	inc hl ; skip the move ID
+	jr .learnsetLoop
+.done
+	ld a, -1
+	ld [de], a
+	ret
+
+BuildPartyMonHMList::
+; Build wItemList from the HM moves known by the selected party mon.
+; The final menu entry is Cancel.
+	xor a
+	ld [wItemList], a
+	ld hl, wPartyMon1Moves
+	ld a, [wWhichPokemon]
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld b, NUM_MOVES
+	ld de, wItemList + 1
+.moveLoop
+	ld a, [hli]
+	and a
+	jr z, .done
+	ld [wTempByteValue], a
+	push hl
+	push bc
+	push de
+	ld a, [wTempByteValue]
+	call IsMoveHM
+	pop de
+	pop bc
+	pop hl
+	jr nc, .nextMove
+	ld a, [wTempByteValue]
+	ld [de], a
+	inc de
+	push hl
+	ld hl, wItemList
+	inc [hl]
+	pop hl
+.nextMove
+	dec b
+	jr nz, .moveLoop
+.done
+	ld a, -1
+	ld [de], a
+	ret
+
 INCLUDE "data/pokemon/debug_ignore_lv1.asm"
 
 FindPreEvolution:

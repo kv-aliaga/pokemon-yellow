@@ -4,6 +4,11 @@ UseItem_::
 	ld a, [wCurItem]
 	cp HM01
 	jp nc, ItemUseTMHM
+	; Invalid Bag IDs must not read code beyond ItemUsePtrTable as a pointer.
+	and a
+	jp z, ItemUseNotTime
+	cp NUM_ITEMS + 1
+	jp nc, ItemUseNotTime
 	ld hl, ItemUsePtrTable
 	dec a
 	add a

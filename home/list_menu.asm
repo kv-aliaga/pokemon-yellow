@@ -38,17 +38,17 @@ DisplayListMenuID::
 	jr nz, .skipMovingSprites
 	call UpdateSprites
 .skipMovingSprites
-	ld a, 1 ; max menu item ID is 1 if the list has less than 2 entries
-	ld [wMenuWatchMovingOutOfBounds], a
 	ld a, [wListCount]
-	cp 2 ; does the list have less than 2 entries?
+	cp 2
 	jr c, .setMenuVariables
 	ld a, 2 ; max menu item ID is 2 if the list has at least 2 entries
 .setMenuVariables
 	ld [wMaxMenuItem], a
+	ld a, 1
+	ld [wMenuWatchMovingOutOfBounds], a
 	ld a, 4
 	ld [wTopMenuItemY], a
-	ld a, 5
+	inc a
 	ld [wTopMenuItemX], a
 	ld a, PAD_A | PAD_B | PAD_SELECT
 	ld [wMenuWatchedKeys], a
@@ -130,9 +130,13 @@ DisplayListMenuIDLoop::
 	jr z, .pokemonList
 ; if it's an item menu
 	ASSERT wCurListMenuItem == wCurItem
+	ld a, [wListMenuID]
+	cp MOVESLISTMENU
+	jr z, .skipItemPrice
 	push hl
 	call GetItemPrice
 	pop hl
+.skipItemPrice
 	ld a, [wListMenuID]
 	cp ITEMLISTMENU
 	jr nz, .skipGettingQuantity
@@ -142,8 +146,6 @@ DisplayListMenuIDLoop::
 .skipGettingQuantity
 	ld a, [wCurItem]
 	ld [wNameListIndex], a
-	ld a, BANK(ItemNames)
-	ld [wPredefBank], a
 	call GetName
 	jr .storeChosenEntry
 .pokemonList
@@ -335,8 +337,7 @@ ExitListMenu::
 
 PrintListMenuEntries::
 	hlcoord 5, 3
-	lb bc, 9, 14
-	call ClearScreenArea
+	callfar ClearListMenuEntriesArea
 	ld a, [wListPointer]
 	ld e, a
 	ld a, [wListPointer + 1]

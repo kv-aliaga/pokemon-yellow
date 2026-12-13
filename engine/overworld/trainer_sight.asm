@@ -93,6 +93,7 @@ TrainerWalkUpToPlayer::
 	ld a, $3c           ; (fixed) player screen Y pos
 	call CalcDifference
 	cp $10              ; trainer is right above player
+	jr c, .alreadyAdjacent
 	ret z
 	swap a
 	dec a
@@ -106,6 +107,7 @@ TrainerWalkUpToPlayer::
 	ld a, $3c           ; (fixed) player screen Y pos
 	call CalcDifference
 	cp $10              ; trainer is right below player
+	jr c, .alreadyAdjacent
 	ret z
 	swap a
 	dec a
@@ -119,6 +121,7 @@ TrainerWalkUpToPlayer::
 	ld a, $40           ; (fixed) player screen X pos
 	call CalcDifference
 	cp $10              ; trainer is directly left of player
+	jr c, .alreadyAdjacent
 	ret z
 	swap a
 	dec a
@@ -132,12 +135,16 @@ TrainerWalkUpToPlayer::
 	ld a, $40           ; (fixed) player screen X pos
 	call CalcDifference
 	cp $10              ; trainer is directly right of player
+	jr c, .alreadyAdjacent
 	ret z
 	swap a
 	dec a
 	ld c, a             ; bc = steps yet to go to reach player
 	ld b, $0
 	ld a, NPC_MOVEMENT_LEFT
+	jr .writeWalkScript
+.alreadyAdjacent
+	ret
 .writeWalkScript
 	ld hl, wNPCMovementDirections2
 	ld de, wNPCMovementDirections2

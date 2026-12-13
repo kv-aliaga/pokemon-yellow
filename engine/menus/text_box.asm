@@ -1,6 +1,24 @@
 ; function to draw various text boxes
 DisplayTextBoxID_::
 	ld a, [wTextBoxID]
+	cp LIST_MENU_BOX
+	jr nz, .searchTables
+	ld a, [wListMenuID]
+	cp MOVESLISTMENU
+	jr nz, .searchTables
+	ld a, [wListCount]
+	cp 1
+	jr z, .shortMoveList
+	cp 2
+	jr nz, .searchTables
+	ld a, LIST_MENU_BOX_3
+	jr .setMoveListBox
+.shortMoveList
+	ld a, LIST_MENU_BOX_2
+.setMoveListBox
+	ld [wTextBoxID], a
+.searchTables
+	ld a, [wTextBoxID]
 	cp TWO_OPTION_MENU
 	jp z, DisplayTwoOptionMenu
 	ld c, a
@@ -47,6 +65,22 @@ DisplayTextBoxID_::
 	ld [wStatusFlags5], a
 	call UpdateSprites
 	ret
+
+ClearListMenuEntriesArea::
+	ld b, 9
+	ld a, [wListMenuID]
+	dec a ; MOVESLISTMENU
+	jr nz, .clear
+	ld a, [wListCount]
+	cp 3
+	jr nc, .clear
+	add a
+	add 3 ; two rows per move, plus Cancel and a blank row
+	ld b, a
+.clear
+	ld c, 14
+	hlcoord 5, 3
+	jp ClearScreenArea
 
 ; function to search a table terminated with $ff for a byte matching c in increments of de
 ; sets carry flag if a match is found and clears carry flag if not

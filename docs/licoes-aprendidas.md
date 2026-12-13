@@ -152,3 +152,31 @@ Com `INSTANT` selecionado e EXP Share ligado, textos de batalha apareciam um car
 ### Evidência e limites
 
 O contrato de máscara foi verificado antes e depois: com Instant e EXP Share, `$f` resultava em 8, enquanto `TEXT_DELAY_MASK` resulta em 0. As builds release e debug foram concluídas depois da correção. Não houve observação posterior em gameplay nesta sessão; compilação e checagem estática não comprovam a apresentação visual.
+
+# Lições aprendidas: restauração dos serviços de golpes (2026-11-24)
+
+Este caso complementa a retrospectiva em [`move-services-retrospective.md`](move-services-retrospective.md) e o registro cronológico de candidatos/testes em [`move-services-flash-verification.md`](move-services-flash-verification.md). O trabalho foi no checkout Yellow `codex/name-rater-any-pokemon`, inicialmente em `1d5f188039834bafafbd1fccb1afa7014c1a30b9`, com mudanças do usuário ainda não commitadas. Não substituir a evidência runtime do jogador por inferências estáticas.
+
+## O que precisou ser inferido ou criado
+
+A documentação descrevia os sintomas e os testes desejados, mas não o contrato de restauração da tela para a party menu. Foi preciso reconstruir no código a ordem entre `CloseTextDisplay`, `LoadGBPal`, `RestoreScreenTilesAndReloadTilePatterns`, `ReloadMapSpriteTilePatterns`, fonte, sprites, OAM e BG map. Também foi necessário consultar `hAutoBGTransferDest` e o `LCDC_DEFAULT` para identificar qual mapa está visível. A matriz de teste, as notas de candidatos e o comparativo de gravações foram escritos durante a investigação; não havia teste automático visual.
+
+## Erros observados e como evitá-los
+
+| Inferência/decisão sem evidência suficiente | Erro observado | Documentação ou verificação que teria evitado |
+| --- | --- | --- |
+| Tratar a compilação como validação visual e seguir sem reproduzir o candidato | Tentativas anteriores preservaram flash, sprites piscando e por fim corromperam a sala | Exigir ROM/save/hash, configuração, entrada e gravação antes/depois para cada candidato. Se não houver sessão de emulador acessível, interromper a escolha da causa; aceitar gravação do usuário como evidência somente da ROM nela testada. |
+| Supor que `RestoreScreenTilesAndReloadTilePatterns` terminava com sprites válidos | O helper recarrega sprites, depois fonte, depois mapa/caixa; a fonte pode sobrescrever tiles de caminhada. A recarga final duplicada foi associada a piscadas | Documentar em `home/reload_sprites.asm` o efeito de cada recarga e a sobreposição VRAM entre `vFont` e `vNPCSprites`; validar gráficos e primeiro/último frame antes de concluir a ordem correta. |
+| Inferir que esconder a janela e depois restaurar os dados eliminava o frame intermediário | O usuário viu a sala antes dos sprites e relatou que a alteração posterior não mudou a piscada | A verificação precisa capturar todos os frames entre início de `CloseTextDisplay` e o mapa assentado, não apenas o estado final. |
+| Copiar o tilemap de volta para `vBGMap0` sem seguir o endereço do mapa ativo | Gravação seguinte mostrou a sala em fragmentos repetidos com áreas pretas | Antes de cópia direta a VRAM, seguir `hAutoBGTransferDest` desde inicialização e conferir `LCDC_DEFAULT`; adicionar uma checagem estática ou harness para garantir que o destino direto corresponda ao mapa ativo. |
+| Desligar o LCD e manter helpers que esperam VBlank | Tentativas históricas causaram tela branca/espera; o caminho alternativo foi criado sem contrato explícito | Documentar que `CopyVideoData` espera VBlank e deve usar `CopyVideoDataAlternate` com LCD desligado; auditar a cadeia inteira por `DelayFrame`/VBlank antes de `DisableLCD`. |
+| Preparar OAM e ligar LCD sem assegurar que tilemap e VRAM estavam consistentes | Sala corrompida mesmo quando sprites retornaram | Contrato explícito de restauração atômica: copiar o buffer à tela de fundo que está efetivamente selecionada, carregar tiles, preparar/transmitir OAM e só então ligar LCD; comparar com caminho normal que transfere em três VBlanks. |
+| Remover a limpeza de OAM de menu sem examinar o conteúdo temporário | Revisão encontrou risco de ícones da party apontarem para tiles sobrescritos durante a recarga | Revisão de OAM deve rastrear `wShadowOAM` da saída do menu até `PrepareOAMData`/DMA. Limpar ou ocultar OAM antes de substituir tiles; examinar primeiro frame no jogo. |
+
+## Guardrails para próximas tarefas RGBDS
+
+- Uma ROM montada/linkada comprova apenas o build; nunca marcar aceitação gráfica sem observar o ROM exato após a alteração.
+- Para mudanças que restauram tela, registrar a ordem e o estado de LCD, `hAutoBGTransferEnabled`, `hAutoBGTransferDest`, janela (`hWY`/`rWY`), paleta, fonte, tiles de sprite, `wShadowOAM` e DMA em cada ramo.
+- Rastrear o endereço de mapa efetivamente exibido a partir de `LCDC_DEFAULT`; não escolher `vBGMap0`/`vBGMap1` pelo nome ou convenção genérica.
+- Testar cancelamento por B e sucesso para os dois NPCs. Após a transição, observar jogador andando, NPCs e Pikachu; abrir Bag e telas TM/HM. Registrar também regressões em qualquer ramo.
+- Preferir uma matriz curta de evidência por ROM candidato a acumular hipóteses. Em revisão, verificar o contrato VRAM/OAM e o primeiro frame visível, não só pilha e banco.

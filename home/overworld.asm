@@ -1761,7 +1761,7 @@ LoadPlayerSpriteGraphicsCommon::
 	push hl
 	push bc
 	ld c, $c
-	call CopyVideoData
+	call CopyVideoDataAlternate
 	pop bc
 	pop hl
 	pop de
@@ -1773,7 +1773,7 @@ LoadPlayerSpriteGraphicsCommon::
 .noCarry
 	set 3, h ; add $800 ($80 tiles) to hl (1 << 3 == $8)
 	ld c, $c
-	jp CopyVideoData
+	jp CopyVideoDataAlternate
 
 ; function to load data from the map header
 LoadMapHeader::
