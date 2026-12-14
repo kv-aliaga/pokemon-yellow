@@ -1,3 +1,6 @@
+CheckFieldMoveInteraction::
+	callfar CheckCutTreeInteraction
+
 CheckWaterInteraction::
 	ld a, [wWalkBikeSurfState]
 	cp 2 ; already surfing

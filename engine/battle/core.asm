@@ -1833,6 +1833,8 @@ SendOutMon:
 	jr c, .starterPikachu
 	ld a, $1
 	ldh [hWhoseTurn], a
+	xor a
+	ld [wAnimationType], a
 	ld a, POOF_ANIM
 	call PlayMoveAnimation
 	hlcoord 4, 11

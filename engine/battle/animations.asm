@@ -492,6 +492,8 @@ PlayApplyingAttackAnimation:
 	ld a, [wAnimationType]
 	and a
 	ret z
+	cp ANIMATIONTYPE_SHAKE_SCREEN_HORIZONTALLY_SLOW_2 + 1
+	ret nc
 	dec a
 	add a
 	ld c, a

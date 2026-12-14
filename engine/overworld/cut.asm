@@ -1,3 +1,114 @@
+CheckCutTreeInteraction::
+	predef GetTileAndCoordsInFrontOfPlayer
+	ld a, [wCurMapTileset]
+	and a ; OVERWORLD
+	jr z, .overworld
+	cp GYM
+	ret nz
+	ld a, [wTileInFrontOfPlayer]
+	cp $50 ; gym cut tree
+	ret nz
+	jr .cutTree
+.overworld
+	ld a, [wTileInFrontOfPlayer]
+	cp $3d ; cut tree (not the $52 grass tile)
+	ret nz
+.cutTree
+	ld a, [wAutoTextBoxDrawingControl]
+	push af
+	set BIT_NO_AUTO_TEXT_BOX, a ; PrintText draws the first box after initialization
+	ld [wAutoTextBoxDrawingControl], a
+	farcall DisplayTextIDInit
+	pop af
+	ld [wAutoTextBoxDrawingControl], a
+	ld hl, .CutTreeText
+	call PrintText
+	ld a, [wWhichPokemon]
+	push af
+	ld a, [wCurPartySpecies]
+	push af
+	call FindPartyMonThatKnowsCut
+	jr nc, .close
+	; Clear the first message before showing the shorter question.
+	hlcoord 1, 14
+	lb bc, 3, 18
+	call ClearScreenArea
+	ld hl, .UseCutText
+	call PrintText
+	call YesNoChoice
+	ld a, [wChosenMenuItem]
+	and a
+	jr nz, .close
+	ld a, [wObtainedBadges]
+	bit BIT_CASCADEBADGE, a
+	jr nz, .useCut
+	ld hl, .BadgeRequiredText
+	call PrintText
+	jr .close
+.useCut
+	call UsedCut
+.close
+	pop af
+	ld [wCurPartySpecies], a
+	pop af
+	ld [wWhichPokemon], a
+	ldh a, [hLoadedROMBank]
+	push af ; CloseTextDisplay restores this bank before returning
+	jp CloseTextDisplay
+
+.CutTreeText
+	text "This tree can be"
+	line "CUT down!"
+	prompt
+
+.UseCutText
+	text "Would you like to"
+	line "use CUT?@"
+	text_end
+
+.BadgeRequiredText
+	text_far _NewBadgeRequiredText
+	text_end
+
+FindPartyMonThatKnowsCut:
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	xor a
+	ld [wWhichPokemon], a
+	ld hl, wPartyMon1Species
+.partyLoop
+	push bc
+	push hl
+	ld bc, MON_MOVES
+	add hl, bc
+	ld c, NUM_MOVES
+.moveLoop
+	ld a, [hli]
+	cp CUT
+	jr z, .foundCut
+	dec c
+	jr nz, .moveLoop
+	pop hl
+	pop bc
+	ld de, PARTYMON_STRUCT_LENGTH
+	add hl, de
+	ld a, [wWhichPokemon]
+	inc a
+	ld [wWhichPokemon], a
+	dec b
+	jr nz, .partyLoop
+	and a
+	ret
+.foundCut
+	pop hl
+	pop bc
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	scf
+	ret
+
 UsedCut:
 	xor a
 	ld [wActionResultOrTookBattleTurn], a ; initialise to failure value
