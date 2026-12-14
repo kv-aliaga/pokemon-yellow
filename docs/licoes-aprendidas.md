@@ -1,6 +1,6 @@
-# Lições aprendidas: texto e prompts do Repel (#27)
+# Lições aprendidas: Pokémon Yellow
 
-Este documento registra três falhas observadas durante o trabalho do card [#27 — Reuse Repel when its effect expires](https://trello.com/c/Q9hpeucy/27-task-reuse-repel-when-its-effect-expires). O objetivo é servir como FAQ para futuras alterações de texto, menus e fluxo de encontros em Pokémon Yellow. As conclusões abaixo se limitam ao código Yellow deste repositório e às observações registradas neste chat.
+Este FAQ registra falhas e limites de verificação observados neste checkout de Pokémon Yellow. As entradas sobre Repel começaram no card [#27 — Reuse Repel when its effect expires](https://trello.com/c/Q9hpeucy/27-task-reuse-repel-when-its-effect-expires); as entradas posteriores identificam seus próprios casos. Use [o glossário](GLOSSARY.md) para os termos de memória, fluxo e artefatos.
 
 ## FAQ: por que a caixa mostrou caracteres incorretos?
 
@@ -94,6 +94,30 @@ Ao ativar ou desativar a bicicleta por SELECT, o texto apareceu no meio da tela 
 
 A sequência de chamadas e a correção foram inspecionadas no código; as builds normal e debug passaram após a correção. Não há confirmação visual em gameplay neste registro. Portanto, a correção compilada não deve ser descrita como comportamento visual validado.
 
+## FAQ: por que CUT na árvore travou, ocultou o menu e deixou sprites corrompidos?
+
+### Sintomas e alcance dos logs
+
+Na interação por A com a árvore cortável, a primeira ROM de teste travou. O trace `bnb/lo.txt` terminou em `ROM03:6E4F: Line Breakpoint hit`, depois de ler o tile `$3d` à frente do jogador e antes de exibir a primeira mensagem. Ele confirma a entrada no ramo da árvore, mas não registra o travamento posterior. Após a primeira correção, o jogador relatou que CUT era usado, porém o texto e a seleção Sim/Não não apareciam e os sprites de Pikachu e de outros Pokémon ficavam corrompidos ao caminhar.
+
+O `builds/cut-interaction/log.txt` mais recente contém apenas 10 mil instruções finais, já na atualização de sprites do overworld; não contém o ramo de CUT nem uma captura da janela. A execução do golpe e os defeitos visuais vêm do relato do jogador, não de uma leitura direta desses eventos no trace. Os logs de instruções não trazem um hash integral da ROM. As três ROMs locais desta sequência tinham MD5 distintos: primeira `636a08b55ced35ca8519377384a582f9`, após o ajuste de pilha `1d3879402ddfa063f4257602cc62dd57` e após a inicialização de texto `acea1c0e7237a092bb0193b4eb9911ec`.
+
+### Dois contratos que a entrada direta ignorou
+
+`DisplayTextID` salva o banco ROM na pilha antes do diálogo. `CloseTextDisplay` retira esse valor com `pop af` e o restaura antes de retornar. A nova rotina `CheckCutTreeInteraction`, chamada por `callfar` sem passar por `DisplayTextID`, saltava diretamente para `CloseTextDisplay` sem empilhar o banco. Nesse caminho, o `pop af` consumia parte do endereço de retorno do `Bankswitch`, corrompendo pilha e banco. A correção empilha `[hLoadedROMBank]` imediatamente antes do salto. Essa incompatibilidade é demonstrável pelo fluxo de pilha no código; o trace que termina no breakpoint não mostra a instrução que produziu o travamento.
+
+`DisplayTextIDInit` também é parte do contrato do diálogo: abre a janela, carrega a fonte, marca `BIT_FONT_LOADED` em `wFontLoaded` e salva as direções dos sprites para o fechamento. `PrintText` sozinho desenha a caixa e processa o texto, mas não faz essa preparação. Na versão intermediária, o menu recebia entrada e CUT era executado sem que texto e opções fossem vistos. Ao fechar, `CloseTextDisplay` chamava `InitMapSprites`; em mapas externos, a rotina só força a recarga do conjunto de sprites existente quando `BIT_FONT_LOADED` está marcado. A falta dessa marca é um mecanismo consistente com os tiles de animação corrompidos relatados, mas o trace disponível não mostra a VRAM nem prova sozinho esse mecanismo visual.
+
+A correção chama `DisplayTextIDInit` antes da primeira mensagem com `BIT_NO_AUTO_TEXT_BOX` temporário, pois `PrintText` desenha sua própria caixa. O valor anterior de `wAutoTextBoxDrawingControl` é restaurado. O primeiro texto termina com `prompt`; a pergunta `use CUT?@` contém o `@` literal antes de `text_end`. Portanto, esta falha de visibilidade não era a omissão do terminador `@` descrita na FAQ de Repel, embora a mesma conferência continue obrigatória para novas strings.
+
+### Verificação e prevenção
+
+Com RGBDS 1.0.4, as ROMs normal e debug concluíram montagem, linkedição e `rgbfix` após cada uma das duas correções; `git diff --check` também passou. A ROM original da raiz foi preservada. Em 14 de dezembro de 2026, o jogador confirmou que a versão final funcionou após o relato de texto invisível e sprites corrompidos. Essa confirmação cobre o cenário testado pelo jogador, sem estabelecer os resultados de caminhos não relatados, como escolher Não, não ter um Pokémon com CUT, faltar a Cascade Badge ou interagir com a árvore do tileset de ginásio.
+
+- Ao chamar `PrintText` fora de `DisplayTextID`, identifique explicitamente quem abre a janela, carrega a fonte, salva o estado de sprites e fecha o diálogo. Se `PrintText` desenhará a caixa, evite uma caixa inicial vazia durante `DisplayTextIDInit`.
+- Antes de reutilizar `CloseTextDisplay`, rastreie o `push af` do banco que corresponde ao `pop af` da rotina. Revise os retornos de `callfar` e a pilha em todos os ramos, inclusive cancelamento e ausência de Pokémon com o golpe.
+- Depois de uma ação que carrega fonte e anima sprites, verifique no jogo o texto, a seleção e vários passos de Pikachu e dos demais sprites. Trace de CPU e build verde não mostram se a caixa ou os tiles estão corretos.
+
 ## FAQ: como verificar uma mudança na velocidade da bicicleta?
 
 ### Sintoma e mudança observados
@@ -152,3 +176,33 @@ Com `INSTANT` selecionado e EXP Share ligado, textos de batalha apareciam um car
 ### Evidência e limites
 
 O contrato de máscara foi verificado antes e depois: com Instant e EXP Share, `$f` resultava em 8, enquanto `TEXT_DELAY_MASK` resulta em 0. As builds release e debug foram concluídas depois da correção. Não houve observação posterior em gameplay nesta sessão; compilação e checagem estática não comprovam a apresentação visual.
+
+## FAQ: por que a batalha iniciada pela aproximação de um treinador executou dados do tilemap? (#54)
+
+### Sintoma e sinal anterior à correção
+
+No vídeo `/home/davialiaga/Videos/Screencasts/Screencast_20261213_224933.webm` do card [#54 — Fix crash when an approaching trainer starts a battle](https://trello.com/c/xnKuGlcm/54-bug-fix-crash-when-an-approaching-trainer-starts-a-battle), um Youngster caminha até o jogador sem que ele pressione A, envia Nidoran♂ e o jogador envia Pidgeot. O BGB para no opcode indefinido `$FC` em PC=`$E450`. Na ROM histórica, `pokeyellow.gbc` tem MD5 `4f610ffab3ca0e437811e25ae1ca1abf`, igual ao MD5 registrado em `bnb/pokeyellow.sna`.
+
+`$E450` fica em Echo RAM e espelha `$C450`, dentro de `wTileMap` (`$C3A0–$C507` naquele build). O banco ROM selecionado `$1E` não transforma esse PC em um endereço de ROM. O SP final `$E47F` também cai no espelho do tilemap; o trace mostra execução de dados antes de `ld sp,hl`, portanto esse SP final não identifica a falha inicial. O state registra o ponto de parada, não a sequência que levou a ele.
+
+O trace do Emulicious em `/home/davialiaga/log.txt` registra, nesta ordem, `NPC_MOVEMENT_UP` (`$40`), a cópia do script para `wNPCMovementDirections`, a chamada de `PlayMoveAnimation` para `POOF_ANIM`, a leitura de `wAnimationType` em ROM1E:`$4DF6` e `jp hl` em ROM1E:`$4E07`, seguida de execução em ECHO:`$E43E`. Um probe dos bytes da ROM histórica reproduziu o cálculo do ponteiro: `($40 - 1) * 2 = $7E`; a leitura fora da tabela em ROM1E:`$4E86` contém `3E E4`, isto é, `$E43E`.
+
+### Mecanismo sustentado e limite
+
+`NEXTU` em `ram/wram.asm` põe `wNPCMovementDirections` e `wAnimationType` no mesmo endereço `$CC5B` neste layout. O state contém `$40` ali. No código anterior à correção, `SendOutMon` chamava `POOF_ANIM` para Pokémon que não são o Pikachu inicial sem definir `wAnimationType`. Depois da animação individual, `MoveAnimation` chamava `PlayApplyingAttackAnimation`. Essa rotina retornava somente para zero; para qualquer outro valor, indexava uma tabela com seis entradas e saltava indiretamente.
+
+A primeira decisão incorreta no despacho era tratar `$40` como índice válido depois do teste de zero. A ausência de inicialização no envio permitia que o valor reutilizado chegasse a essa decisão. O trace não registra todas as escritas intermediárias em `$CC5B`, portanto não prova sozinho qual foi a última rotina a escrever `$40`. O salto indireto, os bytes da ROM, a sobreposição de WRAM e a falta de limite superior sustentam o mecanismo do travamento.
+
+### Correção, prevenção e verificação pendente
+
+Na implementação do card #54, em 14 de dezembro de 2026, `SendOutMon` passou a zerar `wAnimationType` imediatamente antes de `POOF_ANIM`; `PlayApplyingAttackAnimation` passou a retornar para valores acima de 6 antes de indexar. Os valores 1–6 continuam apontando para as seis rotinas existentes. Ao reutilizar uma área `NEXTU`, inicialize o campo para o novo uso no ponto de entrada; antes de `jp hl` por tabela, valide tanto o limite inferior quanto o superior.
+
+Um probe estático dos bytes do despacho e do envio deu vermelho no build anterior à mudança e verde nas ROMs normal e debug corrigidas. Com RGBDS 1.0.4, montagem, link e `rgbfix` concluíram para os alvos `pokeyellow.gbc` e `pokeyellow_debug.gbc` em um diretório temporário. **Não houve teste de gameplay da ROM corrigida** neste registro. Em 14 de dezembro de 2026, permaneciam pendentes a abordagem sem A até o menu de comandos, treinador abordado com A, batalha selvagem, envio do Pikachu inicial e apresentação dos efeitos válidos; o card seguia aberto.
+
+## FAQ: como relacionar ROM, símbolos, trace e save sem misturar builds? (#54)
+
+A ROM histórica do BGB e o state compartilham o MD5 `4f610ffab3ca0e437811e25ae1ca1abf`. Um build limpo do HEAD `7df1029a98163f61e1fd0df1125a389e4bd955db` **antes da correção** produziu outro MD5, `20389e680f8746730a5ca22dda8bb8e0`. O trace textual do Emulicious não registra um MD5 integral da ROM. Por isso, os `.sym` e `.map` antigos e os nomes simbólicos do trace não foram tratados como prova de identidade integral entre a ROM histórica e o HEAD; os bytes das instruções críticas foram conferidos diretamente na ROM de MD5 conhecido. Os `.sym` e `.map` novos foram gerados no mesmo build que as ROMs corrigidas.
+
+O `.sna` foi salvo **depois** do travamento e não reproduz a abordagem. Um `pokeyellow.sav` local, inspecionado sem emulador, tinha checksum válido, Pidgeot na frente, localização salva no Vermilion Mart e, segundo o layout de eventos deste checkout, o Youngster de Route 11 com Nidoran♂ ainda não vencido. Esse save é um candidato para gameplay, não uma reprodução observada do vídeo. Use uma cópia para testes e mantenha a ROM e o save originais intactos.
+
+Para entregar uma ROM de teste neste projeto, gere os dois alvos em uma cópia de build, preserve `pokeyellow.gbc` original e coloque o resultado em um caminho distinto e estável dentro do repositório. O pacote do card #54 está em `builds/card54/`, com ROM, `.sym`, `.map` e cópia de `.sav` de mesmo nome-base. Esses formatos são ignorados pelo Git; as alterações de fonte permanecem visíveis em `git status --short`. Registre separadamente inspeção estática, sinal de falha capturado, montagem, link, pós-processamento e comportamento observado no jogo. Um build verde ou um state pós-travamento não satisfaz um critério de gameplay.

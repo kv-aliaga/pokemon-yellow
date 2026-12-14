@@ -100,7 +100,7 @@ OverworldLoopLessDelay::
 	ldh a, [hTextID]
 	and a
 	jr nz, .displayDialogue
-	callfar CheckWaterInteraction
+	callfar CheckFieldMoveInteraction
 	jp OverworldLoop
 .displayDialogue
 	predef GetTileAndCoordsInFrontOfPlayer
