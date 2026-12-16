@@ -102,10 +102,56 @@ StartMenu_Pokemon::
 	call ClearSprites
 	xor a ; PLAYER_PARTY_DATA
 	ld [wMonDataLocation], a
+	ld a, 1
+	ld [wStatusScreenNavigationEnabled], a
+.statusScreenLoop
+	xor a
+	ld [wStatusScreenInput], a
 	predef StatusScreen
+	call .checkStatusScreenNavigation
+	jr c, .statusScreenLoop
 	predef StatusScreen2
+	call .checkStatusScreenNavigation
+	jr c, .statusScreenLoop
+	xor a
+	ld [wStatusScreenNavigationEnabled], a
 	call ReloadMapData
 	jp StartMenu_Pokemon
+
+.checkStatusScreenNavigation
+	ld a, [wStatusScreenInput]
+	and PAD_UP | PAD_DOWN
+	ret z
+	ld b, a
+	ld a, [wWhichPokemon]
+	bit B_PAD_DOWN, b
+	jr nz, .nextStatusScreenPokemon
+	and a
+	jr nz, .previousStatusScreenPokemon
+	ld a, [wPartyCount]
+	dec a
+	ld [wWhichPokemon], a
+	scf
+	ret
+.previousStatusScreenPokemon
+	dec a
+	ld [wWhichPokemon], a
+	scf
+	ret
+.nextStatusScreenPokemon
+	inc a
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	jr nz, .storeNextStatusScreenPokemon
+	xor a
+	jr .storeStatusScreenPokemon
+.storeNextStatusScreenPokemon
+	ld a, b
+.storeStatusScreenPokemon
+	ld [wWhichPokemon], a
+	scf
+	ret
 
 .choseOutOfBattleMove
 	push hl

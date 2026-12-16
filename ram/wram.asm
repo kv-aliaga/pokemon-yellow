@@ -1094,6 +1094,8 @@ wBattleMenuCurrentPP:: db
 	ds 3
 wStatusScreenCurrentPP:: db
 	ds 6
+wStatusScreenInput:: db
+wStatusScreenNavigationEnabled:: db
 ; list of normal max PP (without PP up) values
 wNormalMaxPPList:: ds NUM_MOVES
 ENDU
