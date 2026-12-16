@@ -14,6 +14,9 @@ PlayBattleMusic::
 	ld a, [wCurOpponent]
 	cp OPP_ID_OFFSET
 	jr c, .wildBattle
+	cp OPP_KAVHSAO
+	jr z, .kavhsaoBattle
+	ld a, [wCurOpponent]
 	cp OPP_RIVAL3
 	jr z, .finalBattle
 	cp OPP_LANCE
@@ -22,6 +25,10 @@ PlayBattleMusic::
 	jr .playSong
 .normalTrainerBattle
 	ld a, MUSIC_TRAINER_BATTLE
+	jr .playSong
+.kavhsaoBattle
+	ld c, BANK(Music_KavhsaoBattle)
+	ld a, MUSIC_KAVHSAO_BATTLE
 	jr .playSong
 .finalBattle
 	ld a, MUSIC_FINAL_BATTLE
