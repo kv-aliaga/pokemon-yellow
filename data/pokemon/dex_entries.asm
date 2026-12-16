@@ -30,7 +30,7 @@ PokedexEntryPointers:
 	dw BlastoiseDexEntry
 	dw PinsirDexEntry
 	dw TangelaDexEntry
-	dw MissingNoDexEntry
+	dw HoOhDexEntry
 	dw MissingNoDexEntry
 	dw GrowlitheDexEntry
 	dw OnixDexEntry
@@ -1245,6 +1245,13 @@ MewtwoDexEntry:
 	db 6,7
 	dw 2690
 	text_far _MewtwoDexEntry
+	text_end
+
+HoOhDexEntry:
+	db "RAINBOW@"
+	db 12,6
+	dw 4389
+	text_far _HoOhDexEntry
 	text_end
 
 MewDexEntry:

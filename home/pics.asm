@@ -17,6 +17,10 @@ UncompressMonSprite::
 ; $99 ≤ index:             bank $D ("Pics 5")
 	ld a, [wCurPartySpecies]
 	ld b, a
+	cp HO_OH
+	ld a, BANK(HoOhPicFront)
+	jr z, .GotBank
+	ld a, b
 	cp FOSSIL_KABUTOPS
 	ld a, BANK(FossilKabutopsPic)
 	jr z, .GotBank
