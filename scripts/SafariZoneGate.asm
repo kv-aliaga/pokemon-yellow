@@ -75,6 +75,14 @@ SafariZoneGatePlayerMovingUpScript:
 	ret
 
 SafariZoneGateLeavingSafariScript:
+	CheckEvent EVENT_IN_SAFARI_ZONE
+	jr nz, .still_in_safari_zone
+	; A stale gate script can survive a map transition. Only ask about leaving
+	; early when the player is actually in an active Safari Zone session.
+	xor a
+	ld [wSafariZoneGateCurScript], a
+	ret
+.still_in_safari_zone
 	ld a, PLAYER_DIR_DOWN
 	ld [wPlayerMovingDirection], a
 	CheckAndResetEvent EVENT_SAFARI_GAME_OVER
@@ -181,7 +189,7 @@ SafariZoneGateSafariZoneWorker1LeavingEarlyText:
 	ld a, PAD_UP
 	ld c, 1
 	call SafariZoneEntranceAutoWalk
-	ld a, SCRIPT_SAFARIZONEGATE_LEAVING_SAFARI
+	ld a, SCRIPT_SAFARIZONEGATE_DEFAULT
 	ld [wNextSafariZoneGateScript], a
 .set_current_script
 	ld a, SCRIPT_SAFARIZONEGATE_SET_SCRIPT_AFTER_MOVE
