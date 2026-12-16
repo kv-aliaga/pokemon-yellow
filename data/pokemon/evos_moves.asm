@@ -40,7 +40,7 @@ EvosMovesPointerTable:
 	dw BlastoiseEvosMoves
 	dw PinsirEvosMoves
 	dw TangelaEvosMoves
-	dw MissingNo1FEvosMoves
+	dw HoOhEvosMoves
 	dw MissingNo20EvosMoves
 	dw GrowlitheEvosMoves
 	dw OnixEvosMoves
@@ -554,10 +554,15 @@ TangelaEvosMoves:
 	db 48, GROWTH
 	db 0
 
-MissingNo1FEvosMoves:
+HoOhEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 22, WING_ATTACK
+	db 33, RECOVER
+	db 45, FLAMETHROWER
+	db 66, FIRE_BLAST
+	db 77, SKY_ATTACK
 	db 0
 
 MissingNo20EvosMoves:

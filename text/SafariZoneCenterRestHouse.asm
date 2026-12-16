@@ -9,3 +9,8 @@ _SafariZoneCenterRestHouseScientistText::
 	line "#MON to take"
 	cont "home as gifts!"
 	done
+
+_SafariZoneCenterRestHouseKavhsaoText::
+	text "I'm Kavhsao."
+	line "Face my best team!"
+	done

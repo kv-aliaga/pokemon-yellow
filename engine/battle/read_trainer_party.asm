@@ -121,6 +121,18 @@ ReadTrainer:
 	jr nz, .loopSkipTrainer
 	jr .loopAdditionalMoveData
 .FinishUp
+; The move overrides above replace IDs after the party's PP was initialized.
+; Initialize Ho-Oh's PP from its four overridden moves as well.
+	ld a, [wTrainerClass]
+	cp KAVHSAO
+	jr nz, .calculatePrize
+	ld a, [wEnemyPartySpecies + 3]
+	cp HO_OH
+	jr nz, .calculatePrize
+	ld hl, wEnemyMon4Moves
+	ld de, wEnemyMon4PP - 1
+	predef LoadMovePPs
+.calculatePrize
 ; clear wAmountMoneyWon addresses
 	xor a
 	ld de, wAmountMoneyWon

@@ -47,6 +47,7 @@ TrainerDataPointers:
 	dw ChannelerData
 	dw AgathaData
 	dw LanceData
+	dw KavhsaoData
 	assert_table_length NUM_TRAINERS
 
 ; if first byte != $FF, then
@@ -755,3 +756,7 @@ AgathaData:
 
 LanceData:
 	db $FF, 58, GYARADOS, 56, DRAGONAIR, 56, DRAGONAIR, 60, AERODACTYL, 62, DRAGONITE, 0
+
+KavhsaoData:
+; Battle-only POC; retain this party when the temporary map trigger is removed.
+	db $FF, 84, RHYDON, 85, GOLDUCK, 86, VENUSAUR, 87, HO_OH, 88, DRAGONITE, 89, HYPNO, 0

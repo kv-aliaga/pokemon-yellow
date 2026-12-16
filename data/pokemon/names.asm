@@ -30,7 +30,7 @@ MonsterNames::
 	dname "BLASTOISE"
 	dname "PINSIR"
 	dname "TANGELA"
-	dname "MISSINGNO."
+	dname "HO-OH"
 	dname "MISSINGNO."
 	dname "GROWLITHE"
 	dname "ONIX"

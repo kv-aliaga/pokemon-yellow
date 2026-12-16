@@ -372,6 +372,7 @@ LoreleiPic::       INCBIN "gfx/trainers/lorelei.pic"
 ChannelerPic::     INCBIN "gfx/trainers/channeler.pic"
 AgathaPic::        INCBIN "gfx/trainers/agatha.pic"
 LancePic::         INCBIN "gfx/trainers/lance.pic"
+KavhsaoPic::       INCBIN "gfx/trainers/kavhsao.pic"
 JessieJamesPic::   INCBIN "gfx/trainers/jessiejames.pic"
 
 
@@ -380,3 +381,11 @@ SECTION "Pics 7", ROMX
 RedPicBack::       INCBIN "gfx/player/redb.pic"
 OldManPicBack::    INCBIN "gfx/battle/oldmanb.pic"
 ProfOakPicBack::   INCBIN "gfx/battle/prof.oakb.pic"
+
+
+; Stored in bank $10 because the original Pokemon picture banks are nearly full.
+SECTION "Ho-Oh Pics", ROMX
+
+HoOhPicFront:: INCBIN "gfx/pokemon/front/hooh.pic"
+HoOhPicBack::  INCBIN "gfx/pokemon/back/hoohb.pic"
+ASSERT BANK(HoOhPicFront) == BANK(HoOhPicBack)

@@ -187,10 +187,18 @@ StatusScreen:
 	ld a, [wCurPartySpecies]
 	call PlayCry
 .continue
-	call WaitForTextScrollButtonPress
+	call StatusScreenWaitForInput
 	pop af
 	ldh [hTileAnimations], a
-	ret
+	ld a, [wStatusScreenInput]
+	and PAD_UP | PAD_DOWN
+	ret z
+	ld hl, wStatusFlags2
+	res BIT_NO_AUDIO_FADE_OUT, [hl]
+	ld a, $77
+	ldh [rAUDVOL], a
+	call GBPalWhiteOut
+	jp ClearScreen
 
 .GetStringPointer
 	ld a, [wMonDataLocation]
@@ -435,7 +443,7 @@ StatusScreen2:
 	ld a, $1
 	ldh [hAutoBGTransferEnabled], a
 	call Delay3
-	call WaitForTextScrollButtonPress
+	call StatusScreenWaitForInput
 	pop af
 	ldh [hTileAnimations], a
 	ld hl, wStatusFlags2
@@ -444,6 +452,26 @@ StatusScreen2:
 	ldh [rAUDVOL], a
 	call GBPalWhiteOut
 	jp ClearScreen
+
+StatusScreenWaitForInput:
+	ld a, [wStatusScreenNavigationEnabled]
+	and a
+	jr z, .waitForTextScroll
+.waitForNavigationInput
+.waitForSupportedButton
+	call Joypad
+	ldh a, [hJoyHeld]
+	and PAD_A | PAD_B | PAD_UP | PAD_DOWN
+	jr nz, .gotSupportedButton
+	call DelayFrame
+	jr .waitForSupportedButton
+.gotSupportedButton
+	ld [wStatusScreenInput], a
+	ret
+.waitForTextScroll
+	xor a
+	ld [wStatusScreenInput], a
+	jp WaitForTextScrollButtonPress
 
 CalcExpToLevelUp:
 	ld a, [wLoadedMonLevel]

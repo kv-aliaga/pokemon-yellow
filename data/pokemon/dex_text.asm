@@ -1497,6 +1497,16 @@ _MewtwoDexEntry::
 	next "ferent"
 	dex
 
+_HoOhDexEntry::
+	text "Its wings shine"
+	next "in many colors"
+	next "when light falls."
+
+	page "It is said to"
+	next "cross the skies on"
+	next "a rainbow"
+	dex
+
 _MewDexEntry::
 	text "When viewed"
 	next "through a micro-"

@@ -427,9 +427,11 @@ SFX_Vine_Whip::
 	channel_count 1
 	channel 8, SFX_Vine_Whip_Ch8
 
-SFX_Battle_16::
-	channel_count 1
-	channel 8, SFX_Battle_16_Ch8
+Music_KavhsaoBattle::
+	channel_count 3
+	channel 1, Music_KavhsaoBattle_Ch1
+	channel 2, Music_KavhsaoBattle_Ch2
+	channel 3, Music_KavhsaoBattle_Ch3
 
 SFX_Battle_17::
 	channel_count 1
