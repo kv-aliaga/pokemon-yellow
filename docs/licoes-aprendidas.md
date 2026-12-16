@@ -100,7 +100,7 @@ A sequência de chamadas e a correção foram inspecionadas no código; as build
 
 Na interação por A com a árvore cortável, a primeira ROM de teste travou. O trace `bnb/lo.txt` terminou em `ROM03:6E4F: Line Breakpoint hit`, depois de ler o tile `$3d` à frente do jogador e antes de exibir a primeira mensagem. Ele confirma a entrada no ramo da árvore, mas não registra o travamento posterior. Após a primeira correção, o jogador relatou que CUT era usado, porém o texto e a seleção Sim/Não não apareciam e os sprites de Pikachu e de outros Pokémon ficavam corrompidos ao caminhar.
 
-O `builds/cut-interaction/log.txt` mais recente contém apenas 10 mil instruções finais, já na atualização de sprites do overworld; não contém o ramo de CUT nem uma captura da janela. A execução do golpe e os defeitos visuais vêm do relato do jogador, não de uma leitura direta desses eventos no trace. Os logs de instruções não trazem um hash integral da ROM. As três ROMs locais desta sequência tinham MD5 distintos: primeira `636a08b55ced35ca8519377384a582f9`, após o ajuste de pilha `1d3879402ddfa063f4257602cc62dd57` e após a inicialização de texto `acea1c0e7237a092bb0193b4eb9911ec`.
+Naquela sessão, o `builds/cut-interaction/log.txt` mais recente continha apenas 10 mil instruções finais, já na atualização de sprites do overworld; não continha o ramo de CUT nem uma captura da janela. A pasta `builds/` foi removida em 15 de dezembro de 2026 a pedido do usuário, então esse log não está mais no checkout. A execução do golpe e os defeitos visuais vêm do relato do jogador, não de uma leitura direta desses eventos no trace. Os logs de instruções não trazem um hash integral da ROM. As três ROMs locais desta sequência tinham MD5 distintos: primeira `636a08b55ced35ca8519377384a582f9`, após o ajuste de pilha `1d3879402ddfa063f4257602cc62dd57` e após a inicialização de texto `acea1c0e7237a092bb0193b4eb9911ec`.
 
 ### Dois contratos que a entrada direta ignorou
 
@@ -205,4 +205,86 @@ A ROM histórica do BGB e o state compartilham o MD5 `4f610ffab3ca0e437811e25ae1
 
 O `.sna` foi salvo **depois** do travamento e não reproduz a abordagem. Um `pokeyellow.sav` local, inspecionado sem emulador, tinha checksum válido, Pidgeot na frente, localização salva no Vermilion Mart e, segundo o layout de eventos deste checkout, o Youngster de Route 11 com Nidoran♂ ainda não vencido. Esse save é um candidato para gameplay, não uma reprodução observada do vídeo. Use uma cópia para testes e mantenha a ROM e o save originais intactos.
 
-Para entregar uma ROM de teste neste projeto, gere os dois alvos em uma cópia de build, preserve `pokeyellow.gbc` original e coloque o resultado em um caminho distinto e estável dentro do repositório. O pacote do card #54 está em `builds/card54/`, com ROM, `.sym`, `.map` e cópia de `.sav` de mesmo nome-base. Esses formatos são ignorados pelo Git; as alterações de fonte permanecem visíveis em `git status --short`. Registre separadamente inspeção estática, sinal de falha capturado, montagem, link, pós-processamento e comportamento observado no jogo. Um build verde ou um state pós-travamento não satisfaz um critério de gameplay.
+Para entregar uma ROM de teste neste projeto, execute o target apropriado a partir da raiz. O Makefile grava ROM, `.sym` e `.map` ali; use `pokeyellow.sav` como save estável correspondente e grave logs também na raiz. Se precisar preservar uma versão anterior antes de recompilar, copie seus arquivos para nomes descritivos na raiz. Não use subpastas `builds/`: esse diretório foi removido a pedido do usuário em 15 de dezembro de 2026. Esses formatos são ignorados pelo Git; as alterações de fonte permanecem visíveis em `git status --short`. Registre separadamente inspeção estática, sinal de falha capturado, montagem, link, pós-processamento e comportamento observado no jogo. Um build verde ou um state pós-travamento não satisfaz um critério de gameplay.
+
+## FAQ: por que pressionar ↓ nos stats abria um índice inválido?
+
+### Sintoma e evidência
+
+Na navegação circular dos stats da party, o jogador relatou travamento ao pressionar ↓ no primeiro Pokémon. Depois, informou que ↑ funcionava. O trace de instruções enviado antes repetia a espera de entrada em `StatusScreenWaitForInput`, mas não continha valores de registradores nem demonstrava que essa espera era a causa do travamento. O relato de que ↑ funcionava isolou a diferença no ramo que calcula o próximo índice.
+
+### Causa confirmada
+
+Em `StartMenu_Pokemon.checkStatusScreenNavigation`, o ramo de ↓ calculava `wWhichPokemon + 1` em `B`, carregava `wPartyCount` em `A` e comparava os dois valores para decidir se devia circular. No caminho sem wrap, gravava `A` em `wWhichPokemon` sem restaurar o candidato de `B`. Com seis Pokémon, ↓ no índice 0 gravava 6, embora os índices válidos fossem 0 a 5; a tela seguinte tentava carregar um membro fora da party. O ramo de wrap no último Pokémon já gravava 0 corretamente.
+
+### Correção e prevenção
+
+O ramo sem wrap agora move o candidato de `B` de volta para `A` antes de gravar `wWhichPokemon`; o ramo de wrap grava 0. Ao atualizar um índice após comparar com um limite, verifique também qual registrador contém o valor que será armazenado em cada saída da comparação. Para navegação circular da party, confira os casos de ↓ no primeiro e no último, ↑ no primeiro e no último, e party com um único Pokémon. Uma build não detecta índice de party fora dos limites; uma checagem automatizada da lógica de avanço e wrap seria um bom teste de regressão.
+
+### Evidência e limites
+
+O jogador confirmou que ↑ funcionava antes da correção do índice de ↓. Depois da correção, `make pokeyellow.gbc` concluiu montagem, linkedição e `rgbfix`; naquela sessão, a ROM e o save estável foram guardados em `builds/party-status-navigation/`, diretório removido em 15 de dezembro de 2026 a pedido do usuário. A navegação de ↓ na ROM final ainda não foi confirmada em gameplay. O trace antigo localizou uma espera de entrada, não a falha de índice; use o sintoma direcional para comparar os ramos e trate um loop de espera como pista, não como causa comprovada.
+
+## FAQ: por que a caixa de batalha de Kavhsao ficava branca antes de responder?
+
+### Sintoma observado
+
+O jogador relatou que, ao iniciar a batalha com Kavhsao, aparecia uma caixa branca e nenhum comando respondia por alguns segundos. Depois da correção de banco descrita abaixo, o jogador informou que a batalha passou a iniciar normalmente. O sintoma inicial veio do relato do jogador; não foi capturado por trace ou vídeo nesta sessão.
+
+### Fluxo e causa inferida
+
+Em `engine/battle/common_text.asm`, `PrintBeginningBattleText` chama `.playSFX` antes de imprimir `TrainerWantsToFightText`. `.playSFX` toca `SFX_TRAINER_APPEARED` e chama `WaitForSoundToFinish`; em `home/delay.asm`, essa rotina aguarda os IDs de som dos canais 5, 6 e 8 zerarem. Depois da espera, o fluxo ainda aplica `DelayFrames` por 20 frames. Portanto, um problema na reprodução/encerramento desse efeito pode atrasar o texto de abertura e manter o jogador sem entrada durante a transição.
+
+O primeiro arranjo colocou a música de Kavhsao no banco AUDIO_4 (`$20`), embora `SFX_TRAINER_APPEARED` e as músicas nativas de batalha estejam em AUDIO_2 (`$08`). `PlayBattleMusic` seleciona o banco da música por `BANK(Music_KavhsaoBattle)`, e o banco selecionado também determina qual cópia do motor e quais tabelas de cabeçalho são usadas para os sons seguintes. A análise do mapa antigo mostrou o ID de `SFX_TRAINER_APPEARED` apontando para fora da tabela de cabeçalhos SFX do banco 4. Esse endereço inválido não foi observado diretamente em execução; é a explicação estática mais consistente para o chiado, a espera e o áudio incorreto relatados.
+
+### Correção aplicada e evidência
+
+A música foi movida para o banco 2, junto dos efeitos de batalha, usando o slot de `SFX_BATTLE_16`, que não tinha outros usos no código. Como o ID desse slot continua abaixo de `MAX_SFX_ID_2`, `Audio2_PlaySound` agora reconhece `MUSIC_KAVHSAO_BATTLE` antes do despacho normal de SFX e o envia pelo caminho de música. O cabeçalho e os três canais da faixa ficam no banco 2. `Music_YellowUnusedSong` e seus dados originais foram restaurados no banco 4.
+
+`make yellow` concluiu montagem, linkedição e `rgbfix`. O `.sym` do build registrou `Music_KavhsaoBattle` em `08:4204`, `SFX_Trainer_Appeared` em `08:42C1` e os dados de canal da música também no banco `$08`. O jogador testou a ROM entregue e confirmou que funcionou. Esse teste confirma o comportamento relatado após a correção; a causa interna específica continua baseada na análise do fluxo e do mapa, não numa captura de registradores ou do ponteiro inválido durante a falha.
+
+### Prevenção recomendada
+
+- Ao escolher o banco de uma música de batalha, siga também os efeitos reproduzidos enquanto ela está ativa. Em particular, trace `PrintBeginningBattleText` → `SFX_TRAINER_APPEARED` → `WaitForSoundToFinish` e verifique em que banco a rotina de áudio procura cada cabeçalho.
+- Não trate um atraso de texto como prova de que a introdução musical é longa. Separe a espera síncrona de SFX e os `DelayFrames` fixos do fluxo de música, que normalmente toca em paralelo.
+- Se uma música reutilizar um slot da tabela de SFX, confira o roteamento de ID no motor de áudio. IDs abaixo de `MAX_SFX_ID_2` entram no caminho de SFX por padrão; adicione um caso explícito de música antes dessa classificação e mantenha o cabeçalho indexado no slot correspondente.
+- Depois de mover áudio entre bancos, confira o `.sym`/`.map` gerado para garantir que música, motor/tabela e efeitos necessários estão no banco esperado. A compilação sozinha não detecta uma combinação válida de endereços que seleciona a tabela de áudio errada em execução.
+- Em gameplay, inicie a batalha contra Kavhsao com o save estável do POC e confirme que o texto de abertura aparece e que os comandos respondem sem espera anormal. Registre o resultado observado separado da hipótese estática; neste caso, o jogador confirmou o teste após a correção.
+
+## FAQ: o que foi necessário descobrir ao integrar Ho-Oh?
+
+O pedido definiu o slot, nível, tipos, atributos e golpes. As decisões abaixo vieram da inspeção do checkout e da ROM ligada. O relatório da sessão está em [ho-oh-kavhsao-implementation](../plan/ho-oh-kavhsao-implementation.md).
+
+### 1. Por que um sprite válido pode apontar para dados errados?
+
+`UncompressMonSprite` calcula o banco pelo índice interno. O ponteiro de 16 bits sozinho não carrega o banco. O índice reservado `$1F` cairia em `Pics 2`. Como os bancos originais estavam quase cheios, a implementação colocou os dois sprites na seção `Ho-Oh Pics` e acrescentou uma seleção explícita por `HO_OH`. O link posicionou a seção no banco `$10`.
+
+Ao integrar sprites, siga `GetMonHeader` → ponteiro → `UncompressMonSprite` e confira banco e endereço no `.sym`/`.map` final. O `ASSERT` existente garante que frente e traseira compartilham o banco. A seleção da rotina também precisa apontar para ele.
+
+### 2. Por que trocar os golpes exigiu conferir PP e IA?
+
+`ReadTrainer` cria os Pokémon e seus PP antes de aplicar os overrides de `SpecialTrainerMoves`. Foi necessário inicializar os PP de Ho-Oh após os overrides. A rotina foi limitada à classe Kavhsao e à espécie Ho-Oh. A seleção normal de golpes também não garante uso de Recover abaixo de metade do HP. Foi acrescentada uma condição específica após as modificações de escolha, preservando o caminho das outras classes.
+
+O motor documenta PP ilimitado para adversários em batalhas comuns em `engine/battle/effects.asm`. A inicialização dos PP e a consulta ao campo pela nova lógica não demonstram consumo normal de PP nesse modo.
+
+Ao adicionar um set, acompanhe a criação do Pokémon, a escrita dos golpes, a inicialização de PP e a seleção da IA. Confira o estado do Pokémon ativo depois da cópia da equipe. O comportamento dessa seleção ainda exige observação em jogo.
+
+### 3. O número da Pokédex é o índice interno?
+
+Neste checkout, o ID interno de Ho-Oh é `$1F`, o índice local usado nas tabelas é 152 e o número nacional oficial é 250. O índice local foi mantido compacto para preservar o modelo das tabelas. Os arrays de vistos e obtidos ocupam 19 bytes tanto com 151 quanto com 152 entradas. A comparação dos símbolos antes e depois confirmou que os endereços desses arrays permaneceram iguais.
+
+Ao reutilizar um ID reservado, siga as conversões e confira tabelas indexadas por ID e por Pokédex separadamente. Compare os endereços de WRAM/SRAM e os limites de flags. Uma espécie de treinador não estabelece por si só um caminho seguro de captura ou armazenamento pelo jogador.
+
+A integração também precisou de uma entrada textual, ícone de menu, paleta e grito. Foi reutilizado o grito de Moltres com parâmetros de pitch e duração ajustados. Essas escolhas vieram das tabelas existentes e devem ser revistas se a espécie se tornar capturável.
+
+### 4. Como representar os atributos e os gráficos de Crystal?
+
+Yellow armazena um único Special. A decisão solicitada de 255 produz total 671, comparado aos 590 de Mewtwo nos dados locais. O cálculo de atributos limita o resultado a 999. O cálculo de dano escala atributos grandes e limita dano neutro. A rotina de dano documenta uma limitação preexistente com Reflect/Light Screen quando a defesa relevante chega a 512.
+
+O frontal de Crystal contém cinco quadros de 56×56. Foi usado o primeiro. A traseira de 48×48 precisou ser reduzida a 32×32. Nesta sessão, a correção de contorno foi orientada pela cobertura dos pixels de origem. O método foi uma decisão de conversão e merece revisão visual quando o sprite mudar. Confira os quatro tons, dimensões e enquadramento ampliado sem suavização.
+
+### Verificação e lacuna de automação
+
+`make yellow` validou montagem e link. A inspeção dos bytes da ROM confirmou o total dos atributos, a espécie do quarto slot e os quatro golpes. A comparação com a ROM anterior confirmou os outros cinco slots e seus overrides. O save permaneceu intacto. Nenhum comportamento em batalha foi observado nesta sessão.
+
+O CI existente executa a compilação em `.github/workflows/main.yml`. Ele não verifica a correspondência semântica entre o banco selecionado e os ponteiros, nem a relação entre golpes e PP. Uma checagem específica dos símbolos e dados da ROM poderia detectar regressões nesses pontos. Para validar em jogo, use uma cópia de `pokeyellow.sav`, avance até Ho-Oh e confira nome, nível, sprite e escolha de golpes. Os passos adicionais e a limitação de acesso ao sprite traseiro estão no relatório da integração.
