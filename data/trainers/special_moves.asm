@@ -157,4 +157,32 @@ SpecialTrainerMoves:
 	db 6, 3, QUICK_ATTACK
 	db 0
 
+	; Kavhsao POC: all four moves are explicit for every party member.
+	db KAVHSAO, 1
+	db 1, 1, EARTHQUAKE
+	db 1, 2, ROCK_SLIDE
+	db 1, 3, BODY_SLAM
+	db 1, 4, SUBSTITUTE
+	db 2, 1, SURF
+	db 2, 2, BLIZZARD
+	db 2, 3, AMNESIA
+	db 2, 4, REST
+	db 3, 1, SLEEP_POWDER
+	db 3, 2, RAZOR_LEAF
+	db 3, 3, BODY_SLAM
+	db 3, 4, HYPER_BEAM
+	db 4, 1, FIRE_BLAST
+	db 4, 2, THUNDERBOLT
+	db 4, 3, EARTHQUAKE
+	db 4, 4, RECOVER
+	db 5, 1, WRAP
+	db 5, 2, AGILITY
+	db 5, 3, BLIZZARD
+	db 5, 4, HYPER_BEAM
+	db 6, 1, PSYCHIC_M
+	db 6, 2, THUNDER_WAVE
+	db 6, 3, SEISMIC_TOSS
+	db 6, 4, REST
+	db 0
+
 	db -1 ; end

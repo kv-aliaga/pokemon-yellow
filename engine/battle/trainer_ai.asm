@@ -38,7 +38,7 @@ AIEnemyTrainerChooseMoves:
 	pop hl
 	ld a, [hli]
 	and a
-	jr z, .loopFindMinimumEntries
+	jr z, .checkHoOhRecover
 	push hl
 	ld hl, AIMoveChoiceModificationFunctionPointers
 	dec a
@@ -52,6 +52,38 @@ AIEnemyTrainerChooseMoves:
 	ld de, .nextMoveChoiceModification  ; set return address
 	push de
 	jp hl         ; execute modification function
+.checkHoOhRecover
+	; Kavhsao's Ho-Oh uses Recover below half HP when it is available.
+	ld a, [wTrainerClass]
+	cp KAVHSAO
+	jr nz, .loopFindMinimumEntries
+	ld a, [wEnemyMonSpecies]
+	cp HO_OH
+	jr nz, .loopFindMinimumEntries
+	ld a, [wEnemyMonMoves + 3]
+	cp RECOVER
+	jr nz, .loopFindMinimumEntries
+	ld a, [wEnemyDisabledMove]
+	swap a
+	and $f
+	cp 4
+	jr z, .loopFindMinimumEntries
+	ld a, [wEnemyMonPP + 3]
+	and PP_MASK
+	jr z, .discourageHoOhRecover
+	ld a, 2
+	call AICheckIfHPBelowFraction
+	jr nc, .discourageHoOhRecover
+	ld a, $50
+	ld [wBuffer], a
+	ld [wBuffer + 1], a
+	ld [wBuffer + 2], a
+	ld a, 1
+	ld [wBuffer + 3], a
+	jr .loopFindMinimumEntries
+.discourageHoOhRecover
+	ld a, $50
+	ld [wBuffer + 3], a
 .loopFindMinimumEntries ; all entries will be decremented sequentially until one of them is zero
 	ld hl, wBuffer  ; temp move selection array
 	ld de, wEnemyMonMoves  ; enemy moves
