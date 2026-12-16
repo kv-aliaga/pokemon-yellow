@@ -429,3 +429,7 @@ INCLUDE "engine/debug/debug_menu.asm"
 SECTION "Water Interaction", ROMX
 
 INCLUDE "engine/overworld/water_interaction.asm"
+
+SECTION "Released Pokemon", ROMX
+
+INCLUDE "engine/pokemon/released_pokemon.asm"

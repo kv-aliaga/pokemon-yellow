@@ -11,7 +11,10 @@ sHallOfFame:: ds HOF_TEAM * HOF_TEAM_CAPACITY
 
 SECTION "Save Data", SRAM
 
-	ds $598
+; Snapshot occupies the old reserved prefix. Keep the original save offsets.
+sReleasedSnapshotHeader:: ds RELEASED_SNAPSHOT_HEADER_SIZE
+sReleasedSnapshotRecords:: ds RELEASED_RECORD_BYTES
+	ds $598 - RELEASED_SNAPSHOT_HEADER_SIZE - RELEASED_RECORD_BYTES
 
 sGameData::
 sPlayerName::  ds NAME_LENGTH
@@ -22,6 +25,14 @@ sCurBoxData::  ds wBoxDataEnd - wBoxDataStart
 sTileAnimations:: db
 sGameDataEnd::
 sMainDataCheckSum:: db
+
+sReleasedWorkingRecords:: ds RELEASED_RECORD_BYTES
+sReleasedWorkingOriginals:: ds RELEASED_RECORD_COUNT
+sReleasedSnapshotOriginals:: ds RELEASED_RECORD_COUNT
+
+
+ASSERT sGameData - sReleasedSnapshotHeader == $598
+ASSERT @ - sReleasedSnapshotHeader <= $2000
 
 
 ; The PC boxes will not fit into one SRAM bank,

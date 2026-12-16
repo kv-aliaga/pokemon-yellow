@@ -2310,7 +2310,21 @@ wRoute18Gate1FCurScript:: db
 	ds 78
 wGameProgressFlagsEnd::
 
-	ds 56
+; Keep the legacy save offsets. Records now live in SRAM.
+wReleasedSignature:: ds 4
+wReleasedLegacyRecords:: ds 3 * RELEASED_RECORD_SIZE
+wReleasedBattleIndex:: db ; 0 outside a released encounter, otherwise 1-based
+wReleasedRoute:: db
+wReleasedSpecies:: db
+wReleasedLevel:: db
+wReleasedSlot:: db
+wReleasedCount:: db
+wReleasedSaveTag:: ds 2
+wReleasedHasNickname:: db
+wReleasedOriginalSpecies:: db
+wReleasedStateEnd::
+ASSERT wReleasedStateEnd - wReleasedSignature == 56
+
 
 wObtainedHiddenItemsFlags:: flag_array MAX_HIDDEN_ITEMS
 

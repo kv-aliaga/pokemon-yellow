@@ -43,7 +43,20 @@ PrintBeginningBattleText:
 	pop hl
 .doNotDrawPokeballs
 	call PrintText
-	jr .done
+	ld a, [wReleasedBattleIndex]
+	and a
+	jp z, .done
+	farcall ReleasedGetOriginalSpecies
+	ld a, [wReleasedOriginalSpecies]
+	ld [wNamedObjectIndex], a
+	call GetMonName
+	farcall ReleasedEncounterHasNickname
+	ld hl, FormerMonText
+	jr z, .formerText
+	ld hl, FormerNicknamedMonText
+.formerText
+	call PrintText
+	jp .done
 .pokemonTower
 	ld b, SILPH_SCOPE
 	call IsItemInBag
@@ -55,13 +68,13 @@ PrintBeginningBattleText:
 	and a
 	jr z, .noSilphScope
 	callfar LoadEnemyMonData
-	jr .notPokemonTower
+	jp .notPokemonTower
 .noSilphScope
 	ld hl, EnemyAppearedText
 	call PrintText
 	ld hl, GhostCantBeIDdText
 	call PrintText
-	jr .done
+	jp .done
 .isMarowak
 	ld a, b
 	and a
@@ -85,6 +98,14 @@ PrintBeginningBattleText:
 	jp WaitForSoundToFinish
 .done
 	ret
+
+FormerMonText:
+	text_far _FormerMonText
+	text_end
+
+FormerNicknamedMonText:
+	text_far _FormerNicknamedMonText
+	text_end
 
 WildMonAppearedText:
 	text_far _WildMonAppearedText

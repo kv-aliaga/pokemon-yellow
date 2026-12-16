@@ -337,7 +337,9 @@ BillsPCRelease:
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .loop
-	inc a
+	callfar ReleasedRegister
+	jr c, .releaseUnavailable
+	ld a, 1
 	ld [wRemoveMonFromBox], a
 	call RemovePokemon
 	call WaitForSoundToFinish
@@ -346,6 +348,24 @@ BillsPCRelease:
 	ld hl, MonWasReleasedText
 	call PrintText
 	jp BillsPCMenu
+
+.releaseUnavailable
+	ld a, [wReleasedRoute]
+	and a
+	ld hl, .noReleaseLocationText
+	jr z, .printUnavailable
+	ld hl, .noReleaseSpaceText
+.printUnavailable
+	call PrintText
+	jp .loop
+.noReleaseLocationText
+	text "No route for"
+	line "this PC.@"
+	text_end
+.noReleaseSpaceText
+	text "Release records"
+	line "are full.@"
+	text_end
 
 .cannotReleasePikachu
 	ld a, [wWhichPokemon]

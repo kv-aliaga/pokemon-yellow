@@ -6755,6 +6755,7 @@ LoadEnemyMonData:
 	ld [hli], a
 	dec b
 	jr nz, .statModLoop
+	farcall ReleasedApplyBattleData
 	ret
 
 ; calls BattleTransition to show the battle transition animation and initializes some battle variables

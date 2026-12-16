@@ -635,3 +635,21 @@ _NoPokemonText::
 	text "There are no"
 	line "#MON here!"
 	prompt
+
+
+_FormerMonText::
+	text "It's your former"
+	line "@"
+	text_ram wNameBuffer
+	text "!"
+	prompt
+
+_FormerNicknamedMonText::
+	text "It's @"
+	text_ram wEnemyMonNick
+	text "!"
+	line "Your former"
+	cont "@"
+	text_ram wNameBuffer
+	text "!"
+	prompt

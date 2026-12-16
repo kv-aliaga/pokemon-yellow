@@ -47,6 +47,14 @@ _AddPartyMon::
 	ldh a, [hNewPartyLength]
 	dec a
 	call SkipFixedLengthTextEntries
+	ld a, [wReleasedBattleIndex]
+	and a
+	jr z, .askName
+	ld d, h
+	ld e, l
+	farcall ReleasedCopyNickname
+	jr .skipNaming
+.askName
 	ld a, NAME_MON_SCREEN
 	ld [wNamingScreenType], a
 	predef AskName
