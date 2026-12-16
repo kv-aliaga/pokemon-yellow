@@ -314,6 +314,17 @@ ItemUseBall:
 	ld a, [wEnemyMonActualCatchRate]
 	cp b
 	jr c, .failedToCapture
+; Even a species with the minimum catch rate must be harder to recapture.
+	ld a, [wReleasedBattleIndex]
+	and a
+	jr z, .checkHP
+	ld a, [wEnemyMonActualCatchRate]
+	cp 1
+	jr nz, .checkHP
+	call Random
+	bit 0, a
+	jr nz, .failedToCapture
+.checkHP
 
 ; If W > 255, the ball captures the Pokémon.
 	ldh a, [hQuotient + 2]
@@ -524,7 +535,7 @@ ItemUseBall:
 	cp BATTLE_TYPE_OLD_MAN ; is this the old man battle?
 	jp z, .oldManCaughtMon ; if so, don't give the player the caught Pokémon
 	cp BATTLE_TYPE_PIKACHU
-	jr z, .oldManCaughtMon ; same with Pikachu battle
+	jp z, .oldManCaughtMon ; same with Pikachu battle
 	ld hl, ItemUseBallText05
 	call PrintText
 
@@ -569,11 +580,13 @@ ItemUseBall:
 	ld hl, .emptyString
 	call PrintText
 	call AddPartyMon
+	farcall ReleasedConsumeRecord
 	jr .done
 
 .sendToBox
 	call ClearSprites
 	call SendNewMonToBox
+	farcall ReleasedConsumeRecord
 	ld hl, ItemUseBallText07
 	CheckEvent EVENT_MET_BILL
 	jr nz, .printTransferredToPCText
@@ -3071,10 +3084,18 @@ SendNewMonToBox:
 
 .skipNickShift
 	ld hl, wBoxMon1Nick
+	ld a, [wReleasedBattleIndex]
+	and a
+	jr z, .askName
+	ld d, h
+	ld e, l
+	farcall ReleasedCopyNickname
+	jr .skipNaming
+.askName
 	ld a, NAME_MON_SCREEN
 	ld [wNamingScreenType], a
 	predef AskName
-
+.skipNaming
 	ld a, [wBoxCount]
 	dec a
 	jr z, .skipMonDataShift

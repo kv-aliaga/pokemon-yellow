@@ -77,6 +77,7 @@ TryDoWildEncounter:
 	ld a, [hl]
 	ld [wCurPartySpecies], a
 	ld [wEnemyMonSpecies2], a
+	farcall ReleasedSelectEncounter
 	ld a, [wRepelRemainingSteps]
 	and a
 	jr nz, .CantEncounter2 ; an active Repel blocks every wild encounter, regardless of level

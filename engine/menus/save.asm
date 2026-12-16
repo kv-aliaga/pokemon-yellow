@@ -77,8 +77,10 @@ LoadMainData:
 	ld bc, wBoxDataEnd - wBoxDataStart
 	call CopyData
 
+	call DisableSRAM
+	farcall ReleasedLoadSnapshot
 	and a
-	jp GoodCheckSum
+	ret
 
 LoadCurrentBoxData:
 	call EnableSRAM
@@ -274,9 +276,12 @@ SavePartyAndDexData:
 SaveGameData::
 	ld a, $2
 	ld [wSaveFileStatus], a
+	farcall ReleasedPrepareSave
 	call SaveMainData
 	call SaveCurrentBoxData
-	jp SavePartyAndDexData
+	call SavePartyAndDexData
+	farcall ReleasedCommitSnapshot
+	ret
 
 CalcCheckSum:
 ;Check Sum (result[1 byte] is complemented)

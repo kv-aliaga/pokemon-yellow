@@ -11,6 +11,7 @@ NewBattle::
 	jr nz, .noBattle
 	farcall InitBattle
 	push af
+	farcall ReleasedClearBattle
 	ld a, [wRepelRemainingSteps]
 	cp $ff
 	jr nz, .done
@@ -28,6 +29,7 @@ NewBattle::
 	ret
 
 InitBattle::
+	farcall ReleasedClearBattle
 	ld a, [wCurOpponent]
 	and a
 	jr z, DetermineWildOpponent
