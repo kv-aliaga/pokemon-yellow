@@ -1,4 +1,6 @@
-DEF BAG_ITEM_CAPACITY EQU 20
+DEF BAG_ITEM_CAPACITY EQU 100
+; Shared list menus use byte offsets for pairs and reserve a Cancel entry.
+ASSERT BAG_ITEM_CAPACITY <= 127
 DEF PC_ITEM_CAPACITY  EQU 50
 
 ; text box IDs

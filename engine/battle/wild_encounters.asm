@@ -150,7 +150,9 @@ GetStrongestRepelInBag:
 	and a
 	jr z, .none
 	ld c, a
-	ld hl, wBagItems
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sBagWorking + 1
 	ld d, 0
 .loop
 	ld a, [hli]
@@ -174,11 +176,11 @@ GetStrongestRepelInBag:
 	jr nz, .loop
 	ld a, d
 	and a
-	ret
+	jp CloseSRAM
 .maxRepel
 	ld a, MAX_REPEL
 	and a
-	ret
+	jp CloseSRAM
 .superRepel
 	ld d, SUPER_REPEL
 	jr .next

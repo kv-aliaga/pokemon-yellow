@@ -637,25 +637,16 @@ OaksLabNoopScript:
 	ret
 
 OaksLabScript_RemoveParcel:
-	ld hl, wBagItems
-	ld bc, 0
-.loop
-	ld a, [hli]
+	ld d, OAKS_PARCEL
+	callfar FindBagItem
+	ld a, e
 	cp $ff
 	ret z
-	cp OAKS_PARCEL
-	jr z, .foundParcel
-	inc hl
-	inc c
-	jr .loop
-.foundParcel
-	ld hl, wNumBagItems
-	ld a, c
 	ld [wWhichPokemon], a
 	ld a, 1
 	ld [wItemQuantity], a
-	call RemoveItemFromInventory
-	ret
+	ld hl, wNumBagItems
+	jp RemoveItemFromInventory
 
 OaksLabCalcRivalMovementScript:
 	ld a, $7c

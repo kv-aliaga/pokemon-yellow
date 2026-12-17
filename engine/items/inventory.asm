@@ -5,92 +5,123 @@
 ; [wItemQuantity] = item quantity
 ; sets carry flag if successful, unsets carry flag if unsuccessful
 AddItemToInventory_::
-	ld a, [wItemQuantity] ; a = item quantity
+	ld a, h
+	cp HIGH(wNumBagItems)
+	jr nz, .ordinary
+	ld a, l
+	cp LOW(wNumBagItems)
+	jr nz, .ordinary
+	push hl
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sBagWorking
+	call .ordinary
 	push af
+	ld a, [sBagWorking]
+	ld [wNumBagItems], a
+	call CloseSRAM
+	pop af
+	pop hl
+	ret
+.ordinary
+	call .canAdd
+	ret nc
 	push bc
 	push de
 	push hl
-	push hl
-	ld d, PC_ITEM_CAPACITY ; how many items the PC can hold
-	ld a, LOW(wNumBagItems)
-	cp l
-	jr nz, .checkIfInventoryFull
-	ld a, HIGH(wNumBagItems)
-	cp h
-	jr nz, .checkIfInventoryFull
-; if the destination is the bag
-	ld d, BAG_ITEM_CAPACITY ; how many items the bag can hold
-.checkIfInventoryFull
-	ld a, [hl]
-	sub d
-	ld d, a
 	ld a, [hli]
-	and a
-	jr z, .addNewItem
-.notAtEndOfInventory
-	ld a, [hli]
-	ld b, a ; b = ID of current item in table
-	ld a, [wCurItem] ; a = ID of item being added
-	cp b ; does the current item in the table match the item being added?
-	jp z, .increaseItemQuantity ; if so, increase the item's quantity
-	inc hl
-.addAnotherStackOfItem
-	ld a, [hl]
-	cp $ff ; is it the end of the table?
-	jr nz, .notAtEndOfInventory
-.addNewItem ; add an item not yet in the inventory
-	pop hl
-	ld a, d
-	and a ; is there room for a new item slot?
-	jr z, .done
-; if there is room
-	inc [hl] ; increment the number of items in the inventory
-	ld a, [hl] ; the number of items will be the index of the new item
-	add a
-	dec a
 	ld c, a
-	ld b, 0
-	add hl, bc ; hl = address to store the item
-	ld a, [wCurItem]
-	ld [hli], a ; store item ID
 	ld a, [wItemQuantity]
-	ld [hli], a ; store item quantity
-	ld [hl], $ff ; store terminator
-	jp .success
-.increaseItemQuantity ; increase the quantity of an item already in the inventory
-	ld a, [wItemQuantity]
-	ld b, a ; b = quantity to add
-	ld a, [hl] ; a = existing item quantity
-	add b ; a = new item quantity
-	cp 100
-	jp c, .storeNewQuantity ; if the new quantity is less than 100, store it
-; if the new quantity is greater than or equal to 100,
-; try to max out the current slot and add the rest in a new slot
-	sub 99
-	ld [wItemQuantity], a ; a = amount left over (to put in the new slot)
-	ld a, d
-	and a ; is there room for a new item slot?
-	jr z, .increaseItemQuantityFailed
-; if so, store 99 in the current slot and store the rest in a new slot
-	ld a, 99
-	ld [hli], a
-	jp .addAnotherStackOfItem
-.increaseItemQuantityFailed
-	pop hl
+	ld d, a
+.scan
+	ld a, c
 	and a
-	jr .done
-.storeNewQuantity
+	jr z, .append
+	ld a, [hli]
+	ld b, a
+	ld a, [wCurItem]
+	cp b
+	jr nz, .next
+	ld a, 99
+	sub [hl]
+	cp d
+	jr nc, .finishStack
+	ld b, a
+	ld a, d
+	sub b
+	ld d, a
+	ld [hl], 99
+.next
+	inc hl
+	dec c
+	jr .scan
+.finishStack
+	ld a, [hl]
+	add d
 	ld [hl], a
+	jr .success
+.append
+	ld a, [wCurItem]
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	ld [hl], $ff
 	pop hl
+	inc [hl]
+	push hl
 .success
-	scf
-.done
 	pop hl
 	pop de
 	pop bc
+	scf
+	ret
+
+; Check capacity before changing any stack. The requested quantity is 1–99.
+.canAdd
+	push hl
+	push bc
+	push de
+	ld d, PC_ITEM_CAPACITY
+	ld a, h
+	cp HIGH(sBagWorking)
+	jr nz, .capacityReady
+	ld a, l
+	cp LOW(sBagWorking)
+	jr nz, .capacityReady
+	ld d, BAG_ITEM_CAPACITY
+.capacityReady
+	ld a, [hli]
+	cp d
+	jr c, .fits
+	ld c, a
+	ld a, [wItemQuantity]
+	ld d, a
+.capacityScan
+	ld a, [hli]
+	ld b, a
+	ld a, [wCurItem]
+	cp b
+	jr nz, .capacityNext
+	ld a, 99
+	sub [hl]
+	cp d
+	jr nc, .fits
+	ld e, a
+	ld a, d
+	sub e
+	ld d, a
+.capacityNext
+	inc hl
+	dec c
+	jr nz, .capacityScan
+	and a
+	jr .checked
+.fits
+	scf
+.checked
+	pop de
 	pop bc
-	ld a, b
-	ld [wItemQuantity], a ; restore the initial value from when the function was called
+	pop hl
 	ret
 
 ; function to remove an item (in varying quantities) from the player's bag or PC box
@@ -99,6 +130,23 @@ AddItemToInventory_::
 ; [wWhichPokemon] = index (within the inventory) of the item to remove
 ; [wItemQuantity] = quantity to remove
 RemoveItemFromInventory_::
+	ld a, h
+	cp HIGH(wNumBagItems)
+	jr nz, .ordinary
+	ld a, l
+	cp LOW(wNumBagItems)
+	jr nz, .ordinary
+	push hl
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sBagWorking
+	call .ordinary
+	ld a, [sBagWorking]
+	ld [wNumBagItems], a
+	call CloseSRAM
+	pop hl
+	ret
+.ordinary
 	push hl
 	inc hl
 	ld a, [wWhichPokemon] ; index (within the inventory) of the item being removed
