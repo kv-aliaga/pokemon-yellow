@@ -63,5 +63,28 @@ class TypeMatchupsTest(unittest.TestCase):
         self.assertEqual(actual, expected)
 
 
+class MissingNoLearnsetTest(unittest.TestCase):
+    def test_dark_move_remains_available_at_high_level(self):
+        # New wild Pokémon start with header moves. WriteMonMoves then adds
+        # eligible learnset moves in order, discarding the oldest when full.
+        stats = (ROOT / "data/pokemon/base_stats.asm").read_text()
+        header = stats.split("MissingNoBaseStats::", 1)[1].split("assert @", 1)[0]
+        initial = re.search(r"db (\w+, \w+, \w+, \w+)", header).group(1)
+        moves = [move for move in initial.split(", ") if move != "NO_MOVE"]
+        data = (ROOT / "data/pokemon/evos_moves.asm").read_text()
+        # The first zero ends evolution data. Read the learnset up to its zero.
+        block = data.split("\nMissingNo20EvosMoves:", 1)[1].split("\n\tdb 0", 2)[1]
+        learnset = [(int(level), move) for level, move in
+                    re.findall(r"db (\d+), (\w+)", block)]
+        self.assertEqual([level for level, _ in learnset], sorted(level for level, _ in learnset))
+        for _, move in learnset:
+            if move not in moves:
+                moves.append(move)
+                moves = moves[-4:]
+        self.assertIn("BITE", moves)
+        move_data = (ROOT / "data/moves/moves.asm").read_text()
+        self.assertRegex(move_data, r"move BITE,[^\n]*, DARK,")
+
+
 if __name__ == "__main__":
     unittest.main()
