@@ -574,6 +574,7 @@ MissingNo20EvosMoves:
 	db 24, PSYBEAM
 	db 30, MIMIC
 	db 42, PSYCHIC_M
+	db 43, BITE
 	db 50, METRONOME
 	db 0
 
