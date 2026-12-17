@@ -2,7 +2,9 @@ GetQuantityOfItemInBag:
 ; In: b = item ID
 ; Out: b = how many of that item are in the bag
 	call GetPredefRegisters
-	ld hl, wNumBagItems
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sBagWorking
 .loop
 	inc hl
 	ld a, [hli]
@@ -12,7 +14,7 @@ GetQuantityOfItemInBag:
 	jr nz, .loop
 	ld a, [hl]
 	ld b, a
-	ret
+	jp CloseSRAM
 .notInBag
 	ld b, 0
-	ret
+	jp CloseSRAM

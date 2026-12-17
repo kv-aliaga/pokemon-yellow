@@ -84,3 +84,36 @@ MACRO farcall_ModifyPikachuHappiness
 	ld d, \1
 	call Bankswitch
 ENDM
+
+; Read a byte from the list addressed by HL. The Bag uses a virtual WRAM
+; address so shared list menus can retain their existing index arithmetic.
+MACRO read_list_byte
+	ld a, [wListPointer]
+	cp LOW(wNumBagItems)
+	jr nz, .ordinary\@
+	ld a, [wListPointer + 1]
+	cp HIGH(wNumBagItems)
+	jr nz, .ordinary\@
+	push bc
+	push de
+	push hl
+	ld d, h
+	ld e, l
+	callfar BagReadListByteFar
+	ld a, e
+	pop hl
+	pop de
+	pop bc
+	jr .done\@
+.ordinary\@
+	ld a, [hl]
+.done\@
+ENDM
+
+MACRO read_list_byte_de
+	push hl
+	ld h, d
+	ld l, e
+	read_list_byte
+	pop hl
+ENDM

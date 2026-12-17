@@ -116,22 +116,14 @@ AccessedMyPCText:
 
 ; removes one of the specified item ID [hItemToRemoveID] from bag (if existent)
 RemoveItemByID::
-	ld hl, wBagItems
 	ldh a, [hItemToRemoveID]
-	ld b, a
-	xor a
-	ldh [hItemToRemoveIndex], a
-.loop
-	ld a, [hli]
-	cp -1 ; reached terminator?
+	ld d, a
+	callfar FindBagItem
+	ld a, e
+	cp $ff
 	ret z
-	cp b
-	jr z, .foundItem
-	inc hl
-	ldh a, [hItemToRemoveIndex]
-	inc a
 	ldh [hItemToRemoveIndex], a
-	jr .loop
+
 .foundItem
 	ld a, $1
 	ld [wItemQuantity], a

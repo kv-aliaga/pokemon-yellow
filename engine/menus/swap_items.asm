@@ -2,6 +2,15 @@ HandleItemListSwapping::
 	ld a, [wListMenuID]
 	cp ITEMLISTMENU
 	jp nz, DisplayListMenuIDLoop ; only rearrange item list menus
+	ld a, [wListPointer]
+	cp LOW(wNumBagItems)
+	jr nz, .otherList
+	ld a, [wListPointer + 1]
+	cp HIGH(wNumBagItems)
+	jr nz, .otherList
+	callfar BagHandleSwap
+	jp DisplayListMenuIDLoop
+.otherList
 	push hl
 	ld hl, wListPointer
 	ld a, [hli]

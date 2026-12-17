@@ -1971,8 +1971,9 @@ wPokedexSeen:: flag_array NUM_POKEMON
 wPokedexSeenEnd::
 
 wNumBagItems:: db
-; item, quantity
-wBagItems:: ds BAG_ITEM_CAPACITY * 2 + 1
+; Legacy footprint. Bag entries now live in SRAM.
+wListROMBank:: db ; ROM bank containing a shared menu's list
+	ds 20 * 2
 
 wPlayerMoney:: ds 3 ; BCD
 

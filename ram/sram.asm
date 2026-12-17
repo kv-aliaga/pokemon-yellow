@@ -9,6 +9,12 @@ sSpriteBuffer2:: ds SPRITEBUFFERSIZE
 sHallOfFame:: ds HOF_TEAM * HOF_TEAM_CAPACITY
 
 
+sBagWorking:: ds BAG_ITEM_CAPACITY * 2 + 2
+
+ASSERT @ - sBagWorking == BAG_ITEM_CAPACITY * 2 + 2
+ASSERT @ - sSpriteBuffer0 <= $2000
+ASSERT BANK(sBagWorking) == 0
+
 SECTION "Save Data", SRAM
 
 ; Snapshot occupies the old reserved prefix. Keep the original save offsets.
@@ -29,6 +35,11 @@ sMainDataCheckSum:: db
 sReleasedWorkingRecords:: ds RELEASED_RECORD_BYTES
 sReleasedWorkingOriginals:: ds RELEASED_RECORD_COUNT
 sReleasedSnapshotOriginals:: ds RELEASED_RECORD_COUNT
+
+; Saved copy of the Bag, committed only when the game is saved.
+sBagSaveHeader:: ds 4 ; signature, version, checksum
+sBagSaved:: ds BAG_ITEM_CAPACITY * 2 + 2
+ASSERT BANK(sBagSaved) == 1
 
 
 ASSERT sGameData - sReleasedSnapshotHeader == $598
