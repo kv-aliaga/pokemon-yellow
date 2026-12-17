@@ -270,6 +270,11 @@ WriteMonPartySpriteOAM:
 	jp CopyData
 
 GetPartyMonSpriteID:
+	cp MISSINGNO
+	jr nz, .normal
+	ld a, ICON_MON * 4
+	ret
+.normal
 	ld [wPokedexNum], a
 	predef IndexToPokedex
 	ld a, [wPokedexNum]

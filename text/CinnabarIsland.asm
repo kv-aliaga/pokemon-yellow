@@ -15,6 +15,11 @@ _CinnabarIslandGamblerText::
 	line "experiments in"
 	cont "the burned-out"
 	cont "building."
+
+	para "But something"
+	line "strange has been"
+	cont "appearing along"
+	cont "the eastern shore."
 	done
 
 _CinnabarIslandSignText::
@@ -34,4 +39,16 @@ _CinnabarIslandGymSignText::
 
 	para "The Hot-Headed"
 	line "Quiz Master!"
+	done
+
+
+_CinnabarIslandGamblerAfterText::
+	text "Scientists conduct"
+	line "experiments in"
+	cont "the burned-out"
+	cont "building."
+
+	para "The strange lights"
+	line "on the shore have"
+	cont "stopped."
 	done

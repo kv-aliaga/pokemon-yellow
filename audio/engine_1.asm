@@ -1384,6 +1384,11 @@ Audio1_PlaySound::
 	jp .playSoundCommon
 
 .playSfx
+	cp SFX_59
+	jr nz, .standardSfx
+	ld hl, SFX_MissingNoHeader_1
+	jr .gotSfxHeader
+.standardSfx
 	ld l, a
 	ld e, a
 	ld h, 0
@@ -1392,6 +1397,7 @@ Audio1_PlaySound::
 	add hl, de
 	ld de, SFX_Headers_1
 	add hl, de
+.gotSfxHeader
 	ld a, h
 	ld [wSfxHeaderPointer], a
 	ld a, l
@@ -1455,6 +1461,11 @@ Audio1_PlaySound::
 
 .playSoundCommon
 	ld a, [wSoundID]
+	cp SFX_59
+	jr nz, .standardSoundHeader
+	ld hl, SFX_MissingNoHeader_1
+	jr .gotSoundHeader
+.standardSoundHeader
 	ld l, a
 	ld e, a
 	ld h, 0
@@ -1463,6 +1474,7 @@ Audio1_PlaySound::
 	add hl, de
 	ld de, SFX_Headers_1
 	add hl, de
+.gotSoundHeader
 	ld e, l
 	ld d, h
 	ld hl, wChannelCommandPointers

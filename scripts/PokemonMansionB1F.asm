@@ -53,9 +53,28 @@ Mansion4Script_Switches::
 	ldh [hTextID], a
 	jp DisplayTextID
 
+PokemonMansionB1FDefaultScript:
+	; The loose page is on the walkable floor directly below the diary table.
+	CheckEvent EVENT_READ_MISSINGNO_PAGE
+	jr nz, .trainers
+	ld a, [wYCoord]
+	cp 22
+	jr nz, .trainers
+	ld a, [wXCoord]
+	cp 16
+	jr nz, .trainers
+	SetEvent EVENT_READ_MISSINGNO_PAGE
+	ld hl, PokemonMansionB1FDiaryPages
+	call PrintText
+	xor a ; keep the default map script
+	ret
+.trainers
+	ld hl, Mansion4TrainerHeaders
+	jp CheckFightingMapTrainers
+
 PokemonMansionB1F_ScriptPointers:
 	def_script_pointers
-	dw_const CheckFightingMapTrainers,              SCRIPT_POKEMONMANSIONB1F_DEFAULT
+	dw_const PokemonMansionB1FDefaultScript,       SCRIPT_POKEMONMANSIONB1F_DEFAULT
 	dw_const DisplayEnemyTrainerTextAndStartBattle, SCRIPT_POKEMONMANSIONB1F_START_BATTLE
 	dw_const EndTrainerBattle,                      SCRIPT_POKEMONMANSIONB1F_END_BATTLE
 
@@ -116,5 +135,9 @@ PokemonMansionB1FScientistAfterBattleText:
 	text_end
 
 PokemonMansionB1FDiaryText:
+	; Reading is triggered by stepping onto the loose page.
+	text_end
+
+PokemonMansionB1FDiaryPages:
 	text_far _PokemonMansionB1FDiaryText
 	text_end

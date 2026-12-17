@@ -566,9 +566,15 @@ HoOhEvosMoves:
 	db 0
 
 MissingNo20EvosMoves:
-; Evolutions
 	db 0
-; Learnset
+	db 1, TACKLE
+	db 5, DISABLE
+	db 12, CONFUSION
+	db 18, SCREECH
+	db 24, PSYBEAM
+	db 30, MIMIC
+	db 42, PSYCHIC_M
+	db 50, METRONOME
 	db 0
 
 GrowlitheEvosMoves:

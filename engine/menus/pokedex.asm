@@ -159,7 +159,7 @@ ENDC
 .choseCry
 	ld a, [wPokedexNum]
 	call GetCryData
-	call PlaySound
+	call PlaySoundWaitForCurrent
 	jr .handleMenuInput
 
 .choseArea
@@ -281,6 +281,14 @@ Pokedex_DrawInterface:
 	ld hl, wPokedexSeen
 	ld b, wPokedexSeenEnd - wPokedexSeen
 	call CountSetBits
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr nz, .countMissingNoSeen
+	CheckEvent EVENT_SEEN_MISSINGNO
+	jr z, .showSeenCount
+.countMissingNoSeen
+	ld hl, wNumSetBits
+	inc [hl]
+.showSeenCount
 	ld de, wNumSetBits
 	hlcoord 16, 2
 	lb bc, 1, 3
@@ -288,6 +296,11 @@ Pokedex_DrawInterface:
 	ld hl, wPokedexOwned
 	ld b, wPokedexOwnedEnd - wPokedexOwned
 	call CountSetBits
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr z, .showOwnedCount
+	ld hl, wNumSetBits
+	inc [hl]
+.showOwnedCount
 	ld de, wNumSetBits
 	hlcoord 16, 5
 	lb bc, 1, 3
@@ -319,7 +332,15 @@ Pokedex_DrawInterface:
 	jr .maxSeenPokemonLoop
 
 .storeMaxSeenPokemon
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr nz, .missingnoSeen
+	CheckEvent EVENT_SEEN_MISSINGNO
+	jr nz, .missingnoSeen
 	ld a, b
+	jr .storeMax
+.missingnoSeen
+	ld a, DEX_MISSINGNO
+.storeMax
 	ld [wDexMaxSeenMon], a
 	ret
 
@@ -426,6 +447,28 @@ Pokedex_PlacePokemonList:
 ; [wPokedexNum] = pokedex number
 ; hl = address of bit field
 IsPokemonBitSet:
+	ld a, [wPokedexNum]
+	cp DEX_MISSINGNO
+	jr nz, .normal
+	ld a, h
+	cp HIGH(wPokedexOwned)
+	jr nz, .seen
+	ld a, l
+	cp LOW(wPokedexOwned)
+	jr nz, .seen
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr .result
+.seen
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr nz, .result
+	CheckEvent EVENT_SEEN_MISSINGNO
+.result
+	ld a, 0
+	ret z
+	inc a
+	and a
+	ret
+.normal
 	ld a, [wPokedexNum]
 	dec a
 	ld c, a

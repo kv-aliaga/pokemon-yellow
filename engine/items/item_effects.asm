@@ -539,6 +539,10 @@ ItemUseBall:
 	ld hl, ItemUseBallText05
 	call PrintText
 
+; MissingNo. uses event flags instead of the standard Pokédex bitfields.
+	ld a, [wCapturedMonSpecies]
+	cp MISSINGNO
+	jr z, .skipShowingPokedexData
 ; Add the caught Pokémon to the Pokédex.
 	predef IndexToPokedex
 	ld a, [wPokedexNum]
@@ -580,12 +584,14 @@ ItemUseBall:
 	ld hl, .emptyString
 	call PrintText
 	call AddPartyMon
+	call CompleteMissingNoCapture
 	farcall ReleasedConsumeRecord
 	jr .done
 
 .sendToBox
 	call ClearSprites
 	call SendNewMonToBox
+	call CompleteMissingNoCapture
 	farcall ReleasedConsumeRecord
 	ld hl, ItemUseBallText07
 	CheckEvent EVENT_MET_BILL
@@ -615,6 +621,13 @@ ItemUseBall:
 
 .emptyString
 	db "@"
+
+CompleteMissingNoCapture:
+	ld a, [wCapturedMonSpecies]
+	cp MISSINGNO
+	ret nz
+	SetEvent EVENT_CAUGHT_MISSINGNO
+	ret
 
 ItemUseBallText00:
 ;"It dodged the thrown ball!"
