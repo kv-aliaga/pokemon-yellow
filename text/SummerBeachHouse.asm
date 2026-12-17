@@ -105,3 +105,23 @@ _SummerBeachHousePrinterText5::
 _SummerBeachHousePrinterText6::
 	text "PRINT error!@"
 	text_end
+
+_SummerBeachHouseSurfTutorOfferText::
+	text "Shall I teach"
+	line "your PIKACHU SURF?@"
+	text_end
+
+_SummerBeachHouseSurfTutorNoStarterText::
+	text "Bring your first"
+	line "PIKACHU to learn"
+	cont "SURF!"
+	done
+
+_SummerBeachHouseSurfTutorAlreadyKnowsText::
+	text "It already knows"
+	line "SURF!"
+	done
+
+_SummerBeachHouseSurfTutorComeBackText::
+	text "Come back anytime!"
+	done

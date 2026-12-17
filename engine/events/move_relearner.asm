@@ -506,3 +506,8 @@ SafariZoneMoveRelearner::
 .GoodbyeText
 	text "Come back anytime!@"
 	text_end
+
+; Uses wRelearnerPartyIndex and returns carry on cancel.
+; The caller must save the base screen in buffer 1 first.
+ChooseRelearnerForgetSlot::
+	jp SafariZoneMoveRelearner.ChooseForgetSlot

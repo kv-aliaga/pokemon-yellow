@@ -1,10 +1,11 @@
 	object_const_def
 	const_export SUMMERBEACHHOUSE_SURFINDUDE
 	const_export SUMMERBEACHHOUSE_PIKACHU
-	const_export SUMMERBEACHHOUSE_POSTER1
+	const_export SUMMERBEACHHOUSE_SURF_TUTOR
 	const_export SUMMERBEACHHOUSE_POSTER2
 	const_export SUMMERBEACHHOUSE_POSTER3
 	const_export SUMMERBEACHHOUSE_PRINTER
+	const_export SUMMERBEACHHOUSE_POSTER1
 
 SummerBeachHouse_Object:
 	db $a ; border block
@@ -22,5 +23,6 @@ SummerBeachHouse_Object:
 	def_object_events
 	object_event  2,  3, SPRITE_FISHING_GURU, STAY, DOWN, TEXT_SUMMERBEACHHOUSE_SURFINDUDE
 	object_event  5,  3, SPRITE_PIKACHU, WALK, 1, TEXT_SUMMERBEACHHOUSE_PIKACHU
+	object_event  7,  4, SPRITE_GAMBLER, STAY, DOWN, TEXT_SUMMERBEACHHOUSE_SURF_TUTOR
 
 	def_warps_to SUMMER_BEACH_HOUSE
