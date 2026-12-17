@@ -1284,6 +1284,16 @@ _GrewLevelText::
 	text "!@"
 	text_end
 
+_MegaEffectiveText::
+	text "It's mega"
+	line "effective!"
+	prompt
+
+_BarelyEffectiveText::
+	text "It's barely"
+	line "effective!"
+	prompt
+
 _SuperEffectiveText::
 	text "It's super"
 	line "effective!"
