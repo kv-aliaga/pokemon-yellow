@@ -3734,7 +3734,10 @@ PlayerCalcMoveDamage:
 	ld hl, SetDamageEffects
 	ld de, 1
 	call IsInArray
-	jp c, .moveHitTest ; SetDamageEffects moves (e.g. Seismic Toss and Super Fang) skip damage calculation
+	jr nc, .calculateDamage
+	call CheckFixedDamageTypeImmunity
+	jp .moveHitTest
+.calculateDamage
 	call CriticalHitTest
 	call HandleCounterMove
 	jr z, HandleIfPlayerMoveMissed
@@ -5703,6 +5706,7 @@ AdjustDamageForMoveType:
 	cp c ; does the move type match type 2 of the attacker?
 	jr z, .sameTypeAttackBonus
 	jr .skipSameTypeAttackBonus
+
 .sameTypeAttackBonus
 ; if the move type matches one of the attacker's types
 	ld hl, wDamage + 1
@@ -5722,33 +5726,41 @@ AdjustDamageForMoveType:
 	ld hl, wDamageMultipliers
 	set BIT_STAB_DAMAGE, [hl]
 .skipSameTypeAttackBonus
+	; Store the combined type result for messages and sound, retaining the STAB bit.
+	ld b, d
+	ld c, e
 	ld a, [wMoveType]
+	push de
+	call GetCombinedTypeEffectiveness
+	pop de
 	ld b, a
-	ld hl, TypeEffects
-.loop
-	ld a, [hli] ; a = "attacking type" of the current type pair
-	cp $ff
-	jr z, .done
-	cp b ; does move type match "attacking type"?
-	jr nz, .nextTypePair
-	ld a, [hl] ; a = "defending type" of the current type pair
-	cp d ; does type 1 of defender match "defending type"?
-	jr z, .matchingPairFound
-	cp e ; does type 2 of defender match "defending type"?
-	jr z, .matchingPairFound
-	jr .nextTypePair
-.matchingPairFound
-; if the move type matches the "attacking type" and one of the defender's types matches the "defending type"
-	push hl
-	push bc
-	inc hl
 	ld a, [wDamageMultipliers]
 	and 1 << BIT_STAB_DAMAGE
-	ld b, a
-	ld a, [hl] ; a = damage multiplier
-	ldh [hMultiplier], a
-	add b
+	or b
 	ld [wDamageMultipliers], a
+	; Apply the combined multiplier once, in quarters, to avoid rounding
+	; between the two defensive types.
+	ld a, [wDamageMultipliers]
+	and EFFECTIVENESS_MASK
+	jr z, .immune
+	cp EFFECTIVE
+	ret z
+	cp QUARTER_EFFECTIVE
+	ld a, 1
+	jr z, .apply
+	ld a, [wDamageMultipliers]
+	and EFFECTIVENESS_MASK
+	cp NOT_VERY_EFFECTIVE
+	ld a, 2
+	jr z, .apply
+	ld a, [wDamageMultipliers]
+	and EFFECTIVENESS_MASK
+	cp SUPER_EFFECTIVE
+	ld a, 8
+	jr z, .apply
+	ld a, 16 ; 4×
+.apply
+	ldh [hMultiplier], a
 	xor a
 	ldh [hMultiplicand], a
 	ld hl, wDamage
@@ -5757,7 +5769,7 @@ AdjustDamageForMoveType:
 	ld a, [hld]
 	ldh [hMultiplicand + 2], a
 	call Multiply
-	ld a, 10
+	ld a, 4
 	ldh [hDivisor], a
 	ld b, 4
 	call Divide
@@ -5766,69 +5778,112 @@ AdjustDamageForMoveType:
 	ld b, a
 	ldh a, [hQuotient + 3]
 	ld [hl], a
-	or b ; is damage 0?
-	jr nz, .skipTypeImmunity
-; if damage is 0, make the move miss
-; this only occurs if a move that would do 2 or 3 damage is 0.25x effective against the target
+	or b
+	ret nz
+	ld [hl], 1 ; resisted hits still deal at least 1 HP
+	ret
+.immune
+	xor a
+	ld [wDamage], a
+	ld [wDamage + 1], a
 	inc a
 	ld [wMoveMissed], a
-.skipTypeImmunity
-	pop bc
-	pop hl
-.nextTypePair
-	inc hl
-	inc hl
-	jp .loop
-.done
 	ret
 
-; function to tell how effective the type of an enemy attack is on the player's current pokemon
-; this doesn't take into account the effects that dual types can have
-; (e.g. 4x weakness / resistance, weaknesses and resistances canceling)
-; the result is stored in [wTypeEffectiveness]
-; as far is can tell, this is only used once in some AI code to help decide which move to use
-AIGetTypeEffectiveness:
-	ld a, [wEnemyMoveType]
-	ld d, a                    ; d = type of enemy move
-	ld hl, wBattleMonType
-	ld b, [hl]                 ; b = type 1 of player's pokemon
-	inc hl
-	ld c, [hl]                 ; c = type 2 of player's pokemon
-	; initialize to neutral effectiveness
-	ld a, $10 ; bug: should be EFFECTIVE (10)
-	ld [wTypeEffectiveness], a
+; a = attacking type, b/c = defending types. Return combined effectiveness in a.
+; Values use tenths except QUARTER_EFFECTIVE, which encodes 0.25×.
+; A repeated defender type matches each table entry only once.
+; Clobbers de and hl.
+GetCombinedTypeEffectiveness:
+	ld d, a
+	ld e, EFFECTIVE
 	ld hl, TypeEffects
 .loop
 	ld a, [hli]
 	cp $ff
-	ret z
-	cp d                      ; match the type of the move
-	jr nz, .nextTypePair1
+	jr z, .done
+	cp d
+	jr nz, .skipPair
 	ld a, [hli]
-	cp b                      ; match with type 1 of pokemon
-	jr z, .done
-	cp c                      ; or match with type 2 of pokemon
-	jr z, .done
-	jr .nextTypePair2
-.nextTypePair1
-	inc hl
-.nextTypePair2
+	cp b
+	jr z, .match
+	cp c
+	jr z, .match
 	inc hl
 	jr .loop
+.skipPair
+	inc hl
+	inc hl
+	jr .loop
+.match
+	ld a, [hli]
+	and a
+	ret z
+	cp NOT_VERY_EFFECTIVE
+	ld a, e
+	jr z, .half
+	add a
+	ld e, a
+	jr .loop
+.half
+	srl a
+	ld e, a
+	jr .loop
 .done
-	; 40% chance for Lorelei's Dewgong to ignore type effectiveness?
+	ld a, e
+	ret
+
+; Fixed-damage moves ignore resistance and weakness but respect immunity.
+CheckFixedDamageTypeImmunity:
+	ldh a, [hWhoseTurn]
+	and a
+	jr nz, .enemyTurn
+	ld a, [wPlayerMoveType]
+	ld hl, wEnemyMonType
+	jr .check
+.enemyTurn
+	ld a, [wEnemyMoveType]
+	ld hl, wBattleMonType
+.check
+	ld b, [hl]
+	inc hl
+	ld c, [hl]
+	call GetCombinedTypeEffectiveness
+	and a
+	ret nz
+	ld [wDamageMultipliers], a
+	inc a
+	ld [wMoveMissed], a
+	ret
+
+; Evaluate the enemy move against both player types using the damage chart.
+AIGetTypeEffectiveness:
+	ld a, [wEnemyMoveType]
+	ld hl, wBattleMonType
+	ld b, [hl]
+	inc hl
+	ld c, [hl]
+	call GetCombinedTypeEffectiveness
+	cp EFFECTIVE
+	jr z, .store
+	push af
+	; Preserve Lorelei's existing chance to ignore type effectiveness.
 	ld a, [wTrainerClass]
 	cp LORELEI
-	jr nz, .ok
+	jr nz, .restore
 	ld a, [wEnemyMonSpecies]
 	cp DEWGONG
-	jr nz, .ok
+	jr nz, .restore
 	call BattleRandom
-	cp $66 ; 40 percent
-	ret c
-.ok
-	ld a, [hl]
-	ld [wTypeEffectiveness], a ; store damage multiplier
+	cp $66
+	jr nc, .restore
+	pop af
+	ld a, EFFECTIVE
+	jr .store
+.restore
+	pop af
+.store
+	ld [wTypeEffectiveness], a
 	ret
 
 INCLUDE "data/types/type_matchups.asm"
@@ -6136,7 +6191,10 @@ EnemyCalcMoveDamage:
 	ld hl, SetDamageEffects
 	ld de, $1
 	call IsInArray
-	jp c, EnemyMoveHitTest
+	jr nc, .calculateDamage
+	call CheckFixedDamageTypeImmunity
+	jp EnemyMoveHitTest
+.calculateDamage
 	call CriticalHitTest
 	call HandleCounterMove
 	jr z, HandleIfEnemyMoveMissed
