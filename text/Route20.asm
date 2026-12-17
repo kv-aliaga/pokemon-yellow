@@ -153,3 +153,16 @@ _Route20Swimmer9AfterBattleText::
 _Route20SeafoamIslandsSignText::
 	text "SEAFOAM ISLANDS"
 	done
+
+_Route20MissingNoSignalText::
+	text "The water flickers"
+	line "strangely..."
+
+	para "A shape emerges"
+	line "from the static!"
+	done
+
+_Route20QuietWaterText::
+	text "The water laps"
+	line "against the shore."
+	done

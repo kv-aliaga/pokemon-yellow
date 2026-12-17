@@ -153,3 +153,17 @@ INCLUDE "data/pokemon/base_stats/mewtwo.asm"
 INCLUDE "data/pokemon/base_stats/mew.asm"
 INCLUDE "data/pokemon/base_stats/ho_oh.asm"
 	assert_table_length NUM_POKEMON
+
+; MissingNo. uses a dedicated header outside the base stats table.
+MissingNoBaseStats::
+	db DEX_MISSINGNO
+	db 55, 65, 45, 75, 70
+	db PSYCHIC_TYPE, PSYCHIC_TYPE
+	db 120, 100
+	INCBIN "gfx/pokemon/front/missingno_rb.pic", 0, 1
+	dw MissingNoPicFront, MissingNoPicBack
+	db TACKLE, NO_MOVE, NO_MOVE, NO_MOVE
+	db GROWTH_MEDIUM_FAST
+	tmhm PSYCHIC_M, MIMIC
+	db 0
+	assert @ - MissingNoBaseStats == BASE_DATA_SIZE

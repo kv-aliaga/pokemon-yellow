@@ -6736,6 +6736,11 @@ LoadEnemyMonData:
 	ld bc, NAME_LENGTH
 	call CopyData
 	ld a, [wEnemyMonSpecies2]
+	cp MISSINGNO
+	jr nz, .normalSeen
+	SetEvent EVENT_SEEN_MISSINGNO
+	jr .skipMissingNoSeen
+.normalSeen
 	ld [wPokedexNum], a
 	predef IndexToPokedex
 	ld a, [wPokedexNum]
@@ -6744,6 +6749,7 @@ LoadEnemyMonData:
 	ld b, FLAG_SET
 	ld hl, wPokedexSeen
 	predef FlagActionPredef ; mark this mon as seen in the pokedex
+.skipMissingNoSeen
 	ld hl, wEnemyMonLevel
 	ld de, wEnemyMonUnmodifiedLevel
 	ld bc, 1 + NUM_STATS * 2

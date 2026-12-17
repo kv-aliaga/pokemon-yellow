@@ -86,6 +86,7 @@ INCLUDE "audio/sfx/cry23_1.asm"
 INCLUDE "audio/sfx/cry24_1.asm"
 INCLUDE "audio/sfx/cry11_1.asm"
 INCLUDE "audio/sfx/cry25_1.asm"
+INCLUDE "audio/sfx/cry_missingno_1.asm"
 INCLUDE "audio/sfx/cry03_1.asm"
 INCLUDE "audio/sfx/cry0f_1.asm"
 INCLUDE "audio/sfx/cry10_1.asm"
@@ -209,6 +210,7 @@ INCLUDE "audio/sfx/cry23_2.asm"
 INCLUDE "audio/sfx/cry24_2.asm"
 INCLUDE "audio/sfx/cry11_2.asm"
 INCLUDE "audio/sfx/cry25_2.asm"
+INCLUDE "audio/sfx/cry_missingno_2.asm"
 INCLUDE "audio/sfx/cry03_2.asm"
 INCLUDE "audio/sfx/cry0f_2.asm"
 INCLUDE "audio/sfx/cry10_2.asm"
@@ -314,6 +316,7 @@ INCLUDE "audio/sfx/cry23_3.asm"
 INCLUDE "audio/sfx/cry24_3.asm"
 INCLUDE "audio/sfx/cry11_3.asm"
 INCLUDE "audio/sfx/cry25_3.asm"
+INCLUDE "audio/sfx/cry_missingno_3.asm"
 INCLUDE "audio/sfx/cry03_3.asm"
 INCLUDE "audio/sfx/cry0f_3.asm"
 INCLUDE "audio/sfx/cry10_3.asm"
@@ -382,12 +385,12 @@ INCLUDE "audio/sfx/surfing_unused.asm"
 INCLUDE "audio/sfx/surfing_land.asm"
 INCLUDE "audio/sfx/surfing_crash.asm"
 INCLUDE "audio/sfx/get_item2_4_2.asm"
-INCLUDE "audio/sfx/unused_cry_4.asm"
 INCLUDE "audio/sfx/cry09_4.asm"
 INCLUDE "audio/sfx/cry23_4.asm"
 INCLUDE "audio/sfx/cry24_4.asm"
 INCLUDE "audio/sfx/cry11_4.asm"
 INCLUDE "audio/sfx/cry25_4.asm"
+INCLUDE "audio/sfx/cry_missingno_4.asm"
 INCLUDE "audio/sfx/cry03_4.asm"
 INCLUDE "audio/sfx/cry0f_4.asm"
 INCLUDE "audio/sfx/cry10_4.asm"
@@ -467,7 +470,6 @@ INCLUDE "audio/music/routes3.asm"
 INCLUDE "audio/music/routes4.asm"
 INCLUDE "audio/music/indigoplateau.asm"
 INCLUDE "audio/music/pallettown.asm"
-INCLUDE "audio/music/unusedsong.asm"
 INCLUDE "audio/music/cities1.asm"
 INCLUDE "audio/sfx/get_item1_1.asm"
 INCLUDE "audio/music/museumguy.asm"
@@ -537,7 +539,7 @@ INCLUDE "audio/music/yellowunusedsong.asm"
 INCLUDE "audio/music/meetjessiejames.asm"
 
 IF !DEF(_DEBUG)
-	INCBIN "garbage/bank20.2bpp", 185
+	INCBIN "garbage/bank20.2bpp", 185, 170
 ENDC
 
 
@@ -549,3 +551,9 @@ INCLUDE "audio/pikachu_cries_pointers.asm"
 
 ; Pikachu cries are in different banks
 INCLUDE "audio/pikachu_cries.asm"
+
+SECTION "Unreferenced Song", ROMX
+INCLUDE "audio/music/unusedsong.asm"
+
+SECTION "Unreferenced Cry Archive", ROMX
+INCLUDE "audio/sfx/unused_cry_4.asm"

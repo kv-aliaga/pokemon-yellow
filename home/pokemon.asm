@@ -112,6 +112,9 @@ LoadFrontSpriteByMonIndex::
 	cp NUM_POKEMON + 1
 	jr c, .validDexNumber   ; dex >#151 invalid
 .invalidDexNumber
+	ld a, [wCurPartySpecies]
+	cp MISSINGNO
+	jr z, .validDexNumber
 	; This is the so-called "Rhydon trap" or "Rhydon glitch"
 	; to fail-safe invalid dex numbers
 	; (see https://glitchcity.wiki/wiki/Rhydon_trap
@@ -156,6 +159,11 @@ PlayCry::
 
 GetCryData::
 ; Load cry data for monster a.
+	cp MISSINGNO
+	jr nz, .normal
+	ld a, SFX_59 ; reserved for the custom MissingNo. cry
+	ret
+.normal
 	dec a
 	ld c, a
 	ld b, 0
@@ -415,6 +423,8 @@ GetMonHeader::
 	ld [wPokedexNum], a
 	ld de, FossilKabutopsPic
 	ld b, $66 ; size of Kabutops fossil and Ghost sprites
+	cp MISSINGNO
+	jr z, .missingno
 	cp FOSSIL_KABUTOPS ; Kabutops fossil
 	jr z, .specialID
 	ld de, GhostPic
@@ -430,10 +440,14 @@ GetMonHeader::
 	ld bc, BASE_DATA_SIZE
 	ld hl, BaseStats
 	call AddNTimes
+.copyHeader
 	ld de, wMonHeader
 	ld bc, BASE_DATA_SIZE
 	call CopyData
 	jr .done
+.missingno
+	ld hl, MissingNoBaseStats
+	jr .copyHeader
 .specialID
 	ld hl, wMonHSpriteDim
 	ld [hl], b ; write sprite dimensions

@@ -389,3 +389,8 @@ SECTION "Ho-Oh Pics", ROMX
 HoOhPicFront:: INCBIN "gfx/pokemon/front/hooh.pic"
 HoOhPicBack::  INCBIN "gfx/pokemon/back/hoohb.pic"
 ASSERT BANK(HoOhPicFront) == BANK(HoOhPicBack)
+
+SECTION "MissingNo Pics", ROMX
+MissingNoPicFront:: INCBIN "gfx/pokemon/front/missingno_rb.pic"
+MissingNoPicBack::  INCBIN "gfx/pokemon/back/missingno_rb.pic"
+ASSERT BANK(MissingNoPicFront) == BANK(MissingNoPicBack)

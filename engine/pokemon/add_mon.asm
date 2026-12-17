@@ -89,6 +89,8 @@ _AddPartyMon::
 
 ; If the mon is being added to the player's party, update the pokedex.
 	ld a, [wCurPartySpecies]
+	cp MISSINGNO
+	jr z, .skipPartyDex
 	ld [wPokedexNum], a
 	push de
 	predef IndexToPokedex
@@ -110,6 +112,7 @@ _AddPartyMon::
 	pop bc
 	ld hl, wPokedexSeen
 	call FlagAction
+.skipPartyDex
 
 	pop hl
 	push hl
@@ -337,6 +340,8 @@ _AddEnemyMonToPlayerParty::
 	ld bc, NAME_LENGTH
 	call CopyData    ; write new mon's nickname (from an enemy mon)
 	ld a, [wCurPartySpecies]
+	cp MISSINGNO
+	jr z, .skipBoxDex
 	ld [wPokedexNum], a
 	predef IndexToPokedex
 	ld a, [wPokedexNum]
@@ -349,6 +354,7 @@ _AddEnemyMonToPlayerParty::
 	pop bc
 	ld hl, wPokedexSeen
 	call FlagAction ; add to seen pokemon
+.skipBoxDex
 	and a
 	ret                  ; return success
 

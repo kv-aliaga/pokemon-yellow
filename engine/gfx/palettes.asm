@@ -298,6 +298,8 @@ DeterminePaletteID:
 	ld a, [hl]
 DeterminePaletteIDOutOfBattle:
 	ld [wPokedexNum], a
+	cp MISSINGNO
+	jr z, .missingno
 	and a ; is the mon index 0?
 	jr z, .skipDexNumConversion
 	push bc
@@ -310,6 +312,9 @@ DeterminePaletteIDOutOfBattle:
 	ld hl, MonsterPalettes ; not just for Pokemon, Trainers use it too
 	add hl, de
 	ld a, [hl]
+	ret
+.missingno
+	ld a, PAL_MEWMON
 	ret
 
 YellowIntroPaletteAction::

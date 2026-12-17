@@ -62,6 +62,36 @@ Route20_ScriptPointers:
 	dw_const DisplayEnemyTrainerTextAndStartBattle, SCRIPT_ROUTE20_START_BATTLE
 	dw_const EndTrainerBattle,                      SCRIPT_ROUTE20_END_BATTLE
 
+Route20MissingNoWaterText:
+	text_asm
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr nz, .quiet
+	CheckEvent EVENT_READ_MISSINGNO_PAGE
+	jr z, .quiet
+	ld a, [wWalkBikeSurfState]
+	cp 2 ; surfing
+	jr nz, .quiet
+.investigate
+	ld hl, Route20MissingNoSignalText
+	call PrintText
+	ld a, MISSINGNO
+	ld [wCurOpponent], a
+	ld a, 30
+	ld [wCurEnemyLevel], a
+	jp TextScriptEnd
+.quiet
+	ld hl, Route20QuietWaterText
+	call PrintText
+	jp TextScriptEnd
+
+Route20MissingNoSignalText:
+	text_far _Route20MissingNoSignalText
+	text_end
+
+Route20QuietWaterText:
+	text_far _Route20QuietWaterText
+	text_end
+
 Route20_TextPointers:
 	def_text_pointers
 	dw_const Route20Swimmer1Text,           TEXT_ROUTE20_SWIMMER1
@@ -76,6 +106,8 @@ Route20_TextPointers:
 	dw_const Route20Swimmer9Text,           TEXT_ROUTE20_SWIMMER9
 	dw_const Route20SeafoamIslandsSignText, TEXT_ROUTE20_SEAFOAM_ISLANDS_WEST_SIGN
 	dw_const Route20SeafoamIslandsSignText, TEXT_ROUTE20_SEAFOAM_ISLANDS_EAST_SIGN
+
+	dw_const Route20MissingNoWaterText, TEXT_ROUTE20_MISSINGNO_WATER
 
 Route20TrainerHeaders:
 	def_trainers

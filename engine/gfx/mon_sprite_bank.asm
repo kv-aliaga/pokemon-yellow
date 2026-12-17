@@ -2,6 +2,10 @@
 GetMonSpriteBank::
 	ld a, [wCurPartySpecies]
 	ld b, a
+	cp MISSINGNO
+	ld a, BANK(MissingNoPicFront)
+	jr z, .gotBank
+	ld a, b
 	cp HO_OH
 	ld a, BANK(HoOhPicFront)
 	jr z, .gotBank

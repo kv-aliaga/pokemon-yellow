@@ -158,3 +158,5 @@
 	const DEX_HO_OH      ; 152, local index (National Pokédex 250)
 
 DEF NUM_POKEMON EQU const_value - 1
+; Virtual entry stored in event flags to preserve existing save layouts.
+DEF DEX_MISSINGNO EQU NUM_POKEMON + 1

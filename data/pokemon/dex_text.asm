@@ -1516,3 +1516,13 @@ _MewDexEntry::
 	next "fine, delicate"
 	next "hair can be seen"
 	dex
+
+_MissingNoSignalDexEntry::
+	text "Its body flickers"
+	next "like static over"
+	next "the eastern sea."
+
+	page "A loose diary page"
+	next "describes its form"
+	next "as unstable."
+	dex

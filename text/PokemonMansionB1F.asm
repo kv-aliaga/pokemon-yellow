@@ -36,4 +36,17 @@ _PokemonMansionB1FDiaryText::
 	para "We have failed to"
 	line "curb its vicious"
 	cont "tendencies..."
+
+	para "A loose page falls"
+	line "from the diary..."
+
+	para "The anomaly has"
+	line "returned along the"
+	cont "eastern coast."
+
+	para "Its form remains"
+	line "unstable."
+
+	para "We designated it"
+	line "MISSINGNO."
 	done

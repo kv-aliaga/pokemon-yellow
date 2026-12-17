@@ -31,7 +31,7 @@ PokedexEntryPointers:
 	dw PinsirDexEntry
 	dw TangelaDexEntry
 	dw HoOhDexEntry
-	dw MissingNoDexEntry
+	dw MissingNoSignalDexEntry
 	dw GrowlitheDexEntry
 	dw OnixDexEntry
 	dw FearowDexEntry
@@ -1259,6 +1259,13 @@ MewDexEntry:
 	db 1,4
 	dw 90
 	text_far _MewDexEntry
+	text_end
+
+MissingNoSignalDexEntry:
+	db "STATIC@"
+	db 3, 0
+	dw 220
+	text_far _MissingNoSignalDexEntry
 	text_end
 
 MissingNoDexEntry:

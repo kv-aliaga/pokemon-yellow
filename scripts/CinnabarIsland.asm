@@ -71,7 +71,21 @@ CinnabarIslandGirlText:
 	text_end
 
 CinnabarIslandGamblerText:
+	text_asm
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr nz, .gone
+	ld hl, .rumor
+	jr .show
+.gone
+	ld hl, .after
+.show
+	call PrintText
+	jp TextScriptEnd
+.rumor
 	text_far _CinnabarIslandGamblerText
+	text_end
+.after
+	text_far _CinnabarIslandGamblerAfterText
 	text_end
 
 CinnabarIslandSignText:
