@@ -248,3 +248,28 @@ ForgotAndText:
 HMCantDeleteText:
 	text_far _HMCantDeleteText
 	text_end
+
+; wRelearnerSelectedSlot selects the slot. wWhichPokemon and wMoveNum
+; identify the learner and move.
+LearnMoveAtSlot::
+	ld a, [wRelearnerSelectedSlot]
+	push af
+	call SaveScreenTilesToBuffer1
+	ld a, [wWhichPokemon]
+	ld hl, wPartyMonNicks
+	call GetPartyMonName
+	ld hl, wNameBuffer
+	ld de, wLearnMoveMonName
+	ld bc, NAME_LENGTH
+	call CopyData
+	ld hl, wPartyMon1Moves
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld a, [wWhichPokemon]
+	call AddNTimes
+	ld d, h
+	ld e, l
+	pop af
+	ld c, a
+	ld b, 0
+	add hl, bc
+	jp DontAbandonLearning.next
