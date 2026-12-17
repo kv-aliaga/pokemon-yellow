@@ -63,6 +63,25 @@ class TypeMatchupsTest(unittest.TestCase):
         self.assertEqual(actual, expected)
 
 
+class SpeciesTypesTest(unittest.TestCase):
+    def test_species_assignments_and_dark_exclusivity(self):
+        stats = (ROOT / "data/pokemon/base_stats.asm").read_text()
+        missingno = stats.split("MissingNoBaseStats::", 1)[1].split("assert @", 1)[0]
+        self.assertRegex(missingno, r"db DARK, DARK")
+        for path in (ROOT / "data/pokemon/base_stats").glob("*.asm"):
+            match = re.search(r"db (\w+), (\w+)\s*; type", path.read_text())
+            self.assertIsNotNone(match, path)
+            self.assertNotIn("DARK", match.groups(), path)
+        for species, types in {
+            "magnemite": ("ELECTRIC", "STEEL"), "magneton": ("ELECTRIC", "STEEL"),
+            "clefairy": ("FAIRY", "FAIRY"), "clefable": ("FAIRY", "FAIRY"),
+            "jigglypuff": ("NORMAL", "FAIRY"), "wigglytuff": ("NORMAL", "FAIRY"),
+            "mrmime": ("PSYCHIC_TYPE", "FAIRY"),
+        }.items():
+            source = (ROOT / f"data/pokemon/base_stats/{species}.asm").read_text()
+            self.assertIn(f"db {types[0]}, {types[1]} ; type", source)
+
+
 class MissingNoLearnsetTest(unittest.TestCase):
     def test_dark_move_is_available_at_encounter_and_high_level(self):
         # New wild Pokémon start with header moves. WriteMonMoves then adds
