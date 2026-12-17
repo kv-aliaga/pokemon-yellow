@@ -1,0 +1,67 @@
+"""Audit TypeEffects against the official main-series type chart.
+
+Source: https://diamondpearl.pokemon.com/en-us/assets/screens/guide/1/type_chart.jpg
+Rows list double damage, half damage and immunity. Omitted pairs are neutral.
+This checks source data, not execution of the battle engine.
+"""
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+# Transcribed independently from the official chart, in attacker order.
+CHART = {
+    "NORMAL": ("", "ROCK STEEL", "GHOST"),
+    "FIRE": ("GRASS ICE BUG STEEL", "FIRE WATER ROCK DRAGON", ""),
+    "WATER": ("FIRE GROUND ROCK", "WATER GRASS DRAGON", ""),
+    "ELECTRIC": ("WATER FLYING", "ELECTRIC GRASS DRAGON", "GROUND"),
+    "GRASS": ("WATER GROUND ROCK", "FIRE GRASS POISON FLYING BUG DRAGON STEEL", ""),
+    "ICE": ("GRASS GROUND FLYING DRAGON", "FIRE WATER ICE STEEL", ""),
+    "FIGHTING": ("NORMAL ICE ROCK DARK STEEL", "POISON FLYING PSYCHIC_TYPE BUG FAIRY", "GHOST"),
+    "POISON": ("GRASS FAIRY", "POISON GROUND ROCK GHOST", "STEEL"),
+    "GROUND": ("FIRE ELECTRIC POISON ROCK STEEL", "GRASS BUG", "FLYING"),
+    "FLYING": ("GRASS FIGHTING BUG", "ELECTRIC ROCK STEEL", ""),
+    "PSYCHIC_TYPE": ("FIGHTING POISON", "PSYCHIC_TYPE STEEL", "DARK"),
+    "BUG": ("GRASS PSYCHIC_TYPE DARK", "FIRE FIGHTING POISON FLYING GHOST STEEL FAIRY", ""),
+    "ROCK": ("FIRE ICE FLYING BUG", "FIGHTING GROUND STEEL", ""),
+    "GHOST": ("PSYCHIC_TYPE GHOST", "DARK", "NORMAL"),
+    "DRAGON": ("DRAGON", "STEEL", "FAIRY"),
+    "DARK": ("PSYCHIC_TYPE GHOST", "FIGHTING DARK FAIRY", ""),
+    "STEEL": ("ICE ROCK FAIRY", "FIRE WATER ELECTRIC STEEL", ""),
+    "FAIRY": ("FIGHTING DRAGON DARK", "FIRE POISON STEEL", ""),
+}
+
+
+def read_matchups():
+    source = (ROOT / "data/types/type_matchups.asm").read_text()
+    entries = {}
+    for line in source.splitlines():
+        line = line.split(";", 1)[0].strip()
+        if not line.startswith("db ") or line == "db -1":
+            continue
+        fields = [field.strip() for field in line[3:].split(",")]
+        if len(fields) != 3:
+            raise ValueError(f"Invalid matchup: {line}")
+        attacker, defender, multiplier = fields
+        pair = (attacker, defender)
+        if pair in entries:
+            raise ValueError(f"Duplicate matchup: {pair}")
+        entries[pair] = multiplier
+    return entries
+
+
+class TypeMatchupsTest(unittest.TestCase):
+    def test_all_standard_pairs_match_official_chart(self):
+        actual = read_matchups()
+        expected = {}
+        for attacker, groups in CHART.items():
+            for defenders, multiplier in zip(groups, ("SUPER_EFFECTIVE", "NOT_VERY_EFFECTIVE", "NO_EFFECT")):
+                for defender in defenders.split():
+                    self.assertIn(defender, CHART)
+                    self.assertNotIn((attacker, defender), expected)
+                    expected[attacker, defender] = multiplier
+        self.assertEqual(actual, expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
