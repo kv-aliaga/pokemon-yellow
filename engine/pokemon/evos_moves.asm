@@ -635,4 +635,115 @@ GetMonLearnset:
 	jr nz, .skipEvolutionDataLoop ; if not, jump back up
 	ret
 
+; Called from the Safari Zone relearner while this bank is mapped. The
+; returned ROMX pointer from GetMonLearnset must be consumed before returning.
+RelearnerBuildCandidates::
+	xor a
+	ld [wRelearnerCount], a
+	ld a, [wRelearnerPartyIndex]
+	cp PARTY_LENGTH
+	ret nc
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	ret z
+	ret c
+	ld hl, wPartySpecies
+	ld c, b
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	and a
+	ret z
+	cp NUM_POKEMON_INDEXES + 1
+	ret nc
+	ld [wCurPartySpecies], a
+	ld [wRelearnerSpecies], a
+	ld hl, wPartyMon1Level
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld a, [wRelearnerPartyIndex]
+	call AddNTimes
+	ld a, [hl]
+	ld [wRelearnerLevel], a
+	call GetMonLearnset
+.scan
+	ld a, [hli]
+	and a
+	ret z
+	ld b, a
+	ld a, [hli]
+	ld [wRelearnerScratch], a
+	and a
+	jr z, .scan
+	cp NUM_ATTACKS + 1
+	jr nc, .scan
+	ld a, [wRelearnerLevel]
+	cp b
+	jr c, .scan ; later data can still contain a lower-level move
+	push hl
+	call .AlreadyKnown
+	jr c, .next
+	call .AlreadyListed
+	jr c, .next
+	ld a, [wRelearnerCount]
+	cp 16
+	jr nc, .next ; bounded scratch, no out-of-range write
+	ld c, a
+	ld b, 0
+	ld hl, wRelearnerCandidates
+	add hl, bc
+	ld a, [wRelearnerScratch]
+	ld [hl], a
+	ld hl, wRelearnerCount
+	inc [hl]
+.next
+	pop hl
+	jr .scan
+
+.AlreadyKnown
+	ld hl, wPartyMon1Moves
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld a, [wRelearnerPartyIndex]
+	call AddNTimes
+	ld b, NUM_MOVES
+.knownLoop
+	ld a, [wRelearnerScratch]
+	cp [hl]
+	jr z, .found
+	inc hl
+	dec b
+	jr nz, .knownLoop
+	and a
+	ret
+.AlreadyListed
+	ld a, [wRelearnerCount]
+	and a
+	ret z
+	ld b, a
+	ld hl, wRelearnerCandidates
+.listedLoop
+	ld a, [wRelearnerScratch]
+	cp [hl]
+	jr z, .found
+	inc hl
+	dec b
+	jr nz, .listedLoop
+	and a
+	ret
+.found
+	scf
+	ret
+
+; The selected move is valid before this call. Return its unmodified base PP
+; through scratch, so no far copy can overwrite the relearner's candidate list.
+RelearnerLoadBasePP::
+	ld a, [wRelearnerSelectedMove]
+	dec a
+	ld hl, Moves + MOVE_PP
+	ld bc, MOVE_LENGTH
+	call AddNTimes
+	ld a, [hl]
+	ld [wRelearnerScratch], a
+	ret
+
 INCLUDE "data/pokemon/evos_moves.asm"

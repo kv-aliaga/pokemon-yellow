@@ -1115,6 +1115,32 @@ UNION
 wBuffer:: ds 30
 
 NEXTU
+; Temporary only while Sara's HM service is open. The party and text menus
+; use this union too, so the filtered list is built after returning from them.
+wSaraHMSlots:: ds NUM_MOVES
+wSaraHMCount:: db
+wSaraHMPartyIndex:: db
+wSaraHMSelectedSlot:: db
+wSaraHMLoopIndex:: db
+wSaraHMPrice:: ds 3
+
+NEXTU
+; Scratch for the scientist's Move Relearner. Built only after the party menu
+; returns; no other wBuffer user may run while the candidate list is live.
+wRelearnerCandidates:: ds 16
+wRelearnerCount:: db
+wRelearnerPartyIndex:: db
+wRelearnerSpecies:: db
+wRelearnerLevel:: db
+wRelearnerSelectedMove:: db
+wRelearnerSelectedSlot:: db
+wRelearnerPageStart:: db
+wRelearnerCursor:: db
+wRelearnerDrawRow:: db
+wRelearnerScratch:: db
+wRelearnerPrice:: ds 3
+
+NEXTU
 wEvoOldSpecies:: db
 wEvoNewSpecies:: db
 wEvoMonTileOffset:: db

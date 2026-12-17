@@ -33,12 +33,14 @@ SafariZoneCenterRestHouse_TextPointers:
 	dw_const SafariZoneCenterRestHouseKavhsaoVictoryText, TEXT_SAFARIZONECENTERRESTHOUSE_KAVHSAO_VICTORY
 
 SafariZoneCenterRestHouseGirlText:
-	text_far _SafariZoneCenterRestHouseGirlText
-	text_end
+	text_asm
+	farcall SaraHMRemover
+	jp TextScriptEnd
 
 SafariZoneCenterRestHouseScientistText:
-	text_far _SafariZoneCenterRestHouseScientistText
-	text_end
+	text_asm
+	farcall SafariZoneMoveRelearner
+	jp TextScriptEnd
 
 SafariZoneCenterRestHouseKavhsaoText:
 	text_asm
