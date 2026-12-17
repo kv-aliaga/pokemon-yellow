@@ -158,11 +158,11 @@ INCLUDE "data/pokemon/base_stats/ho_oh.asm"
 MissingNoBaseStats::
 	db DEX_MISSINGNO
 	db 55, 65, 45, 75, 70
-	db PSYCHIC_TYPE, PSYCHIC_TYPE
+	db DARK, DARK
 	db 120, 100
 	INCBIN "gfx/pokemon/front/missingno_rb.pic", 0, 1
 	dw MissingNoPicFront, MissingNoPicBack
-	db TACKLE, NO_MOVE, NO_MOVE, NO_MOVE
+	db TACKLE, BITE, NO_MOVE, NO_MOVE
 	db GROWTH_MEDIUM_FAST
 	tmhm PSYCHIC_M, MIMIC
 	db 0
