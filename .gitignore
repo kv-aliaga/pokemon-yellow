@@ -32,3 +32,8 @@
 *.sn*
 *.sa*
 *.sg1
+*.cht
+builds/
+*.log
+plan/
+plan/kavhsao-sprite-sheet-preview.png

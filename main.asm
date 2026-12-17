@@ -182,6 +182,8 @@ INCLUDE "engine/movie/trade.asm"
 INCLUDE "engine/movie/intro.asm"
 INCLUDE "engine/movie/trade2.asm"
 INCLUDE "engine/menus/options.asm"
+INCLUDE "engine/events/hm_remover.asm"
+INCLUDE "engine/events/move_relearner.asm"
 
 
 SECTION "Pokédex Rating", ROMX
