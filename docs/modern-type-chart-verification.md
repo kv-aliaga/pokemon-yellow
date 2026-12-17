@@ -40,7 +40,8 @@ The routine tests
 exercise linked routines with controlled memory. They cover all standard
 single-type damage matchups in both turns, representative dual types and STAB,
 fixed-damage immunity, all AI dual-type combinations, message dispatch,
-poison immunity and MissingNo. move generation at levels 30 and 100.
+poison immunity, MissingNo. move generation at levels 30 and 100, species
+type refresh, PC deposit/withdrawal, and type-name rendering into the tile map.
 Presentation and random secondary-effect chance are suppressed for the poison
 routine checks.
 

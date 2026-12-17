@@ -65,7 +65,7 @@ def test(stem):
 
             boy.hook_register(*symbols["PrintText"], capture_text, None)
 
-            def run(name):
+            def run(name, frames=2):
                 bank, pc = symbols[name]
                 memory[0xffff] = 0
                 memory[0xff0f] = 0
@@ -75,7 +75,7 @@ def test(stem):
                 registers.SP = 0xcfe0
                 memory[0xcfe0:0xcfe2] = [0xfe, 0xca]
                 registers.PC = pc
-                boy.tick(2, render=False)
+                boy.tick(frames, render=False)
                 assert registers.PC == 0xcafe, (name, hex(registers.PC))
 
             ids = dict(zip(TYPES, IDS))
@@ -203,8 +203,72 @@ def test(stem):
                 put("wLearningMovesFromDayCare", 0)
                 run("WriteMonMoves")
                 assert 0x2c in memory[dest:dest + 4], (level, memory[dest:dest + 4])
+
+            # The evolution path refreshes party types from the species header.
+            for species, first, second in (
+                (0x20, "DARK", "DARK"), (0xad, "ELECTRIC", "STEEL"),
+                (0x36, "ELECTRIC", "STEEL"), (0x04, "FAIRY", "FAIRY"),
+                (0x8e, "FAIRY", "FAIRY"), (0x64, "NORMAL", "FAIRY"),
+                (0x65, "NORMAL", "FAIRY"), (0x2a, "PSYCHIC_TYPE", "FAIRY"),
+            ):
+                dest = addr("wLoadedMon")
+                memory[addr("wPredefHL"):addr("wPredefHL") + 2] = [dest >> 8, dest & 255]
+                put("wPokedexNum", species)
+                run("SetPartyMonTypes")
+                assert memory[dest + 5:dest + 7] == [ids[first], ids[second]], species
+
+            # Deposit and withdraw each new type through the PC transfer
+            # routine, including the level/stat reconstruction on withdrawal.
+            party = addr("wPartyMons")
+            box = addr("wBoxMons")
+            for species, first, second, move in (
+                (0xad, "ELECTRIC", "STEEL", 0x0b),
+                (0x04, "FAIRY", "FAIRY", 0x03),
+                (0x20, "DARK", "DARK", 0x2c),
+            ):
+                types = [ids[first], ids[second]]
+                memory[party:party + 44] = [0] * 44
+                memory[party:party + 8] = [species, 0, 80, 30, 0, *types, 190]
+                memory[party + 8:party + 12] = [move, 0, 0, 0]
+                memory[party + 14:party + 17] = [0, 0x69, 0x78]
+                memory[party + 33] = 30
+                put("wPartyCount", 1)
+                put("wBoxCount", 0)
+                put("wCurPartySpecies", species)
+                put("wWhichPokemon", 0)
+                put("wMoveMonType", 1)  # PARTY_TO_BOX
+                run("_MoveMon", 20)
+                assert memory[box + 5:box + 7] == types
+                assert memory[box + 8] == move
+                put("wPartyCount", 0)  # The menu removes the source after transfer.
+                put("wMoveMonType", 0)  # BOX_TO_PARTY
+                run("_MoveMon", 20)
+                assert memory[party + 5:party + 7] == types
+                assert memory[party + 8] == move
+
+            # Check the strings written by the move and species type displays.
+            dest = addr("wTileMap") + 42
+            memory[addr("wPredefHL"):addr("wPredefHL") + 2] = [dest >> 8, dest & 255]
+
+            def encoded(name):
+                return [0x80 + ord(char) - ord("A") for char in name]
+
+            for name in ("STEEL", "DARK", "FAIRY"):
+                put("wPlayerMoveType", ids[name])
+                run("PrintMoveType")
+                assert memory[dest:dest + len(name)] == encoded(name)
+            for species, first, second in (
+                (0xad, "ELECTRIC", "STEEL"), (0x20, "DARK", "DARK"),
+                (0x2a, "PSYCHIC", "FAIRY"),
+            ):
+                put("wCurSpecies", species)
+                run("PrintMonType")
+                assert memory[dest:dest + len(first)] == encoded(first)
+                if first != second:
+                    assert memory[dest + 40:dest + 40 + len(second)] == encoded(second)
             print(f"PASS: {count} linked damage cases, {fixed_count} fixed-damage immunity cases, "
-                  f"{ai_count} AI cases, 12 message cases, 8 poison cases, 2 learnset cases")
+                  f"{ai_count} AI cases, 12 message cases, 8 poison cases, "
+                  "2 learnset cases, 8 species type refreshes, 3 PC transfers, 6 type displays")
         finally:
             boy.stop(save=False)
 
