@@ -31,15 +31,26 @@ make yellow_debug
 python3 tools/test_type_matchups.py
 python3 tools/test_type_effectiveness.py pokeyellow
 python3 tools/test_type_effectiveness.py pokeyellow_debug
+python3 tools/test_type_battle_flow.py pokeyellow
+python3 tools/test_type_battle_flow.py pokeyellow_debug
 ```
 
-The last two commands require PyBoy 2.9. They use temporary ROM copies and
+The last four commands require PyBoy 2.9. They use temporary ROM copies.
+The routine tests
 exercise linked routines with controlled memory. They cover all standard
 single-type damage matchups in both turns, representative dual types and STAB,
 fixed-damage immunity, all AI dual-type combinations, message dispatch,
 poison immunity and MissingNo. move generation at levels 30 and 100.
 Presentation and random secondary-effect chance are suppressed for the poison
-routine checks. These tests do not establish full battle or screen behavior.
+routine checks.
+
+The battle-flow commands use copies of the root save and ROM. They inject
+representative wild encounters and moves, then drive the battle menus.
+Both builds reached the expected dispatch for Fly against Paras (4×),
+Submission against Zubat (0.25×), Psychic against MissingNo. (0×), and Ice
+Beam against Gyarados (1×). The mega, barely-effective and immunity text
+screens were visually inspected in the normal ROM using PyBoy.
+These encounters use injected setup and do not verify natural acquisition.
 
 ## In-game checks
 
