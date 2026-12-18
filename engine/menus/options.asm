@@ -11,6 +11,10 @@
 DEF NUM_OPTIONS EQU const_value ; 8
 
 DisplayOptionMenu_:
+	; Consume the selection input and clear the value used while drawing options.
+	call JoypadLowSensitivity
+	xor a
+	ldh [hJoy5], a
 	call InitOptionsMenu
 .optionMenuLoop
 	call JoypadLowSensitivity
