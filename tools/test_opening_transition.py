@@ -14,6 +14,7 @@ def run(rom, sym, choice):
     p.set_emulation_speed(0)
     events = []
     comparisons = []
+    hp_reads = []
     animations = []
 
     def read(name):
@@ -42,6 +43,9 @@ def run(rom, sym, choice):
                  "BattleTransition_HorizontalStripes", "BattleTransition_VerticalStripes",
                  "BattleTransition_Shrink", "BattleTransition_Split"):
         p.hook_register(*s[name], lambda _, name=name: observe(name), None)
+
+    p.hook_register(*s["GetBattleTransitionID_CompareLevels.faintedLoop"],
+                    lambda _: hp_reads.append(p.register_file.HL), None)
 
     def until(event, limit=600):
         for _ in range(limit):
@@ -114,11 +118,13 @@ def run(rom, sym, choice):
         tick(1500)
         until("StartBattle")
         assert comparisons and comparisons[0][0] == 0, comparisons
+        assert not hp_reads, hp_reads
         assert len(animations) == 1, animations
         assert "StartBattle" in events, events[-15:]
         assert events.index("StartBattle") > events.index("BattleTransition"), events[-15:]
         print("choice", choice, "name bytes", name_bytes.hex(),
-              "party/level", comparisons[0], "animation", animations[0], flush=True)
+              "party/level", comparisons[0], "animation", animations[0],
+              "HP reads", hp_reads, flush=True)
         assert animations[0] == "BattleTransition_DoubleCircle", animations
         return name_bytes
     finally:

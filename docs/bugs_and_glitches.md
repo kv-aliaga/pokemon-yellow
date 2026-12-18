@@ -65,6 +65,8 @@ using copies of the stable save.
 
 Normal SHA-256 `dfcf2534ba6ed803416f74540588a545b5789c2a0341d80613fbceb203bf47ab`.
 Debug SHA-256 `46f9b41863ae3be381482d82c59ddfc0dbeeac83fc2863aa9b416fc15002fd01`.
+See [battle transition verification](/docs/battle-transition-verification.md)
+for opening gameplay, build results and reproduction commands.
 
 
 ## `wPikachuFollowCommandBuffer` can overflow
