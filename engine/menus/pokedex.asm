@@ -691,6 +691,9 @@ DrawDexEntryOnScreen:
 	ldh [hDexWeight], a ; restore original value of [hDexWeight]
 	pop hl
 	inc hl ; hl = address of pokedex description text
+	push hl
+	farcall PrintDexTypes
+	pop hl
 	scf
 	ret
 
@@ -732,6 +735,7 @@ Pokedex_PrepareDexEntryForPrinting:
 	ldh a, [hUILayoutFlags]
 	res BIT_PAGE_CHAR_IS_NEXT, a
 	ldh [hUILayoutFlags], a
+	farcall PrintDexTypesForPrinter
 	ret
 
 ; draws a line of tiles

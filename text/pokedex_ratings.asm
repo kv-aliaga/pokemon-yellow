@@ -110,7 +110,13 @@ _DexRatingText_Own140To149::
 	cont "authority now!"
 	done
 
-_DexRatingText_Own150To151::
+_DexRatingText_NearComplete::
+	text "You're so close"
+	line "to completing"
+	cont "the #DEX!"
+	done
+
+_DexRatingText_Complete::
 	text "Your #DEX is"
 	line "fully complete!"
 	cont "Congratulations!"

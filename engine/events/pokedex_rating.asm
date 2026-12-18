@@ -2,13 +2,30 @@ DisplayDexRating:
 	ld hl, wPokedexSeen
 	ld b, wPokedexSeenEnd - wPokedexSeen
 	call CountSetBits
+	; MissingNo. has a virtual Pokédex entry stored in event flags.
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr nz, .countSeenMissingNo
+	CheckEvent EVENT_SEEN_MISSINGNO
+	jr z, .storeSeen
+.countSeenMissingNo
+	ld hl, wNumSetBits
+	inc [hl]
+.storeSeen
 	ld a, [wNumSetBits]
 	ldh [hDexRatingNumMonsSeen], a
 	ld hl, wPokedexOwned
 	ld b, wPokedexOwnedEnd - wPokedexOwned
 	call CountSetBits
+	CheckEvent EVENT_CAUGHT_MISSINGNO
+	jr z, .storeOwned
+	ld hl, wNumSetBits
+	inc [hl]
+.storeOwned
 	ld a, [wNumSetBits]
 	ldh [hDexRatingNumMonsOwned], a
+	; DEX_MISSINGNO is the final entry, including the virtual entry.
+	cp DEX_MISSINGNO
+	jr nc, .complete
 	ld hl, DexRatingsTable
 .findRating
 	ld a, [hli]
@@ -23,6 +40,10 @@ DisplayDexRating:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a ; load text pointer into hl
+	jr .showRating
+.complete
+	ld hl, DexRatingText_Complete
+.showRating
 	CheckAndResetEventA EVENT_HALL_OF_FAME_DEX_RATING
 	jr nz, .hallOfFame
 	push hl
@@ -71,7 +92,7 @@ DexRatingsTable:
 	dbw 130, DexRatingText_Own120To129
 	dbw 140, DexRatingText_Own130To139
 	dbw 150, DexRatingText_Own140To149
-	dbw NUM_POKEMON + 1, DexRatingText_Own150To151
+	dbw DEX_MISSINGNO, DexRatingText_NearComplete
 
 DexRatingText_Own0To9:
 	text_far _DexRatingText_Own0To9
@@ -133,6 +154,10 @@ DexRatingText_Own140To149:
 	text_far _DexRatingText_Own140To149
 	text_end
 
-DexRatingText_Own150To151:
-	text_far _DexRatingText_Own150To151
+DexRatingText_NearComplete:
+	text_far _DexRatingText_NearComplete
+	text_end
+
+DexRatingText_Complete:
+	text_far _DexRatingText_Complete
 	text_end

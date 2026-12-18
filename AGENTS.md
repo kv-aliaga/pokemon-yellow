@@ -24,6 +24,8 @@
 
 ## Read on demand
 
+- For outdoor NPCs displaying Red or the wrong sprite, read the Celadon sprite FAQ in [`docs/licoes-aprendidas.md`](docs/licoes-aprendidas.md) and check the active `SpriteSets` entry in `data/maps/sprite_sets.asm`.
+
 - For ROM bank/PC, Echo RAM, WRAM unions, animation dispatch, or trace/state terminology, read `docs/GLOSSARY.md`. For the trainer-approach crash in card #54, also read its FAQ in `docs/licoes-aprendidas.md`.
 - For popup text, follow the existing Surf and Repel flows before adding a new one: inspect `ItemUseSurfboard` and its `Surfing*Text` scripts in `engine/items/item_effects.asm` for ordinary popups; inspect the `TEXT_REPEL_WORE_OFF` dispatch in `home/text_script.asm` and `DisplayRepelExpiryFlow` in `engine/battle/wild_encounters.asm` for a popup/menu that must stay inside an active text window. Read `docs/licoes-aprendidas.md` for the known failure modes: `PlaceString` needs a literal `@` string terminator (distinct from `text_end`), and calling a display routine after the text window closes can make otherwise valid text invisible. Match the entry point's window lifecycle and confirm visibility in gameplay; a successful build alone does not verify popup text.
 - For text-speed regressions, read `docs/licoes-aprendidas.md` and trace `PrintLetterDelay`: mask `wOptions` with `TEXT_DELAY_MASK`, because unrelated option bits such as `BIT_EXP_SHARE` must not become frame delays.
