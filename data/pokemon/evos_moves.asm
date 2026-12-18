@@ -573,6 +573,7 @@ MissingNo20EvosMoves:
 	db 18, SCREECH
 	db 24, PSYBEAM
 	db 30, MIMIC
+	db 30, BITE
 	db 42, PSYCHIC_M
 	db 50, METRONOME
 	db 0
@@ -822,6 +823,7 @@ MagnetonEvosMoves:
 	db 21, SONICBOOM
 	db 25, THUNDERSHOCK
 	db 29, SUPERSONIC
+	db 36, VICEGRIP
 	db 38, THUNDER_WAVE
 	db 46, SWIFT
 	db 54, SCREECH
@@ -2003,6 +2005,7 @@ MagnemiteEvosMoves:
 	db 21, SONICBOOM
 	db 25, THUNDERSHOCK
 	db 29, SUPERSONIC
+	db 32, VICEGRIP
 	db 35, THUNDER_WAVE
 	db 41, SWIFT
 	db 47, SCREECH

@@ -65,6 +65,9 @@ DEF MORE_EFFECTIVE     EQU 15
 DEF EFFECTIVE          EQU 10
 DEF NOT_VERY_EFFECTIVE EQU 05
 DEF NO_EFFECT          EQU 00
+; Encoded 0.25× result for combined type effectiveness (not a damage multiplier).
+DEF QUARTER_EFFECTIVE  EQU 2
+DEF QUADRUPLE_EFFECTIVE EQU 40
 
 ; non-volatile statuses
 DEF SLP_MASK EQU %111 ; 0-7 turns

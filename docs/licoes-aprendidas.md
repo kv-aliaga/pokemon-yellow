@@ -288,3 +288,21 @@ O frontal de Crystal contém cinco quadros de 56×56. Foi usado o primeiro. A tr
 `make yellow` validou montagem e link. A inspeção dos bytes da ROM confirmou o total dos atributos, a espécie do quarto slot e os quatro golpes. A comparação com a ROM anterior confirmou os outros cinco slots e seus overrides. O save permaneceu intacto. Nenhum comportamento em batalha foi observado nesta sessão.
 
 O CI existente executa a compilação em `.github/workflows/main.yml`. Ele não verifica a correspondência semântica entre o banco selecionado e os ponteiros, nem a relação entre golpes e PP. Uma checagem específica dos símbolos e dados da ROM poderia detectar regressões nesses pontos. Para validar em jogo, use uma cópia de `pokeyellow.sav`, avance até Ho-Oh e confira nome, nível, sprite e escolha de golpes. Os passos adicionais e a limitação de acesso ao sprite traseiro estão no relatório da integração.
+
+## FAQ: por que um NPC de Celadon apareceu como Red?
+
+### 1. Por que trocar o sprite no evento não bastou?
+
+O NPC de troca foi movido para `(19, 23)` e passou de `SPRITE_GENTLEMAN` para `SPRITE_HIKER`. Nenhum dos dois IDs estava em `SPRITESET_CELADON`. O evento e os gráficos do Hiker eram válidos, mas o mapa externo carregava uma lista fixa de sprites.
+
+Em `engine/overworld/map_sprites.asm`, `GetSpriteImageBaseOffset` procura o ID em `wSpriteSet`. Quando não encontra, retorna `$1`, o slot do jogador. Por isso o NPC aparecia como Red. O mesmo sintoma pode ocorrer com qualquer ID ausente do conjunto ativo.
+
+### 2. Como corrigir e verificar?
+
+Em `data/maps/sprite_sets.asm`, substituímos `SPRITE_MIDDLE_AGED_MAN` por `SPRITE_HIKER` no conjunto de Celadon. Antes de reutilizar um slot, confira todos os mapas e partes de mapas que usam o conjunto, incluindo divisões em `SplitMapSpriteSets`. O conjunto de Celadon também atende partes das rotas 7 e 16.
+
+Ao adicionar um NPC externo, confira o ID no evento, a entrada em `data/sprites/sprites.asm` e a presença no conjunto efetivamente selecionado para o mapa. Confira também o limite de 11 entradas do conjunto e preserve os slots de sprites fixos necessários. Para mapas internos, o fluxo usa `LoadSpriteSetFromMapHeader`.
+
+Os builds `yellow` e `yellow_debug` passaram após a alteração. Para verificar em jogo, abra a ROM nova, entre em Celadon e confira o NPC em `(19, 23)`. Saia e entre novamente para conferir a recarga. A aparência após a correção ainda não foi confirmada em gameplay.
+
+Uma checagem estática de IDs dos eventos contra os conjuntos externos ativos pode detectar esse erro antes do build. A compilação atual, sozinha, não valida essa correspondência.
