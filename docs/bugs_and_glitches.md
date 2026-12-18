@@ -91,3 +91,32 @@ For the debug build, pass `--rom pokeyellow_debug.gbc --sym pokeyellow_debug.sym
 The PyBoy probes exercise the assembled recording and Counter routines with
 controlled state. They bypass the accuracy roll and do not replace a full
 battle-flow test. The save is supplied to PyBoy as an in-memory copy.
+
+`wDamage` is shared scratch space. The player and enemy damage-calculation
+paths clear it in `GetDamageVarsForPlayerAttack` and
+`GetDamageVarsForEnemyAttack`. The miss path in `MoveHitTest` also clears it.
+Confusion, fixed-damage moves and other effects can write it. The original
+Counter read that word directly, while switching and battle initialization
+did not reliably clear it. The new record is invalidated at the start of
+each turn and on either send-out.
+
+The Yellow move table and original Counter routine use Normal/Fighting type
+and nonzero power for eligibility. The fix retains these checks and excludes
+Counter itself. See the upstream Yellow
+[routine](https://github.com/pret/pokeyellow/blob/b452f2ab07185075140061c5084ab866d5e4a794/engine/battle/core.asm#L4718)
+and [move table](https://github.com/pret/pokeyellow/blob/b452f2ab07185075140061c5084ab866d5e4a794/data/moves/moves.asm).
+The original cartridge's stale-damage quirks are intentionally corrected.
+
+For complete wild battles, run
+`python tools/test_counter_battle_flow.py pokeyellow` or replace the stem
+with `pokeyellow_debug`. PyBoy drives the battle menus, including a switch,
+with controlled moves, speeds, HP, sleep and accuracy. It covers eligible
+and fixed damage, both Counter sides, noneligible types, misses, status moves,
+switching, a simulated prior-battle damage word, ordinary attacks and high
+damage. The link-state routine probes cover both sides with link mode set.
+Add `--link` to the battle-flow command to exercise link-mode branches with
+simulated peer selections. Serial communication and a two-console link
+battle remain untested.
+
+See [Counter verification](/docs/counter-verification.md) for build results,
+baseline failure and runtime evidence.

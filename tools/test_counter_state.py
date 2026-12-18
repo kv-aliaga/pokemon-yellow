@@ -89,7 +89,7 @@ def main():
         # opposing move look eligible, if no eligible attack occurred this turn.
         for _ in range(180):
             boy.tick()
-        boy.memory[0xff00 + address("hWhoseTurn")] = 0
+        write("hWhoseTurn", 0)
         write("wPlayerMoveNum", 0x44)
         write("wPlayerSelectedMove", 0x44)  # Counter
         write("wEnemySelectedMove", 0x21)   # Tackle
@@ -152,6 +152,24 @@ def main():
         call("HandleCounterMove")
         assert read_word("wDamage") == 0xffff
         print("PASS: reflected damage saturates at 65535")
+
+        # The same source and damage rules apply in link battles. This
+        # exercises the routines with link state set, without a serial peer.
+        write("wLinkState", 4)  # LINK_STATE_BATTLING
+        for attacker, source, defender in [(0, "wPlayer", "wEnemy"),
+                                           (1, "wEnemy", "wPlayer")]:
+            write("hWhoseTurn", attacker)
+            write("wCounterDamageSource", 0)
+            write(source + "MoveNum", 0x21)
+            write(source + "MovePower", 35)
+            write(source + "MoveType", 0)
+            write_word("wDamage", 150)
+            call("RecordCounterDamage")
+            write("hWhoseTurn", 1 - attacker)
+            write(defender + "MoveNum", 0x44)
+            call("HandleCounterMove")
+            assert read("wMoveMissed") == 0 and read_word("wDamage") == 300
+        print("PASS: link-state routines reflect both sides")
     finally:
         boy.stop(save=False)
 

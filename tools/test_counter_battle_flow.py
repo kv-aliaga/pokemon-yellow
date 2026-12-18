@@ -3,11 +3,13 @@
 Run from the repository root after building:
     python tools/test_counter_battle_flow.py pokeyellow
     python tools/test_counter_battle_flow.py pokeyellow_debug
+    python tools/test_counter_battle_flow.py pokeyellow --link
 
 A disposable save copy starts a wild battle through InitBattle. The harness
 sets moves, speeds and HP at turn boundaries for deterministic scenarios.
 The switch uses the actual battle menus. Sleep, accuracy and stale RAM are
-controlled where needed to expose the old shared-damage behavior.
+controlled where needed to expose the old shared-damage behavior. Link mode
+uses a simulated peer move selection in place of serial communication.
 """
 import argparse
 import io
@@ -23,9 +25,15 @@ HYPER_BEAM = 0x3f
 COUNTER = 0x44
 SEISMIC_TOSS = 0x45
 EMBER = 0x34
+DOUBLE_KICK = 0x18
+DOUBLE_EDGE = 0x26
+
+CASES = ("eligible", "fixed", "multi", "recoil", "substitute", "special",
+         "enemy_counter", "own", "switch", "miss", "status", "new_battle",
+         "ordinary", "high")
 
 
-def run_case(stem, case):
+def run_case(stem, case, link=False):
     symbols = symbols_from(Path(stem + ".sym"))
     save = Path("pokeyellow.sav").read_bytes()
     boy = PyBoy(stem + ".gbc", ram_file=io.BytesIO(save),
@@ -34,6 +42,8 @@ def run_case(stem, case):
     memory, registers = boy.memory, boy.register_file
     turns, hits, attempts, switches = [], [], [], []
     forced_misses = []
+    exchanges = []
+    counter_hp = []
     started = False
 
     def address(name):
@@ -61,7 +71,7 @@ def run_case(stem, case):
         if started:
             return
         started = True
-        first = COUNTER if case in ("eligible", "fixed", "special", "miss", "status", "new_battle", "high") else TACKLE
+        first = TACKLE if case in ("own", "switch", "ordinary", "enemy_counter") else COUNTER
         array("wPartyMon1Moves", [first, TACKLE, 0, 0])
         array("wPartyMon1PP", [20, 35, 0, 0])
         if case == "new_battle":
@@ -83,7 +93,10 @@ def run_case(stem, case):
     def turn(_):
         turns.append(1)
         number = len(turns)
+        if link:
+            write("wLinkState", 4)  # LINK_STATE_BATTLING
         enemy = {"status": GROWL, "high": HYPER_BEAM, "fixed": SEISMIC_TOSS,
+                 "multi": DOUBLE_KICK, "recoil": DOUBLE_EDGE,
                  "special": EMBER, "enemy_counter": COUNTER}.get(case, TACKLE)
         if case == "switch" and number >= 3:
             enemy = COUNTER
@@ -95,7 +108,7 @@ def run_case(stem, case):
             player = COUNTER
         array("wBattleMonMoves", [player, TACKLE, 0, 0])
         array("wBattleMonPP", [20, 35, 0, 0])
-        enemy_first = case in ("eligible", "fixed", "special", "miss", "status", "new_battle", "high") or number == 1
+        enemy_first = case not in ("own", "switch", "ordinary", "enemy_counter") or number == 1
         word("wEnemyMonSpeed", 512 if enemy_first else 1)
         word("wBattleMonSpeed", 1 if enemy_first else 512)
         word("wEnemyMonHP", 999)
@@ -103,6 +116,9 @@ def run_case(stem, case):
         # X Accuracy makes successful hits deterministic; miss overrides accuracy.
         write("wEnemyBattleStatus2", read("wEnemyBattleStatus2") | 1)
         write("wPlayerBattleStatus2", read("wPlayerBattleStatus2") | 1)
+        if case == "substitute":
+            write("wPlayerBattleStatus2", read("wPlayerBattleStatus2") | 0x10)
+            write("wPlayerSubstituteHP", 200)
         if case == "high":
             word("wEnemyMonHP", 3000)
             word("wEnemyMonMaxHP", 3000)
@@ -129,6 +145,9 @@ def run_case(stem, case):
         move = read("wEnemyMoveNum" if side else "wPlayerMoveNum")
         if move == COUNTER:
             attempts.append((len(turns), side))
+            enemy_hp = (read("wEnemyMonHP") << 8) | memory[address("wEnemyMonHP") + 1]
+            player_hp = (read("wBattleMonHP") << 8) | memory[address("wBattleMonHP") + 1]
+            counter_hp.append((enemy_hp, player_hp, read("wPlayerSubstituteHP")))
 
     def damage(side):
         def observe(_):
@@ -137,6 +156,16 @@ def run_case(stem, case):
             hits.append((len(turns), side, move, (memory[a] << 8) | memory[a + 1]))
         return observe
 
+    def exchange(_):
+        # Supply the peer's first move without waiting for a serial device.
+        exchanges.append(len(turns))
+        write("wSerialExchangeNybbleReceiveData", 0)
+        sp = registers.SP
+        registers.PC = memory[sp] | (memory[sp + 1] << 8)
+        registers.SP = sp + 2
+
+    if link:
+        hook("LinkBattleExchangeData", exchange)
     hook("OverworldLoopLessDelay", start)
     hook("MainInBattleLoop", turn)
     hook("ExecuteEnemyMove", enemy_move)
@@ -162,12 +191,18 @@ def run_case(stem, case):
             if len(turns) >= limit:
                 break
         assert started and len(turns) >= limit, (case, "battle stalled", turns, hits)
-        if case in ("eligible", "fixed", "high", "enemy_counter"):
+        if link:
+            assert exchanges, "Link exchange path was not reached"
+        if case in ("eligible", "fixed", "multi", "recoil", "substitute", "high", "enemy_counter"):
             incoming_side = 0 if case == "enemy_counter" else 1
             incoming = [d for t, side, move, d in hits if t == 1 and side == incoming_side]
             returned = [d for t, side, move, d in hits if t == 1 and side != incoming_side and move == COUNTER]
-            assert len(incoming) == len(returned) == 1, (case, hits, attempts)
-            assert returned[0] == min(incoming[0] * 2, 65535), (case, hits)
+            assert len(incoming) == (2 if case == "multi" else 1) and len(returned) == 1, (case, hits, attempts)
+            assert returned[0] == min(incoming[-1] * 2, 65535), (case, hits)
+            if case == "recoil":
+                assert counter_hp[0][0] < 999, ("Recoil did not occur", counter_hp)
+            if case == "substitute":
+                assert counter_hp[0][1] == 999 and counter_hp[0][2] < 200, counter_hp
             if case == "high":
                 assert incoming[0] > 255, (case, hits)
         elif case in ("own", "switch", "miss", "status", "special", "new_battle"):
@@ -190,7 +225,8 @@ def run_case(stem, case):
         elif case == "ordinary":
             assert any(side == 0 and move == TACKLE and d > 0 for _, side, move, d in hits), hits
             assert any(side == 1 and move == TACKLE and d > 0 for _, side, move, d in hits), hits
-        print(f"PASS {case}: hits={hits}, Counter attempts={attempts}, switches={switches}")
+        mode = "link simulation" if link else "normal"
+        print(f"PASS {mode} {case}: hits={hits}, Counter attempts={attempts}, switches={switches}")
     finally:
         boy.stop(save=False)
 
@@ -198,9 +234,8 @@ def run_case(stem, case):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stem", nargs="?", default="pokeyellow")
-    parser.add_argument("--case", choices=("eligible", "fixed", "special", "enemy_counter", "own", "switch", "miss", "status",
-                                           "new_battle", "ordinary", "high"))
+    parser.add_argument("--link", action="store_true", help="Simulate peer move selection")
+    parser.add_argument("--case", choices=CASES)
     args = parser.parse_args()
-    for name in ([args.case] if args.case else
-                 ("eligible", "fixed", "special", "enemy_counter", "own", "switch", "miss", "status", "new_battle", "ordinary", "high")):
-        run_case(args.stem, name)
+    for name in ([args.case] if args.case else CASES):
+        run_case(args.stem, name, args.link)
