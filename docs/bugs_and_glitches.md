@@ -79,4 +79,15 @@ position. The off-screen scenario was not independently reproduced.
 Counter simply doubles the value of wDamage which can hold the last value of damage dealt whether it was from you, your opponent, a switched out opponent, or a player in another battle.
 This is because wDamage is used for both the player's damage and opponent's damage, and is not cleared out between switching or battles.
 
-**Fix:** TBD in [engine/battle/core.asm#L4960](/engine/battle/core.asm#L4960)
+**Fix:** The battle engine records damage from a successful Normal- or
+Fighting-type attack separately from the shared damage scratch word. The record
+is cleared at the start of each turn and when an active Pokémon changes.
+Counter uses the opposing user's record and retains the existing hit test and
+damage cap. See `RecordCounterDamage` and `HandleCounterMove` in
+`engine/battle/core.asm`.
+
+Run `python tools/test_counter_state.py` after building `pokeyellow.gbc`.
+For the debug build, pass `--rom pokeyellow_debug.gbc --sym pokeyellow_debug.sym`.
+The PyBoy probes exercise the assembled recording and Counter routines with
+controlled state. They bypass the accuracy roll and do not replace a full
+battle-flow test. The save is supplied to PyBoy as an in-memory copy.
