@@ -1170,7 +1170,7 @@ ClearPikachuFollowCommandBuffer:
 	ld hl, wPikachuFollowCommandBufferSize
 	ld [hl], $ff
 	inc hl
-	ld bc, $10
+	ld bc, wPikachuFollowCommandBufferEnd - wPikachuFollowCommandBuffer
 	xor a
 	call FillMemory
 	pop bc
@@ -1178,12 +1178,28 @@ ClearPikachuFollowCommandBuffer:
 
 AppendPikachuFollowCommandToBuffer:
 	ld hl, wPikachuFollowCommandBufferSize
+	; $ff denotes an empty queue. Otherwise the size is the last index.
+	push af
+	ld a, [hl]
+	cp $ff
+	jr z, .append
+	cp wPikachuFollowCommandBufferEnd - wPikachuFollowCommandBuffer - 1
+	jr nc, .full
+.append
+	pop af
 	inc [hl]
 	ld e, [hl]
 	ld d, 0
 	ld hl, wPikachuFollowCommandBuffer
 	add hl, de
 	ld [hl], a
+	ret
+.full
+	; Rebuild from the current positions when the queued path no longer fits.
+	pop af
+	push bc
+	call RefreshPikachuFollow
+	pop bc
 	ret
 
 RefreshPikachuFollow:

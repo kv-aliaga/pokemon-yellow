@@ -199,6 +199,11 @@ Na implementação do card #54, em 14 de dezembro de 2026, `SendOutMon` passou a
 
 Um probe estático dos bytes do despacho e do envio deu vermelho no build anterior à mudança e verde nas ROMs normal e debug corrigidas. Com RGBDS 1.0.4, montagem, link e `rgbfix` concluíram para os alvos `pokeyellow.gbc` e `pokeyellow_debug.gbc` em um diretório temporário. **Não houve teste de gameplay da ROM corrigida** neste registro. Em 14 de dezembro de 2026, permaneciam pendentes a abordagem sem A até o menu de comandos, treinador abordado com A, batalha selvagem, envio do Pikachu inicial e apresentação dos efeitos válidos; o card seguia aberto.
 
+A verificação posterior em PyBoy cobriu a aproximação automática com Pidgeot
+contra Nidoran♂, a interação com A, a batalha selvagem com o Pikachu inicial
+e os seis efeitos de animação. Os builds normal e debug passaram. Consulte
+[os resultados e limites da reprodução](trainer-crash-verification.md).
+
 ## FAQ: como relacionar ROM, símbolos, trace e save sem misturar builds? (#54)
 
 A ROM histórica do BGB e o state compartilham o MD5 `4f610ffab3ca0e437811e25ae1ca1abf`. Um build limpo do HEAD `7df1029a98163f61e1fd0df1125a389e4bd955db` **antes da correção** produziu outro MD5, `20389e680f8746730a5ca22dda8bb8e0`. O trace textual do Emulicious não registra um MD5 integral da ROM. Por isso, os `.sym` e `.map` antigos e os nomes simbólicos do trace não foram tratados como prova de identidade integral entre a ROM histórica e o HEAD; os bytes das instruções críticas foram conferidos diretamente na ROM de MD5 conhecido. Os `.sym` e `.map` novos foram gerados no mesmo build que as ROMs corrigidas.
