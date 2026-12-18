@@ -659,7 +659,11 @@ NEXTU
 wEnemyNumHits:: db
 ENDU
 
-	ds 8
+; Damage from the last eligible attack this turn, and its user (1 = player,
+; 2 = enemy). Cleared on a new turn or when either active Pokémon changes.
+wCounterDamage:: dw
+wCounterDamageSource:: db
+	ds 5
 wMiscBattleDataEnd::
 NEXTU
 	ds 2

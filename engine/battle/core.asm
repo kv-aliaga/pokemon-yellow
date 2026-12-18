@@ -298,6 +298,7 @@ MainInBattleLoop:
 	jp z, HandleEnemyMonFainted ; if enemy mon HP is 0, jump
 	call SaveScreenTilesToBuffer1
 	xor a
+	ld [wCounterDamageSource], a
 	ld [wFirstMonsNotOutYet], a
 	ld a, [wPlayerBattleStatus2]
 	and (1 << NEEDS_TO_RECHARGE) | (1 << USING_RAGE) ; check if the player is using Rage or needs to recharge
@@ -1365,6 +1366,7 @@ EnemySendOut:
 ; don't change wPartyGainExpFlags or wPartyFoughtCurrentEnemyFlags
 EnemySendOutFirstMon:
 	xor a
+	ld [wCounterDamageSource], a
 	ld hl, wEnemyStatsToDouble ; clear enemy statuses
 	ld [hli], a
 	ld [hli], a
@@ -1797,6 +1799,8 @@ LoadEnemyMonFromParty:
 	ret
 
 SendOutMon:
+	xor a
+	ld [wCounterDamageSource], a
 	callfar PrintSendOutMonMessage
 	ld hl, wEnemyMonHP
 	ld a, [hli]
@@ -3826,6 +3830,7 @@ MirrorMoveCheck:
 	jp ExecutePlayerMoveDone ; otherwise, we're done if the move missed
 .moveDidNotMiss
 	call ApplyAttackToEnemyPokemon
+	call RecordCounterDamage
 	call PrintCriticalOHKOText
 	callfar DisplayEffectiveness
 	ld a, 1
@@ -5144,69 +5149,89 @@ CriticalHitTest:
 
 INCLUDE "data/battle/critical_hit_moves.asm"
 
-; function to determine if Counter hits and if so, how much damage it does
-HandleCounterMove:
-; The variables checked by Counter are updated whenever the cursor points to a new move in the battle selection menu.
-; This is irrelevant for the opponent's side outside of link battles, since the move selection is controlled by the AI.
-; However, in the scenario where the player switches out and the opponent uses Counter,
-; the outcome may be affected by the player's actions in the move selection menu prior to switching the Pokemon.
-; This might also lead to desync glitches in link battles.
-
-	ldh a, [hWhoseTurn] ; whose turn
+; Save damage from an executed, successful Normal- or Fighting-type attack.
+; This is called only on the move's target-damage path, excluding recoil and
+; confusion. Multi-hit moves update the record after each hit.
+RecordCounterDamage:
+	ldh a, [hWhoseTurn]
 	and a
-; player's turn
-	ld hl, wEnemySelectedMove
-	ld de, wEnemyMovePower
-	ld a, [wPlayerSelectedMove]
-	jr z, .next
-; enemy's turn
-	ld hl, wPlayerSelectedMove
-	ld de, wPlayerMovePower
-	ld a, [wEnemySelectedMove]
-.next
+	ld hl, wPlayerMoveNum
+	jr z, .checkMove
+	ld hl, wEnemyMoveNum
+.checkMove
+	ld a, [hli]
 	cp COUNTER
-	ret nz ; return if not using Counter
-	ld a, $01
-	ld [wMoveMissed], a ; initialize the move missed variable to true (it is set to false below if the move hits)
-	ld a, [hl]
-	cp COUNTER
-	ret z ; miss if the opponent's last selected move is Counter.
-	ld a, [de]
+	ret z
+	inc hl ; move power
+	ld a, [hli]
 	and a
-	ret z ; miss if the opponent's last selected move's Base Power is 0.
-; check if the move the target last selected was Normal or Fighting type
-	inc de
-	ld a, [de]
-	and a ; normal type
-	jr z, .counterableType
+	ret z
+	ld a, [hl] ; move type
+	and a
+	jr z, .eligible
 	cp FIGHTING
-	jr z, .counterableType
-; if the move wasn't Normal or Fighting type, miss
-	xor a
-	ret
-.counterableType
+	ret nz
+.eligible
 	ld hl, wDamage
 	ld a, [hli]
-	or [hl]
-	ret z ; If we made it here, Counter still misses if the last move used in battle did no damage to its target.
-	      ; wDamage is shared by both players, so Counter may strike back damage dealt by the Counter user itself
-	      ; if the conditions meet, even though 99% of the times damage will come from the target.
-; if it did damage, double it
+	ld b, a
+	ld a, [hl]
+	or b
+	ret z
+	ld a, b
+	ld [wCounterDamage], a
+	ld a, [hl]
+	ld [wCounterDamage + 1], a
+	ldh a, [hWhoseTurn]
+	inc a
+	ld [wCounterDamageSource], a
+	ret
+
+; Return NZ for a non-Counter move. For Counter, wMoveMissed records the
+; result and Z skips normal damage calculation.
+HandleCounterMove:
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, [wPlayerMoveNum]
+	jr z, .checkCounter
+	ld a, [wEnemyMoveNum]
+.checkCounter
+	cp COUNTER
+	ret nz
+	ld a, 1
+	ld [wMoveMissed], a
+	ldh a, [hWhoseTurn]
+	ld b, a
+	ld a, 2
+	sub b ; expected opposing user
+	ld b, a
+	ld a, [wCounterDamageSource]
+	cp b
+	jr nz, .miss
+	ld hl, wCounterDamage
+	ld a, [hli]
+	ld b, a
+	ld a, [hl]
+	or b
+	jr z, .miss
+; Double the recorded damage, saturating at $ffff.
 	ld a, [hl]
 	add a
-	ld [hld], a
-	ld a, [hl]
+	ld [wDamage + 1], a
+	ld a, b
 	adc a
-	ld [hl], a
-	jr nc, .noCarry
-; damage is capped at 0xFFFF
+	ld [wDamage], a
+	jr nc, .hit
 	ld a, $ff
-	ld [hli], a
-	ld [hl], a
-.noCarry
+	ld [wDamage], a
+	ld [wDamage + 1], a
+.hit
 	xor a
 	ld [wMoveMissed], a
-	call MoveHitTest ; do the normal move hit test in addition to Counter's special rules
+	call MoveHitTest
+	xor a
+	ret
+.miss
 	xor a
 	ret
 
@@ -6292,6 +6317,7 @@ EnemyCheckIfMirrorMoveEffect:
 	jp ExecuteEnemyMoveDone
 .moveDidNotMiss
 	call ApplyAttackToPlayerPokemon
+	call RecordCounterDamage
 	call PrintCriticalOHKOText
 	callfar DisplayEffectiveness
 	ld a, 1
