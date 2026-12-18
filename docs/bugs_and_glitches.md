@@ -40,12 +40,31 @@ The bug also exists in pokegold and pokecrystal.
 
 ## Battle transitions fail to account for scripted battles
 
-When Oak Catches Pikachu in the Pallet Town cutscenes you don't yet have any Pokemon in Party.
-The Battle Transitions code has no error handling for this and reads wPartyMon1HP from wRivalName+6.
-This means you can manipulate this first transition to be faster by choosing a default rival name or writing and deleting 6 characters in a custom rival name.
-A similar series of bugs appears to exist in pokecrystal.
+During Oak's opening Pikachu capture, the party is empty. The original
+level comparison starts at `wPartyMon1HP` and advances by a party-structure
+length until it finds nonzero HP, without checking the party count. When
+the intervening bytes are zero, the scan can reach `wRivalName + 6` and
+use unrelated memory as a Pokémon's HP and level. This changes the
+transition based on rival-name bytes.
 
-**Fix:** TBD in [engine/battle/battle_transitions.asm#L93](/engine/battle/battle_transitions.asm#L93)
+**Fix:** [battle_transitions.asm](/engine/battle/battle_transitions.asm) checks
+the party count before reading HP and limits the search to the actual party,
+with a maximum of six slots. Empty and fully fainted parties use the
+lower-level transition direction. The comparison preserves the high byte of
+the transition table index.
+
+**Verification:** PyBoy routine probes in `tools/test_battle_transition.py`
+trace HP addresses. On baseline `4971703e`, a zero-count fixture with a
+nonzero byte at `wRivalName + 6` read eleven HP locations before stopping
+and failed the no-read assertion. On the corrected ROMs, empty parties
+read none, and a fainted party never reads beyond its count. The tests
+also check a conscious second Pokémon, rival-name bytes and preservation
+of the table index. `tools/test_transition_battle_flow.py` reaches the
+battle menu after a Route 1 wild encounter and a Route 3 trainer challenge
+using copies of the stable save.
+
+Normal SHA-256 `dfcf2534ba6ed803416f74540588a545b5789c2a0341d80613fbceb203bf47ab`.
+Debug SHA-256 `46f9b41863ae3be381482d82c59ddfc0dbeeac83fc2863aa9b416fc15002fd01`.
 
 
 ## `wPikachuFollowCommandBuffer` can overflow

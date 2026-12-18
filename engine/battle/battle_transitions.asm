@@ -99,15 +99,27 @@ GetBattleTransitionID_WildOrTrainer:
 	ret
 
 GetBattleTransitionID_CompareLevels:
+	ld a, [wPartyCount]
+	and a
+	jr z, .noConscious
+	push bc
+	cp PARTY_LENGTH + 1
+	jr c, .countInRange
+	ld a, PARTY_LENGTH
+.countInRange
+	ld b, a
 	ld hl, wPartyMon1HP
 .faintedLoop
 	ld a, [hli]
 	or [hl]
 	jr nz, .notFainted
+	dec b
+	jr z, .noConsciousPop
 	ld de, PARTYMON_STRUCT_LENGTH - 1
 	add hl, de
 	jr .faintedLoop
 .notFainted
+	pop bc
 	ld de, MON_LEVEL - (MON_HP + 1)
 	add hl, de
 	ld a, [hl]
@@ -116,6 +128,7 @@ GetBattleTransitionID_CompareLevels:
 	ld a, [wCurEnemyLevel]
 	sub e
 	jr nc, .highLevelEnemy
+.lowLevelEnemy
 	res BIT_STRONGER_BATTLE_TRANSITION, c
 	ld a, 1
 	ld [wBattleTransitionSpiralDirection], a
@@ -125,6 +138,12 @@ GetBattleTransitionID_CompareLevels:
 	xor a
 	ld [wBattleTransitionSpiralDirection], a
 	ret
+.noConsciousPop
+	pop bc
+.noConscious
+	; No party level is available for scripted battles or an exhausted party.
+	; Use the same deterministic transition as the lower-level enemy case.
+	jr .lowLevelEnemy
 
 GetBattleTransitionID_IsDungeonMap:
 	ld a, [wCurMap]
