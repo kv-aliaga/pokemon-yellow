@@ -8,8 +8,10 @@ It builds the following ROMs:
 - YELLMONS.GB (debug build) `sha1: d44e96eddfbdad633cbe4e6e64915e9e198974b0`
 - Dmgapse0.h08.patch `sha1: f3346a5559d52c296b8feab0cdbbfb0e250ac161`
 
-To set up the repository, see [**INSTALL.md**](INSTALL.md).
+To set up the repository, see [**docs/engineering/install.md**](docs/engineering/install.md).
 
+
+Project documentation is indexed in [docs/README.md](docs/README.md).
 
 ## See also
 

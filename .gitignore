@@ -33,6 +33,7 @@
 *.sa*
 *.sg1
 *.cht
+build/
 builds/
 *.log
 plan/
