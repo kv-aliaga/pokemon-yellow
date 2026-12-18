@@ -25,18 +25,16 @@ See [the #20 classification](remaining-glitches-classification.md) for Yellow-sp
 
 ## Options menu code fails to clear joypad state on initialization
 
-This bug (or feature!) results in all options being shifted left or right if the respective direction is pressed on the same frame the options menu is opened.
-The bug also exists in pokegold and pokecrystal.
+Selecting Options with A and left or right on the same frame can change
+multiple settings. The Start menu leaves the selection in `hJoy5`.
+`InitOptionsMenu` calls `GetOptionPointer` for each row, and those handlers
+read `hJoy5` while drawing their values.
 
-**Fix:** Update [engine/menus/options.asm](/engine/menus/options.asm)
-
-```diff
-  DisplayOptionMenu_:
-+
-+   call JoypadLowSensitivity
-    call InitOptionsMenu
-```
-
+**Fix:** [engine/menus/options.asm](/engine/menus/options.asm) polls
+`JoypadLowSensitivity` to consume the selection, then clears `hJoy5`
+before initializing the rows. The normal menu loop continues to poll input.
+See [Options verification](options-direction-verification.md) for PyBoy
+reproduction, screenshots, build results and repetition checks.
 
 ## Battle transitions fail to account for scripted battles
 
