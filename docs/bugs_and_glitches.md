@@ -11,6 +11,10 @@ Fixes are written in the `diff` format. If you've used Git before, this should l
 ```
 
 
+## Classification of remaining reports
+
+See [the #20 classification](remaining-glitches-classification.md) for Yellow-specific evidence, reproduction steps, and decisions.
+
 ## Contents
 
 - [Options menu code fails to clear joypad state on initialization](#options-menu-code-fails-to-clear-joypad-state-on-initialization)
