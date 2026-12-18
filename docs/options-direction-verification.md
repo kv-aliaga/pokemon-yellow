@@ -44,8 +44,14 @@ preservaram os valores. Nenhuma alteração foi gravada no save original.
 
 Na raiz, `make -B pokeyellow.gbc DEBUG=1` e
 `make -B pokeyellow_debug.gbc DEBUG=1` concluíram montagem, link e
-`rgbfix` na worktree de implementação. Confirme os hashes do build final
-no registro do projeto. Save estável com checksum válido, seis Pokémon,
+`rgbfix`. SHA-256 normal
+`c1ced1c7ba70c6424d30e991cb4238fbb1e384908049ae187d5001e04dd7c27e`.
+SHA-256 debug
+`5871295825085b0b2561dd26a477dcbf836f10d05b6b6452b89e035b2f65e8e3`.
+Logs `pokeyellow-card16-{normal,debug}-build.log`. As oito execuções
+PyBoy finais passaram. Logs `pokeyellow-card16-{normal,debug}-{physical,entry,held,repeat}.log`
+e `pokeyellow-card16-red.log`, `pokeyellow-card16-red-right.log` para a falha
+na base. Save estável com checksum válido, seis Pokémon,
 SHA-256 `5520f780bbe8aa3d5aa4436fede5528f229db9fabba8fd936a692c0127b8c278`.
 
 ```sh
