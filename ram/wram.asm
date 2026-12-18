@@ -2058,6 +2058,7 @@ wPikachuCollisionCounter:: db
 wPlayerIsTalkingToPikachu:: db
 wPikachuFollowCommandBufferSize:: db
 wPikachuFollowCommandBuffer:: ds 16
+wPikachuFollowCommandBufferEnd::
 
 wExpressionNumber:: db
 wPikaPicAnimNumber:: db

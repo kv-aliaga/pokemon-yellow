@@ -52,7 +52,18 @@ While in this state, walking down writes 01, up 02, left 03, and right 04.
 This bug is generally known as "Pikawalk."
 A typical use for this would be to force the in game time to 255:59.
 
-**Fix:** TBD in [engine/pikachu/pikachu_follow.asm#1165](/engine/pikachu/pikachu_follow.asm#1165)
+**Fix:** [engine/pikachu/pikachu_follow.asm](/engine/pikachu/pikachu_follow.asm) checks the
+16-byte capacity before appending. When full, it clears the queue and
+recomputes the next step from the current positions.
+
+The regression test in [tools/test_pikawalk.py](/tools/test_pikawalk.py)
+uses PyBoy and a disposable copy of `pokeyellow.sav`. It visits the Pewter
+Pokémon Center, interacts with Jigglypuff, then suppresses the follower's
+pause-resume routine to fill the queue deterministically. It checks adjacent
+WRAM, releases the pause, checks following and compares cartridge save bytes.
+Run `python tools/test_pikawalk.py` after building `pokeyellow.gbc`.
+For the debug ROM, add `--rom pokeyellow_debug.gbc --sym pokeyellow_debug.sym`.
+PyBoy must be installed in the Python environment.
 
 
 ## Unexpected Counter damage
