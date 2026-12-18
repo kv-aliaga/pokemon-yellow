@@ -3,6 +3,7 @@
 Escopo da ROM internacional do fork. O [card #20](https://trello.com/c/9WSHW8cw)
 pede classificação, sem alterações na lógica da ROM. A referência comparada é
 [pret/pokeyellow, revisão b452f2ab07185075140061c5084ab866d5e4a794](https://github.com/pret/pokeyellow/tree/b452f2ab07185075140061c5084ab866d5e4a794).
+Base do fork para comparação `b215257c4837c3f3261a989fca4c07e311fbcf1a`.
 As classificações distinguem relato externo, código e execução.
 
 ## Classificação
@@ -15,6 +16,26 @@ As classificações distinguem relato externo, código e execução.
 | Mew glitch | [Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Mew_bug), geração I, inclusive Yellow. Exige treinadores ainda não derrotados, saída por Fly ou Teleport no início do alcance e batalha intermediária apropriada. | `engine/overworld/trainer_sight.asm` e `home/trainers.asm` mantêm o fluxo de detecção e início de batalha do upstream. A geração do encontro usa estado de batalha; o Mew legítimo sob o caminhão é uma alteração independente documentada em [legendary-encounters.md](legendary-encounters.md). | **Pendente** para o fluxo completo. O save de equipe forte não é um cenário preparado com os dois treinadores disponíveis. | Preservar como exploração herdada por ora. Se houver decisão de design para restringir o acesso antecipado a Mew, abrir ticket próprio após reprodução. |
 | Glitch City | [Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Glitch_City), geração I. A sequência da Zona Safari depende da sessão continuar após recusar a saída, salvar e reiniciar. | `engine/events/hidden_events/safari_game.asm` decrementa `wSafariSteps` e força warp ao acabar; `home/overworld.asm` chama a rotina sob `EVENT_IN_SAFARI_ZONE`. O fork adiciona `EVENT_SAFARI_UNLIMITED_MODE` e mudanças em `scripts/SafariZoneGate.asm` ao fluxo upstream. O evento de modo ilimitado precisa estar desligado para testar o caso clássico. | **Pendente** para a sequência completa. Falta um save de início de sessão Safari preparado para verificar a persistência e o warp. | Preservar o comportamento herdado enquanto a reprodução no fork estiver pendente. Se a decisão for impedir a saída com sessão ativa, tratar como decisão de design após verificar o fluxo. |
 | Atraso do Pikachu na torre | [Delayed Pikachu follow](https://bulbapedia.bulbagarden.net/wiki/List_of_overworld_glitches_in_Generation_I#Delayed_Pikachu_follow), Yellow. Entrar na zona purificada com o inicial desmaiado, pressionar B e andar duas vezes. | `scripts/PokemonTower5F.asm` cura ao entrar em (10,8), (11,8), (10,9), (11,9). `HealParty` restaura HP/PP e status. O fork `5482090f` acrescenta corrida com B e seguimento rápido; o upstream não tem esse ramo. | **Não reproduzido** na posição controlada. Em ambas as ROMs o seguidor mudou de posição no frame 12 com B, antes do segundo passo do jogador no frame 16. Sem B, frames 20 e 32. | Preservar a corrida e manter o relato separado da corrupção da fila. A sequência natural ainda pode precisar de investigação. |
+
+## Estado relevante para o glitch de Mew
+
+`scripts/Route8.asm` e `scripts/Route25.asm` usam `CheckFightingMapTrainers`
+e `DisplayEnemyTrainerTextAndStartBattle`. Em `engine/overworld/trainer_sight.asm`,
+`TrainerEngage` verifica o alcance com `CheckSpriteCanSeePlayer` e chama
+`EngageMapTrainer`. Em `home/trainers.asm`, esta última rotina copia os dados
+do sprite para `wEngagedTrainerClass` e `wEngagedTrainerSet`.
+`InitBattleEnemyParameters` copia a classe para `wCurOpponent` e o conjunto
+para `wTrainerNo` quando se trata de um treinador.
+
+Em `engine/battle/init_battle.asm`, `InitBattle` escolhe `InitOpponent` quando
+`wCurOpponent` é diferente de zero. Em `engine/battle/wild_encounters.asm`,
+`TryDoWildEncounter` normalmente obtém espécie e nível das tabelas de encontro
+e grava `wEnemyMonSpecies2` e `wCurEnemyLevel`. O estado do adversário inclui
+`wEnemyMonSpecial`, lido pela rotina de dano em `engine/battle/core.asm`.
+A fonte externa relaciona a espécie do encontro indevido ao Special do último
+adversário e o nível ao estágio de Attack. A inspeção dessas rotinas confirma
+os pontos de estado envolvidos, porém ainda não demonstra a sequência completa
+nem a reutilização desse estado no fork.
 
 ## Sequências para verificações pendentes
 

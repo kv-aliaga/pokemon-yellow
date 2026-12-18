@@ -7,6 +7,11 @@ from pathlib import Path
 from pyboy import PyBoy
 from test_pikachu_tower import symbols
 
+OAKS_LAB_NOOP = 21  # SCRIPT_OAKSLAB_NOOP in scripts/OaksLab.asm
+SHORE_TILE = 0x32
+WATER_TILE = 0x14
+ROUTE_20_WATER_RATE = 5
+
 
 def run(rom, sym, save, scenario):
     s = symbols(sym)
@@ -35,7 +40,7 @@ def run(rom, sym, save, scenario):
         # EVENT_PALLET_AFTER_GETTING_POKEBALLS is bit 6.
         data[main("wEventFlags")] &= ~(1 << 6)
         # Keep the lab's completed script from starting its introductory cutscene.
-        data[main("wOaksLabCurScript")] = 21
+        data[main("wOaksLabCurScript")] = OAKS_LAB_NOOP
     else:
         data[main("wWalkBikeSurfState")] = 2
     data[end] = ~sum(data[start:end]) & 255
@@ -91,6 +96,8 @@ def run(rom, sym, save, scenario):
             press("down", 12)
             tick(60)
             tile = p.memory[s["wTileMap"][1] + 9 * 20 + 8]
+            assert tile == (SHORE_TILE if x == 0 else WATER_TILE), hex(tile)
+            assert read("wWaterRate") == ROUTE_20_WATER_RATE
             if x == 0:
                 assert "TryDoWildEncounter.CantEncounter2" in seen
                 assert "TryDoWildEncounter.willEncounter" not in seen
