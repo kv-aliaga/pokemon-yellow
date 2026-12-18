@@ -35,6 +35,54 @@ def scenario_save(path, sym):
     return bytes(data)
 
 
+def verify_reload(rom, sym, data, expected_party, expected_position):
+    import io
+    p = PyBoy(str(rom), ram_file=io.BytesIO(data), window="null", sound_emulated=False)
+    p.set_emulation_speed(0)
+    seen = set()
+    for name in ("MainMenu", "DisplayContinueGameInfo", "OverworldLoop"):
+        bank, address = sym[name]
+        p.hook_register(bank, address, lambda context: seen.add(context), name)
+
+    def tick(n):
+        for _ in range(n):
+            p.tick()
+
+    def press(key):
+        p.button_press(key)
+        tick(2)
+        p.button_release(key)
+        tick(12)
+
+    def wait(name):
+        for _ in range(3000):
+            if name in seen:
+                return
+            p.tick()
+        raise AssertionError(f"Reload timed out waiting for {name}")
+
+    try:
+        for _ in range(20):
+            tick(120)
+            if "MainMenu" in seen:
+                break
+            press("start")
+        wait("MainMenu")
+        tick(180)
+        press("a")
+        wait("DisplayContinueGameInfo")
+        tick(90)
+        press("a")
+        wait("OverworldLoop")
+        actual_position = tuple(p.memory[sym[name][1]] for name in ("wCurMap", "wXCoord", "wYCoord"))
+        assert actual_position == expected_position, "Reloaded position differs"
+        start, end = sym["wPartyDataStart"][1], sym["wPartyDataEnd"][1]
+        assert bytes(p.memory[start:end]) == expected_party, "Reloaded party differs"
+        print("Reloaded position and party valid")
+    finally:
+        p.stop(save=False)
+
+
 def run(rom, sym, save):
     import io
     initial_save = scenario_save(save, sym)
@@ -199,20 +247,56 @@ def run(rom, sym, save):
         moved = False
         for key in ["down", "up"] * 3:
             before = (p.memory[sym["wXCoord"][1]], p.memory[sym["wYCoord"][1]])
+            pika_before = (p.memory[sym["wSpritePikachuStateData2MapX"][1]], p.memory[sym["wSpritePikachuStateData2MapY"][1]])
             press(key, 8)
             tick(24)
             after = (p.memory[sym["wXCoord"][1]], p.memory[sym["wYCoord"][1]])
             if before != after:
                 tick(60)
                 moved = True
+                pika_after = (p.memory[sym["wSpritePikachuStateData2MapX"][1]], p.memory[sym["wSpritePikachuStateData2MapY"][1]])
+                assert pika_before != pika_after, "Follower did not move"
                 assert distance() <= 3, "Normal following did not track the player"
         assert moved, f"No movement from {initial}"
         print("Normal following and recovery passed")
+        party_start = sym["wPartyDataStart"][1]
+        party_end = sym["wPartyDataEnd"][1]
+        expected_party = bytes(p.memory[party_start:party_end])
+        expected_position = tuple(p.memory[sym[name][1]] for name in ("wCurMap", "wXCoord", "wYCoord"))
+        hook("StartMenu_SaveReset", mark, "StartMenu_SaveReset")
+        hook("SaveGameData", mark, "SaveGameData")
+        press("start")
+        tick(60)
+        for _ in range(4):
+            press("down")
+        press("a")
+        wait_for("StartMenu_SaveReset")
+        for _ in range(30):
+            if "SaveGameData" in seen:
+                break
+            press("a", 4)
+            tick(60)
+        assert "SaveGameData" in seen, "In-game save did not run"
+        tick(300)
+        for _ in range(5):
+            press("a")
+            tick(60)
+        print("In-game save completed")
         output = io.BytesIO()
         p.stop(save=True, ram_file=output)
         stopped = True
-        assert output.getvalue() == initial_save, "Cartridge save changed during test"
-        print("Cartridge save unchanged")
+        data = output.getvalue()
+        start = 0x2000 + sym["sGameData"][1] - 0xa000
+        end = 0x2000 + sym["sMainDataCheckSum"][1] - 0xa000
+        assert ((~sum(data[start:end])) & 255) == data[end], "Saved checksum invalid"
+        party_offset = 0x2000 + sym["sPartyData"][1] - 0xa000
+        assert data[party_offset:party_offset + len(expected_party)] == expected_party, "Saved party differs"
+        main_offset = 0x2000 + sym["sMainData"][1] - 0xa000
+        saved_position = tuple(data[main_offset + sym[name][1] - sym["wMainDataStart"][1]]
+                               for name in ("wCurMap", "wXCoord", "wYCoord"))
+        assert saved_position == expected_position, "Saved position differs"
+        print("In-game save checksum, party and position valid")
+        verify_reload(rom, sym, data, expected_party, expected_position)
         print("PASS")
     finally:
         if not stopped:

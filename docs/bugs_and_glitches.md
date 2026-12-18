@@ -60,10 +60,18 @@ The regression test in [tools/test_pikawalk.py](/tools/test_pikawalk.py)
 uses PyBoy and a disposable copy of `pokeyellow.sav`. It visits the Pewter
 Pokémon Center, interacts with Jigglypuff, then suppresses the follower's
 pause-resume routine to fill the queue deterministically. It checks adjacent
-WRAM, releases the pause, checks following and compares cartridge save bytes.
+WRAM, releases the pause and checks following. It then saves in-game and
+reloads a disposable cartridge image to verify the checksum, party and position.
 Run `python tools/test_pikawalk.py` after building `pokeyellow.gbc`.
 For the debug ROM, add `--rom pokeyellow_debug.gbc --sym pokeyellow_debug.sym`.
 PyBoy must be installed in the Python environment.
+
+Verification with PyBoy 2.9.0 used the Pewter Jigglypuff interaction and an
+injected stalled follower. The original revision `79af97bc` produced one
+adjacent WRAM violation at the boundary. Both `pokeyellow.gbc` and
+`pokeyellow_debug.gbc` passed with zero violations, resumed following,
+and passed an in-game save and reload check of the checksum, party and
+position. The off-screen scenario was not independently reproduced.
 
 
 ## Unexpected Counter damage
