@@ -55,7 +55,7 @@ the transition table index.
 
 **Verification:** PyBoy routine probes in `tools/test_battle_transition.py`
 trace HP addresses. On baseline `4971703e`, a zero-count fixture with a
-nonzero byte at `wRivalName + 6` read eleven HP locations before stopping
+nonzero byte at `wRivalName + 6` read twelve HP locations before stopping
 and failed the no-read assertion. On the corrected ROMs, empty parties
 read none, and a fainted party never reads beyond its count. The tests
 also check a conscious second Pokémon, rival-name bytes and preservation
