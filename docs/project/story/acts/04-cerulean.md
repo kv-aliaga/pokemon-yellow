@@ -1,15 +1,13 @@
 # Ato IV — Cerulean e Bill
 
-A casa vandalizada e o roubo de tecnologia dão continuidade à atividade da Rocket. Bill reconhece um comportamento de transformação incomum em um relato. A organização procura informações sobre Poké Balls e captura de Pokémon raros.
+A casa vandalizada e a transformação de Bill dão continuidade à investigação. Na Nugget Bridge, um agente revela a origem da descoberta de Mew.
 
-Bill observa que uma transformação aparentemente perfeita ainda conserva algo do original. O comentário ganha outro significado ao longo da história. A Cerulean Cave permanece reservada ao pós-jogo.
+## Localizações do ato
 
-## Nugget Bridge — Revelação sobre Mew
+- [Cerulean City](../locations/cerulean-city.md)
+- [Casa vandalizada](../locations/cerulean-city.md#cerulean-trashed-house)
+- [Nugget Bridge — Route 24](../locations/routes/route-24.md#route-24)
+- [Route 25 — caminho até Bill](../locations/routes/route-25.md#route-25)
+- [Casa de Bill](../locations/routes/route-25.md#bills-house)
 
-O homem da Nugget Bridge revela que a pesquisa da Rocket sobre os fósseis de Pokémon antigos levou à descoberta do Pokémon ancestral Mew. Essa descoberta explica por que a organização estava em Mt. Moon.
-
-Fala
-
-> HOMEM DA NUGGET BRIDGE: Foi pesquisando os fósseis de Pokémon antigos que encontramos Mew, o Pokémon ancestral. Era por isso que estávamos em Mt. Moon.
-
-Ver [Operações da Equipe Rocket](../arcs/team-rocket.md).
+**Equipes de batalha:** [Misty](../teams/leaders/misty.md).

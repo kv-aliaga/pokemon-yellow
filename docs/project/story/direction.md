@@ -28,7 +28,7 @@ Operações e motivações: [Equipe Rocket](arcs/team-rocket.md). Cenas: [Celado
 
 Mewtwo é vítima dos experimentos e do controle de Giovanni. Nasce no início da etapa de Cinnabar após a conclusão da Silph Co., quando a transferência do Silph Sync interrompe o sinal. Giovanni o captura com a Master Ball roubada na Silph Co. e o aprisiona na armadura.
 
-Em Viridian, Giovanni usa Armored Mewtwo como último Pokémon. Mewtwo rompe a armadura e foge para a região de Cerulean. Na Cerulean Cave, Mewtwo está na forma normal. O encontro fica disponível após a Elite dos 4. Se o jogador derrotá-lo, ele desaparece e reaparece após o jogador concluir um rematch da Elite dos 4. Mewtwo conversa em caixas de texto e só enfrenta Blue no rematch se estiver capturado e na equipe escolhida.
+Em Viridian, Giovanni usa Armored Mewtwo como último Pokémon. Mewtwo rompe a armadura e foge para a região de Cerulean. Na Cerulean Cave, Mewtwo está na forma normal. O encontro fica disponível após a Elite dos 4. Se o jogador derrotá-lo, ele desaparece e reaparece após o jogador concluir um rematch da Elite dos 4. Mewtwo conversa em caixas de texto.
 
 Cenas: [Viridian](acts/10-viridian-gym.md) e [Cerulean Cave](postgame/cerulean-cave.md).
 
@@ -57,6 +57,18 @@ Kavhsao é um treinador misterioso que possui Ho-Oh, até então desconhecido pe
 Celebi e a GS Ball pertencem ao pós-jogo. Oak faz um pedido ao jogador que leva à GS Ball. Imposter Oak é um Ditto que assume a aparência do professor em uma missão opcional.
 
 Detalhes: [Pós-jogo](postgame/README.md) e [Imposter Oak](side-quests/imposter-oak.md).
+
+## Equipes de ginásio
+
+Na campanha, Brock e Misty usam três Pokémon, Lt. Surge e Erika usam quatro, Koga, Sabrina e Blaine usam cinco e Giovanni usa seis em Viridian. Misty inclui Psyduck na primeira batalha.
+
+## Rematches de ginásio
+
+Todos os líderes de ginásio usam seis Pokémon nos rematches. Blue mantém seis no Ginásio de Viridian. As equipes estão no [índice de equipes](teams/README.md#ginásios).
+
+## Elite dos Quatro
+
+Cada membro usa seis Pokémon entre os níveis 70 e 79 na primeira passagem e entre 80 e 89 no rematch. As equipes do rematch mudam parte da composição e mantêm a identidade de cada treinador. As equipes e os itens estão em [equipes da Elite](teams/README.md#elite-dos-quatro).
 
 ## Pendências
 

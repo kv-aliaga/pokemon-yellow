@@ -1,8 +1,11 @@
 # Ato IX — Cinnabar e os estados da Pokémon Mansion
 
-A visita a Cinnabar para buscar a chave após Sabrina encontra a Mansion no estado 2. A visita antecipada por Surf encontra no estado 2. Os estados seguintes acompanham o progresso descrito em [direção](../direction.md#acesso-a-saffron-e-cinnabar).
+A visita a Cinnabar acompanha os estados da Mansion. O acesso e os efeitos da ordem de visita seguem a cronologia da história.
 
-Na frente do laboratório haverá uma placa com o nome do laboratório, incluindo Silph. A placa diz **Laboratório Silph**. Ver [Pokémon Mansion](../world/pokemon-mansion.md).
+## Localizações do ato
 
-- [Estados da Mansion, moradores e falas de pesquisadores](../world/pokemon-mansion.md)
-- [Experimento e pistas de MissingNo.](../arcs/missingno.md)
+- [Cinnabar Island](../locations/cinnabar-island.md)
+- [Pokémon Mansion](../locations/pokemon-mansion.md)
+- [Ginásio de Cinnabar — conversa com Blaine](../locations/cinnabar-island.md#cinnabar-gym)
+
+**Equipes de batalha:** [Blaine](../teams/leaders/blaine.md).

@@ -1,16 +1,11 @@
-Ato V — Vermilion e o assalto ao SS Anne
-A Equipe Rocket toma o SS Anne durante a visita a Vermilion. O navio permanece na doca por causa do assalto. O jogador enfrenta agentes nos corredores e nos quartos até chegar ao último quarto.
+# Ato V — Vermilion e o assalto ao SS Anne
 
-## Primeiro encontro com Giovanni
+A Rocket toma o navio. Giovanni encerra uma conversa com o jogador no último quarto e anuncia negócios em Cinnabar.
 
-Giovanni encontra o protagonista no último quarto. Ele comenta que tem negócios para resolver em Cinnabar e encerra a conversa. O confronto com Giovanni em Celadon acontece mais tarde.
+## Localizações do ato
 
-> GIOVANNI: Você chegou longe. Tenho negócios para resolver em Cinnabar. Não tenho mais tempo para esta visita.
+- [Vermilion City](../locations/vermilion-city.md)
+- [Doca de Vermilion — caminhão](../locations/vermilion-city.md#vermilion-dock)
+- [SS Anne — corredores e quartos](../locations/ss-anne.md)
 
-## Caminhão da doca
-
-Ao interagir com o caminhão, o jogador lê a descrição e recebe a Old Amber.
-
-> É um caminhão abandonado com diversos fósseis antigos.
-
-A vitória contra Giovanni em Celadon libera o encontro com Mew sob o caminhão. A obtenção da Old Amber e o encontro com Mew são interações distintas. Ver decisões sobre a Rocket.
+**Equipes de batalha:** [Lt. Surge](../teams/leaders/lt-surge.md) · [Giovanni — conversa](../teams/giovanni.md#ss-anne).

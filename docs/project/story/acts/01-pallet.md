@@ -1,11 +1,10 @@
 # Ato I — Pallet e a partida
 
-Oak entrega Pikachu ao protagonista. Blue inicia sua própria jornada, seguro de que sua experiência e seu conhecimento lhe garantem vantagem. O vínculo com Pikachu começa em pequenas interações durante o caminho.
+Oak acompanha o protagonista até o laboratório, entrega Pikachu e apresenta a jornada. Blue o desafia.
 
-Fala de Blue
+## Localizações do ato
 
-> BLUE: Você trouxe seu próprio público? Ótimo. Alguém precisa assistir.
->
-> Você vai mesmo andar com ele aí fora? Bom, alguém precisa carregar o peso da equipe.
+- [Pallet Town](../locations/pallet-town.md)
+- [Laboratório de Oak](../locations/pallet-town.md#oaks-lab)
 
-A provocação reaparece de maneira diferente ao longo da jornada. Ver [Blue](../characters/blue.md).
+**Equipes de batalha:** [Blue](../teams/blue.md#pallet).

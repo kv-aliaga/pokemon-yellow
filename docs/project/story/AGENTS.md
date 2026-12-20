@@ -10,7 +10,8 @@
 ## Onde escrever
 
 - [README.md](README.md) orienta a navegação. [story.md](story.md) resume a jornada.
-- `acts/` guarda cenas, falas e interações no local em que ocorrem.
+- [locations/](locations/README.md) reúne os locais, interiores e interações. Use `routes/` para rotas, `underground-path/` para as passagens e `special/` para locais fora da exploração normal. Mantenha casas comuns no arquivo da cidade ou rota e crie arquivos próprios para complexos relevantes.
+- `acts/` guarda a sequência das cenas e referencia os locais.
 - `characters/` guarda voz, motivação e evolução. `arcs/` acompanha relações entre atos. Ambos apontam para as decisões em direção e para as cenas.
 - `world/` guarda lugares, objetos e documentos do universo. `side-quests/` guarda missões opcionais. `postgame/` guarda cenas e encontros após a Liga.
 - [implementation-notes.md](implementation-notes.md) guarda evidências do código de Yellow e pendências técnicas.
@@ -20,3 +21,11 @@
 Em cada ato, registre objetivo, condições de entrada, sequência, interações e saída conforme houver conteúdo. Para cada NPC, indique localização, presença, conhecimento e fala. Quando o progresso mudar a cena, registre a fala por estado. Para eventos de mapa, confira posição visual, coordenadas de interação e colisões conforme [maps.md](../../engineering/maps.md).
 
 Trate decisões do autor como fatos. Registre questões ainda abertas em direção. Preserve falas e detalhes locais ao mover conteúdo. Para afirmações sobre a ROM, consulte o código de Yellow e registre a evidência em notas de implementação.
+
+## Ao editar localizações
+
+- Coloque a narrativa da hack perto do início, identificando o que está planejado e o que já foi implementado.
+- Reúna cada NPC, suas falas, condições e ações na mesma seção. Vincule a declaração do objeto, a rotina e os textos às linhas relevantes do código.
+- Inclua interiores, placas e interações com o cenário, inclusive eventos ocultos. Confira os mapas e a arte conforme [mapas](../../engineering/maps.md).
+- Agrupe encontros por espécie e método em tabelas. Separe a taxa de encontro da distribuição das espécies e omita seções sem conteúdo.
+- Preserve os links dos atos e demais documentos ao mover arquivos ou seções.

@@ -1,6 +1,6 @@
 # Mewtwo na Cerulean Cave
 
-Condições do encontro e do rematch: [Mewtwo](../direction.md#mewtwo).
+Condições do encontro: [Mewtwo](../direction.md#mewtwo).
 
 Na conversa, Mewtwo revela a relação entre sua fuga e a transferência do aparelho
 
@@ -22,4 +22,4 @@ Conversa
 >
 > MEWTWO: Vamos descobrir o que fazemos quando nenhum de nós pode decidir pelo outro.
 
-A batalha acontece com Mewtwo em sua forma normal. Se o jogador o derrotar sem capturá-lo, Mewtwo desaparece e reaparece após um rematch da Elite dos 4. Se o captura, pode utilizá-lo em batalha e no rematch com Blue. A adaptação à ROM deve respeitar os limites das caixas de texto.
+A batalha acontece com Mewtwo em sua forma normal. Se o jogador o derrotar sem capturá-lo, Mewtwo desaparece e reaparece após um rematch da Elite dos 4. Após a captura, o jogador pode utilizá-lo em batalha. A adaptação à ROM deve respeitar os limites das caixas de texto.

@@ -1,9 +1,15 @@
 # Ato XI — Liga Pokémon
 
-O jogador atravessa a Liga e volta a enfrentar Blue. O rival continua irônico, mas já consegue reconhecer uma vitória sem disfarçá-la como acidente. Após a derrota, ele deixa a insígnia sobre a mesa e oferecer uma conversa curta antes de sair.
+O jogador atravessa a Liga e enfrenta Blue novamente. Após a derrota, o rival reconhece a vitória e deixa a insígnia sobre a mesa.
 
-> BLUE: Então era isso. Passei anos achando que chegar primeiro era a parte difícil.
->
-> BLUE: Não fique com essa cara. Ainda pretendo ganhar de você.
+## Localizações do ato
 
-O reconhecimento é pequeno. A amizade cresce no pós-jogo por meio de ações concretas.
+- [Indigo Plateau](../locations/indigo-plateau.md)
+- [Entrada da Liga](../locations/indigo-plateau.md#indigo-plateau-lobby)
+- [Lorelei](../locations/indigo-plateau.md#loreleis-room)
+- [Bruno](../locations/indigo-plateau.md#brunos-room)
+- [Agatha](../locations/indigo-plateau.md#agathas-room)
+- [Lance](../locations/indigo-plateau.md#lances-room)
+- [Sala do campeão — Blue](../locations/indigo-plateau.md#champions-room)
+
+**Equipes de batalha:** [Lorelei](../teams/elite-four/lorelei.md) · [Bruno](../teams/elite-four/bruno.md) · [Agatha](../teams/elite-four/agatha.md) · [Lance](../teams/elite-four/lance.md) · [Blue](../teams/blue.md#liga).

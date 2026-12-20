@@ -1,5 +1,12 @@
 # Ato II — Viridian e Pewter
 
-O Ginásio de Viridian está fechado. O jogador segue para Pewter, enfrenta Brock e aprende a lidar com uma batalha que exige preparação. A cidade oferece uma conversa breve sobre a antiga atividade científica em Kanto.
+Com o ginásio de Viridian fechado, o jogador segue a Pewter e enfrenta Brock.
 
-Uma notícia antiga na cidade cita uma expedição à região de onde vieram fósseis. A leitura é opcional.
+## Localizações do ato
+
+- [Viridian City](../locations/viridian-city.md)
+- [Ginásio de Viridian — fechado](../locations/viridian-city.md#viridian-gym)
+- [Pewter City](../locations/pewter-city.md)
+- [Ginásio de Pewter](../locations/pewter-city.md#pewter-gym)
+
+**Equipes de batalha:** [Brock](../teams/leaders/brock.md).

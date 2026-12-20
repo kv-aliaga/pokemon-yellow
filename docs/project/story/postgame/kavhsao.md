@@ -5,3 +5,5 @@ Identidade, progressão e recompensa: [Pós-jogo e missões](../direction.md#pó
 Kavhsao evita explicar de onde veio. Uma reação de Ho-Oh sugere que há regiões além do mapa conhecido. A luta sustenta o mistério sem exigir uma longa exposição.
 
 Ao derrotá-lo, o jogador recebe acesso à Special Stone.
+
+**Equipes de batalha:** [Kavhsao](../teams/kavhsao.md#pos-jogo).

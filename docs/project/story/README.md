@@ -2,6 +2,8 @@
 
 - [Visão geral e campanha](story.md)
 - [Atos](acts/README.md)
+- [Localizações](locations/README.md)
+- [Equipes de treinadores](teams/README.md)
 - [Direção e decisões](direction.md)
 - [Arcos](arcs/README.md)
 - [Pós-jogo](postgame/README.md)
