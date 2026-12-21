@@ -11,14 +11,16 @@
 
 - [README.md](README.md) orienta a navegação. [story.md](story.md) resume a jornada.
 - [locations/](locations/README.md) reúne os locais, interiores e interações. Use `routes/` para rotas, `underground-path/` para as passagens e `special/` para locais fora da exploração normal. Mantenha casas comuns no arquivo da cidade ou rota e crie arquivos próprios para complexos relevantes.
-- `acts/` guarda a sequência das cenas e referencia os locais.
+- `acts/` organiza a sequência narrativa e referencia os locais e as equipes. Use uma estrutura breve quando o conteúdo não sustentar cenas distintas.
 - `characters/` guarda voz, motivação e evolução. `arcs/` acompanha relações entre atos. Ambos apontam para as decisões em direção e para as cenas.
 - `world/` guarda lugares, objetos e documentos do universo. `side-quests/` guarda missões opcionais. `postgame/` guarda cenas e encontros após a Liga.
 - [implementation-notes.md](implementation-notes.md) guarda evidências do código de Yellow e pendências técnicas.
 
 ## Cenas e estados
 
-Em cada ato, registre objetivo, condições de entrada, sequência, interações e saída conforme houver conteúdo. Para cada NPC, indique localização, presença, conhecimento e fala. Quando o progresso mudar a cena, registre a fala por estado. Para eventos de mapa, confira posição visual, coordenadas de interação e colisões conforme [maps.md](../../engineering/maps.md).
+Em atos com cenas distintas, registre premissa, condições de entrada, sequência, variações, continuidade e saída conforme houver conteúdo. Vincule cada cena ao local e cada batalha à equipe. Preserve a ordem sugerida e sinalize revisitas ou condições que permitam outra ordem.
+
+Em `locations/`, registre localização, presença, conhecimento e fala dos NPCs por estado. Para eventos de mapa, confira posição visual, coordenadas de interação e colisões conforme [maps.md](../../engineering/maps.md).
 
 Trate decisões do autor como fatos. Registre questões ainda abertas em direção. Preserve falas e detalhes locais ao mover conteúdo. Para afirmações sobre a ROM, consulte o código de Yellow e registre a evidência em notas de implementação.
 

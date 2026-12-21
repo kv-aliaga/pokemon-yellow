@@ -13,7 +13,7 @@ Cidade entre as rotas 1 e 2, com serviços para treinadores e o ginásio de Viri
 
 O ginásio funciona como base da Rocket. Apenas seus membros atuam como treinadores. Giovanni usa Armored Mewtwo como último Pokémon. Esta é a única batalha do jogador contra a forma com armadura. Os atributos e golpes estão em [Mewtwo](../characters/mewtwo.md).
 
-Quando o próximo ataque do jogador seria o golpe final, Mewtwo interrompe a sequência antes de receber o golpe. A armadura começa a rachar.
+Após o dano que reduziria o HP de Mewtwo a zero, a armadura começa a rachar. O mesmo ocorre se o dano letal for residual, inclusive sob efeitos de status.
 
 > MEWTWO: Passei a vida ouvindo que minha força lhes pertencia.
 >
@@ -21,7 +21,7 @@ Quando o próximo ataque do jogador seria o golpe final, Mewtwo interrompe a seq
 
 A armadura se parte. Mewtwo foge em direção à região de Cerulean. Giovanni observa o equipamento destruído, recolhe o que pode e desaparece da história por enquanto. O jogador conclui a batalha e recebe a insígnia.
 
-Giovanni perde a fala por um instante antes de tentar ordenar que Mewtwo volte. A ordem se perde no ruído da armadura. O comportamento exato da batalha quando o jogador usa status, dano residual ou captura exige definição técnica posterior.
+Giovanni perde a fala por um instante antes de tentar ordenar que Mewtwo volte. A ordem se perde no ruído da armadura. A captura segue a restrição normal de batalhas contra treinadores.
 
 ## Atos relacionados
 

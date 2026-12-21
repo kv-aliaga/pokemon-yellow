@@ -9,3 +9,5 @@ O ginásio serve de base à Rocket durante a campanha. Após a Liga, Blue assume
 ## Rematch
 
 [Blue — Viridian](../blue.md#viridian) usa seis Pokémon. Consulte o arquivo de Blue para a ordem, os golpes e os itens.
+
+Após vencer Blue, uma nova vitória na Liga libera outra batalha. O treino voluntário compartilha essa disponibilidade.

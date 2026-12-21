@@ -25,7 +25,7 @@
 
 **Estado:** Proposta.
 
-**Acesso:** Após a Liga, no rematch de Celadon.
+**Acesso:** Após a Liga. Depois de vencer este rematch, é necessário vencer novamente a Elite dos Quatro e o campeão para repetir a batalha.
 
 **Estratégia:** Exeggutor acrescenta pressão psíquica; os demais alternam sono, resistência e dano de Grama.
 

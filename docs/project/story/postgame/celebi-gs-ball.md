@@ -1,7 +1,7 @@
 # Celebi e a GS Ball
 
-Após a Liga, Oak faz um pedido ao jogador que leva à GS Ball. Celebi está dentro dela.
+**Estado:** Trabalho futuro. A sidequest da GS Ball foi adiada.
 
-A decisão está em [Pós-jogo e missões](../direction.md#pós-jogo-e-missões). O conteúdo do pedido permanece como [pendência](../direction.md#pendências).
+A inclusão de Celebi, o pedido de Oak, a obtenção da esfera e a sequência de descoberta permanecem em aberto.
 
-**Equipes de batalha:** [Professor Oak — desafio proposto](../teams/professor-oak.md).
+Decisão registrada em [Pós-jogo e missões](../direction.md#pós-jogo-e-missões).

@@ -5,6 +5,8 @@ Planejamento de batalhas da hack. Cada treinador tem um arquivo canônico com a 
 ## Treinadores
 
 ### Ginásios
+
+Cada líder pode ser enfrentado uma vez por ciclo da Liga. Uma nova vitória na Liga libera outra luta contra cada líder. Consulte [a direção](../direction.md#rematches-de-ginásio).
 - [Brock](leaders/brock.md)
 - [Misty](leaders/misty.md)
 - [Lt. Surge](leaders/lt-surge.md)
@@ -32,11 +34,11 @@ Planejamento de batalhas da hack. Cada treinador tem um arquivo canônico com a 
 - A geração padrão de golpes de treinadores pode produzir conjuntos diferentes. Para reproduzir as tabelas, planeje overrides em [special_moves.asm](../../../../data/trainers/special_moves.asm) e confira [read_trainer_party.asm](../../../../engine/battle/read_trainer_party.asm).
 - O motor já possui rotinas para Potion, Super Potion, Hyper Potion, Full Heal e Full Restore em [trainer_ai.asm](../../../../engine/battle/trainer_ai.asm). A classe e o contador de IA são definidos em [ai_pointers.asm](../../../../data/trainers/ai_pointers.asm). As quantidades e combinações aqui propostas exigem verificar ou adaptar a IA por confronto, inclusive o controle de usos e a prioridade dos gatilhos.
 - A divisão física/especial segue o tipo do golpe em Yellow. Consulte [moves.asm](../../../../data/moves/moves.asm) para tipo, poder e efeito, [evos_moves.asm](../../../../data/pokemon/evos_moves.asm) para aprendizado e [parties.asm](../../../../data/trainers/parties.asm) para as equipes de referência.
-- A progressão proposta usa espécies presentes no checkout. A armadura de Mewtwo ainda precisa de definição técnica. Os rematches dependem da liberação pós-Liga prevista na [especificação](../../spec.md).
+- A progressão proposta usa espécies presentes no checkout. A forma com armadura está descrita em [Mewtwo](../characters/mewtwo.md). Os rematches dependem da liberação pós-Liga prevista na [especificação](../../spec.md).
 
 ## Decisões abertas
 
-- Confirmar o desafio opcional de Blaine, a batalha de Lavender e o treino pós-jogo de Blue.
-- Confirmar a evolução de Eevee para Jolteon e a contagem de rematches de Blue.
-- Definir local e acesso da missão de Imposter Oak e do eventual desafio de Professor Oak.
-- Definir a representação de Armored Mewtwo e a política final de itens e IA por encontro.
+- Confirmar o desafio opcional de Blaine.
+
+- Revisar as equipes propostas de Imposter Oak e Professor Oak.
+- Definir a implementação de Armored Mewtwo e a política final de itens e IA por encontro.

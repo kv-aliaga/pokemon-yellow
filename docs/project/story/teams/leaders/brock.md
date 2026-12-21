@@ -26,7 +26,7 @@ Conjuntos com menos de quatro golpes preservam as opções escolhidas para a esp
 
 **Estado:** Proposta.
 
-**Acesso:** Após concluir a Liga e liberar o rematch do ginásio.
+**Acesso:** Após a Liga. Depois de vencer este rematch, é necessário vencer novamente a Elite dos Quatro e o campeão para repetir a batalha.
 
 **Estratégia:** Combina pressão de Rocha e Terra com cobertura de Água e voo; reserve Onix para controle defensivo.
 

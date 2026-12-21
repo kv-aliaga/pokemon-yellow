@@ -54,11 +54,11 @@ Conjuntos com menos de quatro golpes preservam as opções escolhidas para a esp
 <a id="viridian"></a>
 ## Viridian — batalha principal
 
-**Estado:** Armored Mewtwo aprovado na narrativa; dados de batalha propostos.
+**Estado:** Equipe planejada.
 
 **Acesso:** Ginásio de Viridian ocupado pela Rocket.
 
-**Estratégia:** Dugtrio abre com velocidade; os Nidos fornecem cobertura, Kangaskhan amplia a pressão física e Mewtwo encerra sob controle da armadura. A ruptura e a fuga pertencem à cena após a batalha.
+**Estratégia:** Dugtrio abre com velocidade; os Nidos fornecem cobertura, Kangaskhan amplia a pressão física e Mewtwo encerra sob controle da armadura. A ruptura ocorre após a resolução do dano letal e inicia a cena de fuga.
 
 | Ordem | Pokémon | Nível | Golpes |
 |---:|---|---:|---|
@@ -67,8 +67,8 @@ Conjuntos com menos de quatro golpes preservam as opções escolhidas para a esp
 | 3 | [Nidoqueen](../../../../data/pokemon/base_stats/nidoqueen.asm) | 53 | [Earthquake](../../../../data/pokemon/base_stats/nidoqueen.asm#L17), [Double Kick](../../../../data/pokemon/evos_moves.asm#L384), [Body Slam](../../../../data/pokemon/evos_moves.asm#L385), [Ice Beam](../../../../data/pokemon/base_stats/nidoqueen.asm#L17) |
 | 4 | [Nidoking](../../../../data/pokemon/base_stats/nidoking.asm) | 55 | [Earthquake](../../../../data/pokemon/base_stats/nidoking.asm#L17), [Poison Sting](../../../../data/pokemon/base_stats/nidoking.asm#L13), [Double Kick](../../../../data/pokemon/evos_moves.asm#L283), [Body Slam](../../../../data/pokemon/base_stats/nidoking.asm#L17) |
 | 5 | [Kangaskhan](../../../../data/pokemon/base_stats/kangaskhan.asm) | 57 | [Body Slam](../../../../data/pokemon/base_stats/kangaskhan.asm#L17), [Earthquake](../../../../data/pokemon/base_stats/kangaskhan.asm#L17), [Blizzard](../../../../data/pokemon/base_stats/kangaskhan.asm#L17), [Surf](../../../../data/pokemon/base_stats/kangaskhan.asm#L17) |
-| 6 | [Armored Mewtwo](../../../../data/pokemon/base_stats/mewtwo.asm) | 58 | [Psychic](../../../../data/pokemon/base_stats/mewtwo.asm#L13), [Ice Beam](../../../../data/pokemon/base_stats/mewtwo.asm#L17), [Thunderbolt](../../../../data/pokemon/base_stats/mewtwo.asm#L17), [Reflect](../../../../data/pokemon/base_stats/mewtwo.asm#L17) |
+| 6 | [Armored Mewtwo](../characters/mewtwo.md) | 58 | Psychic, Ice Beam, Thunderbolt, Recover |
 
 **Itens do treinador:** 2 × Full Restore abaixo de metade do HP ou com status incapacitante.
 
-**Pendência:** definir como representar a armadura e seus atributos. O link de espécie e os golpes usam Mewtwo como referência provisória; o checkout não contém uma espécie Armored Mewtwo.
+A forma com armadura tem atributos próprios em [Mewtwo](../characters/mewtwo.md). Sua representação na ROM exige implementação.

@@ -11,6 +11,10 @@ A numeração dos atos organiza a leitura. As decisões de acesso estão em [Saf
 | Assalto à Silph Co. concluído | A Mansion passa ao estado 3. |
 | Giovanni derrotado em Celadon | Mew fica disponível na doca de Vermilion. A batalha com Ditto é opcional. |
 | Elite dos 4 concluída | Mewtwo normal fica disponível na Cerulean Cave. |
+| Primeiro andar da Pokémon Tower | Blue protege Cubone, enfrenta o jogador e parte com Cubone na equipe. |
+| Sexto andar da Pokémon Tower | O jogador encontra Ghost Marowak sozinho. A captura ou a derrota encerra o encontro. |
+| Primeira Liga concluída | Blue assume Viridian e os rematches de ginásio ficam disponíveis. |
+| Líder derrotado em rematch | O jogador precisa vencer novamente a Liga para liberar outra batalha contra esse líder. |
 | Mewtwo derrotado sem captura | Ele desaparece e reaparece após um rematch da Elite dos 4. |
 
 Para a sequência de Mewtwo, consulte [a decisão narrativa](direction.md#mewtwo). Para as cenas e os moradores, consulte [Mansion](world/pokemon-mansion.md).

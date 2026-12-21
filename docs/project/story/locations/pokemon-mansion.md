@@ -36,7 +36,7 @@ O nascimento ocorre no início desta etapa. A transferência do Silph Sync para 
 
 > Giovanni: Agora não, criança.
 
-Giovanni usa Fly e vai embora. A entrada fica disponível. A Mansion assume o aspecto em ruínas. Os Dittos deixam de aparecer como objetos visíveis. Os encontros selvagens ficam restritos a Ditto e às espécies usadas pelos pesquisadores, cientistas e membros da Rocket locais. A lista de espécies permanece em [pendências](../direction.md#pendências).
+Giovanni usa Fly e vai embora. A entrada fica disponível. A Mansion assume o aspecto em ruínas. Os Dittos deixam de aparecer como objetos visíveis. Os encontros selvagens ficam restritos a Ditto e às espécies usadas pelos pesquisadores, cientistas e membros da Rocket locais. A distribuição por andar está em [encontros do estado 3](../world/mansion-encounters.md).
 
 Giovanni capturou Mewtwo com a Master Ball e o aprisionou na armadura. O jogador conhece o ocorrido por testemunhos. Nenhum encontro com Mewtwo acontece na Mansion.
 

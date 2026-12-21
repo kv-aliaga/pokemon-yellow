@@ -25,7 +25,7 @@
 
 **Estado:** Proposta.
 
-**Acesso:** Após a Liga, no rematch de Vermilion.
+**Acesso:** Após a Liga. Depois de vencer este rematch, é necessário vencer novamente a Elite dos Quatro e o campeão para repetir a batalha.
 
 **Estratégia:** Pikachu acrescenta pressão com paralisia. Velocidade e paralisia pressionam o jogador; Magneton oferece uma troca defensiva. Terra continua sendo uma resposta importante.
 

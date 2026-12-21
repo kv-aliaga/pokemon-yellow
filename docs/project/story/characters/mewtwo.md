@@ -33,7 +33,7 @@ A armadura aumenta a defesa física e reduz a velocidade e o poder psíquico. O 
 |---|---|
 | Psychic | Ataque principal do tipo Psychic. |
 | Ice Beam | Cobertura contra tipos que resistem ao ataque principal. |
-| Barrier | Reforça a defesa física. |
+| Thunderbolt | Oferece cobertura elétrica. |
 | Recover | Recupera HP e prolonga a batalha. |
 
-Os valores são atributos base, não os números finais do Pokémon no nível da batalha. A forma normal mantém seus atributos e golpes próprios. O nível de Armored Mewtwo e os gatilhos da ruptura estão em [pendências](../direction.md#pendências).
+Os valores são atributos base, não os números finais do Pokémon no nível da batalha. A forma normal mantém seus atributos e golpes próprios. Armored Mewtwo aparece no nível 58. A ruptura ocorre após dano letal, inclusive residual, conforme a [direção](../direction.md#mewtwo).

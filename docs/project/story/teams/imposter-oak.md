@@ -7,7 +7,7 @@
 
 **Estado:** Proposta.
 
-**Acesso:** Após a investigação da solicitação falsa. Local e acesso ainda precisam de decisão.
+**Acesso:** Após a Liga, no depósito da barraca clandestina de Celadon. Ver [missão](../postgame/imposter-oak.md).
 
 **Estratégia:** A equipe sugere um pesquisador de formas raras com Transform e golpes de controle. A derrota revela o impostor.
 

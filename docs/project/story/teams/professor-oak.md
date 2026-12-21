@@ -7,7 +7,7 @@
 
 **Estado:** Proposta condicional.
 
-**Acesso:** Nenhuma batalha aprovada. Proposta de desafio opcional após a Liga; definir local e convite.
+**Acesso:** Desafio opcional no laboratório após concluir [Imposter Oak](../postgame/imposter-oak.md). A equipe permanece proposta.
 
 **Estratégia:** Oak demonstra conhecimento de espécies e cobertura variada. Os três iniciais são uma proposta inspirada na equipe não usada de Yellow; confirmar se combinam com a identidade desejada.
 

@@ -26,7 +26,7 @@
 
 **Estado:** Proposta.
 
-**Acesso:** Após a Liga, no rematch de Fuchsia.
+**Acesso:** Após a Liga. Depois de vencer este rematch, é necessário vencer novamente a Elite dos Quatro e o campeão para repetir a batalha.
 
 **Estratégia:** Alterna velocidade e resistência para acumular pressão de status.
 

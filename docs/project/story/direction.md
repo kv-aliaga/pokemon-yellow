@@ -1,6 +1,6 @@
 # Direção e decisões narrativas
 
-Fonte das decisões da narrativa. Os atos guardam cenas e falas, a cronologia descreve o acesso e os demais documentos aprofundam seus temas. Ao mudar uma decisão, edite esta página e confira os documentos ligados à seção.
+Fonte das decisões da narrativa. Os atos conectam as cenas, as localizações guardam as falas e interações locais, a cronologia descreve o acesso e os demais documentos aprofundam seus temas. Ao mudar uma decisão, edite esta página e confira os documentos ligados à seção.
 
 ## Temas
 
@@ -28,7 +28,7 @@ Operações e motivações: [Equipe Rocket](arcs/team-rocket.md). Cenas: [Celado
 
 Mewtwo é vítima dos experimentos e do controle de Giovanni. Nasce no início da etapa de Cinnabar após a conclusão da Silph Co., quando a transferência do Silph Sync interrompe o sinal. Giovanni o captura com a Master Ball roubada na Silph Co. e o aprisiona na armadura.
 
-Em Viridian, Giovanni usa Armored Mewtwo como último Pokémon. Mewtwo rompe a armadura e foge para a região de Cerulean. Na Cerulean Cave, Mewtwo está na forma normal. O encontro fica disponível após a Elite dos 4. Se o jogador derrotá-lo, ele desaparece e reaparece após o jogador concluir um rematch da Elite dos 4. Mewtwo conversa em caixas de texto.
+Em Viridian, Giovanni usa Armored Mewtwo no nível 58 como último Pokémon. O golpe que reduziria seu HP a zero acontece por completo. Após a resolução do dano, a armadura se rompe e Mewtwo foge para a região de Cerulean. A ruptura também ocorre se dano residual reduzir seu HP a zero, inclusive sob efeitos de status. Status sem dano letal não rompe a armadura. A tentativa de captura segue a restrição normal de batalhas contra treinadores. Na Cerulean Cave, Mewtwo está na forma normal. O encontro fica disponível após a Elite dos 4. Se o jogador derrotá-lo, ele desaparece e reaparece após o jogador concluir um rematch da Elite dos 4. Mewtwo conversa em caixas de texto.
 
 Cenas: [Viridian](acts/10-viridian-gym.md) e [Cerulean Cave](postgame/cerulean-cave.md).
 
@@ -36,7 +36,9 @@ Cenas: [Viridian](acts/10-viridian-gym.md) e [Cerulean Cave](postgame/cerulean-c
 
 Blue é o rival e mantém seu humor irônico durante a jornada. Não participa dos atos II, III, IV e VIII. Após a Liga, assume o Ginásio de Viridian e explica como conseguiu a vaga. Sua amizade com o jogador cresce por meio de ações concretas.
 
-Perfil e cenas: [Blue](characters/blue.md). As equipes e tipagens seguem em aberto.
+Blue mantém uma equipe diversificada. Eevee evolui conforme os resultados dos primeiros confrontos, seguindo a lógica de Yellow. A composição da Liga acompanha essa evolução e preserva seis Pokémon. Na primeira passagem pela Liga, Blue é o campeão. Logo depois, assume Viridian com parte da equipe renovada. A primeira batalha contra ele como líder acontece nesse momento, mesmo sem uma batalha anterior contra Blue nessa função.
+
+A vaga e a explicação de Blue estão registradas em [seu perfil](characters/blue.md). A amizade se torna explícita no pós-jogo, quando ele ajuda o jogador a investigar uma pista sem exigir uma batalha e depois o convida a treinar por vontade própria. A batalha de Lavender está aprovada como encontro condicional. As variantes e a proposta de progressão estão em [equipes de Blue](teams/blue.md) e [pós-jogo](postgame/blue-rematch.md).
 
 ## Sabrina e Blaine
 
@@ -44,9 +46,17 @@ Sabrina Silph é filha do CEO da Silph Co. e colabora temporariamente com o joga
 
 Cenas: [Saffron](acts/08-saffron.md) e [Mansion](world/pokemon-mansion.md).
 
+## Pokémon Mansion — encontros no estado 3
+
+Os encontros começam nas ruínas após o assalto à Silph Co. e a saída de Giovanni. Os estados 1 e 2 continuam sem encontros. Ditto e espécies das equipes locais ocupam as tabelas dos quatro andares. A distribuição, os níveis e as taxas estão em [encontros da Mansion](world/mansion-encounters.md).
+
 ## MissingNo. e Ghost Marowak
 
-MissingNo. é capturável e tem origem nos experimentos da Mansion. Ghost Marowak é uma forma especial capturável GHOST/GROUND. O jogador pode capturá-lo ou permitir seu descanso.
+MissingNo. é capturável e tem origem nos experimentos da Mansion. Ghost Marowak é o espírito da mãe de Cubone e uma forma especial capturável GHOST/GROUND. Se capturada, permanece na equipe como essa mesma mãe. Se derrotada, encontra descanso.
+
+No primeiro andar da Pokémon Tower, Blue protege Cubone dos agentes da Rocket em uma cena. A mãe já morreu. Blue enfrenta o jogador antes de partir e Cubone passa a integrar sua equipe. No sexto andar, penúltimo da torre, o jogador encontra apenas o espírito de Marowak. Cubone já deixou o local e não reage à captura nem altera a história depois dela.
+
+Ghost Marowak terá aparência própria após a captura. O desenho será definido durante a implementação. Os dados técnicos planejados estão em [Ghost Marowak](characters/ghost-marowak.md).
 
 Detalhes: [MissingNo.](arcs/missingno.md) e [Lavender](acts/06-lavender.md).
 
@@ -54,9 +64,9 @@ Detalhes: [MissingNo.](arcs/missingno.md) e [Lavender](acts/06-lavender.md).
 
 Kavhsao é um treinador misterioso que possui Ho-Oh, até então desconhecido pelos personagens. A progressão inclui ginásios, Liga, rematches de ginásios e rematch da Liga. A recompensa de Kavhsao é a Special Stone, que permite a evolução opcional de Pikachu. Raichu acompanha o jogador com animações próprias.
 
-Celebi e a GS Ball pertencem ao pós-jogo. Oak faz um pedido ao jogador que leva à GS Ball. Imposter Oak é um Ditto que assume a aparência do professor em uma missão opcional.
+A sidequest da GS Ball fica para o futuro. A inclusão de Celebi e os detalhes da missão serão avaliados quando ela for retomada. Imposter Oak é um Ditto que assume a aparência do professor em uma missão opcional.
 
-Detalhes: [Pós-jogo](postgame/README.md) e [Imposter Oak](side-quests/imposter-oak.md).
+Detalhes: [Pós-jogo](postgame/README.md) e [Imposter Oak](postgame/imposter-oak.md).
 
 ## Equipes de ginásio
 
@@ -64,7 +74,7 @@ Na campanha, Brock e Misty usam três Pokémon, Lt. Surge e Erika usam quatro, K
 
 ## Rematches de ginásio
 
-Todos os líderes de ginásio usam seis Pokémon nos rematches. Blue mantém seis no Ginásio de Viridian. As equipes estão no [índice de equipes](teams/README.md#ginásios).
+Todos os líderes usam seis Pokémon nos rematches. Cada líder pode ser enfrentado uma vez por ciclo da Liga. Após uma vitória no rematch, o jogador precisa vencer a Elite dos Quatro e o campeão para liberar aquele líder novamente. A liberação é individual. Blue assume Viridian após a primeira Liga e sua primeira luta como líder já está disponível. As equipes estão no [índice de equipes](teams/README.md#ginásios).
 
 ## Elite dos Quatro
 
@@ -72,9 +82,7 @@ Cada membro usa seis Pokémon entre os níveis 70 e 79 na primeira passagem e en
 
 ## Pendências
 
-- Definir equipes e tipagens de Blue e a contagem dos rematches.
-- Definir o nível de Armored Mewtwo e o comportamento da batalha diante de status, dano residual e tentativas de captura.
-- Definir as espécies dos encontros selvagens da Mansion no estado 3.
-- Definir o registro e a apresentação de Ghost Marowak como forma permanente.
-- Definir a posição da missão de Imposter Oak e a equipe da primeira batalha.
-- Detalhar o pedido de Oak e a sequência da evolução com a Special Stone.
+
+- Definir a equipe da primeira batalha de Imposter Oak.
+- Detalhar a sequência da evolução com a Special Stone.
+- Retomar a sidequest da GS Ball e avaliar a inclusão de Celebi em trabalho futuro.

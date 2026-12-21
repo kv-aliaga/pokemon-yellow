@@ -7,15 +7,13 @@ Torre de Lavender com encontros e eventos ligados aos espíritos de Pokémon.
 
 ## Narrativa da hack
 
-A torre introduz perda, luto e os vínculos entre Pokémon e pessoas. Ghost Marowak pode ser encontrado e capturado como uma forma especial GHOST/GROUND.
+A torre introduz perda, luto e os vínculos entre Pokémon e pessoas. No primeiro andar, Blue protege Cubone dos agentes da Rocket em uma cena. A mãe de Cubone já morreu. Blue enfrenta o jogador e parte com Cubone para sua equipe.
 
-Depois de revelar sua identidade com a Silph Scope, o jogador pode enfrentar Marowak e escolher, por suas ações na batalha, entre tentar capturá-lo ou permitir seu descanso. Após a captura, Ghost Marowak permanece com o jogador. A cena termina com o silêncio da torre e uma reação de Cubone, sem explicar o sentimento do espírito.
-
-Blue ajuda um Cubone e desconversa ao ser visto.
+No sexto andar, o jogador encontra Ghost Marowak com a Silph Scope. Blue e Cubone já deixaram o local. A captura preserva o espírito da mãe como forma GHOST/GROUND na equipe. Se derrotada, ela encontra descanso. Cubone não reage ao resultado.
 
 > BLUE: O quê? Ele estava no caminho.
 
-A Rocket aparece no contexto da violência contra Pokémon da torre. A história local de Marowak conserva seu peso próprio.
+A Rocket procura registros de manifestações espirituais e Pokémon raros na torre.
 
 ## Atos relacionados
 
@@ -96,6 +94,8 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/PokemonTower2F.asm).
 
 <a id="pokemon-tower-2f-pokemontower2frivaltext"></a>
 #### [Blue](../../../../data/maps/objects/PokemonTower2F.asm#L2)
+
+Na ROM atual, Blue aparece neste andar. A hack planeja transferir o encontro para o primeiro andar, após a proteção de Cubone.
 
 - Sprite — [Blue](../../../../data/maps/objects/PokemonTower2F.asm#L15).
 - Posição — (14, 5).

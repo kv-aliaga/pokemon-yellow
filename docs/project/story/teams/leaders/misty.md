@@ -26,7 +26,7 @@ Conjuntos com menos de quatro golpes preservam as opções escolhidas para a esp
 
 **Estado:** Proposta.
 
-**Acesso:** Após a Liga, no rematch de Cerulean.
+**Acesso:** Após a Liga. Depois de vencer este rematch, é necessário vencer novamente a Elite dos Quatro e o campeão para repetir a batalha.
 
 **Estratégia:** A abertura com golpes físicos de Água exige atenção ao tipo Elétrico; Starmie e Lapras ampliam a cobertura especial.
 

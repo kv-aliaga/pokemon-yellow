@@ -26,7 +26,7 @@
 
 **Estado:** Proposta.
 
-**Acesso:** Após a Liga, no rematch de Saffron.
+**Acesso:** Após a Liga. Depois de vencer este rematch, é necessário vencer novamente a Elite dos Quatro e o campeão para repetir a batalha.
 
 **Estratégia:** Defesa e resistência preparam o fechamento rápido de Alakazam; cuidado com ataques físicos fortes.
 

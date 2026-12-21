@@ -3,11 +3,7 @@
 [Índice das equipes](../README.md)
 
 <a id="cinnabar"></a>
-## Cinnabar — batalha opcional proposta
-
-**Estado:** Proposta condicional.
-
-**Acesso:** A entrega da Chave de Ressonância ocorre sem batalha. Definir se este desafio opcional ficará disponível depois.
+## Cinnabar — primeira batalha
 
 **Estratégia:** Ataques de Fogo e velocidade pressionam o jogador; cobertura limitada preserva a identidade do ginásio.
 
@@ -26,7 +22,7 @@
 
 **Estado:** Proposta.
 
-**Acesso:** Após a Liga, no rematch de Cinnabar.
+**Acesso:** Após a Liga. Depois de vencer este rematch, é necessário vencer novamente a Elite dos Quatro e o campeão para repetir a batalha.
 
 **Estratégia:** Ninetales oferece suporte e Arcanine fecha a luta com força física e especial. Água e Terra permanecem respostas úteis.
 
