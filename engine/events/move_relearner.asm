@@ -38,6 +38,13 @@ SafariZoneMoveRelearner::
 .partyMenu
 	xor a
 	ld [wPartyMenuTypeOrMessageID], a
+	ld a, [wRelearnerTutorMove]
+	and a
+	jr z, .partyMenuTypeReady
+	ld a, TUTOR_PARTY_MENU
+	ld [wPartyMenuTypeOrMessageID], a
+.partyMenuTypeReady
+	xor a
 	ld [wUpdateSpritesEnabled], a
 	ld [wMenuItemToSwap], a
 	call DisplayPartyMenu

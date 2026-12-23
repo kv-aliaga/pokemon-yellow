@@ -2580,6 +2580,8 @@ ItemUseTMHM::
 	call RunDefaultPaletteCommand
 	jp LoadScreenTilesFromBuffer1 ; restore saved screen
 .checkIfAbleToLearnMove
+	callfar CheckIfMoveIsKnown
+	jr c, .chooseMon
 	predef CanLearnTM ; check if the pokemon can learn the move
 	push bc
 	ld a, [wWhichPokemon]
@@ -2597,8 +2599,6 @@ ItemUseTMHM::
 	jr .chooseMon
 
 .checkIfAlreadyLearnedMove
-	callfar CheckIfMoveIsKnown ; check if the pokemon already knows the move
-	jr c, .chooseMon
 	predef LearnMove ; teach move
 	ld a, [wWhichPokemon]
 	ld d, a

@@ -67,8 +67,10 @@ RedrawPartyMenu_::
 	ld a, [wPartyMenuTypeOrMessageID] ; menu type
 	cp TMHM_PARTY_MENU
 	jr z, .teachMoveMenu
+	cp TUTOR_PARTY_MENU
+	jr z, .teachMoveMenu
 	cp EVO_STONE_PARTY_MENU
-	jr z, .evolutionStoneMenu
+	jp z, .evolutionStoneMenu
 	push hl
 	ld bc, 14 ; 14 columns to the right
 	add hl, bc
@@ -90,31 +92,60 @@ RedrawPartyMenu_::
 	jr .printLevel
 .teachMoveMenu
 	push hl
-	predef CanLearnTM ; check if the pokemon can learn the move
-	pop hl
-	ld de, .ableToLearnMoveText
+	ld a, [wPartyMenuTypeOrMessageID]
+	cp TUTOR_PARTY_MENU
+	jr nz, .checkKnownMove
+	ld a, [wRelearnerTutorMove]
+	ld [wMoveNum], a
+.checkKnownMove
+	callfar IsMoveKnownByPartyMon
+	jr c, .alreadyKnowsMove
+	ld a, [wPartyMenuTypeOrMessageID]
+	cp TUTOR_PARTY_MENU
+	jr z, .checkTutorCompatibility
+	predef CanLearnTM
 	ld a, c
 	and a
-	jr z, .notAbleToLearnMove
-	push hl
-	callfar IsMoveKnownByPartyMon
+	jr .checkCompatibility
+.checkTutorCompatibility
+	farcall CanLearnTutorMove
+	; Preserve the carry result while converting it to a zero/nonzero value.
+	ld a, 0
+	rla
+.checkCompatibility
 	pop hl
-	ld de, .alreadyKnowsMoveText
-	jr c, .placeMoveLearnabilityString
 	ld de, .ableToLearnMoveText
-	jr .placeMoveLearnabilityString
+	and a
+	jr nz, .placeMoveLearnabilityString
 .notAbleToLearnMove
 	ld de, .notAbleToLearnMoveText
+	jr .placeMoveLearnabilityString
+.alreadyKnowsMove
+	pop hl
+	ld de, .alreadyKnowsMoveText
 .placeMoveLearnabilityString
 	push hl
+	push de
 	ld bc, 20 + 9 ; down 1 row and right 9 columns
 	add hl, bc
+	; Clear the full label width before redrawing a shorter status.
+	push hl
+	ld b, 8
+	ld a, " "
+.clearMoveStatus
+	ld [hli], a
+	dec b
+	jr nz, .clearMoveStatus
+	pop hl
+	pop de
 	call PlaceString
 	pop hl
+	jr .nextMon
 .printLevel
 	ld bc, 10 ; move 10 columns to the right
 	add hl, bc
 	call PrintLevel
+.nextMon
 	pop hl
 	pop de
 	inc de
@@ -124,11 +155,11 @@ RedrawPartyMenu_::
 	inc c
 	jp .loop
 .ableToLearnMoveText
-	db "ABLE@"
+	db "PODE@"
 .alreadyKnowsMoveText
-	db "KNOWN@"
+	db "JA SABE@"
 .notAbleToLearnMoveText
-	db "NOT ABLE@"
+	db "NAO PODE@"
 .evolutionStoneMenu
 	push hl
 	ld hl, EvosMovesPointerTable
@@ -251,6 +282,7 @@ PartyMenuMessagePointers:
 	dw PartyMenuUseTMText
 	dw PartyMenuSwapMonText
 	dw PartyMenuItemUseText
+	dw PartyMenuUseTMText
 
 PartyMenuNormalText:
 	text_far _PartyMenuNormalText
