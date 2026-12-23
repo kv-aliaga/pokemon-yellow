@@ -123,6 +123,23 @@ def main():
             actual = int.from_bytes(bytes(game.memory[address("wDamage"):address("wDamage")+2]), "big")
             assert actual == expected, (turn, weather, move_type, actual)
 
+    # Twister doubles against Fly while the target is airborne, on either side.
+    for turn, attacker, target in ((0, "Player", "Enemy"), (1, "Enemy", "Player")):
+        write("hWhoseTurn", turn)
+        write(f"w{attacker}MoveNum", 225)
+        write(f"w{attacker}MovePower", 40)
+        write(f"w{target}MoveNum", 19)  # Fly
+        write(f"w{target}BattleStatus1", 1 << 6)
+        call("ExpansionMovePower_")
+        assert regs.D == 80, (turn, regs.D)
+        write(f"w{target}MoveNum", 91)  # Dig
+        call("ExpansionMovePower_")
+        assert regs.D == 40, (turn, regs.D)
+        write(f"w{target}MoveNum", 19)
+        write(f"w{target}BattleStatus1", 0)
+        call("ExpansionMovePower_")
+        assert regs.D == 40, (turn, regs.D)
+
     # Execute the TM mapping and species tutor candidate builders.
     tms = rom_bytes("TechnicalMachines", 55)
     for slot, expected in enumerate(tms, 1):
@@ -167,6 +184,37 @@ def main():
         write("wMoveMissed", 0)
         return_from_call(None)
 
+    # Stop before the random accuracy check to verify airborne eligibility.
+    symbol_text = args.symbols.read_text()
+    checkpoints = {}
+    for label in ("checkTurn", "moveMissed"):
+        match = re.search(rf"^([0-9a-fA-F]+):([0-9a-fA-F]+) MoveHitTest[.]{label}$", symbol_text, re.M)
+        assert match, label
+        checkpoints[label] = tuple(int(value, 16) for value in match.groups())
+    result = []
+    def checkpoint(label):
+        def stop(_):
+            result.append(label)
+            return_from_call(None)
+        return stop
+    for label, location in checkpoints.items():
+        game.hook_register(*location, checkpoint(label), None)
+    for turn, attacker, target in ((0, "Player", "Enemy"), (1, "Enemy", "Player")):
+        write("hWhoseTurn", turn)
+        write(f"w{attacker}MoveEffect", 0)
+        write("wPlayerBattleStatus2", 0)
+        write("wEnemyBattleStatus2", 0)
+        write(f"w{target}BattleStatus1", 1 << 6)
+        for move, target_move, expected in ((225, 19, "checkTurn"), (225, 91, "moveMissed"),
+                                             (33, 19, "moveMissed")):
+            write(f"w{attacker}MoveNum", move)
+            write(f"w{target}MoveNum", target_move)
+            result.clear()
+            call("MoveHitTest")
+            assert result == [expected], (turn, move, target_move, result)
+    for location in checkpoints.values():
+        game.hook_deregister(*location)
+
     game.hook_register(*symbols["PrintText"], return_from_call, None)
     game.hook_register(*symbols["MoveHitTest"], hit_test, None)
     write("hWhoseTurn", 1)
@@ -206,7 +254,7 @@ def main():
     game.hook_deregister(*symbols["MoveHitTest"])
     game.hook_deregister(*symbols["PrintText"])
     game.stop(save=False)
-    print(f"PyBoy: {len(rows)} names, priorities, animations and powers; weather, Charge, Facade, 55 TMs, tutors, Spite and Encore verified")
+    print(f"PyBoy: {len(rows)} names, priorities, animations and powers; weather, Charge, Facade, Twister airborne checks, 55 TMs, tutors, Spite and Encore verified")
 
 
 if __name__ == "__main__":

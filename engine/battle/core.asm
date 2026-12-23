@@ -5818,7 +5818,25 @@ MoveHitTest:
 	jp z, .moveMissed
 .checkForDigOrFlyStatus
 	bit INVULNERABLE, [hl]
+	jr z, .checkTurn
+	; Twister can hit a target during Fly, but not during Dig.
+	ldh a, [hWhoseTurn]
+	and a
+	jr nz, .enemyTwister
+	ld a, [wPlayerMoveNum]
+	cp TWISTER
 	jp nz, .moveMissed
+	ld a, [wEnemyMoveNum]
+	jr .checkFly
+.enemyTwister
+	ld a, [wEnemyMoveNum]
+	cp TWISTER
+	jp nz, .moveMissed
+	ld a, [wPlayerMoveNum]
+.checkFly
+	cp FLY
+	jp nz, .moveMissed
+.checkTurn
 	ldh a, [hWhoseTurn]
 	and a
 	jr nz, .enemyTurn

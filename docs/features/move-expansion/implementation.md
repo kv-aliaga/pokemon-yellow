@@ -35,7 +35,7 @@ O teste de rotinas requer PyBoy instalado.
 python3 tools/test_move_expansion_runtime.py build/move-expansion/pokeyellow-move-expansion.gbc build/move-expansion/pokeyellow-move-expansion.sym
 ```
 
-A inspeção estática verificou 241 golpes, 18 tipos com pelo menos oito golpes, aprendizado e cobertura do SAV. O build `yellow` completou a montagem e a ligação. O PyBoy executou rotinas de nomes, prioridades, animações selecionadas, poderes, clima, aprendizado, Spite e Encore com estados controlados. Esses testes não verificam visualmente cada animação ou todos os caminhos de batalha.
+A inspeção estática verificou 241 golpes, 18 tipos com pelo menos oito golpes, aprendizado e cobertura do SAV. O build `yellow` completou a montagem e a ligação. O PyBoy executou rotinas de nomes, prioridades, animações selecionadas, poderes, clima, aprendizado, Twister contra Fly e Dig, Spite e Encore com estados controlados. Esses testes não verificam visualmente cada animação ou todos os caminhos de batalha.
 
 ## Verificação manual
 
