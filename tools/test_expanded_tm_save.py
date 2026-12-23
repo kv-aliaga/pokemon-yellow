@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 import re
-from pyboy_test_helpers import read_symbols, start_routine_test
+from pyboy_test_helpers import read_symbols, start_routine_test, run_routine
 from check_learnset_proposal import read
 
 
@@ -18,16 +18,7 @@ def main():
     addr = lambda name: symbols[name][1]
 
     def call(name):
-        bank, pc = symbols[name]
-        mem[0x2000] = bank or 1
-        mem[addr("hLoadedROMBank")] = bank or 1
-        mem[0xdff0:0xdff2] = [0, 0xc0]
-        regs.A, regs.F, regs.SP, regs.PC = 0, 0, 0xdff0, pc
-        for _ in range(12):
-            game.tick(1, False)
-            if regs.PC == 0xc000:
-                return
-        raise AssertionError((name, hex(regs.PC)))
+        run_routine(game, symbols, name)
 
     def select_sram():
         mem[0] = 0x0a

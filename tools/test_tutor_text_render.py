@@ -2,9 +2,7 @@
 """Verify the real text interpreter writes each tutor move before waiting."""
 import argparse
 from pathlib import Path
-import re
-from pyboy_test_helpers import read_symbols, start_routine_test
-from check_learnset_proposal import move_ids, read
+from pyboy_test_helpers import read_symbols, start_routine_test, run_routine, tutor_names_and_moves
 
 
 def main():
@@ -15,8 +13,7 @@ def main():
     symbols = read_symbols(args.symbols)
     addr = lambda name: symbols[name][1]
     rom = args.rom.read_bytes()
-    bank, offset = symbols["MoveNames"]
-    names = rom[bank*0x4000+offset-0x4000:].split(b"\x50")
+    names, moves, ids = tutor_names_and_moves(rom, symbols)
     game, mem, regs = start_routine_test(args.rom)
     snapshots = []
     def ret(_):
@@ -34,23 +31,10 @@ def main():
         game.hook_register(*symbols[label], ret, None)
     game.hook_register(*symbols["TextCommand_WAIT_BUTTON"], capture, None)
     game.hook_register(*symbols["YesNoChoice"], stop, None)
-    ids = move_ids()
-    moves = re.findall(r"^\| TUT\d+ \| .*?\(`(\w+)`\)", read("docs/features/move-expansion/learnset-proposal.md"), re.M)
-    assert len(moves) == 16
     for move in moves:
         snapshots.clear()
         mem[addr("wRelearnerTutorMove")] = ids[move]
-        bank, pc = symbols["MoveTutor"]
-        mem[0x2000] = bank
-        mem[addr("hLoadedROMBank")] = bank
-        mem[0xdff0:0xdff2] = [0, 0xc0]
-        regs.A, regs.F, regs.SP, regs.PC = 0, 0, 0xdff0, pc
-        for _ in range(30):
-            game.tick(1, False)
-            if regs.PC == 0xc000:
-                break
-        else:
-            raise AssertionError(("dialogue stalled", move, hex(regs.PC)))
+        run_routine(game, symbols, "MoveTutor", 30)
         expected = names[ids[move]-1] + b"\xe8"  # period
         assert len(snapshots) == 1, (move, "missing display pause", len(snapshots))
         assert snapshots[0].startswith(expected), (move, snapshots[0], expected)

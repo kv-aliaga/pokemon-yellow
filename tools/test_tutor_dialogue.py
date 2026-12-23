@@ -2,9 +2,7 @@
 """Check tutor move-name buffers and feedback selection in a compiled ROM."""
 import argparse
 from pathlib import Path
-import re
-from pyboy_test_helpers import read_symbols, start_routine_test
-from check_learnset_proposal import move_ids, read
+from pyboy_test_helpers import read_symbols, start_routine_test, run_routine, tutor_names_and_moves
 
 
 def main():
@@ -15,8 +13,7 @@ def main():
     symbols = read_symbols(args.symbols)
     addr = lambda name: symbols[name][1]
     rom = args.rom.read_bytes()
-    bank, offset = symbols["MoveNames"]
-    names = rom[bank*0x4000+offset-0x4000:].split(b"\x50")
+    names, moves, ids = tutor_names_and_moves(rom, symbols)
     game, mem, regs = start_routine_test(args.rom)
     seen = []
     def ret(_):
@@ -46,19 +43,7 @@ def main():
         regs.PC = 0xc000
     game.hook_register(*symbols["SafariZoneMoveRelearner.partyMenu"], stop, None)
     def run(label):
-        b, pc = symbols[label]
-        mem[0x2000] = b
-        mem[addr("hLoadedROMBank")] = b
-        mem[0xdff0:0xdff2] = [0, 0xc0]
-        regs.A, regs.F, regs.SP, regs.PC = 0, 0, 0xdff0, pc
-        for _ in range(20):
-            game.tick(1, False)
-            if regs.PC == 0xc000:
-                return
-        raise AssertionError((label, hex(regs.PC)))
-    ids = move_ids()
-    moves = re.findall(r"^\| TUT\d+ \| .*?\(`(\w+)`\)", read("docs/features/move-expansion/learnset-proposal.md"), re.M)
-    assert len(moves) == 16
+        run_routine(game, symbols, label, 20)
     for move in moves:
         expected = names[ids[move]-1]
         seen.clear()
