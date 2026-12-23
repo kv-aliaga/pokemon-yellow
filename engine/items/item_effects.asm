@@ -561,6 +561,16 @@ ItemUseBall:
 	predef ShowPokedexData
 
 .skipShowingPokedexData
+	; Standard wild captures award EXP before the caught mon enters the party.
+	; Safari, tutorial and scripted battle types retain their existing flow.
+	ld a, [wBattleType]
+	and a
+	jr nz, .skipCaptureExp
+	ld a, [wIsInBattle]
+	cp 1
+	jr nz, .skipCaptureExp
+	callfar AwardCaptureExperience
+.skipCaptureExp
 	ld a, $1
 	ld [wPikachuEmotionModifier], a
 	ld a, $85

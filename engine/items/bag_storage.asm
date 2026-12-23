@@ -417,6 +417,50 @@ BagReadListByte::
 	call CloseSRAM
 	jr .done
 .bag
+	ld a, [wBagTabActive]
+	and a
+	jr z, .physical
+	ld a, e
+	sub LOW(wNumBagItems)
+	jr z, .viewCount
+	dec a
+	srl a
+	ld c, a ; visible slot
+	ld a, e
+	sub LOW(wNumBagItems) + 1
+	and 1
+	ld b, a ; quantity byte
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld a, [sBagViewCount]
+	cp c
+	jr z, .viewEnd
+	ld a, c
+	ld l, a
+	ld h, 0
+	ld de, sBagViewIndices
+	add hl, de
+	ld a, [hl]
+	add a
+	add b
+	ld l, a
+	ld h, 0
+	ld de, sBagWorking + 1
+	add hl, de
+	ld a, [hl]
+	call CloseSRAM
+	jr .done
+.viewEnd
+	ld a, $ff
+	call CloseSRAM
+	jr .done
+.viewCount
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld a, [sBagViewCount]
+	call CloseSRAM
+	jr .done
+.physical
 	ld a, e
 	sub LOW(wNumBagItems)
 	ld l, a
@@ -479,7 +523,12 @@ BagHandleSwap::
 	ld a, [wListScrollOffset]
 	add b
 	ld b, a ; selected zero-based index
+	ld a, [wBagTabActive]
+	and a
 	ld a, [wNumBagItems]
+	jr z, .checkCount
+	ld a, [wListCount]
+.checkCount
 	cp b
 	ret z
 	ret c
@@ -494,7 +543,17 @@ BagHandleSwap::
 	dec a
 	cp b
 	ret z
-	ld c, a ; first index
+	ld c, a ; first visible index
+	ld a, [wBagTabActive]
+	and a
+	jr z, .physicalIndices
+	ld a, b
+	call MapBagTabIndex
+	ld b, a
+	ld a, c
+	call MapBagTabIndex
+	ld c, a
+.physicalIndices
 	ld a, BANK("Sprite Buffers")
 	call OpenSRAM
 	ld a, b
@@ -555,6 +614,9 @@ BagHandleSwap::
 	ld [wCurrentMenuItem], a
 .finish
 	call CloseSRAM
+	ld a, [wBagTabActive]
+	and a
+	call nz, BuildBagTab
 	xor a
 	ld [wMenuItemToSwap], a
 	ret

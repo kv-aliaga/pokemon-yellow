@@ -2612,6 +2612,11 @@ wStarterCandidateLocation:: db
 wStarterCandidateIndex:: db
 wStarterCandidateBox:: db
 
+SECTION "Bag tabs", WRAM0
+
+wBagTabActive:: db
+wBagTab:: db
+
 SECTION "Stack", WRAM0
 
 ; the stack grows downward

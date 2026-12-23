@@ -12,6 +12,9 @@ sHallOfFame:: ds HOF_TEAM * HOF_TEAM_CAPACITY
 sBagWorking:: ds BAG_ITEM_CAPACITY * 2 + 2
 sOriginalTMWorking:: ds NUM_TMS
 sTMCaseList:: ds 1 + (NUM_TMS + EXPANDED_TM_COUNT) * 2 + 1
+; Temporary indices into the working Bag, rebuilt when a tab changes.
+sBagViewCount:: db
+sBagViewIndices:: ds BAG_ITEM_CAPACITY
 
 ASSERT sOriginalTMWorking - sBagWorking == BAG_ITEM_CAPACITY * 2 + 2
 ASSERT @ - sSpriteBuffer0 <= $2000

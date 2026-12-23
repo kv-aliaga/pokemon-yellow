@@ -817,8 +817,17 @@ FaintEnemyPokemon:
 	call PrintEmptyString
 	call SaveScreenTilesToBuffer1
 	xor a
-	ld [wExpShareNonParticipants], a
 	ld [wBattleResult], a
+	jp AwardBattleExperience
+
+EnemyMonFaintedText:
+	text_far _EnemyMonFaintedText
+	text_end
+
+; Award the existing battle EXP pools after a win or confirmed capture.
+AwardBattleExperience::
+	xor a
+	ld [wExpShareNonParticipants], a
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
 	jr z, .giveExpToMonsThatFought ; link battles award no EXP and show no EXP Share text
@@ -860,10 +869,6 @@ FaintEnemyPokemon:
 	callfar PrintExpShareText
 	callfar GainExperience
 	ret
-
-EnemyMonFaintedText:
-	text_far _EnemyMonFaintedText
-	text_end
 
 ; Build a mask of conscious party members that did not fight this opponent.
 BuildExpShareNonParticipants:
