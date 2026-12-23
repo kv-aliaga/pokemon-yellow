@@ -146,6 +146,13 @@ StatusScreen:
 	call PrintNumber ; Pokémon no.
 	hlcoord 11, 10
 	predef PrintMonType
+	ld a, [wMonHIndex]
+	cp GHOST_MAROWAK
+	jr nz, .notGhostForm
+	hlcoord 1, 8
+	ld de, GhostFormText
+	call PlaceString
+.notGhostForm
 	ld hl, NamePointers2
 	call .GetStringPointer
 	ld d, h
@@ -516,3 +523,6 @@ StatusScreen_PrintPP:
 	dec c
 	jr nz, StatusScreen_PrintPP
 	ret
+
+GhostFormText:
+	db "GHOST FORM@"

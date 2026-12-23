@@ -152,7 +152,7 @@
 	const WEEZING            ; $8F
 	const PERSIAN            ; $90
 	const MAROWAK            ; $91
-	const_skip               ; $92
+	const GHOST_MAROWAK      ; $92
 	const HAUNTER            ; $93
 	const ABRA               ; $94
 	const ALAKAZAM           ; $95
@@ -209,4 +209,4 @@ DEF RIVAL_STARTER_FLAREON  EQU 2
 DEF RIVAL_STARTER_VAPOREON EQU 3
 
 ; ghost Marowak in Pokémon Tower
-DEF RESTLESS_SOUL EQU MAROWAK
+DEF RESTLESS_SOUL EQU GHOST_MAROWAK

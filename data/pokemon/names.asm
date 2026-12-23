@@ -145,7 +145,7 @@ MonsterNames::
 	dname "WEEZING"
 	dname "PERSIAN"
 	dname "MAROWAK"
-	dname "MISSINGNO."
+	dname "MAROWAK"
 	dname "HAUNTER"
 	dname "ABRA"
 	dname "ALAKAZAM"

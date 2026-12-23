@@ -159,6 +159,10 @@ PlayCry::
 
 GetCryData::
 ; Load cry data for monster a.
+	cp GHOST_MAROWAK
+	jr nz, .notGhostMarowak
+	ld a, MAROWAK
+.notGhostMarowak
 	cp MISSINGNO
 	jr nz, .normal
 	ld a, SFX_59 ; reserved for the custom MissingNo. cry
@@ -423,6 +427,8 @@ GetMonHeader::
 	ld [wPokedexNum], a
 	ld de, FossilKabutopsPic
 	ld b, $66 ; size of Kabutops fossil and Ghost sprites
+	cp GHOST_MAROWAK
+	jr z, .ghostMarowak
 	cp MISSINGNO
 	jr z, .missingno
 	cp FOSSIL_KABUTOPS ; Kabutops fossil
@@ -445,6 +451,9 @@ GetMonHeader::
 	ld bc, BASE_DATA_SIZE
 	call CopyData
 	jr .done
+.ghostMarowak
+	ld hl, GhostMarowakBaseStats
+	jr .copyHeader
 .missingno
 	ld hl, MissingNoBaseStats
 	jr .copyHeader

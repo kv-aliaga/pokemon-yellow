@@ -59,6 +59,8 @@ PokemonTower6FMarowakBattleScript:
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 	ld a, [wBattleResult]
+	cp 2 ; captured
+	jr z, .captured
 	and a
 	jr nz, .did_not_defeat
 	SetEvent EVENT_BEAT_GHOST_MAROWAK
@@ -71,6 +73,9 @@ PokemonTower6FMarowakBattleScript:
 	ld [wPokemonTower6FCurScript], a
 	ld [wCurMapScript], a
 	ret
+.captured
+	SetEvent EVENT_BEAT_GHOST_MAROWAK
+	jp PokemonTower6FSetDefaultScript
 .did_not_defeat
 	ld a, $1
 	ld [wSimulatedJoypadStatesIndex], a

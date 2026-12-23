@@ -154,6 +154,20 @@ INCLUDE "data/pokemon/base_stats/mew.asm"
 INCLUDE "data/pokemon/base_stats/ho_oh.asm"
 	assert_table_length NUM_POKEMON
 
+GhostMarowakBaseStats::
+	db DEX_MAROWAK
+	db 60, 80, 110, 45, 65
+	db GHOST, GROUND
+	db 75, 124
+	db $66
+	dw GhostMarowakPic, GhostMarowakPicBack
+	db BONE_CLUB, LICK, NO_MOVE, NO_MOVE
+	db GROWTH_MEDIUM_FAST
+	; TM/HM compatibility supplied separately
+	tmhm STRENGTH, MEGA_PUNCH, MEGA_KICK, TOXIC, BODY_SLAM, TAKE_DOWN, DOUBLE_EDGE, BUBBLEBEAM, WATER_GUN, ICE_BEAM, BLIZZARD, HYPER_BEAM, SUBMISSION, COUNTER, SEISMIC_TOSS, RAGE, EARTHQUAKE, FISSURE, DIG, MIMIC, DOUBLE_TEAM, BIDE, FIRE_BLAST, SKULL_BASH, REST, SUBSTITUTE
+	db 0
+	assert @ - GhostMarowakBaseStats == BASE_DATA_SIZE
+
 ; MissingNo. uses a dedicated header outside the base stats table.
 MissingNoBaseStats::
 	db DEX_MISSINGNO

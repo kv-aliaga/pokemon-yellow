@@ -155,7 +155,7 @@ EvosMovesPointerTable:
 	dw WeezingEvosMoves
 	dw PersianEvosMoves
 	dw MarowakEvosMoves
-	dw MissingNo92EvosMoves
+	dw GhostMarowakEvosMoves
 	dw HaunterEvosMoves
 	dw AbraEvosMoves
 	dw AlakazamEvosMoves
@@ -2121,10 +2121,21 @@ MarowakEvosMoves:
 	db 55, RAGE
 	db 0
 
-MissingNo92EvosMoves:
-; Evolutions
+GhostMarowakEvosMoves:
+; No evolutions
 	db 0
 ; Learnset
+	db 6, SPITE
+	db 10, CONFUSE_RAY
+	db 14, NIGHT_SHADE
+	db 18, SHADOW_SNEAK
+	db 22, SHADOW_CLAW
+	db 26, BONEMERANG
+	db 30, OMINOUS_WIND
+	db 36, SHADOW_BALL
+	db 42, BULLDOZE
+	db 48, EARTH_POWER
+	db 54, EARTHQUAKE
 	db 0
 
 HaunterEvosMoves:
