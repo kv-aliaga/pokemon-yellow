@@ -1,0 +1,242 @@
+id,move,nome,tipo,TM,HM,tutor,linhagens_level_up,linhagens_level_up_nomes
+1,POUND,Pound,Normal,,,,7,Chansey | Clefairy | Drowzee | Grimer | Jigglypuff | Jynx | Mew
+2,KARATE_CHOP,Karate Chop,Normal,,,,3,Hitmonchan | Machop | Mankey
+3,DOUBLESLAP,Double Slap,Fairy,,,,6,Chansey | Clefairy | Jigglypuff | Jynx | Mr. Mime | Poliwag
+4,COMET_PUNCH,Comet Punch,Normal,,,,3,Hitmonchan | Kangaskhan | Machop
+5,MEGA_PUNCH,Mega Punch,Normal,TM01,,,3,Hitmonchan | Kangaskhan | Mew
+6,PAY_DAY,Pay Day,Normal,TM16,,,1,Meowth
+7,FIRE_PUNCH,Fire Punch,Fire,,,,3,Charmander | Hitmonchan | Magmar
+8,ICE_PUNCH,Ice Punch,Ice,,,,3,Hitmonchan | Jynx | Psyduck
+9,THUNDERPUNCH,Thunder Punch,Electric,,,,3,Electabuzz | Hitmonchan | Pikachu
+10,SCRATCH,Scratch,Normal,,,,9,Charmander | Diglett | Kabuto | Mankey | Meowth | Nidoran♀ | Paras | Psyduck | Sandshrew
+11,VICEGRIP,Vice Grip,Steel,,,,3,Krabby | Magnemite | Pinsir
+12,GUILLOTINE,Guillotine,Normal,,,,3,Krabby | Pinsir | Scyther
+13,RAZOR_WIND,Razor Wind,Normal,TM02,,,0,
+14,SWORDS_DANCE,Swords Dance,Normal,TM03,,,3,Farfetch’d | Pinsir | Scyther
+15,CUT,Cut,Normal,,HM01,,0,
+16,GUST,Gust,Normal,,,,3,Caterpie | Pidgey | Zubat
+17,WING_ATTACK,Wing Attack,Flying,,,,5,Aerodactyl | Ho-Oh | Pidgey | Scyther | Zubat
+18,WHIRLWIND,Whirlwind,Normal,TM04,,,2,Caterpie | Pidgey
+19,FLY,Fly,Flying,,HM02,,0,
+20,BIND,Bind,Normal,,,,3,Onix | Pinsir | Tangela
+21,SLAM,Slam,Normal,,,,6,Bellsprout | Dratini | Lickitung | Onix | Pikachu | Tangela
+22,VINE_WHIP,Vine Whip,Grass,,,,3,Bellsprout | Bulbasaur | Tangela
+23,STOMP,Stomp,Normal,,,,6,Exeggcute | Krabby | Lickitung | Ponyta | Rhyhorn | Tauros
+24,DOUBLE_KICK,Double Kick,Fighting,,,,4,Eevee | Hitmonlee | Nidoran♀ | Nidoran♂
+25,MEGA_KICK,Mega Kick,Normal,TM05,,,1,Hitmonlee
+26,JUMP_KICK,Jump Kick,Fighting,,,,3,Hitmonlee | Mankey | Poliwag
+27,ROLLING_KICK,Rolling Kick,Fighting,,,,3,Hitmonlee | Mankey | Poliwag
+28,SAND_ATTACK,Sand Attack,Normal,,,,5,Diglett | Eevee | Farfetch’d | Pidgey | Sandshrew
+29,HEADBUTT,Headbutt,Normal,,,,5,Cubone | Drowzee | Seel | Slowpoke | Snorlax
+30,HORN_ATTACK,Horn Attack,Normal,,,,4,Goldeen | Nidoran♂ | Omanyte | Rhyhorn
+31,FURY_ATTACK,Fury Attack,Normal,,,,7,Doduo | Farfetch’d | Goldeen | Nidoran♂ | Rhyhorn | Spearow | Weedle
+32,HORN_DRILL,Horn Drill,Normal,TM07,,,3,Goldeen | Nidoran♂ | Rhyhorn
+33,TACKLE,Tackle,Normal,,,,19,Bulbasaur | Caterpie | Eevee | Geodude | Koffing | Magikarp | Magnemite | MissingNo. | Nidoran♀ | Nidoran♂ | Onix | Porygon | Rattata | Shellder | Squirtle | Staryu | Tauros | Venonat | Voltorb
+34,BODY_SLAM,Body Slam,Normal,TM08,,,6,Jigglypuff | Jynx | Lapras | Nidoran♀ | Poliwag | Snorlax
+35,WRAP,Wrap,Normal,,,,5,Bellsprout | Dratini | Ekans | Lickitung | Tentacool
+36,TAKE_DOWN,Take Down,Normal,TM09,,,7,Aerodactyl | Eevee | Growlithe | Ponyta | Rhyhorn | Seel | Tauros
+37,THRASH,Thrash,Normal,,,,4,Cubone | Jynx | Mankey | Nidoran♂
+38,DOUBLE_EDGE,Double Edge,Normal,TM10,,,3,Chansey | Jigglypuff | Snorlax
+39,TAIL_WHIP,Tail Whip,Normal,,,,14,Chansey | Cubone | Eevee | Goldeen | Kangaskhan | Nidoran♀ | Pikachu | Ponyta | Psyduck | Rattata | Rhyhorn | Squirtle | Tauros | Vulpix
+40,POISON_STING,Poison Sting,Poison,,,,6,Ekans | Nidoran♀ | Nidoran♂ | Sandshrew | Tentacool | Weedle
+41,TWINEEDLE,Twineedle,Bug,,,,3,Caterpie | Paras | Weedle
+42,PIN_MISSILE,Pin Missile,Bug,,,,3,Eevee | Horsea | Weedle
+43,LEER,Leer,Normal,,,,24,Charmander | Cubone | Dratini | Eevee | Ekans | Electabuzz | Farfetch’d | Growlithe | Horsea | Kabuto | Kangaskhan | Krabby | Machop | Magikarp | Magmar | Mankey | Moltres | Nidoran♂ | Omanyte | Rhyhorn | Scyther | Shellder | Spearow | Tauros
+44,BITE,Bite,Dark,,,,11,Aerodactyl | Eevee | Ekans | Growlithe | Kangaskhan | Magikarp | Meowth | MissingNo. | Nidoran♀ | Squirtle | Zubat
+45,GROWL,Growl,Normal,,,,17,Bulbasaur | Chansey | Charmander | Clefairy | Cubone | Diglett | Doduo | Eevee | Ho-Oh | Lapras | Meowth | Nidoran♀ | Pikachu | Ponyta | Seel | Slowpoke | Spearow
+46,ROAR,Roar,Normal,,,,3,Charmander | Growlithe | Vulpix
+47,SING,Sing,Normal,,,,4,Chansey | Clefairy | Jigglypuff | Lapras
+48,SUPERSONIC,Supersonic,Normal,,,,9,Aerodactyl | Caterpie | Goldeen | Lickitung | Magnemite | Shellder | Tentacool | Venonat | Zubat
+49,SONICBOOM,Sonic Boom,Normal,,,,3,Koffing | Magnemite | Voltorb
+50,DISABLE,Disable,Normal,,,,10,Abra | Drowzee | Grimer | Jigglypuff | Lickitung | Mewtwo | MissingNo. | Psyduck | Slowpoke | Venonat
+51,ACID,Acid,Poison,,,,4,Bellsprout | Ekans | Oddish | Tentacool
+52,EMBER,Ember,Fire,,,,6,Charmander | Eevee | Growlithe | Magmar | Ponyta | Vulpix
+53,FLAMETHROWER,Flamethrower,Fire,,,,6,Charmander | Eevee | Growlithe | Ho-Oh | Magmar | Vulpix
+54,MIST,Mist,Ice,,,,4,Articuno | Eevee | Lapras | Mewtwo
+55,WATER_GUN,Water Gun,Water,TM12,,,9,Eevee | Horsea | Lapras | Omanyte | Poliwag | Slowpoke | Squirtle | Staryu | Tentacool
+56,HYDRO_PUMP,Hydro Pump,Water,,,,11,Eevee | Horsea | Kabuto | Lapras | Magikarp | Omanyte | Poliwag | Psyduck | Squirtle | Staryu | Tentacool
+57,SURF,Surf,Water,,HM03,,0,
+58,ICE_BEAM,Ice Beam,Ice,TM13,,,4,Articuno | Lapras | Seel | Shellder
+59,BLIZZARD,Blizzard,Ice,TM14,,,2,Articuno | Jynx
+60,PSYBEAM,Psybeam,Psychic,,,,5,Abra | Caterpie | MissingNo. | Porygon | Venonat
+61,BUBBLEBEAM,Bubble Beam,Water,TM11,,,0,
+62,AURORA_BEAM,Aurora Beam,Ice,,,,3,Eevee | Seel | Shellder
+63,HYPER_BEAM,Hyper Beam,Normal,TM15,,,4,Aerodactyl | Dratini | Magikarp | Snorlax
+64,PECK,Peck,Flying,,,,7,Articuno | Doduo | Farfetch’d | Goldeen | Ho-Oh | Moltres | Spearow
+65,DRILL_PECK,Drill Peck,Flying,,,,3,Doduo | Spearow | Zapdos
+66,SUBMISSION,Submission,Fighting,TM17,,,1,Machop
+67,LOW_KICK,Low Kick,Fighting,,,,3,Hitmonlee | Machop | Mankey
+68,COUNTER,Counter,Fighting,TM18,,,1,Hitmonchan
+69,SEISMIC_TOSS,Seismic Toss,Fighting,TM19,,,3,Machop | Mankey | Pinsir
+70,STRENGTH,Strength,Normal,,HM04,,0,
+71,ABSORB,Absorb,Grass,,,,3,Kabuto | Oddish | Tangela
+72,MEGA_DRAIN,Mega Drain,Grass,TM21,,,0,
+73,LEECH_SEED,Leech Seed,Grass,,,,3,Bulbasaur | Exeggcute | Oddish
+74,GROWTH,Growth,Normal,,,,4,Bellsprout | Bulbasaur | Paras | Tangela
+75,RAZOR_LEAF,Razor Leaf,Grass,,,,3,Bellsprout | Bulbasaur | Oddish
+76,SOLARBEAM,Solar Beam,Grass,TM22,,,3,Bulbasaur | Exeggcute | Oddish
+77,POISONPOWDER,Poisonpowder,Poison,,,,7,Bellsprout | Bulbasaur | Caterpie | Exeggcute | Oddish | Tangela | Venonat
+78,STUN_SPORE,Stun Spore,Grass,,,,7,Bellsprout | Caterpie | Exeggcute | Oddish | Paras | Tangela | Venonat
+79,SLEEP_POWDER,Sleep Powder,Grass,,,,7,Bellsprout | Bulbasaur | Caterpie | Exeggcute | Oddish | Tangela | Venonat
+80,PETAL_DANCE,Petal Dance,Grass,,,,3,Bellsprout | Bulbasaur | Oddish
+81,STRING_SHOT,String Shot,Bug,,,,3,Caterpie | Paras | Weedle
+82,DRAGON_RAGE,Dragon Rage,Dragon,TM23,,,2,Dratini | Magikarp
+83,FIRE_SPIN,Fire Spin,Fire,,,,5,Charmander | Eevee | Moltres | Ponyta | Vulpix
+84,THUNDERSHOCK,Thundershock,Electric,,,,5,Eevee | Electabuzz | Magnemite | Pikachu | Zapdos
+85,THUNDERBOLT,Thunderbolt,Electric,TM24,,,1,Pikachu
+86,THUNDER_WAVE,Thunder Wave,Electric,TM45,,,4,Dratini | Eevee | Magnemite | Pikachu
+87,THUNDER,Thunder,Electric,TM25,,,4,Eevee | Electabuzz | Pikachu | Zapdos
+88,ROCK_THROW,Rock Throw,Rock,,,,3,Geodude | Onix | Rhyhorn
+89,EARTHQUAKE,Earthquake,Ground,TM26,,,3,Cubone | Diglett | Geodude
+90,FISSURE,Fissure,Ground,TM27,,,0,
+91,DIG,Dig,Ground,TM28,,,1,Diglett
+92,TOXIC,Toxic,Poison,TM06,,,0,
+93,CONFUSION,Confusion,Psychic,,,,9,Abra | Caterpie | Drowzee | Mewtwo | MissingNo. | Mr. Mime | Psyduck | Slowpoke | Venonat
+94,PSYCHIC_M,Psychic,Psychic,TM29,,,7,Abra | Drowzee | Mew | Mewtwo | MissingNo. | Slowpoke | Venonat
+95,HYPNOSIS,Hypnosis,Psychic,,,,4,Drowzee | Exeggcute | Gastly | Poliwag
+96,MEDITATE,Meditate,Psychic,,,,3,Drowzee | Hitmonlee | Mr. Mime
+97,AGILITY,Agility,Psychic,,,,19,Aerodactyl | Articuno | Doduo | Dratini | Eevee | Farfetch’d | Goldeen | Growlithe | Hitmonchan | Horsea | Moltres | Pidgey | Pikachu | Ponyta | Porygon | Scyther | Spearow | Weedle | Zapdos
+98,QUICK_ATTACK,Quick Attack,Normal,,,,7,Eevee | Electabuzz | Pidgey | Pikachu | Rattata | Scyther | Vulpix
+99,RAGE,Rage,Normal,TM20,,,8,Charmander | Cubone | Doduo | Kangaskhan | Mankey | Onix | Tauros | Weedle
+100,TELEPORT,Teleport,Psychic,TM30,,,1,Abra
+101,NIGHT_SHADE,Night Shade,Ghost,,,,4,Abra | Cubone | Drowzee | Gastly
+102,MIMIC,Mimic,Normal,TM31,,,1,MissingNo.
+103,SCREECH,Screech,Normal,,,,12,Ekans | Electabuzz | Grimer | Lickitung | Magnemite | Mankey | Meowth | MissingNo. | Onix | Tentacool | Voltorb | Zubat
+104,DOUBLE_TEAM,Double Team,Normal,TM32,,,2,Pikachu | Scyther
+105,RECOVER,Recover,Normal,,,,5,Abra | Ho-Oh | Mewtwo | Porygon | Staryu
+106,HARDEN,Harden,Normal,,,,10,Caterpie | Geodude | Grimer | Kabuto | Krabby | Onix | Pinsir | Snorlax | Staryu | Weedle
+107,MINIMIZE,Minimize,Normal,,,,4,Chansey | Clefairy | Grimer | Staryu
+108,SMOKESCREEN,Smokescreen,Normal,,,,3,Horsea | Koffing | Magmar
+109,CONFUSE_RAY,Confuse Ray,Ghost,,,,6,Cubone | Gastly | Lapras | Magmar | Vulpix | Zubat
+110,WITHDRAW,Withdraw,Water,,,,4,Omanyte | Shellder | Slowpoke | Squirtle
+111,DEFENSE_CURL,Defense Curl,Normal,,,,5,Chansey | Clefairy | Geodude | Jigglypuff | Lickitung
+112,BARRIER,Barrier,Psychic,,,,3,Mewtwo | Mr. Mime | Tentacool
+113,LIGHT_SCREEN,Light Screen,Psychic,,,,8,Chansey | Clefairy | Electabuzz | Mr. Mime | Pikachu | Staryu | Voltorb | Zapdos
+114,HAZE,Haze,Ice,,,,3,Eevee | Koffing | Zubat
+115,REFLECT,Reflect,Psychic,TM33,,,2,Abra | Exeggcute
+116,FOCUS_ENERGY,Focus Energy,Normal,,,,10,Cubone | Eevee | Hitmonlee | Machop | Mankey | Nidoran♂ | Pinsir | Rattata | Scyther | Weedle
+117,BIDE,Bide,Normal,TM34,,,0,
+118,METRONOME,Metronome,Normal,TM35,,,3,Clefairy | Mew | MissingNo.
+119,MIRROR_MOVE,Mirror Move,Flying,,,,3,Farfetch’d | Pidgey | Spearow
+120,SELFDESTRUCT,Selfdestruct,Normal,TM36,,,3,Geodude | Koffing | Voltorb
+121,EGG_BOMB,Egg Bomb,Normal,TM37,,,0,
+122,LICK,Lick,Ghost,,,,4,Cubone | Gastly | Jynx | Lickitung
+123,SMOG,Smog,Poison,,,,3,Eevee | Koffing | Magmar
+124,SLUDGE,Sludge,Poison,,,,3,Ekans | Grimer | Koffing
+125,BONE_CLUB,Bone Club,Ground,,,,3,Cubone | Rhyhorn | Sandshrew
+126,FIRE_BLAST,Fire Blast,Fire,TM38,,,1,Ho-Oh
+127,WATERFALL,Waterfall,Water,,,,3,Goldeen | Horsea | Squirtle
+128,CLAMP,Clamp,Water,,,,3,Krabby | Omanyte | Shellder
+129,SWIFT,Swift,Normal,TM39,,,5,Magnemite | Mewtwo | Sandshrew | Staryu | Voltorb
+130,SKULL_BASH,Skull Bash,Normal,TM40,,,1,Squirtle
+131,SPIKE_CANNON,Spike Cannon,Normal,,,,3,Horsea | Omanyte | Shellder
+132,CONSTRICT,Constrict,Normal,,,,3,Ekans | Tangela | Tentacool
+133,AMNESIA,Amnesia,Psychic,,,,4,Mewtwo | Poliwag | Slowpoke | Snorlax
+134,KINESIS,Kinesis,Psychic,,,,3,Abra | Drowzee | Mr. Mime
+135,SOFTBOILED,Soft-Boiled,Normal,TM41,,,0,
+136,HI_JUMP_KICK,Hi Jump Kick,Fighting,,,,3,Hitmonlee | Mankey | Poliwag
+137,GLARE,Glare,Normal,,,,3,Dratini | Ekans | Onix
+138,DREAM_EATER,Dream Eater,Psychic,TM42,,,1,Gastly
+139,POISON_GAS,Poison Gas,Poison,,,,3,Drowzee | Grimer | Koffing
+140,BARRAGE,Barrage,Normal,,,,3,Cubone | Exeggcute | Horsea
+141,LEECH_LIFE,Leech Life,Bug,,,,3,Paras | Venonat | Zubat
+142,LOVELY_KISS,Lovely Kiss,Normal,,,,3,Clefairy | Jigglypuff | Jynx
+143,SKY_ATTACK,Sky Attack,Flying,TM43,,,2,Ho-Oh | Moltres
+144,TRANSFORM,Transform,Normal,,,,2,Ditto | Mew
+145,BUBBLE,Bubble,Water,,,,4,Horsea | Krabby | Poliwag | Squirtle
+146,DIZZY_PUNCH,Dizzy Punch,Normal,,,,3,Hitmonchan | Kangaskhan | Machop
+147,SPORE,Spore,Grass,,,,3,Caterpie | Paras | Weedle
+148,FLASH,Flash,Normal,,HM05,,0,
+149,PSYWAVE,Psywave,Psychic,TM46,,,0,
+150,SPLASH,Splash,Normal,,,,1,Magikarp
+151,ACID_ARMOR,Acid Armor,Poison,,,,3,Eevee | Grimer | Koffing
+152,CRABHAMMER,Crabhammer,Water,,,,3,Horsea | Kabuto | Krabby
+153,EXPLOSION,Explosion,Normal,TM47,,,3,Geodude | Koffing | Voltorb
+154,FURY_SWIPES,Fury Swipes,Normal,,,,5,Mankey | Meowth | Nidoran♀ | Psyduck | Sandshrew
+155,BONEMERANG,Bonemerang,Ground,,,,3,Cubone | Kabuto | Sandshrew
+156,REST,Rest,Psychic,TM44,,,3,Jigglypuff | Seel | Snorlax
+157,ROCK_SLIDE,Rock Slide,Rock,TM48,,,0,
+158,HYPER_FANG,Hyper Fang,Normal,,,,3,Ekans | Meowth | Rattata
+159,SHARPEN,Sharpen,Normal,,,,3,Kabuto | Porygon | Sandshrew
+160,CONVERSION,Conversion,Normal,,,,1,Porygon
+161,TRI_ATTACK,Tri Attack,Normal,TM49,,,2,Doduo | Porygon
+162,SUPER_FANG,Super Fang,Normal,,,,3,Ekans | Meowth | Rattata
+163,SLASH,Slash,Normal,,,,9,Charmander | Diglett | Farfetch’d | Kabuto | Meowth | Paras | Pinsir | Sandshrew | Scyther
+164,SUBSTITUTE,Substitute,Normal,TM50,,,1,Mr. Mime
+165,STRUGGLE,Struggle,Normal,,,,0,
+166,CRUSH_CLAW,Crush Claw,Normal,TM51,,,4,Krabby | Meowth | Sandshrew | Zubat
+167,FACADE,Facade,Normal,TM62,,,4,Jigglypuff | Pidgey | Rattata | Spearow
+168,ENCORE,Encore,Normal,,,,3,Abra | Clefairy | Jigglypuff
+169,BRICK_BREAK,Brick Break,Fighting,TM53,,,4,Hitmonlee | Machop | Mankey | Poliwag
+170,MACH_PUNCH,Mach Punch,Fighting,,,,4,Hitmonchan | Machop | Mankey | Poliwag
+171,BULK_UP,Bulk Up,Fighting,,,,4,Hitmonchan | Hitmonlee | Machop | Mankey
+172,AIR_CUTTER,Air Cutter,Flying,TM52,,,4,Aerodactyl | Farfetch’d | Spearow | Zubat
+173,AERIAL_ACE,Aerial Ace,Flying,,,,4,Aerodactyl | Farfetch’d | Pidgey | Scyther
+174,FEATHER_DANCE,Feather Dance,Flying,,,,5,Doduo | Farfetch’d | Pidgey | Psyduck | Spearow
+175,SLUDGE_BOMB,Sludge Bomb,Poison,,,,4,Bulbasaur | Ekans | Nidoran♀ | Weedle
+176,POISON_JAB,Poison Jab,Poison,,,,4,Bellsprout | Nidoran♂ | Oddish | Venonat
+177,TOXIC_SPIKES,Toxic Spikes,Poison,,,TUT18,4,Gastly | Grimer | Koffing | Tentacool
+178,EARTH_POWER,Earth Power,Ground,TM67,,,3,Cubone | Diglett | Geodude
+179,BULLDOZE,Bulldoze,Ground,TM55,,,5,Cubone | Nidoran♂ | Onix | Rhyhorn | Sandshrew
+180,MUD_SPORT,Mud Sport,Ground,,,,5,Cubone | Diglett | Onix | Rhyhorn | Sandshrew
+181,ROCK_TOMB,Rock Tomb,Rock,TM54,,,4,Aerodactyl | Geodude | Kabuto | Omanyte
+182,POWER_GEM,Power Gem,Rock,,,,5,Aerodactyl | Kabuto | Omanyte | Onix | Staryu
+183,ROCK_POLISH,Rock Polish,Rock,,,,5,Geodude | Kabuto | Omanyte | Onix | Rhyhorn
+184,ROCK_BLAST,Rock Blast,Rock,TM66,,,4,Aerodactyl | Geodude | Onix | Rhyhorn
+185,STONE_EDGE,Stone Edge,Rock,,,,4,Aerodactyl | Kabuto | Omanyte | Onix
+186,SANDSTORM,Sandstorm,Rock,,,,4,Aerodactyl | Omanyte | Onix | Rhyhorn
+187,X_SCISSOR,X Scissor,Bug,TM61,,,4,Kabuto | Krabby | Pinsir | Scyther
+188,BUG_BUZZ,Bug Buzz,Bug,,,,4,Caterpie | Paras | Venonat | Weedle
+189,QUIVER_DANCE,Quiver Dance,Bug,,,TUT19,4,Caterpie | Paras | Venonat | Weedle
+190,BUG_BITE,Bug Bite,Bug,,,,4,Caterpie | Paras | Pinsir | Scyther
+191,SHADOW_BALL,Shadow Ball,Ghost,,,,4,Abra | Cubone | Drowzee | Gastly
+192,SHADOW_CLAW,Shadow Claw,Ghost,TM60,,,4,Cubone | Gastly | Meowth | Scyther
+193,SPITE,Spite,Ghost,,,,4,Cubone | Drowzee | Gastly | Meowth
+194,SHADOW_SNEAK,Shadow Sneak,Ghost,,,,4,Cubone | Gastly | Meowth | Zubat
+195,OMINOUS_WIND,Ominous Wind,Ghost,,,TUT21,4,Caterpie | Cubone | Gastly | Pidgey
+196,IRON_HEAD,Iron Head,Steel,TM59,,,3,Geodude | Magnemite | Rhyhorn
+197,FLASH_CANNON,Flash Cannon,Steel,,,TUT22,3,Koffing | Magnemite | Staryu
+198,IRON_DEFENSE,Iron Defense,Steel,,,,4,Kabuto | Magnemite | Onix | Shellder
+199,METAL_CLAW,Metal Claw,Steel,,,,3,Kabuto | Sandshrew | Scyther
+200,STEEL_WING,Steel Wing,Steel,,,,4,Aerodactyl | Farfetch’d | Scyther | Spearow
+201,METEOR_MASH,Meteor Mash,Steel,,,TUT23,4,Clefairy | Geodude | Magnemite | Rhyhorn
+202,METAL_SOUND,Metal Sound,Steel,,,,3,Koffing | Magnemite | Voltorb
+203,FIRE_FANG,Fire Fang,Fire,,,,4,Charmander | Growlithe | Ponyta | Vulpix
+204,HEAT_WAVE,Heat Wave,Fire,TM65,,,4,Eevee | Ho-Oh | Magmar | Moltres
+205,WILL_O_WISP,Will-O-Wisp,Fire,,,,5,Eevee | Growlithe | Magmar | Moltres | Vulpix
+206,AQUA_TAIL,Aqua Tail,Water,TM56,,,4,Psyduck | Seel | Slowpoke | Squirtle
+207,SCALD,Scald,Water,TM57,,,4,Goldeen | Horsea | Lapras | Magikarp
+208,RAIN_DANCE,Rain Dance,Water,,,,4,Lapras | Magikarp | Psyduck | Tentacool
+209,LEAF_BLADE,Leaf Blade,Grass,,,,4,Bulbasaur | Exeggcute | Oddish | Tangela
+210,ENERGY_BALL,Energy Ball,Grass,,,,4,Bellsprout | Bulbasaur | Exeggcute | Tangela
+211,COTTON_SPORE,Cotton Spore,Grass,,,,4,Bellsprout | Exeggcute | Paras | Tangela
+212,THUNDER_FANG,Thunder Fang,Electric,,,,4,Electabuzz | Pikachu | Voltorb | Zapdos
+213,DISCHARGE,Discharge,Electric,TM64,,,4,Eevee | Electabuzz | Pikachu | Zapdos
+214,CHARGE,Charge,Electric,,,,5,Eevee | Electabuzz | Magnemite | Pikachu | Zapdos
+215,EXTRASENSORY,Extrasensory,Psychic,,,,4,Jynx | Mew | Mewtwo | Mr. Mime
+216,ZEN_HEADBUTT,Zen Headbutt,Psychic,,,,4,Jynx | Mew | Mewtwo | Mr. Mime
+217,CALM_MIND,Calm Mind,Psychic,,,TUT26,4,Drowzee | Mr. Mime | Slowpoke | Staryu
+218,ICE_SHARD,Ice Shard,Ice,,,,4,Articuno | Jynx | Seel | Shellder
+219,ICY_WIND,Icy Wind,Ice,TM58,,,4,Articuno | Lapras | Seel | Shellder
+220,HAIL,Hail,Ice,,,TUT28,4,Articuno | Jynx | Lapras | Seel
+221,DRAGON_CLAW,Dragon Claw,Dragon,,,TUT29,4,Aerodactyl | Charmander | Dratini | Magikarp
+222,DRAGON_PULSE,Dragon Pulse,Dragon,TM63,,,3,Charmander | Dratini | Magikarp
+223,DRAGON_DANCE,Dragon Dance,Dragon,,,TUT30,3,Charmander | Dratini | Magikarp
+224,DRAGON_BREATH,Dragon Breath,Dragon,,,,3,Charmander | Dratini | Magikarp
+225,TWISTER,Twister,Dragon,,,,4,Charmander | Dratini | Magikarp | Pidgey
+226,OUTRAGE,Outrage,Dragon,,,TUT33,3,Charmander | Dratini | Magikarp
+227,DRAGON_TAIL,Dragon Tail,Dragon,,,TUT34,3,Dratini | Ekans | Magikarp
+228,CRUNCH,Crunch,Dark,,,,5,Ekans | Magikarp | Meowth | MissingNo. | Rattata
+229,DARK_PULSE,Dark Pulse,Dark,,,TUT36,5,Abra | Drowzee | Gastly | Meowth | MissingNo.
+230,NASTY_PLOT,Nasty Plot,Dark,,,TUT37,5,Abra | Drowzee | Gastly | Meowth | MissingNo.
+231,FEINT_ATTACK,Feint Attack,Dark,,,,4,Abra | Meowth | MissingNo. | Spearow
+232,NIGHT_SLASH,Night Slash,Dark,,,,4,Kabuto | Meowth | MissingNo. | Scyther
+233,SUCKER_PUNCH,Sucker Punch,Dark,,,TUT40,5,Ekans | Gastly | Mankey | Meowth | MissingNo.
+234,FAKE_TEARS,Fake Tears,Dark,,,,4,Clefairy | Meowth | MissingNo. | Vulpix
+235,PLAY_ROUGH,Play Rough,Fairy,,,TUT42,3,Clefairy | Jigglypuff | Mr. Mime
+236,DAZZLING_GLEAM,Dazzling Gleam,Fairy,,,,4,Clefairy | Jigglypuff | Mr. Mime | Vulpix
+237,CHARM,Charm,Fairy,,,,4,Clefairy | Jigglypuff | Meowth | Vulpix
+238,FAIRY_WIND,Fairy Wind,Fairy,,,,3,Caterpie | Clefairy | Jigglypuff
+239,DRAINING_KISS,Draining Kiss,Fairy,,,,3,Clefairy | Jigglypuff | Mr. Mime
+240,MOONBLAST,Moonblast,Fairy,,,TUT47,3,Clefairy | Jigglypuff | Vulpix
+241,BABY_DOLL_EYES,Baby Doll Eyes,Fairy,,,,3,Clefairy | Jigglypuff | Vulpix
