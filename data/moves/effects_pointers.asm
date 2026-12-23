@@ -87,4 +87,25 @@ MoveEffectPointerTable:
 	dw LeechSeedEffect           ; LEECH_SEED_EFFECT
 	dw SplashEffect              ; SPLASH_EFFECT
 	dw DisableEffect             ; DISABLE_EFFECT
+	dw ExtendedMoveEffect ; FACADE_EFFECT
+	dw ExtendedMoveEffect ; ENCORE_EFFECT
+	dw ExtendedMoveEffect ; BRICK_BREAK_EFFECT
+	dw ExtendedMoveEffect ; PRIORITY_EFFECT
+	dw ExtendedMoveEffect ; BULK_UP_EFFECT
+	dw ExtendedMoveEffect ; TOXIC_SPIKES_EFFECT
+	dw ExtendedMoveEffect ; MUD_SPORT_EFFECT
+	dw ExtendedMoveEffect ; SANDSTORM_EFFECT
+	dw ExtendedMoveEffect ; QUIVER_DANCE_EFFECT
+	dw ExtendedMoveEffect ; SPITE_EFFECT
+	dw ExtendedMoveEffect ; ALL_STATS_UP_SIDE_EFFECT
+	dw ExtendedMoveEffect ; RAIN_DANCE_EFFECT
+	dw ExtendedMoveEffect ; HAIL_EFFECT
+	dw ExtendedMoveEffect ; ELECTRIC_CHARGE_EFFECT
+	dw ExtendedMoveEffect ; CALM_MIND_EFFECT
+	dw ExtendedMoveEffect ; DRAGON_DANCE_EFFECT
+	dw ExtendedMoveEffect ; DRAGON_TAIL_EFFECT
+	dw ExtendedMoveEffect ; SUCKER_PUNCH_EFFECT
+	dw ExtendedMoveEffect ; BURN_EFFECT
+	dw ExtendedMoveEffect ; ATTACK_UP_SIDE_EFFECT
+	dw ExtendedMoveEffect ; DEFENSE_UP_SIDE_EFFECT
 	assert_table_length NUM_MOVE_EFFECTS

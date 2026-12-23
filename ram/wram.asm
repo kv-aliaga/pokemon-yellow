@@ -1550,6 +1550,19 @@ wLinkByteTimeout:: dw
 ENDU
 
 	ds 2
+; Move expansion state, reset when a battle starts.
+wMoveWeather:: db
+wMoveWeatherTurns:: db
+wPlayerToxicSpikes:: db
+wEnemyToxicSpikes:: db
+wMudSportTurns:: db
+wPlayerEncoreTurns:: db
+wEnemyEncoreTurns:: db
+wPlayerEncoreMove:: db
+wEnemyEncoreMove:: db
+wExpansionMoved:: db
+wPlayerCharged:: db
+wEnemyCharged:: db
 wBattleStatusDataEnd::
 
 ; non-zero when an item or move that allows escape from battle was used

@@ -437,3 +437,7 @@ SECTION "Released Pokemon", ROMX
 INCLUDE "engine/pokemon/released_pokemon.asm"
 INCLUDE "engine/items/bag_storage.asm"
 INCLUDE "engine/items/bag_list_menu.asm"
+
+SECTION "Move Expansion Effects", ROMX
+
+INCLUDE "engine/battle/move_effects/expansion.asm"

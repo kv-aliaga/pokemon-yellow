@@ -287,6 +287,8 @@ EnemyRanText:
 	text_end
 
 MainInBattleLoop:
+	xor a
+	ld [wExpansionMoved], a
 	call ReadPlayerMonCurHPAndStatus
 	ld hl, wBattleMonHP
 	ld a, [hli]
@@ -532,6 +534,9 @@ HandlePoisonBurnLeechSeed:
 	call PrintText
 	pop hl
 .notLeechSeeded
+	push hl
+	callfar ExpansionWeatherResidual_
+	pop hl
 	ld a, [hli]
 	or [hl]
 	ret nz          ; test if fainted
@@ -691,6 +696,7 @@ UpdateCurMonHPBar:
 	ret
 
 CheckNumAttacksLeft:
+	callfar ExpansionEndTurn_
 	ld a, [wPlayerNumAttacksLeft]
 	and a
 	jr nz, .checkEnemy
@@ -1366,6 +1372,8 @@ EnemySendOut:
 ; don't change wPartyGainExpFlags or wPartyFoughtCurrentEnemyFlags
 EnemySendOutFirstMon:
 	xor a
+	ld [wEnemyEncoreTurns], a
+	ld [wEnemyCharged], a
 	ld [wCounterDamageSource], a
 	ld hl, wEnemyStatsToDouble ; clear enemy statuses
 	ld [hli], a
@@ -1509,6 +1517,7 @@ EnemySendOutFirstMon:
 	ld a, [wEnemyMonSpecies2]
 	call PlayCry
 	call DrawEnemyHUDAndHPBar
+	callfar ExpansionEnemyEntry_
 	ld a, [wCurrentMenuItem]
 	and a
 	ret nz
@@ -1800,6 +1809,8 @@ LoadEnemyMonFromParty:
 
 SendOutMon:
 	xor a
+	ld [wPlayerEncoreTurns], a
+	ld [wPlayerCharged], a
 	ld [wCounterDamageSource], a
 	callfar PrintSendOutMonMessage
 	ld hl, wEnemyMonHP
@@ -1862,6 +1873,7 @@ SendOutMon:
 	call PlayCry
 .done
 	call PrintEmptyString
+	callfar ExpansionPlayerEntry_
 	jp SaveScreenTilesToBuffer1
 
 ; show 2 stages of the player mon getting smaller before disappearing
@@ -3188,6 +3200,15 @@ ENDC
 	ld a, [hl]
 	and PP_MASK
 	jr z, .noPP
+	ld a, [wPlayerEncoreTurns]
+	and a
+	jr z, .notEncored
+	ld hl, wBattleMonMoves
+	add hl, bc
+	ld a, [wPlayerEncoreMove]
+	cp [hl]
+	jr nz, .disabled
+.notEncored
 	ld a, [wPlayerDisabledMove]
 	swap a
 	and $f
@@ -3557,6 +3578,8 @@ SelectEnemyMove:
 	ld a, $ff
 	jr .done
 .canSelectMove
+	callfar ExpansionSelectEnemyEncore_
+	ret c
 	ld hl, wEnemyMonMoves+1 ; 2nd enemy move
 	ld a, [hld]
 	and a
@@ -3673,6 +3696,9 @@ ENDC
 	ret
 
 ExecutePlayerMove:
+	ld a, [wExpansionMoved]
+	or 1
+	ld [wExpansionMoved], a
 	xor a
 	ldh [hWhoseTurn], a ; set player's turn
 	ld a, [wPlayerSelectedMove]
@@ -3722,6 +3748,12 @@ PlayerCanExecuteMove:
 	ld de, wPlayerSelectedMove ; pointer to the move just used
 	ld b, BANK(DecrementPP)
 	call Bankswitch
+	ld a, [wPlayerMoveEffect]
+	cp SUCKER_PUNCH_EFFECT
+	jr nz, .checkExpansionEffect
+	callfar ExpansionCanSuckerPunch_
+	jp nc, ExpansionMoveFailedPlayer
+.checkExpansionEffect
 	ld a, [wPlayerMoveEffect] ; effect of the move just used
 	ld hl, ResidualEffects1
 	ld de, 1
@@ -3750,6 +3782,7 @@ PlayerCalcMoveDamage:
 	jp z, PlayerCheckIfFlyOrChargeEffect ; for moves with 0 BP, skip any further damage calculation and, for now, skip MoveHitTest
 	               ; for these moves, accuracy tests will only occur if they are called as part of the effect itself
 	call AdjustDamageForMoveType
+	callfar ExpansionWeatherDamage_
 	call RandomizeDamage
 .moveHitTest
 	call MoveHitTest
@@ -4643,6 +4676,9 @@ GetDamageVarsForPlayerAttack:
 	and a
 	ld d, a ; d = move power
 	ret z ; return if move power is zero
+	push hl
+	callfar ExpansionMovePower_
+	pop hl
 	ld a, [hl] ; a = [wPlayerMoveType]
 	cp SPECIAL ; types >= SPECIAL are all special
 	jr nc, .specialAttack
@@ -4756,6 +4792,9 @@ GetDamageVarsForEnemyAttack:
 	ld d, a ; d = move power
 	and a
 	ret z ; return if move power is zero
+	push hl
+	callfar ExpansionMovePower_
+	pop hl
 	ld a, [hl] ; a = [wEnemyMoveType]
 	cp SPECIAL ; types >= SPECIAL are all special
 	jr nc, .specialAttack
@@ -6144,6 +6183,9 @@ RandomizeDamage:
 
 ; for more detailed commentary, see equivalent function for player side (ExecutePlayerMove)
 ExecuteEnemyMove:
+	ld a, [wExpansionMoved]
+	or 2
+	ld [wExpansionMoved], a
 	ld a, [wEnemySelectedMove]
 	ASSERT CANNOT_MOVE == $ff
 	inc a
@@ -6201,6 +6243,12 @@ EnemyCanExecuteMove:
 	ld [wMonIsDisobedient], a
 	call DisplayUsedMoveText
 	ld a, [wEnemyMoveEffect]
+	cp SUCKER_PUNCH_EFFECT
+	jr nz, .checkExpansionEffect
+	callfar ExpansionCanSuckerPunch_
+	jp nc, ExpansionMoveFailedEnemy
+.checkExpansionEffect
+	ld a, [wEnemyMoveEffect]
 	ld hl, ResidualEffects1
 	ld de, $1
 	call IsInArray
@@ -6229,6 +6277,7 @@ EnemyCalcMoveDamage:
 	call CalculateDamage
 	jp z, EnemyCheckIfFlyOrChargeEffect
 	call AdjustDamageForMoveType
+	callfar ExpansionWeatherDamage_
 	call RandomizeDamage
 
 EnemyMoveHitTest:
@@ -7341,3 +7390,11 @@ PlayMoveAnimation:
 	predef MoveAnimation
 	callfar SaveScreenTilesAndTransferBGMap
 	ret
+
+ExpansionMoveFailedPlayer:
+	call PrintButItFailedText_
+	jp ExecutePlayerMoveDone
+
+ExpansionMoveFailedEnemy:
+	call PrintButItFailedText_
+	jp ExecuteEnemyMoveDone
