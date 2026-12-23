@@ -338,6 +338,27 @@ SpiteMoveEffect:
 	and ~PP_MASK
 	or c
 	ld [de], a
+	; Keep the player's party PP in sync unless the battler is transformed.
+	ldh a, [hWhoseTurn]
+	and a
+	jr z, .text
+	ld a, [wPlayerBattleStatus3]
+	bit TRANSFORMED, a
+	jr nz, .text
+	ld a, e
+	sub LOW(wBattleMonPP)
+	ld c, a
+	ld b, 0
+	push bc
+	ld hl, wPartyMon1PP
+	ld a, [wPlayerMonNumber]
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	pop bc
+	add hl, bc
+	ld a, [de]
+	ld [hl], a
+.text
 	ld hl, ExpansionSpiteText
 	jp PrintText
 
@@ -350,55 +371,46 @@ ExpansionSpiteText:
 ExpansionMovePower_::
 	ldh a, [hWhoseTurn]
 	and a
+	jr nz, .enemy
 	ld a, [wPlayerMovePower]
 	ld d, a
-	ld hl, wPlayerMoveEffect
-	ld bc, wBattleMonStatus
-	ld de, wPlayerCharged
-	jr z, .gotUser
-	ld a, [wEnemyMovePower]
-	ld d, a
-	ld hl, wEnemyMoveEffect
-	ld bc, wEnemyMonStatus
-	ld de, wEnemyCharged
-.gotUser
-	; Preserve the power in the stack while de identifies the charge flag.
-	ld a, [hl]
+	ld a, [wPlayerMoveEffect]
 	cp FACADE_EFFECT
-	jr nz, .checkCharge
-	ld a, [bc]
+	jr nz, .playerCharge
+	ld a, [wBattleMonStatus]
 	and (1 << PSN) | (1 << BRN) | (1 << PAR)
-	jr z, .checkCharge
-	; Facade doubles its base power while the user has a major status.
-	ldh a, [hWhoseTurn]
-	and a
-	ld a, [wPlayerMovePower]
-	jr z, .double
-	ld a, [wEnemyMovePower]
-.double
-	add a
-	ld d, a
-	ret
-.checkCharge
-	ldh a, [hWhoseTurn]
-	and a
+	jr nz, .double
+.playerCharge
 	ld a, [wPlayerMoveType]
-	jr z, .gotType
-	ld a, [wEnemyMoveType]
-.gotType
 	cp ELECTRIC
 	ret nz
-	ld a, [de]
+	ld a, [wPlayerCharged]
 	and a
 	ret z
 	xor a
-	ld [de], a
-	ldh a, [hWhoseTurn]
-	and a
-	ld a, [wPlayerMovePower]
-	jr z, .double
-	ld a, [wEnemyMovePower]
+	ld [wPlayerCharged], a
 	jr .double
+.enemy
+	ld a, [wEnemyMovePower]
+	ld d, a
+	ld a, [wEnemyMoveEffect]
+	cp FACADE_EFFECT
+	jr nz, .enemyCharge
+	ld a, [wEnemyMonStatus]
+	and (1 << PSN) | (1 << BRN) | (1 << PAR)
+	jr nz, .double
+.enemyCharge
+	ld a, [wEnemyMoveType]
+	cp ELECTRIC
+	ret nz
+	ld a, [wEnemyCharged]
+	and a
+	ret z
+	xor a
+	ld [wEnemyCharged], a
+.double
+	sla d
+	ret
 
 ; Apply weather and Mud Sport to the already type-adjusted damage.
 ExpansionWeatherDamage_::
@@ -558,7 +570,7 @@ ExpansionWeatherResidual_::
 	pop af
 	pop hl
 	push af
-	callfar HandlePoisonBurnLeechSeed_DecreaseOwnHP
+	callfar ApplyExpansionWeatherDamage
 	pop af
 	ld b, a
 	ld hl, wPlayerBattleStatus3
@@ -638,12 +650,11 @@ ExpansionForceSwitch_::
 	ld a, [wEnemyPartyCount]
 	ld b, a
 	ld hl, wEnemyMon1HP
-	ld a, [wEnemyMonPartyPos]
-	ld c, a
+	ld c, 0
 	ld de, PARTYMON_STRUCT_LENGTH
 .loopEnemy
-	ld a, c
-	and a
+	ld a, [wEnemyMonPartyPos]
+	cp c
 	jr z, .skipEnemy
 	ld a, [hli]
 	or [hl]
@@ -651,7 +662,7 @@ ExpansionForceSwitch_::
 	dec hl
 .skipEnemy
 	add hl, de
-	dec c
+	inc c
 	dec b
 	jr nz, .loopEnemy
 	jp ExpansionFailed

@@ -12,7 +12,7 @@ ExpansionMoveAnimations::
 	db GROWL            ; FEATHER_DANCE
 	db SLUDGE           ; SLUDGE_BOMB
 	db POISON_STING     ; POISON_JAB
-	db LEAF_SEED        ; TOXIC_SPIKES
+	db LEECH_SEED       ; TOXIC_SPIKES
 	db EARTHQUAKE       ; EARTH_POWER
 	db STRING_SHOT      ; BULLDOZE
 	db MIST             ; MUD_SPORT

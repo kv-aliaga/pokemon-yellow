@@ -3848,6 +3848,7 @@ MirrorMoveCheck:
 	jr z, .notDone
 	jp ExecutePlayerMoveDone ; otherwise, we're done if the move missed
 .moveDidNotMiss
+	call ClearBrickBreakScreens
 	call ApplyAttackToEnemyPokemon
 	call RecordCounterDamage
 	call PrintCriticalOHKOText
@@ -4674,6 +4675,9 @@ GetDamageVarsForPlayerAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl] ; bc = enemy defense
+	ld a, [wPlayerMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .physicalAttackCritCheck
 	ld a, [wEnemyBattleStatus3]
 	bit HAS_REFLECT_UP, a ; check for Reflect
 	jr z, .physicalAttackCritCheck
@@ -4704,6 +4708,9 @@ GetDamageVarsForPlayerAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl] ; bc = enemy special
+	ld a, [wPlayerMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .specialAttackCritCheck
 	ld a, [wEnemyBattleStatus3]
 	bit HAS_LIGHT_SCREEN_UP, a ; check for Light Screen
 	jr z, .specialAttackCritCheck
@@ -4790,6 +4797,9 @@ GetDamageVarsForEnemyAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl] ; bc = player defense
+	ld a, [wEnemyMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .physicalAttackCritCheck
 	ld a, [wPlayerBattleStatus3]
 	bit HAS_REFLECT_UP, a ; check for Reflect
 	jr z, .physicalAttackCritCheck
@@ -4820,6 +4830,9 @@ GetDamageVarsForEnemyAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
+	ld a, [wEnemyMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .specialAttackCritCheck
 	ld a, [wPlayerBattleStatus3]
 	bit HAS_LIGHT_SCREEN_UP, a ; check for Light Screen
 	jr z, .specialAttackCritCheck
@@ -6151,6 +6164,7 @@ EnemyCheckIfMirrorMoveEffect:
 	jr z, .handleExplosionMiss
 	jp ExecuteEnemyMoveDone
 .moveDidNotMiss
+	call ClearBrickBreakScreens
 	call ApplyAttackToPlayerPokemon
 	call RecordCounterDamage
 	call PrintCriticalOHKOText
@@ -7258,3 +7272,29 @@ ApplyFangFlinch:
 	cp THUNDER_FANG
 	jp z, FlinchSideEffect
 	ret
+
+; Brick Break removes screens even when its hit knocks the target out.
+ClearBrickBreakScreens:
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, [wPlayerMoveEffect]
+	ld hl, wEnemyBattleStatus3
+	jr z, .check
+	ld a, [wEnemyMoveEffect]
+	ld hl, wPlayerBattleStatus3
+.check
+	cp BRICK_BREAK_EFFECT
+	ret nz
+	res HAS_REFLECT_UP, [hl]
+	res HAS_LIGHT_SCREEN_UP, [hl]
+	ret
+
+; Select HP after the far-call trampoline has used HL for its address.
+ApplyExpansionWeatherDamage::
+	ld hl, wBattleMonHP
+	ldh a, [hWhoseTurn]
+	and a
+	jr z, .apply
+	ld hl, wEnemyMonHP
+.apply
+	jp HandlePoisonBurnLeechSeed_DecreaseOwnHP

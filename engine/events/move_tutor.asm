@@ -26,7 +26,7 @@ BuildMoveTutorCandidates::
 	call .alreadyListed
 	jr c, .next
 	ld a, [wRelearnerCount]
-	cp 48
+	cp RELEARNER_CAPACITY
 	jr nc, .next
 	ld c, a
 	ld b, 0

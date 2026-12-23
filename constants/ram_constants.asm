@@ -67,6 +67,9 @@ DEF BIT_NO_PREVIOUS_MAP EQU 7
 DEF BIT_HAS_CHANGED_BOXES EQU 7
 DEF BOX_NUM_MASK EQU %01111111
 
+; Maximum simultaneous level and tutor candidates in the relearner.
+DEF RELEARNER_CAPACITY EQU 24
+
 ; wObtainedBadges, wBeatGymFlags
 	const_def
 	const BIT_BOULDERBADGE ; 0

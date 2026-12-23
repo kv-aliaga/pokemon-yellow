@@ -1131,7 +1131,7 @@ wSaraHMPrice:: ds 3
 NEXTU
 ; Scratch for the scientist's Move Relearner. Built only after the party menu
 ; returns; no other wBuffer user may run while the candidate list is live.
-wRelearnerCandidates:: ds 48
+wRelearnerCandidates:: ds RELEARNER_CAPACITY
 wRelearnerCount:: db
 wRelearnerPartyIndex:: db
 wRelearnerSpecies:: db
@@ -2597,7 +2597,7 @@ wBGPPalsBuffer:: ds NUM_ACTIVE_PALS * PAL_SIZE
 SECTION "Stack", WRAM0
 
 ; the stack grows downward
-	ds $eb - 1
+	ds $c0 - 1
 wStack:: db
 
 ENDSECTION

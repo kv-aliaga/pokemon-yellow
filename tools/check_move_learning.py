@@ -31,6 +31,7 @@ def main():
             tms.update(token for token in re.findall(r"\b[A-Z][A-Z_0-9]+\b", match[1]) if token in slots)
     tutors = set()
     species = set()
+    tutor_sets = {}
     for line in read("data/moves/tutor_moves.asm").splitlines():
         match = re.match(r"\s*db (\w+), (.*), 0$", line)
         if match:
@@ -39,6 +40,12 @@ def main():
             moves = match[2].split(", ")
             assert len(moves) == len(set(moves)), line
             tutors.update(moves)
+            tutor_sets[match[1].replace("_", "")] = set(moves)
+    blocks = re.split(r"^([A-Za-z0-9_]+)EvosMoves:\s*$", read("data/pokemon/evos_moves.asm"), flags=re.M)
+    capacity = int(re.search(r"DEF RELEARNER_CAPACITY EQU (\d+)", read("constants/ram_constants.asm"))[1])
+    for name, block in zip(blocks[1::2], blocks[2::2]):
+        learned = set(re.findall(r"^\s*db \d+, (\w+)", block, re.M))
+        assert len(learned | tutor_sets.get(name.upper().replace("_", ""), set())) <= capacity, name
     missing = planned - levels - tms - tutors
     assert not missing, f"Moves without a learning method: {sorted(missing)}"
     assert all(move in tms for move, slot in slots.items() if move in planned), "Unused TM"

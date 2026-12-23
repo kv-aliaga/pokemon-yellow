@@ -686,7 +686,7 @@ RelearnerBuildCandidates::
 	call .AlreadyListed
 	jr c, .next
 	ld a, [wRelearnerCount]
-	cp 48
+	cp RELEARNER_CAPACITY
 	jr nc, .next ; bounded scratch, no out-of-range write
 	ld c, a
 	ld b, 0
