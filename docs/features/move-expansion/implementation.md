@@ -23,8 +23,8 @@ mv pokeyellow.map build/move-expansion/pokeyellow-move-expansion.map
 cp pokeyellow.gbc build/move-expansion/pokeyellow-move-expansion.gbc
 python3 tools/check_move_expansion.py
 python3 tools/check_move_learning.py
-python3 tools/move_expansion_save.py --sym build/move-expansion/pokeyellow-move-expansion.sym
-python3 tools/move_expansion_save.py --sym build/move-expansion/pokeyellow-move-expansion.sym --verify
+python3 tools/move_expansion_save.py
+python3 tools/move_expansion_save.py --verify
 ```
 
 O gerador usa `build/saves/pokeyellow.sav` como base e grava `build/saves/move-expansion-test.sav` e `build/move-expansion/manifest.json`. A primeira box contém 19 Pokémon com 76 golpes novos. As demais contêm os golpes anteriores. Struggle é testado esgotando os PP disponíveis. O manifesto identifica box, posição, espécie e golpes.

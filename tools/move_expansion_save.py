@@ -209,13 +209,13 @@ def verify(save, sym, manifest):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", type=Path, default=ROOT/"build/saves/pokeyellow.sav")
-    parser.add_argument("--sym", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=ROOT/"build/saves/move-expansion-test.sav")
-    parser.add_argument("--manifest", type=Path, default=ROOT/"build/move-expansion/manifest.json")
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
+    base = ROOT / "build/saves/pokeyellow.sav"
+    sym = ROOT / "build/move-expansion/pokeyellow-move-expansion.sym"
+    output = ROOT / "build/saves/move-expansion-test.sav"
+    manifest = ROOT / "build/move-expansion/manifest.json"
     if not args.verify:
-        args.manifest.parent.mkdir(parents=True, exist_ok=True)
-        generate(args.base, args.sym, args.output, args.manifest)
-    verify(args.output, args.sym, args.manifest)
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        generate(base, sym, output, manifest)
+    verify(output, sym, manifest)
