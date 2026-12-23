@@ -288,6 +288,7 @@ EnemyRanText:
 
 MainInBattleLoop:
 	xor a
+	ld [wExpansionForcedEnemy], a
 	ld [wExpansionMoved], a
 	call ReadPlayerMonCurHPAndStatus
 	ld hl, wBattleMonHP
@@ -1390,6 +1391,13 @@ EnemySendOutFirstMon:
 	ld [wWhichPokemon], a
 	jr .next3
 .next
+	ld a, [wExpansionForcedEnemy]
+	and a
+	jr z, .normalEnemySelection
+	xor a
+	ld [wExpansionForcedEnemy], a
+	jr .next3
+.normalEnemySelection
 	ld b, $ff
 .next2
 	inc b

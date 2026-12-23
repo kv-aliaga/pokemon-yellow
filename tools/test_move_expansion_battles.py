@@ -299,7 +299,9 @@ def main():
                     if move == 227:
                         case["effect_verified"] &= bool(after["escaped"])
                     if move == 239:
-                        case["effect_verified"] &= after["player_hp"] > before["player_hp"]
+                        damage = case.get("damage_events", [{}])[-1].get("damage", 0)
+                        healing = after["player_hp"] - before["player_hp"]
+                        case["effect_verified"] &= healing == damage - damage // 4 and healing > 0
                     secondary = {
                         166: ("enemy_stats", {1: 6}), 175: ("enemy_status", 8),
                         176: ("enemy_status", 8), 178: ("enemy_stats", {3: 6}),
@@ -331,6 +333,45 @@ def main():
                         case["effect_verified"] &= bool(after["enemy_flags"] & 8)
             results.append(dict(case))
             print(move, "completed" if case.get("done") else "inconclusive", flush=True)
+        if args.controlled:
+            # Exercise the actual replacement selector with fainted and active slots.
+            selection = {}
+            def select_args(_):
+                regs = game.register_file
+                regs.B = 4
+                regs.D = 1
+                hp = address("wPartyMon1HP")
+                regs.HL = hp
+
+            def selected(_):
+                selection["index"] = game.register_file.E
+
+            def no_selection(_):
+                selection["index"] = None
+
+            hook("ExpansionForceSwitch_.choose", select_args)
+            hook("ExpansionForceSwitch_.found", selected)
+            hook("ExpansionForceSwitch_.none", no_selection)
+            bank, target = game.symbol_lookup("ExpansionForceSwitch_.choose")
+            _, switch = game.symbol_lookup("Bankswitch")
+            trampoline = [0x06, bank, 0x21, target & 255, target >> 8,
+                          0xcd, switch & 255, switch >> 8, 0xc3, 0x10, 0xc1]
+            def run_selector(hps):
+                for i, hp in enumerate(hps, 1):
+                    write_word(f"wPartyMon{i}HP", hp)
+                selection.clear()
+                game.memory[0xc100:0xc100+len(trampoline)] = trampoline
+                game.memory[0xc110:0xc113] = [0xc3, 0x10, 0xc1]
+                game.register_file.PC = 0xc100
+                for _ in range(10):
+                    game.tick(1, False)
+                    if "index" in selection:
+                        return selection["index"]
+                raise AssertionError("Replacement selector did not return")
+
+            observed = {run_selector([10, 10, 0, 10]) for _ in range(32)}
+            assert observed == {0, 3}, observed
+            assert run_selector([0, 10, 0, 0]) is None
         game.stop(save=False)
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(results, indent=2) + "\n")

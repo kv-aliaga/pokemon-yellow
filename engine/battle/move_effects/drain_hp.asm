@@ -1,4 +1,12 @@
 DrainHPEffect_:
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, [wPlayerMoveNum]
+	jr z, .checkKiss
+	ld a, [wEnemyMoveNum]
+.checkKiss
+	cp DRAINING_KISS
+	jr z, .threeQuarters
 	ld hl, wDamage
 	ld a, [hl]
 	srl a ; divide damage by 2
@@ -11,6 +19,22 @@ DrainHPEffect_:
 ; if damage is 0, increase to 1 so that the attacker gains at least 1 HP
 	inc hl
 	inc [hl]
+	jr .getAttackerHP
+.threeQuarters
+	ld a, [wDamage]
+	ld b, a
+	ld a, [wDamage + 1]
+	ld c, a
+	srl b
+	rr c
+	srl b
+	rr c
+	ld a, [wDamage + 1]
+	sub c
+	ld [wDamage + 1], a
+	ld a, [wDamage]
+	sbc b
+	ld [wDamage], a
 .getAttackerHP
 	ld hl, wBattleMonHP
 	ld de, wBattleMonMaxHP
