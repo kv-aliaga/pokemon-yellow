@@ -147,6 +147,25 @@ def main():
         call("TMToMove")
         assert game.memory[address("wTempTMHM")] == expected
 
+    # Compare the actual compatibility routine with each compiled species'
+    # learnset bitfield for every TM and HM.
+    order = rom_bytes("PokedexOrder", 190)
+    headers = rom_bytes("BaseStats", 151 * 28)
+    learnset_offset = address("wMonHLearnset") - address("wMonHeader")
+    seen = set()
+    for species, dex in enumerate(order, 1):
+        if not 1 <= dex <= 151:
+            continue
+        seen.add(dex)
+        bits = headers[(dex - 1) * 28 + learnset_offset:]
+        write("wCurPartySpecies", species)
+        for slot, move in enumerate(tms):
+            write("wMoveNum", move)
+            call("CanLearnTM")
+            expected = bool(bits[slot // 8] & (1 << (slot % 8)))
+            assert bool(regs.C) == expected, (species, slot + 1, regs.C, expected)
+    assert len(seen) == 151
+
     from move_expansion_save import species_ids
     ids = species_ids()
     tutor_source = (ROOT/"data/moves/tutor_moves.asm").read_text()
@@ -157,9 +176,10 @@ def main():
         if m:
             original_ids[m[1]] = int(m[2], 16)
     move_ids.update(original_ids)
-    for species in ("ALAKAZAM", "DRAGONITE", "CLEFABLE"):
-        match = re.search(rf"^\s*db {species}, (.*), 0$", tutor_source, re.M)
-        expected = [move_ids[m] for m in match[1].split(", ")]
+    tutor_rows = re.findall(r"^\s*db (\w+), (.*), 0$", tutor_source, re.M)
+    assert tutor_rows
+    for species, moves in tutor_rows:
+        expected = [move_ids[m] for m in moves.split(", ")]
         write("wRelearnerSpecies", ids[species])
         write("wRelearnerPartyIndex", 0)
         write("wRelearnerCount", 0)
@@ -173,6 +193,13 @@ def main():
         call("BuildMoveTutorCandidates")
         count = game.memory[address("wRelearnerCount")]
         assert game.memory[start:start+count] == expected[1:], species
+    tutor_species = {ids[species] for species, _ in tutor_rows}
+    for species, dex in enumerate(order, 1):
+        if 1 <= dex <= 151 and species not in tutor_species:
+            write("wRelearnerSpecies", species)
+            write("wRelearnerCount", 0)
+            call("BuildMoveTutorCandidates")
+            assert game.memory[address("wRelearnerCount")] == 0, species
 
     # Isolate effect state changes from text drawing and accuracy randomness.
     def return_from_call(_):
