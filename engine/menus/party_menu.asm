@@ -155,11 +155,11 @@ RedrawPartyMenu_::
 	inc c
 	jp .loop
 .ableToLearnMoveText
-	db "PODE@"
+	db "ABLE@"
 .alreadyKnowsMoveText
-	db "JA SABE@"
+	db "LEARNED@"
 .notAbleToLearnMoveText
-	db "NAO PODE@"
+	db "NOT ABLE@"
 .evolutionStoneMenu
 	push hl
 	ld hl, EvosMovesPointerTable
