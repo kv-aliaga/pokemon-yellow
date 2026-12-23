@@ -2,6 +2,12 @@ InitBattleVariables:
 	ldh a, [hTileAnimations]
 	ld [wSavedTileAnimations], a
 	xor a
+	ld hl, wMoveWeather
+	ld b, wBattleStatusDataEnd - wMoveWeather
+.clearExpansion
+	ld [hli], a
+	dec b
+	jr nz, .clearExpansion
 	ld [wActionResultOrTookBattleTurn], a
 	ld [wBattleResult], a
 	ld hl, wPartyAndBillsPCSavedMenuItem

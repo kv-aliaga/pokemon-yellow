@@ -1623,3 +1623,7 @@ PlayBattleAnimationGotID:
 	pop de
 	pop hl
 	ret
+
+; Dispatch expansion effects in their own ROM bank.
+ExtendedMoveEffect:
+	jpfar ExtendedMoveEffect_

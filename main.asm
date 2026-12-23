@@ -438,6 +438,10 @@ INCLUDE "engine/pokemon/released_pokemon.asm"
 INCLUDE "engine/items/bag_storage.asm"
 INCLUDE "engine/items/bag_list_menu.asm"
 
+SECTION "Move Expansion Effects", ROMX
+
+INCLUDE "engine/battle/move_effects/expansion.asm"
+
 SECTION "Move Tutor Compatibility", ROMX
 
 INCLUDE "engine/events/move_tutor.asm"
