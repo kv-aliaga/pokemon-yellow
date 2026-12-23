@@ -132,6 +132,7 @@ SetMoveWeather:
 	ld [wMoveWeather], a
 	ld a, 5
 	ld [wMoveWeatherTurns], a
+	callfar PlayCurrentMoveAnimation
 	ld hl, ExpansionWeatherText
 	jp PrintText
 
@@ -154,6 +155,7 @@ ToxicSpikesMoveEffect:
 	cp 2
 	jp z, ExpansionFailed
 	inc [hl]
+	callfar PlayCurrentMoveAnimation
 	ld hl, ExpansionSpikesText
 	jp PrintText
 
@@ -168,6 +170,7 @@ MudSportMoveEffect:
 	jp nz, ExpansionFailed
 	ld a, 5
 	ld [wMudSportTurns], a
+	callfar PlayCurrentMoveAnimation
 	ld hl, ExpansionMudText
 	jp PrintText
 
@@ -235,6 +238,7 @@ BurnMoveEffect:
 	dec hl
 	ld [hl], 1 << BRN
 	callfar HalveAttackDueToBurn
+	callfar PlayCurrentMoveAnimation
 	ld hl, BurnedText
 	jp PrintText
 
@@ -291,6 +295,7 @@ EncoreMoveEffect:
 	ld [hl], a
 	ld a, 3
 	ld [de], a
+	callfar PlayCurrentMoveAnimation
 	ld hl, ExpansionEncoreText
 	jp PrintText
 
@@ -359,6 +364,7 @@ SpiteMoveEffect:
 	ld a, [de]
 	ld [hl], a
 .text
+	callfar PlayCurrentMoveAnimation
 	ld hl, ExpansionSpiteText
 	jp PrintText
 

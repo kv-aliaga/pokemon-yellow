@@ -278,6 +278,17 @@ FreezeBurnParalyzeEffect:
 	ld a, [wEnemyMonStatus]
 	and a
 	jp nz, CheckDefrost ; can't inflict status if opponent is already statused
+	ld a, [wPlayerMoveNum]
+	cp SCALD
+	jr nz, .checkPlayerType
+	ld a, [wEnemyMonType1]
+	cp FIRE
+	ret z
+	ld a, [wEnemyMonType2]
+	cp FIRE
+	ret z
+	jr .playerEffect
+.checkPlayerType
 	ld a, [wPlayerMoveType]
 	ld b, a
 	ld a, [wEnemyMonType1]
@@ -286,6 +297,7 @@ FreezeBurnParalyzeEffect:
 	ld a, [wEnemyMonType2]
 	cp b ; do target type 2 and move type match?
 	ret z  ; return if they match
+.playerEffect
 	ld a, [wPlayerMoveEffect]
 	cp FREEZE_SIDE_EFFECT2
 	jr nz, .notBlizzard1
@@ -343,6 +355,17 @@ FreezeBurnParalyzeEffect:
 	ld a, [wBattleMonStatus] ; mostly same as above with addresses swapped for opponent
 	and a
 	jp nz, CheckDefrost
+	ld a, [wEnemyMoveNum]
+	cp SCALD
+	jr nz, .checkEnemyType
+	ld a, [wBattleMonType1]
+	cp FIRE
+	ret z
+	ld a, [wBattleMonType2]
+	cp FIRE
+	ret z
+	jr .enemyEffect
+.checkEnemyType
 	ld a, [wEnemyMoveType]
 	ld b, a
 	ld a, [wBattleMonType1]
@@ -351,6 +374,7 @@ FreezeBurnParalyzeEffect:
 	ld a, [wBattleMonType2]
 	cp b
 	ret z
+.enemyEffect
 	ld a, [wEnemyMoveEffect]
 	cp FREEZE_SIDE_EFFECT2
 	jr nz, .notBlizzard2

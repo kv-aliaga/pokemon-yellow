@@ -6,8 +6,9 @@
 
 ## ROM artifact organization
 
-- Keep only `pokeyellow.gbc` in the repository root among `.log`, `.sav`, `.gbc`, `.map`, and `.sym` files.
+- Keep only the primary `pokeyellow.gbc` and its matching `pokeyellow.sav` in the repository root among `.log`, `.sav`, `.gbc`, `.map`, and `.sym` files.
 - Store all other files with these extensions under `build/<domain>/`, using a descriptive domain such as `build/pikawalk/` or `build/saves/`. Preserve matching ROM, symbol, map, save, and log files together where applicable.
+- After EVERY ROM rebuild, place the selected scenario save beside the primary ROM in the repository root with the identical basename and .sav extension (for example, `pokeyellow.gbc` and `pokeyellow.sav`). Preserve any existing user save under a descriptive name in `build/saves/` before replacing it, verify both files exist and confirm the staged save matches the selected source. Keep the canonical `build/saves/pokeyellow.sav` unchanged.
 - Build tools may temporarily write outputs in the root. After each build, move non-primary outputs and logs to the relevant domain. Keep the canonical stable save in `build/saves/pokeyellow.sav`.
 
 ## Source and asset evidence
