@@ -58,6 +58,13 @@ def main():
         m = re.search(r"db (\w+), \$([\da-f]+), \$([\da-f]+)", line)
         if m:
             pairs.setdefault(m[1], set()).add(frozenset((int(m[2], 16), int(m[3], 16))))
+    sprite_source = read("data/maps/sprite_sets.asm")
+    map_sets = {c: s for s, c in re.findall(r"db (\w+)\s*; ([A-Z_0-9]+)\s*$", sprite_source, re.M)}
+    sets = {name: set(re.findall(r"db (SPRITE_\w+)", body))
+            for name, body in re.findall(r"; (SPRITESET_\w+)\n((?:\s*db SPRITE_\w+\n)+)", sprite_source)}
+    splits = {key: (direction, int(pos), a, b)
+              for direction, pos, a, b, key in re.findall(
+                  r"db (EAST_WEST|NORTH_SOUTH),\s*(\d+),\s*(SPRITESET_\w+),\s*(SPRITESET_\w+)\s*; (SPLITSET_\w+)", sprite_source)}
     for row in report:
         name = row["map"]
         info = catalog[name]
@@ -65,6 +72,16 @@ def main():
         script = read(f"scripts/{name}.asm")
         textid = f"TEXT_{name.upper()}_MOVE_TUTOR"
         x, y = row["x"], row["y"]
+        sprite_set = map_sets.get(info["constant"])
+        if sprite_set == "SPLITSET_ROUTE_20":
+            sprite_set = ("SPRITESET_PALLET_VIRIDIAN" if x < 43 or
+                          (x < 55 and y >= 13) or (x < 62 and y >= 8)
+                          else "SPRITESET_FUCHSIA")
+        elif sprite_set in splits:
+            direction, pos, first, second = splits[sprite_set]
+            sprite_set = first if (x if direction == "EAST_WEST" else y) < pos else second
+        if sprite_set:
+            assert row["sprite"] in sets[sprite_set], (name, row["sprite"], sprite_set)
         event = re.search(rf"object_event\s+{x},\s*{y},\s*{row['sprite']}, STAY, {row['face']}, {textid}\b", objects)
         assert event, name
         assert len(re.findall(rf"\b{textid}\b", objects)) == 1, name
