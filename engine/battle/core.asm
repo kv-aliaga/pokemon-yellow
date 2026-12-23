@@ -5121,158 +5121,16 @@ INCLUDE "data/battle/unused_critical_hit_moves.asm"
 ; Azure Heights claims "the fastest pokémon (who are, not coincidentally,
 ; among the most popular) tend to CH about 20 to 25% of the time."
 CriticalHitTest:
-	xor a
-	ld [wCriticalHitOrOHKO], a
-	ldh a, [hWhoseTurn]
-	and a
-	ld a, [wEnemyMonSpecies]
-	jr nz, .handleEnemy
-	ld a, [wBattleMonSpecies]
-.handleEnemy
-	ld [wCurSpecies], a
-	call GetMonHeader
-	ld a, [wMonHBaseSpeed]
-	ld b, a
-	srl b                        ; (effective (base speed/2))
-	ldh a, [hWhoseTurn]
-	and a
-	ld hl, wPlayerMovePower
-	ld de, wPlayerBattleStatus2
-	jr z, .calcCriticalHitProbability
-	ld hl, wEnemyMovePower
-	ld de, wEnemyBattleStatus2
-.calcCriticalHitProbability
-	ld a, [hld]                  ; read base power from RAM
-	and a
-	ret z                        ; do nothing if zero
-	dec hl
-	ld c, [hl]                   ; read move id
-	ld a, [de]
-	bit GETTING_PUMPED, a        ; test for focus energy
-	jr nz, .focusEnergyUsed      ; bug: using focus energy causes a shift to the right instead of left,
-	                             ; resulting in 1/4 the usual crit chance
-	sla b                        ; (effective (base speed/2)*2)
-	jr nc, .noFocusEnergyUsed
-	ld b, $ff                    ; cap at 255/256
-	jr .noFocusEnergyUsed
-.focusEnergyUsed
-	srl b
-.noFocusEnergyUsed
-	ld hl, HighCriticalMoves     ; table of high critical hit moves
-.Loop
-	ld a, [hli]                  ; read move from move table
-	cp c                         ; does it match the move about to be used?
-	jr z, .HighCritical          ; if so, the move about to be used is a high critical hit ratio move
-	inc a                        ; move on to the next move, FF terminates loop
-	jr nz, .Loop                 ; check the next move in HighCriticalMoves
-	srl b                        ; /2 for regular move (effective (base speed / 2))
-	jr .SkipHighCritical         ; continue as a normal move
-.HighCritical
-	sla b                        ; *2 for high critical hit moves
-	jr nc, .noCarry
-	ld b, $ff                    ; cap at 255/256
-.noCarry
-	sla b                        ; *4 for high critical move (effective (base speed/2)*8))
-	jr nc, .SkipHighCritical
-	ld b, $ff
-.SkipHighCritical
-	call BattleRandom            ; generates a random value, in "a"
-	rlc a
-	rlc a
-	rlc a
-	cp b                         ; check a against calculated crit rate
-	ret nc                       ; no critical hit if no borrow
-	ld a, $1
-	ld [wCriticalHitOrOHKO], a   ; set critical hit flag
-	ret
-
-INCLUDE "data/battle/critical_hit_moves.asm"
+	jpfar ExpansionCriticalHitTest_
 
 ; Save damage from an executed, successful Normal- or Fighting-type attack.
 ; This is called only on the move's target-damage path, excluding recoil and
 ; confusion. Multi-hit moves update the record after each hit.
 RecordCounterDamage:
-	ldh a, [hWhoseTurn]
-	and a
-	ld hl, wPlayerMoveNum
-	jr z, .checkMove
-	ld hl, wEnemyMoveNum
-.checkMove
-	ld a, [hli]
-	cp COUNTER
-	ret z
-	inc hl ; move power
-	ld a, [hli]
-	and a
-	ret z
-	ld a, [hl] ; move type
-	and a
-	jr z, .eligible
-	cp FIGHTING
-	ret nz
-.eligible
-	ld hl, wDamage
-	ld a, [hli]
-	ld b, a
-	ld a, [hl]
-	or b
-	ret z
-	ld a, b
-	ld [wCounterDamage], a
-	ld a, [hl]
-	ld [wCounterDamage + 1], a
-	ldh a, [hWhoseTurn]
-	inc a
-	ld [wCounterDamageSource], a
-	ret
+	jpfar ExpansionRecordCounterDamage_
 
-; Return NZ for a non-Counter move. For Counter, wMoveMissed records the
-; result and Z skips normal damage calculation.
 HandleCounterMove:
-	ldh a, [hWhoseTurn]
-	and a
-	ld a, [wPlayerMoveNum]
-	jr z, .checkCounter
-	ld a, [wEnemyMoveNum]
-.checkCounter
-	cp COUNTER
-	ret nz
-	ld a, 1
-	ld [wMoveMissed], a
-	ldh a, [hWhoseTurn]
-	ld b, a
-	ld a, 2
-	sub b ; expected opposing user
-	ld b, a
-	ld a, [wCounterDamageSource]
-	cp b
-	jr nz, .miss
-	ld hl, wCounterDamage
-	ld a, [hli]
-	ld b, a
-	ld a, [hl]
-	or b
-	jr z, .miss
-; Double the recorded damage, saturating at $ffff.
-	ld a, [hl]
-	add a
-	ld [wDamage + 1], a
-	ld a, b
-	adc a
-	ld [wDamage], a
-	jr nc, .hit
-	ld a, $ff
-	ld [wDamage], a
-	ld [wDamage + 1], a
-.hit
-	xor a
-	ld [wMoveMissed], a
-	call MoveHitTest
-	xor a
-	ret
-.miss
-	xor a
-	ret
+	jpfar ExpansionHandleCounterMove_
 
 ApplyAttackToEnemyPokemon:
 	ld a, [wPlayerMoveEffect]
@@ -5694,9 +5552,10 @@ MetronomePickMove:
 	call BattleRandom
 	and a
 	jr z, .pickMoveLoop
-	cp STRUGGLE
-	ASSERT NUM_ATTACKS == STRUGGLE ; random numbers greater than STRUGGLE are not moves
+	cp NUM_ATTACKS + 1
 	jr nc, .pickMoveLoop
+	cp STRUGGLE
+	jr z, .pickMoveLoop
 	cp METRONOME
 	jr z, .pickMoveLoop
 	ld [hl], a
@@ -5859,42 +5718,15 @@ AdjustDamageForMoveType:
 ; A repeated defender type matches each table entry only once.
 ; Clobbers de and hl.
 GetCombinedTypeEffectiveness:
-	ld d, a
-	ld e, EFFECTIVE
-	ld hl, TypeEffects
-.loop
-	ld a, [hli]
-	cp $ff
-	jr z, .done
-	cp d
-	jr nz, .skipPair
-	ld a, [hli]
-	cp b
-	jr z, .match
-	cp c
-	jr z, .match
-	inc hl
-	jr .loop
-.skipPair
-	inc hl
-	inc hl
-	jr .loop
-.match
-	ld a, [hli]
-	and a
-	ret z
-	cp NOT_VERY_EFFECTIVE
-	ld a, e
-	jr z, .half
-	add a
-	ld e, a
-	jr .loop
-.half
-	srl a
-	ld e, a
-	jr .loop
-.done
-	ld a, e
+	ld [wExpansionArgs], a
+	ld a, b
+	ld [wExpansionArgs + 1], a
+	ld a, c
+	ld [wExpansionArgs + 2], a
+	push bc
+	callfar ExpansionCombinedTypeDispatch_
+	pop bc
+	ld a, [wExpansionResult]
 	ret
 
 ; Fixed-damage moves ignore resistance and weakness but respect immunity.
@@ -5950,7 +5782,7 @@ AIGetTypeEffectiveness:
 	ld [wTypeEffectiveness], a
 	ret
 
-INCLUDE "data/types/type_matchups.asm"
+
 
 ; some tests that need to pass for a move to hit
 MoveHitTest:
@@ -6146,40 +5978,7 @@ CalcHitChance:
 
 ; multiplies damage by a random percentage from ~85% to 100%
 RandomizeDamage:
-	ld hl, wDamage
-	ld a, [hli]
-	and a
-	jr nz, .DamageGreaterThanOne
-	ld a, [hl]
-	cp 2
-	ret c ; return if damage is equal to 0 or 1
-.DamageGreaterThanOne
-	xor a
-	ldh [hMultiplicand], a
-	dec hl
-	ld a, [hli]
-	ldh [hMultiplicand + 1], a
-	ld a, [hl]
-	ldh [hMultiplicand + 2], a
-; loop until a random number greater than or equal to 217 is generated
-.loop
-	call BattleRandom
-	rrca
-	cp 85 percent + 1
-	jr c, .loop
-	ldh [hMultiplier], a
-	call Multiply ; multiply damage by the random number, which is in the range [217, 255]
-	ld a, 255
-	ldh [hDivisor], a
-	ld b, $4
-	call Divide ; divide the result by 255
-; store the modified damage
-	ldh a, [hQuotient + 2]
-	ld hl, wDamage
-	ld [hli], a
-	ldh a, [hQuotient + 3]
-	ld [hl], a
-	ret
+	jpfar ExpansionRandomizeDamage_
 
 ; for more detailed commentary, see equivalent function for player side (ExecutePlayerMove)
 ExecuteEnemyMove:
@@ -7413,3 +7212,8 @@ ExpansionMoveFailedPlayer:
 ExpansionMoveFailedEnemy:
 	call PrintButItFailedText_
 	jp ExecuteEnemyMoveDone
+
+ExpansionBattleRandom_::
+	call BattleRandom
+	ld [wExpansionResult], a
+	ret
