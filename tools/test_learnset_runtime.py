@@ -4,7 +4,7 @@ import argparse
 import re
 from pathlib import Path
 from pyboy import PyBoy
-from check_learnset_proposal import proposal, source, read
+from check_learnset_proposal import proposal, source, read, move_ids
 
 
 def main():
@@ -19,18 +19,7 @@ def main():
         if m:
             symbols[m[3]] = (int(m[1], 16), int(m[2], 16))
     rom = args.rom.read_bytes()
-    move_ids = {}
-    value = 0
-    for line in read("constants/move_constants.asm").splitlines():
-        reset = re.match(r"\s*const_def(?: \$([0-9a-fA-F]+))?", line)
-        const = re.match(r"\s*const (\w+)", line)
-        if reset:
-            value = int(reset[1], 16) if reset[1] else 0
-        elif const:
-            move_ids[const[1]] = value
-            value += 1
-        elif re.match(r"\s*const_skip", line):
-            value += 1
+    ids = move_ids()
     dex, mapping, _, _ = source()
     ptrs = re.findall(r"^\s*dw (\w+)EvosMoves", read("data/pokemon/evos_moves.asm")
                       .split("EvosMovesPointerTable:")[1].split("assert_table_length")[0], re.M)
@@ -69,16 +58,16 @@ def main():
             mem[addr("wPartySpecies")] = species
             mem[addr("wRelearnerPartyIndex")] = 0
             mem[addr("wPartyMon1Level")] = level
-            known = [move_ids[levels[0][1]], 0, 0, 0] if level == 30 else [0] * 4
+            known = [ids[levels[0][1]], 0, 0, 0] if level == 30 else [0] * 4
             mem[addr("wPartyMon1Moves"):addr("wPartyMon1Moves")+4] = known
             call("RelearnerBuildCandidates")
             count = mem[addr("wRelearnerCount")]
             got = list(mem[addr("wRelearnerCandidates"):addr("wRelearnerCandidates")+count]) if count else []
-            expected = [move_ids[move] for lv, move in levels if lv <= level and move_ids[move] not in known]
+            expected = [ids[move] for lv, move in levels if lv <= level and ids[move] not in known]
             # The reminder must offer exactly the eligible level moves.
             assert (got[:len(expected)] if args.allow_legacy_tutors else got) == expected, (name, level, got, expected)
             # Wild encounter move construction starts with the header moves.
-            initial = [move_ids[m] for lv, m in levels if lv == 1]
+            initial = [ids[m] for lv, m in levels if lv == 1]
             mem[0xc100:0xc104] = (initial + [0] * 4)[:4]
             mem[addr("wPredefDE"):addr("wPredefDE")+2] = [0xc1, 0x00]
             mem[addr("wCurPartySpecies")] = species
@@ -86,7 +75,7 @@ def main():
             mem[addr("wLearningMovesFromDayCare")] = 0
             call("WriteMonMoves")
             generated = list(mem[0xc100:0xc104])
-            learned = [move_ids[m] for lv, m in levels if lv <= level]
+            learned = [ids[m] for lv, m in levels if lv <= level]
             expected_slots = (learned[-4:] + [0] * 4)[:4]
             assert generated == expected_slots, (name, level, generated, expected_slots)
             checks += 1

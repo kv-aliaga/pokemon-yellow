@@ -11,6 +11,22 @@ def read(path):
     return (ROOT / path).read_text()
 
 
+def move_ids():
+    result = {}
+    value = 0
+    for line in read("constants/move_constants.asm").splitlines():
+        reset = re.match(r"\s*const_def(?: \$([0-9a-fA-F]+))?", line)
+        const = re.match(r"\s*const (\w+)", line)
+        if reset:
+            value = int(reset[1], 16) if reset[1] else 0
+        elif const:
+            result[const[1]] = value
+            value += 1
+        elif re.match(r"\s*const_skip", line):
+            value += 1
+    return result
+
+
 def proposal():
     text = read("docs/features/move-expansion/learnset-proposal.md")
     result = {}
