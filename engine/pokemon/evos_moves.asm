@@ -669,7 +669,7 @@ RelearnerBuildCandidates::
 .scan
 	ld a, [hli]
 	and a
-	ret z
+	jr z, .tutors
 	ld b, a
 	ld a, [hli]
 	ld [wRelearnerScratch], a
@@ -686,7 +686,7 @@ RelearnerBuildCandidates::
 	call .AlreadyListed
 	jr c, .next
 	ld a, [wRelearnerCount]
-	cp 16
+	cp 48
 	jr nc, .next ; bounded scratch, no out-of-range write
 	ld c, a
 	ld b, 0
@@ -699,6 +699,9 @@ RelearnerBuildCandidates::
 .next
 	pop hl
 	jr .scan
+.tutors
+	callfar BuildMoveTutorCandidates
+	ret
 
 .AlreadyKnown
 	ld hl, wPartyMon1Moves
