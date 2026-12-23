@@ -1131,7 +1131,7 @@ wSaraHMPrice:: ds 3
 NEXTU
 ; Scratch for the scientist's Move Relearner. Built only after the party menu
 ; returns; no other wBuffer user may run while the candidate list is live.
-wRelearnerCandidates:: ds 16
+wRelearnerCandidates:: ds 48
 wRelearnerCount:: db
 wRelearnerPartyIndex:: db
 wRelearnerSpecies:: db

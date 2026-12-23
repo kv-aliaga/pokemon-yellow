@@ -441,3 +441,8 @@ INCLUDE "engine/items/bag_list_menu.asm"
 SECTION "Move Expansion Effects", ROMX
 
 INCLUDE "engine/battle/move_effects/expansion.asm"
+
+SECTION "Move Tutor Compatibility", ROMX
+
+INCLUDE "engine/events/move_tutor.asm"
+INCLUDE "data/moves/tutor_moves.asm"

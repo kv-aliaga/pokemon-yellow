@@ -14,10 +14,9 @@
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset
-	tmhm TOXIC,        HORN_DRILL,   TAKE_DOWN,    DOUBLE_EDGE,  BUBBLEBEAM,   \
-	     WATER_GUN,    ICE_BEAM,     BLIZZARD,     HYPER_BEAM,   RAGE,         \
-	     MIMIC,        DOUBLE_TEAM,  BIDE,         SWIFT,        SKULL_BASH,   \
-	     REST,         SUBSTITUTE,   SURF
+	tmhm TOXIC, DOUBLE_EDGE, ICE_BEAM, HYPER_BEAM, MIMIC  \
+	     DOUBLE_TEAM, BIDE, SWIFT, SKULL_BASH, REST  \
+	     SUBSTITUTE, SURF, AQUA_TAIL, SCALD
 	; end
 
 	db 0 ; padding
