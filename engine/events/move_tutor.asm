@@ -1,4 +1,4 @@
-; Append species-compatible tutor moves to the Safari scientist's candidate list.
+; Build the species-compatible moves for the selected Kanto tutor.
 ; The caller has already validated the party index and species.
 BuildMoveTutorCandidates::
 	ld hl, MoveTutorCompatibility

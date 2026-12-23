@@ -458,13 +458,13 @@
   {
     "id": 25,
     "map": "SaffronPidgeyHouse",
-    "x": 1,
+    "x": 6,
     "y": 5,
-    "face": "LEFT",
+    "face": "DOWN",
     "sprite": "SPRITE_BRUNETTE_GIRL",
     "approach": [
-      0,
-      5
+      6,
+      6
     ],
     "tile": 1,
     "approach_tile": 1,
@@ -535,12 +535,12 @@
   {
     "id": 29,
     "map": "VictoryRoad1F",
-    "x": 6,
-    "y": 16,
-    "face": "LEFT",
+    "x": 7,
+    "y": 15,
+    "face": "DOWN",
     "sprite": "SPRITE_COOLTRAINER_F",
     "approach": [
-      5,
+      7,
       16
     ],
     "tile": 32,

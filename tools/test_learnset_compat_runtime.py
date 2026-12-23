@@ -56,7 +56,7 @@ def main():
     for n, (name, _, body) in proposal().items():
         cases.append((name, ptrs.index(mapping[dex[n-1]]) + 1,
                       moves_in(body.split("##### TM")[1].split("##### Tutor")[0]),
-                      moves_in(body.split("##### Tutor")[1])))
+                      moves_in(body.split("##### Tutor")[1].split("#####")[0])))
     ghost = text.split("##### Variante de encontro — Ghost Marowak")[1].split("#### #106")[0]
     cases.append(("Ghost Marowak", ptrs.index("GhostMarowak") + 1,
                   moves_in(ghost.split("###### TM")[1].split("###### Tutor")[0]),

@@ -1304,16 +1304,16 @@ NEXTU
 wPartyHPBarAttributes:: ds PARTY_LENGTH
 ENDU
 
+UNION
+; Gym names are loaded on entering the gym and used by its guide/sign text.
 wGymCityName:: ds GYM_CITY_LENGTH
-
 wGymLeaderName:: ds NAME_LENGTH
-
-wItemList:: ds 27
+NEXTU
+; Count, seventeen TM/count pairs, and terminator for the TM case.
+wItemList:: ds 1 + EXPANDED_TM_COUNT * 2 + 1
+ENDU
 
 wListPointer:: dw
-
-; used to store pointers, but never read
-; Name pointer is unused.
 
 wItemPrices:: dw
 

@@ -111,11 +111,17 @@ def main():
             allowed = allowed | {0x14}
         forbidden = pairs.get(info["tileset_constant"], set())
         def valid(a, b):
-            return 0 <= a < width and 0 <= b < height and (a,b) not in blocked and tile(a,b) in allowed
+            return (0 <= a < width and 0 <= b < height
+                    and (a,b) not in blocked and (a,b) not in warps
+                    and tile(a,b) in allowed)
         steps = ((0,1),(0,-1),(1,0),(-1,0))
         starts = {(a+dx,b+dy) for a,b in warps for dx,dy in steps if valid(a+dx,b+dy)}
+        connections = set(re.findall(r"connection (north|south|east|west),", read(info["header"])))
         starts |= {(a,b) for a in range(width) for b in range(height)
-                   if (a in (0,width-1) or b in (0,height-1)) and valid(a,b)}
+                   if (("west" in connections and a == 0)
+                       or ("east" in connections and a == width-1)
+                       or ("north" in connections and b == 0)
+                       or ("south" in connections and b == height-1)) and valid(a,b)}
         queue = deque(starts)
         seen = set(starts)
         while queue:

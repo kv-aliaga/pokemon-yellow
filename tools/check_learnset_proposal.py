@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse
 import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,9 +64,13 @@ def source():
     return dex, mapping, stats, asm
 
 
-def check(first, last, audit_only):
+def check(first, last, audit_only, baseline_ref=None):
     entries = proposal()
     dex, mapping, stats, asm = source()
+    baseline = None
+    if baseline_ref:
+        baseline = subprocess.check_output(
+            ["git", "show", f"{baseline_ref}:data/pokemon/evos_moves.asm"], text=True)
     for n in range(first, last + 1):
         name, rows, _ = entries[n]
         key = dex[n - 1]
@@ -73,6 +78,11 @@ def check(first, last, audit_only):
         block = re.search(r"^" + label + r"EvosMoves:\n(.*?)(?=^\w+EvosMoves:|\Z)", asm, re.M | re.S)[1]
         old = [(int(a), b) for a, b in re.findall(r"^\s*db (\d+), (\w+)", block, re.M)]
         assert {m for _, m in old} <= {m for _, m in rows}, name
+        if baseline:
+            prior = re.search(r"^" + label + r"EvosMoves:\n(.*?)(?=^\w+EvosMoves:|\Z)", baseline, re.M | re.S)
+            assert prior, (name, label)
+            original = {move for _, move in re.findall(r"^\s*db (\d+), (\w+)", prior[1], re.M)}
+            assert original <= {move for _, move in rows}, (name, original - {move for _, move in rows})
         if audit_only:
             continue
         m = re.search(r"^\s*db ([A-Z0-9_, ]+) ; level 1 learnset", stats[key], re.M)
@@ -92,5 +102,6 @@ if __name__ == "__main__":
     parser.add_argument("--first", type=int, default=1)
     parser.add_argument("--last", type=int, default=153)
     parser.add_argument("--audit-original", action="store_true")
+    parser.add_argument("--baseline-ref", help="Git revision containing the original level tables")
     args = parser.parse_args()
-    check(args.first, args.last, args.audit_original)
+    check(args.first, args.last, args.audit_original, args.baseline_ref)

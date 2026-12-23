@@ -4,7 +4,7 @@ A seção 2 de learnset-proposal.md define os golpes e locais. Cada mapa possui 
 
 ## Verificação estática
 
-Execute `python3 tools/check_tutor_distribution.py` na raiz. O verificador compara a matriz de compatibilidade com a proposta, confere os 48 eventos e scripts e percorre células passáveis a partir de entradas de mapas, considerando pares de colisão de terreno. A inspeção usa os layouts e blocksets locais. Os resultados de coordenadas e referências gráficas estão em `tutor-map-inspection.json`. A análise estática não simula movimento de NPCs, bordas conectadas, eventos condicionais ou todas as regras de movimento.
+Execute `python3 tools/check_tutor_distribution.py` na raiz. O verificador compara a matriz de compatibilidade com a proposta, confere os 48 eventos e scripts e percorre células passáveis a partir de entradas de warps e conexões declaradas, considerando pares de colisão de terreno. A inspeção usa os layouts e blocksets locais. Os resultados de coordenadas e referências gráficas estão em `tutor-map-inspection.json`. A análise estática não simula movimento de NPCs, todas as regras de bordas conectadas, eventos condicionais ou todas as regras de movimento.
 
 O tutor da Route 20 fica sobre água perto da entrada de Cinnabar e exige Surf. No Power Plant, o último item visível ocupava a 14ª e última posição regular de sprite. O TM Reflect passa a ser recolhido por interação no mesmo ponto, usando a flag original de coleta para preservar saves antigos. O tutor ocupa a posição de sprite liberada. O item não aparece como uma Poké Bola no mapa.
 

@@ -10136,3 +10136,7 @@ As exceções de espaçamento e evolução abaixo continuam indicadas para revis
 - Os níveis herdados anteriores à evolução dependem do Move Relearner. Níveis deslocados estão registrados em cada espécie. Revisar o limite `RELEARNER_CAPACITY` e o custo de menus com os novos golpes. Revisar a compatibilidade anatômica dos candidatos de cobertura e o equilíbrio de golpes tardios.
 - O estoque proposto requer eventos de venda, textos e preços. O estojo e a migração do save exigem implementação e verificação próprias. O acesso a 49 TMs é uma propriedade do desenho dos balcões, ainda sem teste em jogo. Validar a progressão com saves antes de Sabrina.
 - Ghost Marowak tem tipagem Ghost / Ground e aprendizagem completa nesta proposta. Sua obtenção pelo jogador e a distinção da variante em equipe, PC e save exigem implementação própria. Nenhuma alteração de scripts, dados, ROM ou saves faz parte desta entrega.
+
+## Estado da implementação
+
+Os dados e serviços foram implementados nos tickets #86–#100, com a variante exigida por #81. Consulte [a verificação integrada](learnset-verification.md) para resultados de builds, testes controlados e verificações interativas pendentes. As observações históricas acima registram o estado da auditoria original.

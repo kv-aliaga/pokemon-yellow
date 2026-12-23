@@ -6,7 +6,7 @@ A tabela de compatibilidade em [tm_compatibility.asm](../../../data/moves/tm_com
 
 O espaço legado da mochila em `wMainData` fornece os 17 contadores de trabalho. O save mantém uma cópia independente com assinatura TM e checksum de soma de oito bits, em `sExpandedTMHeader` e `sExpandedTMCounts`. O carregamento zera os contadores se a extensão estiver ausente ou inválida. O limite é 99 por entrada. No build isolado os símbolos SRAM foram 01:bc32 e 01:bc35, respectivamente. A cópia principal mantém o tamanho original.
 
-Os balcões cobram os valores definidos em `TMShopPrices`, em [item_price.asm](../../../home/item_price.asm). Pewter cobra ¥2000, Cerulean ¥3000, Vermilion ¥4000, Celadon ¥5000 e Indigo Plateau ¥6000. Os três primeiros exigem, respectivamente, Boulder Badge, Cascade Badge e Cascade Badge com HM Cut. Indigo exige as oito insígnias. A distribuição por balcão segue a seção 3 da proposta.
+Os balcões cobram os valores definidos em `TMShopPrices`, em [tms.asm](../../../engine/items/tms.asm). Pewter cobra ¥2000, Cerulean ¥3000, Vermilion ¥4000, Celadon ¥5000 e Indigo Plateau ¥6000. Os três primeiros exigem, respectivamente, Boulder Badge, Cascade Badge e Cascade Badge com HM Cut. Indigo exige as oito insígnias. A distribuição por balcão segue a seção 3 da proposta.
 
 ## Evidências
 
