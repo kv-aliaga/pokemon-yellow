@@ -148,8 +148,8 @@ Route23_TextPointers:
 	dw_const Route23Guard3Text,              TEXT_ROUTE23_GUARD3
 	dw_const Route23Guard4Text,              TEXT_ROUTE23_GUARD4
 	dw_const Route23Guard5Text,              TEXT_ROUTE23_GUARD5
-	dw_const Route23VictoryRoadGateSignText, TEXT_ROUTE23_VICTORY_ROAD_GATE_SIGN
 	dw_const Route23MoveTutorText, TEXT_ROUTE23_MOVE_TUTOR
+	dw_const Route23VictoryRoadGateSignText, TEXT_ROUTE23_VICTORY_ROAD_GATE_SIGN
 
 Route23Guard1Text:
 	text_asm

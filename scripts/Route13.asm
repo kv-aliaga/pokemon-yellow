@@ -25,10 +25,10 @@ Route13_TextPointers:
 	dw_const Route13Beauty2Text,       TEXT_ROUTE13_BEAUTY2
 	dw_const Route13BikerText,         TEXT_ROUTE13_BIKER
 	dw_const Route13CooltrainerM3Text, TEXT_ROUTE13_COOLTRAINER_M3
+	dw_const Route13MoveTutorText, TEXT_ROUTE13_MOVE_TUTOR
 	dw_const Route13TrainerTips1Text,  TEXT_ROUTE13_TRAINER_TIPS1
 	dw_const Route13TrainerTips2Text,  TEXT_ROUTE13_TRAINER_TIPS2
 	dw_const Route13SignText,          TEXT_ROUTE13_SIGN
-	dw_const Route13MoveTutorText, TEXT_ROUTE13_MOVE_TUTOR
 
 Route13TrainerHeaders:
 	def_trainers

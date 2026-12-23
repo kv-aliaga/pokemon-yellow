@@ -25,13 +25,13 @@ Route17_TextPointers:
 	dw_const Route17Biker8Text,              TEXT_ROUTE17_BIKER8
 	dw_const Route17Biker9Text,              TEXT_ROUTE17_BIKER9
 	dw_const Route17Biker10Text,             TEXT_ROUTE17_BIKER10
+	dw_const Route17MoveTutorText, TEXT_ROUTE17_MOVE_TUTOR
 	dw_const Route17NoticeSign1Text,         TEXT_ROUTE17_NOTICE_SIGN1
 	dw_const Route17TrainerTips1Text,        TEXT_ROUTE17_TRAINER_TIPS1
 	dw_const Route17TrainerTips2Text,        TEXT_ROUTE17_TRAINER_TIPS2
 	dw_const Route17SignText,                TEXT_ROUTE17_SIGN
 	dw_const Route17NoticeSign2Text,         TEXT_ROUTE17_NOTICE_SIGN2
 	dw_const Route17CyclingRoadEndsSignText, TEXT_ROUTE17_CYCLING_ROAD_ENDS_SIGN
-	dw_const Route17MoveTutorText, TEXT_ROUTE17_MOVE_TUTOR
 
 Route17TrainerHeaders:
 	def_trainers

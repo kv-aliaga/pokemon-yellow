@@ -104,11 +104,10 @@ Route20_TextPointers:
 	dw_const Route20Swimmer7Text,           TEXT_ROUTE20_SWIMMER7
 	dw_const Route20Swimmer8Text,           TEXT_ROUTE20_SWIMMER8
 	dw_const Route20Swimmer9Text,           TEXT_ROUTE20_SWIMMER9
+	dw_const Route20MoveTutorText, TEXT_ROUTE20_MOVE_TUTOR
 	dw_const Route20SeafoamIslandsSignText, TEXT_ROUTE20_SEAFOAM_ISLANDS_WEST_SIGN
 	dw_const Route20SeafoamIslandsSignText, TEXT_ROUTE20_SEAFOAM_ISLANDS_EAST_SIGN
-
 	dw_const Route20MissingNoWaterText, TEXT_ROUTE20_MISSINGNO_WATER
-	dw_const Route20MoveTutorText, TEXT_ROUTE20_MOVE_TUTOR
 
 Route20TrainerHeaders:
 	def_trainers

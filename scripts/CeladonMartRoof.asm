@@ -214,11 +214,11 @@ CeladonMartRoof_TextPointers:
 	def_text_pointers
 	dw_const CeladonMartRoofSuperNerdText,        TEXT_CELADONMARTROOF_SUPER_NERD
 	dw_const CeladonMartRoofLittleGirlText,       TEXT_CELADONMARTROOF_LITTLE_GIRL
+	dw_const CeladonMartRoofMoveTutorText, TEXT_CELADONMARTROOF_MOVE_TUTOR
 	dw_const CeladonMartRoofVendingMachineText,   TEXT_CELADONMARTROOF_VENDING_MACHINE1
 	dw_const CeladonMartRoofVendingMachineText,   TEXT_CELADONMARTROOF_VENDING_MACHINE2
 	dw_const CeladonMartRoofVendingMachineText,   TEXT_CELADONMARTROOF_VENDING_MACHINE3
 	dw_const CeladonMartRoofCurrentFloorSignText, TEXT_CELADONMARTROOF_CURRENT_FLOOR_SIGN
-	dw_const CeladonMartRoofMoveTutorText, TEXT_CELADONMARTROOF_MOVE_TUTOR
 
 CeladonMartRoofSuperNerdText:
 	text_far _CeladonMartRoofSuperNerdText

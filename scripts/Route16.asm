@@ -71,11 +71,11 @@ Route16_TextPointers:
 	dw_const Route16Biker5Text,                     TEXT_ROUTE16_BIKER5
 	dw_const Route16Biker6Text,                     TEXT_ROUTE16_BIKER6
 	dw_const Route16SnorlaxText,                    TEXT_ROUTE16_SNORLAX
+	dw_const Route16MoveTutorText, TEXT_ROUTE16_MOVE_TUTOR
 	dw_const Route16CyclingRoadSignText,            TEXT_ROUTE16_CYCLING_ROAD_SIGN
 	dw_const Route16SignText,                       TEXT_ROUTE16_SIGN
 	dw_const Route16SnorlaxWokeUpText,              TEXT_ROUTE16_SNORLAX_WOKE_UP
 	dw_const Route16SnorlaxReturnedToMountainsText, TEXT_ROUTE16_SNORLAX_RETURNED_TO_MOUNTAINS
-	dw_const Route16MoveTutorText, TEXT_ROUTE16_MOVE_TUTOR
 
 Route16TrainerHeaders:
 	def_trainers

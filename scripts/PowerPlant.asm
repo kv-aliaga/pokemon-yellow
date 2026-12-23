@@ -28,8 +28,8 @@ PowerPlant_TextPointers:
 	dw_const PickUpItemText,           TEXT_POWERPLANT_HP_UP
 	dw_const PickUpItemText,           TEXT_POWERPLANT_RARE_CANDY
 	dw_const PickUpItemText,           TEXT_POWERPLANT_TM_THUNDER
-	dw_const PowerPlantReflectText,   TEXT_POWERPLANT_TM_REFLECT
 	dw_const PowerPlantMoveTutorText, TEXT_POWERPLANT_MOVE_TUTOR
+	dw_const PowerPlantReflectText,   TEXT_POWERPLANT_TM_REFLECT
 
 PowerPlantTrainerHeaders:
 	def_trainers

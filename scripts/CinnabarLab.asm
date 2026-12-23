@@ -5,11 +5,11 @@ CinnabarLab_Script:
 CinnabarLab_TextPointers:
 	def_text_pointers
 	dw_const CinnabarLabFishingGuruText,     TEXT_CINNABARLAB_FISHING_GURU
+	dw_const CinnabarLabMoveTutorText, TEXT_CINNABARLAB_MOVE_TUTOR
 	dw_const CinnabarLabPhotoText,           TEXT_CINNABARLAB_PHOTO
 	dw_const CinnabarLabMeetingRoomSignText, TEXT_CINNABARLAB_MEETING_ROOM_SIGN
 	dw_const CinnabarLabRAndDSignText,       TEXT_CINNABARLAB_R_AND_D_SIGN
 	dw_const CinnabarLabTestingRoomSignText, TEXT_CINNABARLAB_TESTING_ROOM_SIGN
-	dw_const CinnabarLabMoveTutorText, TEXT_CINNABARLAB_MOVE_TUTOR
 
 CinnabarLabFishingGuruText:
 	text_far _CinnabarLabFishingGuruText
