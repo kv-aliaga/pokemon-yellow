@@ -125,7 +125,7 @@ CeruleanBadgeHouseEarthBadgeText:
 
 CeruleanBadgeHouseMoveTutorText:
 	text_asm
-	ld a, WATER_GUN
+	ld a, BUBBLE
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

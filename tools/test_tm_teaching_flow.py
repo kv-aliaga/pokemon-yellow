@@ -53,7 +53,7 @@ def main():
         ret()
 
     for label, callback in [("PrintText", skip_text), ("DisplayTextBoxID", choice),
-                            ("DisplayPartyMenu", party), ("DelayFrame", skip_text)]:
+                            ("DisplayPartyMenu", party), ("DelayFrame", skip_text), ("PlaySoundWaitForCurrent", skip_text)]:
         game.hook_register(*symbols[label], callback, None)
 
     def run():

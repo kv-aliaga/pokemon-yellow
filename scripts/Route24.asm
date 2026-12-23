@@ -341,7 +341,7 @@ Route24DamianText4:
 
 Route24MoveTutorText:
 	text_asm
-	ld a, BUBBLEBEAM
+	ld a, WATERFALL
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

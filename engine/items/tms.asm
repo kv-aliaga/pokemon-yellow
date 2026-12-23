@@ -97,6 +97,49 @@ ExpandedTMInitialize::
 	xor a
 	jp FillMemory
 
+; Build a sorted list of owned TMs in the SRAM case workspace.
+BuildTMCaseList::
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sTMCaseList
+	ld [hl], 0
+	inc hl
+	ld de, sOriginalTMWorking
+	ld b, NUM_TMS
+	ld c, TM01
+.original
+	ld a, [de]
+	call .append
+	inc de
+	inc c
+	dec b
+	jr nz, .original
+	ld de, wExpandedTMCounts
+	ld b, EXPANDED_TM_COUNT
+	ld c, EXPANDED_TM_FIRST
+.expanded
+	ld a, [de]
+	call .append
+	inc de
+	inc c
+	dec b
+	jr nz, .expanded
+	ld [hl], $ff
+	ld a, [sTMCaseList]
+	ld [wItemList], a
+	jp CloseSRAM
+.append
+	and a
+	ret z
+	ld [hl], c
+	inc hl
+	ld [hli], a
+	push hl
+	ld hl, sTMCaseList
+	inc [hl]
+	pop hl
+	ret
+
 ExpandedTMSave::
 	ld a, BANK("Save Data")
 	call OpenSRAM

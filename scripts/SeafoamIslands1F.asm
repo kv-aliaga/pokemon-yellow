@@ -50,7 +50,7 @@ SeafoamIslands1F_TextPointers:
 
 SeafoamIslands1FMoveTutorText:
 	text_asm
-	ld a, BLIZZARD
+	ld a, AURORA_BEAM
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

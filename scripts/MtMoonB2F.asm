@@ -656,7 +656,7 @@ MtMoonB2FRocket4AfterBattleText:
 
 MtMoonB2FMoveTutorText:
 	text_asm
-	ld a, HORN_DRILL
+	ld a, FURY_SWIPES
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

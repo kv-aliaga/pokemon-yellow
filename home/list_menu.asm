@@ -24,7 +24,9 @@ DisplayListMenuID::
 	ld l, a
 	ld a, [wListPointer + 1]
 	ld h, a ; hl = address of the list
-	ld a, [hl] ; the first byte is the number of entries in the list
+	ld d, h
+	ld e, l
+	read_list_byte ; the first byte is the number of entries in the list
 	ld [wListCount], a
 	ld a, LIST_MENU_BOX
 	ld [wTextBoxID], a

@@ -106,6 +106,9 @@ PlayerPCDeposit:
 	ld [wListMenuID], a
 	call DisplayListMenuID
 	jp c, PlayerPCMenu
+	ld a, [wCurItem]
+	cp TM_CASE
+	jr z, .cantStoreCase
 	call IsKeyItem
 	ld a, 1
 	ld [wItemQuantity], a
@@ -135,6 +138,15 @@ PlayerPCDeposit:
 	ld hl, ItemWasStoredText
 	call PrintText
 	jp .loop
+.cantStoreCase
+	ld hl, .caseText
+	call PrintText
+	jp .loop
+.caseText
+	text "The TM CASE stays"
+	line "with you.@"
+	text_waitbutton
+	text_end
 
 PlayerPCWithdraw:
 	xor a

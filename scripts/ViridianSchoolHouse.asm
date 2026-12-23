@@ -25,7 +25,7 @@ ViridianSchoolHouseLittleGirlText:
 
 ViridianSchoolHouseMoveTutorText:
 	text_asm
-	ld a, RAGE
+	ld a, SCREECH
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

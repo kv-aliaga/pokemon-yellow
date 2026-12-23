@@ -34,7 +34,7 @@ CeladonDinerGymGuideText:
 
 CeladonDinerMoveTutorText:
 	text_asm
-	ld a, PAY_DAY
+	ld a, HEADBUTT
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

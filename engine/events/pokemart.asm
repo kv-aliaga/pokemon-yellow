@@ -208,28 +208,6 @@ DisplayPokemartDialogue_::
 	jp nc, .bagFull
 	jr .paidInventory
 .buyExpandedTM
-	; Add the case before taking money or changing any counters.
-	ld b, TM_CASE
-	call IsItemInBag
-	jr nz, .haveCase
-	ld a, [wCurItem]
-	push af
-	ld a, [wItemQuantity]
-	push af
-	ld a, TM_CASE
-	ld [wCurItem], a
-	ld a, 1
-	ld [wItemQuantity], a
-	ld hl, wNumBagItems
-	call AddItemToInventory
-	pop de
-	ld a, d
-	ld [wItemQuantity], a
-	pop de
-	ld a, d
-	ld [wCurItem], a
-	jp nc, .bagFull
-.haveCase
 	ld a, [wCurItem]
 	sub EXPANDED_TM_FIRST
 	ld e, a

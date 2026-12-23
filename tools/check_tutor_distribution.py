@@ -15,6 +15,8 @@ def main():
     proposal = read("docs/features/move-expansion/learnset-proposal.md")
     moves = {int(i): m for i, m in re.findall(r"^\| TUT(\d+) \| .*?\(`(\w+)`\)", proposal, re.M)}
     assert set(moves) == set(range(1, 49)) and len(set(moves.values())) == 48
+    tm_moves = set(re.findall(r"^\| TM\d+ \| .*?\(`(\w+)`\)", proposal, re.M))
+    assert not tm_moves.intersection(moves.values()), tm_moves.intersection(moves.values())
     files = re.findall(r'INCLUDE "data/pokemon/base_stats/(\w+)\.asm"', read("data/pokemon/base_stats.asm"))
     names = [f.upper() for f in files]
     names = [{"NIDORANF":"NIDORAN_F", "NIDORANM":"NIDORAN_M", "MRMIME":"MR_MIME"}.get(n, n) for n in names]

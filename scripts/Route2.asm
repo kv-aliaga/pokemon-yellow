@@ -19,7 +19,7 @@ Route2DiglettsCaveSignText:
 
 Route2MoveTutorText:
 	text_asm
-	ld a, FISSURE
+	ld a, BONEMERANG
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

@@ -2467,33 +2467,11 @@ ItemUseTMCase:
 	ld a, [wIsInBattle]
 	and a
 	jp nz, ItemUseNotTime
-	ld hl, wItemList
-	ld [hl], 0
-	inc hl
-	ld de, wExpandedTMCounts
-	ld b, EXPANDED_TM_COUNT
-	ld c, EXPANDED_TM_FIRST
-.loop
-	ld a, [de]
-	and a
-	jr z, .next
-	ld [hl], c
-	inc hl
-	ld [hli], a
-	push hl
-	ld hl, wItemList
-	inc [hl]
-	pop hl
-.next
-	inc de
-	inc c
-	dec b
-	jr nz, .loop
-	ld [hl], $ff
+	farcall BuildTMCaseList
 	ld a, [wItemList]
 	and a
-	jp z, ItemUseNotTime
-	ld hl, wItemList
+	jr z, .empty
+	ld hl, sTMCaseList
 	ld a, l
 	ld [wListPointer], a
 	ld a, h
@@ -2507,6 +2485,15 @@ ItemUseTMCase:
 	call DisplayListMenuID
 	ret c
 	jp ItemUseTMHM
+.empty
+	ld hl, .emptyText
+	call PrintText
+	ret
+.emptyText
+	text "The TM CASE is"
+	line "empty.@"
+	text_waitbutton
+	text_end
 
 ItemUseTMHM::
 	ld a, [wIsInBattle]

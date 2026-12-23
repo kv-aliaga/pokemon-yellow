@@ -298,7 +298,7 @@ FightingDojoBetterNotGetGreedyText:
 
 FightingDojoMoveTutorText:
 	text_asm
-	ld a, MEGA_KICK
+	ld a, SLAM
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

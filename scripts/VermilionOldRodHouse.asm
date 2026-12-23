@@ -60,7 +60,7 @@ VermilionOldRodHouseFishingGuruText:
 
 VermilionOldRodHouseMoveTutorText:
 	text_asm
-	ld a, DIG
+	ld a, MUD_SPORT
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

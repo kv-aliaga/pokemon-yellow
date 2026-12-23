@@ -64,6 +64,7 @@ def main():
     mem[0x4000] = 0
     # The working bag lives in SRAM bank 0 in this build.
     assert mem[addr("sBagWorking")] == 1
+    assert mem[addr("sBagWorking") + 1] == 0x2c
     mem[addr("wCurItem")] = 0x62
     mem[addr("wItemQuantity")] = 1
     mem[price:price+3] = [0, 0x10, 0]
@@ -102,22 +103,23 @@ def main():
     stock("CELADON_MART_2F", 0, list(range(0xe1, 0xe9)) + list(range(0x6e, 0x73)))
     stock("INDIGO_PLATEAU_LOBBY", 254, [])
     stock("INDIGO_PLATEAU_LOBBY", 255, list(range(0xe9, 0xfb)))
-    # A full bag without the case must leave both money and counters intact.
+    # A full bag containing the starting case does not block virtual TMs.
     mem[0] = 0x0a
     mem[0x6000] = 1
     mem[0x4000] = 0
     bag = addr("sBagWorking")
-    mem[bag] = 100
-    mem[bag+1:bag+203] = [1, 99]*100 + [0xff, 0]
-    mem[addr("wNumBagItems")] = 100
+    mem[bag] = 101
+    mem[bag+1:bag+205] = [0x2c, 1] + [1, 99]*100 + [0xff, 0]
+    mem[addr("wNumBagItems")] = 101
     mem[addr("wCurItem")] = 0x63
     mem[addr("wItemQuantity")] = 1
     mem[price:price+3] = [0, 0x10, 0]
     run("DisplayPokemartDialogue_.buyExpandedTM")
-    assert stopped[-1] == "full" and mem[counts+1] == 0
-    assert list(mem[cash:cash+3]) == [0, 0x20, 0]
+    assert stopped[-1] == "paid" and mem[counts+1] == 1
+    assert list(mem[cash:cash+3]) == [0, 0x10, 0]
+    assert mem[bag] == 101 and mem[bag+1] == 0x2c
     game.stop(save=False)
-    print("TM purchase: case creation, repeated purchase, debit, insufficient funds and full bag passed with simulated UI")
+    print("TM purchase: starting case, repeated purchase, debit, insufficient funds and full bag passed with simulated UI")
 
 
 if __name__ == "__main__":

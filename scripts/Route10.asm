@@ -161,7 +161,7 @@ Route10PowerPlantSignText:
 
 Route10MoveTutorText:
 	text_asm
-	ld a, DRAGON_RAGE
+	ld a, SONICBOOM
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

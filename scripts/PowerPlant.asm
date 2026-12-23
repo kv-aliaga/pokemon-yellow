@@ -118,7 +118,7 @@ PowerPlantZapdosBattleText:
 
 PowerPlantMoveTutorText:
 	text_asm
-	ld a, THUNDER
+	ld a, THUNDER_FANG
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

@@ -90,10 +90,18 @@ ENDM
 MACRO read_list_byte
 	ld a, [wListPointer]
 	cp LOW(wNumBagItems)
-	jr nz, .ordinary\@
+	jr nz, .checkCase\@
 	ld a, [wListPointer + 1]
 	cp HIGH(wNumBagItems)
+	jr z, .banked\@
+.checkCase\@
+	ld a, [wListPointer]
+	cp LOW(sTMCaseList)
 	jr nz, .ordinary\@
+	ld a, [wListPointer + 1]
+	cp HIGH(sTMCaseList)
+	jr nz, .ordinary\@
+.banked\@
 	push bc
 	push de
 	push hl

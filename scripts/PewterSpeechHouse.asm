@@ -17,7 +17,7 @@ PewterSpeechHouseYoungsterText:
 
 PewterSpeechHouseMoveTutorText:
 	text_asm
-	ld a, MEGA_PUNCH
+	ld a, QUICK_ATTACK
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

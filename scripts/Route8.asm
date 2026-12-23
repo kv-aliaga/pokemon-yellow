@@ -217,7 +217,7 @@ Route8UndergroundSignText:
 
 Route8MoveTutorText:
 	text_asm
-	ld a, RAZOR_WIND
+	ld a, COMET_PUNCH
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

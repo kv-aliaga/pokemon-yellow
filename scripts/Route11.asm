@@ -238,7 +238,7 @@ Route11DiglettsCaveSignText:
 
 Route11MoveTutorText:
 	text_asm
-	ld a, SEISMIC_TOSS
+	ld a, LOW_KICK
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

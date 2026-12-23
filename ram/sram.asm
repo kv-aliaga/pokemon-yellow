@@ -10,8 +10,10 @@ sHallOfFame:: ds HOF_TEAM * HOF_TEAM_CAPACITY
 
 
 sBagWorking:: ds BAG_ITEM_CAPACITY * 2 + 2
+sOriginalTMWorking:: ds NUM_TMS
+sTMCaseList:: ds 1 + (NUM_TMS + EXPANDED_TM_COUNT) * 2 + 1
 
-ASSERT @ - sBagWorking == BAG_ITEM_CAPACITY * 2 + 2
+ASSERT sOriginalTMWorking - sBagWorking == BAG_ITEM_CAPACITY * 2 + 2
 ASSERT @ - sSpriteBuffer0 <= $2000
 ASSERT BANK(sBagWorking) == 0
 
@@ -38,9 +40,13 @@ sReleasedSnapshotOriginals:: ds RELEASED_RECORD_COUNT
 
 ; Saved copy of the Bag, committed only when the game is saved.
 sBagSaveHeader:: ds 4 ; signature, version, checksum
-sBagSaved:: ds BAG_ITEM_CAPACITY * 2 + 2
+; Keep the version 1 layout so existing saves retain their TM extension.
+sBagSavedLegacy:: ds 100 * 2 + 2
 sExpandedTMHeader:: ds 3 ; signature, version, checksum
 sExpandedTMCounts:: ds EXPANDED_TM_COUNT
+sBagSaved:: ds BAG_ITEM_CAPACITY * 2 + 2 ; version 2 bag
+sOriginalTMHeader:: ds 3
+sOriginalTMSaved:: ds NUM_TMS
 ASSERT BANK(sBagSaved) == 1
 
 

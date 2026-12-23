@@ -61,7 +61,7 @@ Route4SignText:
 
 Route4MoveTutorText:
 	text_asm
-	ld a, TAKE_DOWN
+	ld a, HYPER_FANG
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

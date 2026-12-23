@@ -2,7 +2,7 @@
 MACRO copy_bag_banks
 	ld hl, \1
 	ld de, \2
-	ld bc, BAG_ITEM_CAPACITY * 2 + 2
+	ld bc, \5
 .loop\@
 	ld a, \3
 	ld [rRAMB], a
@@ -28,10 +28,19 @@ BagInitialize::
 	ld bc, BAG_ITEM_CAPACITY * 2 + 2
 	xor a
 	call FillMemory
+	ld hl, sOriginalTMWorking
+	ld bc, NUM_TMS
 	xor a
+	call FillMemory
+	ld a, 1
 	ld [sBagWorking], a
-	dec a
+	ld [wNumBagItems], a
+	ld a, TM_CASE
 	ld [sBagWorking + 1], a
+	ld a, 1
+	ld [sBagWorking + 2], a
+	ld a, $ff
+	ld [sBagWorking + 3], a
 	jp CloseSRAM
 
 ; Copy the working list to the saved extension only on a game save.
@@ -40,8 +49,8 @@ BagSave::
 	call OpenSRAM
 	xor a
 	ld [sBagSaveHeader], a ; publish the signature after the copy
-	copy_bag_banks sBagWorking, sBagSaved, BANK("Sprite Buffers"), BANK("Save Data")
-	ld a, 1
+	copy_bag_banks sBagWorking, sBagSaved, BANK("Sprite Buffers"), BANK("Save Data"), BAG_ITEM_CAPACITY * 2 + 2
+	ld a, 2
 	ld [sBagSaveHeader + 2], a
 	ld hl, sBagSaved
 	call BagChecksum
@@ -50,6 +59,7 @@ BagSave::
 	ld [sBagSaveHeader + 1], a
 	ld a, $42
 	ld [sBagSaveHeader], a
+	call SaveOriginalTMs
 	jp CloseSRAM
 
 ; Carry means the extension is invalid. SRAM is closed on both exits.
@@ -58,54 +68,79 @@ BagLoad::
 	call OpenSRAM
 	ld a, [sBagSaveHeader]
 	cp $42
-	jr nz, .invalid
+	jp nz, .invalid
 	ld a, [sBagSaveHeader + 1]
 	cp $47
-	jr nz, .invalid
+	jp nz, .invalid
 	ld a, [sBagSaveHeader + 2]
 	cp 1
-	jr nz, .invalid
+	jp z, .version1
+	cp 2
+	jp nz, .invalid
 	ld hl, sBagSaved
+	jp .checksum
+.version1
+	ld hl, sBagSavedLegacy
+	ld bc, 100 * 2 + 2
+	call BagChecksumBytes
+	jp .checkSum
+.checksum
 	call BagChecksum
+.checkSum
 	ld hl, sBagSaveHeader + 3
 	cp [hl]
-	jr nz, .invalid
-	ld a, [sBagSaved]
-	cp BAG_ITEM_CAPACITY + 1
-	jr nc, .invalid
+	jp nz, .invalid
+	ld a, [sBagSaveHeader + 2]
+	cp 1
+	ld hl, sBagSavedLegacy
+	ld c, 101
+	jp z, .validateList
+	ld hl, sBagSaved
+	ld c, BAG_ITEM_CAPACITY + 1
+.validateList
+	ld a, [hli]
+	cp c
+	jp nc, .invalid
 	ld b, a
-	ld hl, sBagSaved + 1
 .validate
 	ld a, b
 	and a
-	jr z, .terminator
+	jp z, .terminator
 	ld a, [hli]
 	and a
-	jr z, .invalid
+	jp z, .invalid
 	cp NUM_ITEMS + 1
-	jr c, .validID
+	jp c, .validID
 	cp HM01
-	jr c, .invalid
+	jp c, .invalid
 	cp TM01 + NUM_TMS
-	jr nc, .invalid
+	jp nc, .invalid
 .validID
 	ld a, [hli]
 	and a
-	jr z, .invalid
+	jp z, .invalid
 	cp 100
-	jr nc, .invalid
+	jp nc, .invalid
 	dec b
-	jr .validate
+	jp .validate
 .terminator
 	ld a, [hl]
 	cp $ff
-	jr nz, .invalid
+	jp nz, .invalid
+	ld a, [sBagSaveHeader + 2]
+	cp 1
+	jp z, .loadV1
 	ld a, [sBagSaved]
 	ld [wNumBagItems], a
-	copy_bag_banks sBagSaved, sBagWorking, BANK("Save Data"), BANK("Sprite Buffers")
+	copy_bag_banks sBagSaved, sBagWorking, BANK("Save Data"), BANK("Sprite Buffers"), BAG_ITEM_CAPACITY * 2 + 2
 	call CloseSRAM
-	and a
-	ret
+	jp EnsureTMCase
+.loadV1
+	ld a, [sBagSavedLegacy]
+	ld [wNumBagItems], a
+	copy_bag_banks sBagSavedLegacy, sBagWorking, BANK("Save Data"), BANK("Sprite Buffers"), 100 * 2 + 2
+	call CloseSRAM
+	jp EnsureTMCase
 .invalid
 	; An erased extension can belong to a valid older save. The main save
 	; checksum was verified before BagLoad, and its legacy list is in WRAM.
@@ -114,12 +149,12 @@ BagLoad::
 .checkErased
 	ld a, [hli]
 	cp $ff
-	jr nz, .reject
+	jp nz, .reject
 	dec b
-	jr nz, .checkErased
+	jp nz, .checkErased
 	ld a, [wNumBagItems]
 	cp 21
-	jr nc, .reject
+	jp nc, .reject
 	add a
 	ld e, a
 	ld d, 0
@@ -127,7 +162,7 @@ BagLoad::
 	add hl, de
 	ld a, [hl]
 	cp $ff
-	jr nz, .reject
+	jp nz, .reject
 	ld a, BANK("Sprite Buffers")
 	ld [rRAMB], a
 	ld hl, sBagWorking
@@ -143,37 +178,37 @@ BagLoad::
 	ld hl, sBagWorking + 1
 	ld a, c
 	and a
-	jr z, .legacyDone
+	jp z, .legacyDone
 .legacyNext
 	ld a, [de]
 	inc de
 	and a
-	jr z, .skipLegacyID
+	jp z, .skipLegacyID
 	cp NUM_ITEMS + 1
-	jr c, .legacyID
+	jp c, .legacyID
 	cp HM01
-	jr c, .skipLegacyID
+	jp c, .skipLegacyID
 	cp TM01 + NUM_TMS
-	jr nc, .skipLegacyID
+	jp nc, .skipLegacyID
 .legacyID
 	ld [hli], a
 	ld a, [de]
 	inc de
 	and a
-	jr z, .skipLegacyQuantity
+	jp z, .skipLegacyQuantity
 	cp 100
-	jr nc, .skipLegacyQuantity
+	jp nc, .skipLegacyQuantity
 	ld [hli], a
 	inc b
-	jr .legacyAdvance
+	jp .legacyAdvance
 .skipLegacyQuantity
 	dec hl
-	jr .legacyAdvance
+	jp .legacyAdvance
 .skipLegacyID
 	inc de
 .legacyAdvance
 	dec c
-	jr nz, .legacyNext
+	jp nz, .legacyNext
 .legacyDone
 	ld a, $ff
 	ld [hl], a
@@ -181,15 +216,171 @@ BagLoad::
 	ld [sBagWorking], a
 	ld [wNumBagItems], a
 	call CloseSRAM
-	and a
-	ret
+	jp EnsureTMCase
 .reject
 	call CloseSRAM
 	scf
 	ret
 
+; Add the starting key item to older saves without removing other items.
+EnsureTMCase::
+	call LoadOriginalTMs
+	call ExtractOriginalTMs
+	ld d, TM_CASE
+	call FindBagItem
+	ld a, e
+	cp $ff
+	jr nz, .done
+	ld a, TM_CASE
+	ld [wCurItem], a
+	ld a, 1
+	ld [wItemQuantity], a
+	ld hl, wNumBagItems
+	call AddItemToInventory
+.done
+	and a
+	ret
+
+; TM01–TM50 live in the case. Preserve the original reusable teaching behavior.
+AddOriginalTM::
+	ld a, [wCurItem]
+	sub TM01
+	ld e, a
+	ld d, 0
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sOriginalTMWorking
+	add hl, de
+	ld a, [wItemQuantity]
+	add [hl]
+	jr c, .full
+	cp 100
+	jr nc, .full
+	ld [hl], a
+	scf
+	jp CloseSRAM
+.full
+	and a
+	jp CloseSRAM
+
+SaveOriginalTMs:
+	xor a
+	ld [sOriginalTMHeader], a
+	copy_bag_banks sOriginalTMWorking, sOriginalTMSaved, BANK("Sprite Buffers"), BANK("Save Data"), NUM_TMS
+	ld hl, sOriginalTMSaved
+	call OriginalTMChecksum
+	ld [sOriginalTMHeader + 2], a
+	ld a, $54
+	ld [sOriginalTMHeader + 1], a
+	ld a, $4f
+	ld [sOriginalTMHeader], a
+	ret
+
+LoadOriginalTMs:
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sOriginalTMWorking
+	ld bc, NUM_TMS
+	xor a
+	call FillMemory
+	ld a, BANK("Save Data")
+	ld [rRAMB], a
+	ld a, [sOriginalTMHeader]
+	cp $4f
+	jr nz, .done
+	ld a, [sOriginalTMHeader + 1]
+	cp $54
+	jr nz, .done
+	ld hl, sOriginalTMSaved
+	call OriginalTMChecksum
+	ld hl, sOriginalTMHeader + 2
+	cp [hl]
+	jr nz, .done
+	ld hl, sOriginalTMSaved
+	ld b, NUM_TMS
+.validate
+	ld a, [hli]
+	cp 100
+	jr nc, .done
+	dec b
+	jr nz, .validate
+	copy_bag_banks sOriginalTMSaved, sOriginalTMWorking, BANK("Save Data"), BANK("Sprite Buffers"), NUM_TMS
+.done
+	jp CloseSRAM
+
+OriginalTMChecksum:
+	ld b, NUM_TMS
+	xor a
+.loop
+	add [hl]
+	inc hl
+	dec b
+	jr nz, .loop
+	ret
+
+; Remove legacy physical TM entries from the bag after transferring them.
+ExtractOriginalTMs:
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld a, [sBagWorking]
+	ld b, a ; remaining entries
+	ld c, 0 ; retained entries
+	ld hl, sBagWorking + 1
+	ld de, sBagWorking + 1
+.next
+	ld a, b
+	and a
+	jr z, .done
+	ld a, [hli]
+	cp TM01
+	jr c, .retain
+	cp TM01 + NUM_TMS
+	jr nc, .retain
+	push bc
+	push de
+	push hl
+	sub TM01
+	ld e, a
+	ld d, 0
+	ld hl, sOriginalTMWorking
+	add hl, de
+	pop de ; source quantity
+	ld a, [de]
+	add [hl]
+	jr c, .clamp
+	cp 100
+	jr c, .store
+.clamp
+	ld a, 99
+.store
+	ld [hl], a
+	inc de
+	push de
+	pop hl ; next source entry
+	pop de ; destination
+	pop bc
+	jr .advance
+.retain
+	ld [de], a
+	inc de
+	ld a, [hli]
+	ld [de], a
+	inc de
+	inc c
+.advance
+	dec b
+	jr .next
+.done
+	ld a, $ff
+	ld [de], a
+	ld a, c
+	ld [sBagWorking], a
+	ld [wNumBagItems], a
+	jp CloseSRAM
+
 BagChecksum:
 	ld bc, BAG_ITEM_CAPACITY * 2 + 2
+BagChecksumBytes:
 	xor a
 .loop
 	add [hl]
@@ -209,10 +400,23 @@ BagReadListByte::
 	push bc
 	ld a, [wListPointer]
 	cp LOW(wNumBagItems)
-	jr nz, .ordinary
+	jr nz, .checkCase
 	ld a, [wListPointer + 1]
 	cp HIGH(wNumBagItems)
+	jr z, .bag
+.checkCase
+	ld a, [wListPointer]
+	cp LOW(sTMCaseList)
 	jr nz, .ordinary
+	ld a, [wListPointer + 1]
+	cp HIGH(sTMCaseList)
+	jr nz, .ordinary
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld a, [de]
+	call CloseSRAM
+	jr .done
+.bag
 	ld a, e
 	sub LOW(wNumBagItems)
 	ld l, a

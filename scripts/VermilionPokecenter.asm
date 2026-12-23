@@ -32,7 +32,7 @@ VermilionPokecenterChanseyText:
 
 VermilionPokecenterMoveTutorText:
 	text_asm
-	ld a, THUNDERBOLT
+	ld a, THUNDERPUNCH
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd

@@ -239,7 +239,7 @@ PewterGymGuyPikachuText:
 
 PewterGymMoveTutorText:
 	text_asm
-	ld a, COUNTER
+	ld a, MACH_PUNCH
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd
