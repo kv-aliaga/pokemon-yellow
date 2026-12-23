@@ -488,3 +488,32 @@ Taxa de encontro — 10/256 por verificação.
 | Muk | 41 | 25/256 (9,77%) |
 | Ditto | 18, 24 | 26/256 (10,16%) |
 | Magmar | 38 | 11/256 (4,30%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Pesquisa e culpa.
+**Eventos de referência** — Yellow: ruínas, diários e Pokémon selvagens. Hack: três estados, chave de ressonância e origem de MissingNo.
+**Referências narrativas** — [research-records](../world/research-records.md) · [missingno](../arcs/missingno.md) · [09-cinnabar](../acts/09-cinnabar.md).
+**Conhecimento local** — Cientistas conhecem os registros que produziram; o estado do prédio limita testemunhos.
+**Continuidade** — Mew em Celadon leva aos experimentos de Cinnabar; Route 20 retoma a anomalia.
+
+- [Cientista](../../../../data/maps/objects/PokemonMansion1F.asm#L22) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/PokemonMansion1F.asm#L1) · [Rotina](../../../../scripts/PokemonMansion1F.asm#L77). “Ditto voltava à forma original quando desligávamos a corrente. Foi assim nos primeiros testes.”
+
+- [Super Nerd](../../../../data/maps/objects/PokemonMansion2F.asm#L19) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/PokemonMansion2F.asm#L1) · [Rotina](../../../../scripts/PokemonMansion2F.asm#L74). “A forma permaneceu no vidro depois do corte. Ainda não encontramos a fonte da energia.”
+
+**Exibição** — Usar os relatos de pesquisa antes da destruição. No estado de ruínas, manter o conteúdo nos registros acessíveis ou adaptar testemunhas externas. Estados planejados.
+
+### Variantes por progresso
+
+- **Estado 2, antes da conclusão da Silph Co.** · [Blaine](cinnabar-island.md#cinnabar-gym), cena planejada na Mansion — “A chave conserva a frequência de referência. Sabrina saberá o que fazer com ela.”
+- **Estado 3, após a conclusão da Silph Co.** · [Moradores de Cinnabar](cinnabar-island.md#cinnabar-island) — “Depois do colapso, voltamos à ilha para procurar os cadernos. A sala de testes estava inacessível.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Super Nerd](../../../../data/maps/objects/PokemonMansion3F.asm#L19) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonMansion3F.asm#L10) · [Rotina](../../../../scripts/PokemonMansion3F.asm#L103). “A Mansion é maior por dentro do que parece. Cada sala de teste tem um registro próprio.”
+  - Original catalogado — `I wonder where my partner went.`.
+  - Exibição — Interação existente em PokemonMansion3F. Manter as condições originais; conferir o ponto de inserção na rotina.

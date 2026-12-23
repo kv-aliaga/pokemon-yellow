@@ -180,3 +180,28 @@ Taxa de encontro — 15/256 por verificação.
 | Nidorina | 18 | 13/256 (5,08%) |
 | Raticate | 20 | 11/256 (4,30%) |
 | Fearow | 19 | 3/256 (1,17%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Preparação para a montanha.
+**Eventos de referência** — Yellow: estrada acidentada para Rock Tunnel. Hack: sem cena própria definida.
+**Conhecimento local** — Treinadores conhecem a dificuldade do terreno.
+**Continuidade** — Cerulean fica para trás e Rock Tunnel leva à região de Lavender.
+
+- [Treinadora](../../../../../data/maps/objects/Route9.asm#L22) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route9.asm#L1) · [Rotina](../../../../../scripts/Route9.asm#L52). “Antes de entrar no túnel, prepare seus Pokémon. A estrada já exige bastante deles.”
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route9.asm#L23) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route9.asm#L18) · [Rotina](../../../../../scripts/Route9.asm#L57). “Treinei aqui para aprender a atravessar terreno irregular com minha equipe.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route9.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route9.asm#L45) · [Rotina](../../../../../scripts/Route9.asm#L62). “Vou atravessar Rock Tunnel para chegar a Lavender. Separei uma luz antes de sair de Cerulean.”
+  - Original catalogado — `Are you off to ROCK TUNNEL too?`.
+  - Exibição — Interação existente em Route9. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../../data/maps/objects/Route9.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route9.asm#L60) · [Rotina](../../../../../scripts/Route9.asm#L67). “Não fale comigo como se eu fosse iniciante. Foi meu parceiro que encontrou a trilha quando me perdi.”
+  - Original catalogado — `You're obviously talented! Good luck to you!`.
+  - Exibição — Interação existente em Route9. Manter as condições originais; conferir o ponto de inserção na rotina.

@@ -180,3 +180,24 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/MtMoonPokecenter.
 - Posição — (13, 3).
 - [Declaração](../../../../../data/events/hidden_events.asm#L277) · [Rotina](../../../../../engine/events/hidden_events/pokecenter_pc.asm#L1).
 - Ação — Abre o menu do computador.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Vestígios de expedição.
+**Eventos de referência** — Yellow: saída de Mt. Moon e acesso a Cerulean. Hack: Rocket busca material ancestral.
+**Conhecimento local** — Viajantes veem pedras e carregamentos sem conhecer o destino final.
+**Continuidade** — A disputa em Mt. Moon precede os relatos de roubo em Cerulean.
+
+- [Treinadora](../../../../../data/maps/objects/Route4.asm#L20) · Interação existente · [Texto](../../../../../text/Route4.asm#L1) · [Rotina](../../../../../scripts/Route4.asm#L31). “Vi gente saindo da montanha com sacos de pedras. Pareciam pesados demais para uma lembrança.”
+
+- [Treinadora](../../../../../data/maps/objects/Route4.asm#L21) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route4.asm#L7) · [Rotina](../../../../../scripts/Route4.asm#L35). “Saí pela encosta errada e precisei saltar os degraus. Agora marco o caminho antes de entrar.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Jovem treinador](../../../../../data/maps/objects/MtMoonPokecenter.asm#L21) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/MtMoonPokecenter.asm#L1) · [Rotina](../../../../../scripts/MtMoonPokecenter.asm#L18). “Na estrada, conto seis espaços no cinto. Se todos estiverem ocupados, preciso pensar antes de capturar outro.”
+  - Original catalogado — `I've 6 Poké Balls set in my belt. At most, you can carry 6 Pokémon.`.
+  - Exibição — Interação existente em MtMoonPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.

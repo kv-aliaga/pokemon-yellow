@@ -401,3 +401,32 @@ Taxa de encontro — 15/256 por verificação.
 | Onix | 49 | 25/256 (9,77%) |
 | Graveler | 41, 47 | 39/256 (15,23%) |
 | Machoke | 42, 45 | 26/256 (10,16%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Provação e disciplina.
+**Eventos de referência** — Yellow: pedras, treinadores e passagem para a Liga. Hack: sem cena local adicional definida.
+**Conhecimento local** — Treinadores conhecem os obstáculos que atravessaram.
+**Continuidade** — Route 23 verifica insígnias; Indigo recebe quem completar a travessia.
+
+- [Treinadora](../../../../data/maps/objects/VictoryRoad1F.asm#L21) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/VictoryRoad1F.asm#L1) · [Rotina](../../../../scripts/VictoryRoad1F.asm#L63). “Empurrar aquela pedra exigiu paciência. Aqui a equipe precisa trabalhar junto.”
+
+- [Treinador (masculino)](../../../../data/maps/objects/VictoryRoad1F.asm#L22) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/VictoryRoad1F.asm#L17) · [Rotina](../../../../scripts/VictoryRoad1F.asm#L69). “Chegar perto da Liga muda a maneira como a gente prepara os parceiros.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Montanhista](../../../../data/maps/objects/VictoryRoad2F.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/VictoryRoad2F.asm#L15) · [Rotina](../../../../scripts/VictoryRoad2F.asm#L106). “Chamam esta travessia de último teste. Para mim, o difícil foi encontrar um lugar seguro para descansar.”
+  - Original catalogado — `If you get stuck, try moving some boulders around!`.
+  - Exibição — Interação existente em VictoryRoad2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/VictoryRoad3F.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/VictoryRoad3F.asm#L11) · [Rotina](../../../../scripts/VictoryRoad3F.asm#L106). “Ouvi falar de um jovem prodígio que chegou antes de mim. Quero descobrir se a história cresceu pelo caminho.”
+  - Original catalogado — `You beat GIOVANNI of TEAM ROCKET?`.
+  - Exibição — Interação existente em VictoryRoad3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/VictoryRoad2F.asm#L32) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/VictoryRoad2F.asm#L32) · [Rotina](../../../../scripts/VictoryRoad2F.asm#L112). “Ainda penso no primeiro ginásio quando preparo minha equipe para a Elite dos Quatro. A ansiedade é parecida.”
+  - Original catalogado — `&lt;RIVAL&gt; also came through here!`.
+  - Exibição — Interação existente em VictoryRoad2F. Manter as condições originais; conferir o ponto de inserção na rotina.

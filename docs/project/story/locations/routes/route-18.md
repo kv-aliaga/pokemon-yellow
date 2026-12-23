@@ -158,3 +158,24 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route18Gate2F.asm
 - Posição — (6, 2).
 - Diálogo — *“Looked into the binoculars. There are people swimming!”* · [Texto](../../../../../text/Route18Gate2F.asm#L9)
 - Rotina — [Interação](../../../../../scripts/Route18Gate2F.asm#L26).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Fim da descida.
+**Eventos de referência** — Yellow: saída da Cycling Road para Fuchsia. Hack: sem cena própria definida.
+**Conhecimento local** — Viajantes conhecem a travessia.
+**Continuidade** — Fuchsia recebe quem desce de Celadon.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route18.asm#L20) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route18.asm#L1) · [Rotina](../../../../../scripts/Route18.asm#L34). “A descida termina logo ali. Confira a equipe antes de entrar em Fuchsia.”
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route18.asm#L21) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route18.asm#L16) · [Rotina](../../../../../scripts/Route18.asm#L52). “Fiz a viagem depressa demais e quase não vi os Pokémon à beira da estrada.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route18.asm#L22) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route18.asm#L42) · [Rotina](../../../../../scripts/Route18.asm#L70). “Já me chamaram de dono da estrada. A descida termina aqui; para entrar em Fuchsia, siga em frente.”
+  - Original catalogado — `This is my fave Pokémon hunting area!`.
+  - Exibição — Interação existente em Route18. Manter as condições originais; conferir o ponto de inserção na rotina.

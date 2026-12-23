@@ -167,3 +167,24 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route6Gate.asm). 
 - Diálogo — *“... Glug, glug... ... Gulp... If you want to go to SAFFRON CITY... ... You can go on through. I'll share this with the other guards!”* · [Texto](../../../../../text/SaffronGates.asm#L19)
 - Diálogo — *“Hi, thanks for the cool drinks!”* · [Texto](../../../../../text/SaffronGates.asm#L35)
 - Rotina — [Interação](../../../../../scripts/Route5Gate.asm#L70).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Trânsito interrompido.
+**Eventos de referência** — Yellow: passagem subterrânea e caminho a Vermilion. Hack: assalto ao navio.
+**Conhecimento local** — Viajantes conhecem o desvio; marinheiros comentam a doca.
+**Continuidade** — O desvio da Route 5 desemboca no caminho ao porto.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route6.asm#L22) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route6.asm#L1) · [Rotina](../../../../../scripts/Route6.asm#L42). “Desde que fecharam o portão, encontro os mesmos viajantes aqui todos os dias.”
+
+- [Treinadora](../../../../../data/maps/objects/Route6.asm#L23) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route6.asm#L17) · [Rotina](../../../../../scripts/Route6.asm#L60). “No porto, o navio ainda está parado. A tripulação anda ocupada.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Jovem treinador](../../../../../data/maps/objects/Route6.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route6.asm#L45) · [Rotina](../../../../../scripts/Route6.asm#L78). “Quase não vejo Pokémon inseto nesta estrada. Sinto falta do barulho das folhas de Viridian.”
+  - Original catalogado — `I like bugs, so I'm going back to VIRIDIAN FOREST.`.
+  - Exibição — Interação existente em Route6. Manter as condições originais; conferir o ponto de inserção na rotina.

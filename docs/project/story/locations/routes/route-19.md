@@ -263,3 +263,36 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/SummerBeachHouse.
 - Diálogo — *“The Hi-Score is shown. PRINT it out?”* · [Texto](../../../../../text/SummerBeachHouse.asm#L84)
 - Diálogo — *“SUMMER BEACH HOUSE PRINTER, it says. The Hi-Score is shown. PRINT it out?”* · [Texto](../../../../../text/SummerBeachHouse.asm#L91)
 - Rotina — [Interação](../../../../../scripts/SummerBeachHouse.asm#L233).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Observação costeira.
+**Eventos de referência** — Yellow: rota de Surf entre Fuchsia e Seafoam. Hack: sem cena própria definida.
+**Conhecimento local** — Nadadores conhecem as condições da costa.
+**Continuidade** — O mar conduz às ilhas e a Cinnabar.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route19.asm#L23) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route19.asm#L1) · [Rotina](../../../../../scripts/Route19.asm#L54). “O mar parece calmo daqui. Perto das ilhas, a corrente muda.”
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route19.asm#L24) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route19.asm#L16) · [Rotina](../../../../../scripts/Route19.asm#L59). “Antes de atravessar, confira se seu parceiro aguenta a distância.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Nadador](../../../../../data/maps/objects/Route19.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route19.asm#L41) · [Rotina](../../../../../scripts/Route19.asm#L64). “Nadar ao lado dos meus Pokémon é meu passatempo favorito. Hoje combinamos até o ritmo das braçadas.”
+  - Original catalogado — `I can beat Pokémon at swimming!`.
+  - Exibição — Interação existente em Route19. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../../data/maps/objects/SummerBeachHouse.asm#L24) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/SummerBeachHouse.asm#L1) · [Rotina](../../../../../scripts/SummerBeachHouse.asm#L112). “Seu Pikachu sabe Surf? Posso ensinar uma técnica especial a ele se vocês cumprirem a condição do nosso desafio.”
+  - Original catalogado — `Whoa! Your PIKACHU knows how to SURF! So, I'm not alone... Great! You earned the right to SURF with the DUDE! Give it a go?`.
+  - Exibição — Interação existente em SummerBeachHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Nadador](../../../../../data/maps/objects/Route19.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route19.asm#L55) · [Rotina](../../../../../scripts/Route19.asm#L69). “O horizonte parece perto quando estou na areia. Na água, descubro quanto ainda falta.”
+  - Original catalogado — `I see a couple of islands!`.
+  - Exibição — Interação existente em Route19. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../../data/maps/objects/SummerBeachHouse.asm#L26) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/SummerBeachHouse.asm#L109) · [Rotina](../../../../../scripts/SummerBeachHouse.asm#L15). “Quando a maré baixa, as pedras aparecem antes das ondas. Prefiro atravessar quando consigo vê-las.”
+  - Original catalogado — `Shall I teach your PIKACHU SURF?`.
+  - Exibição — Interação existente em SummerBeachHouse. Manter as condições originais; conferir o ponto de inserção na rotina.

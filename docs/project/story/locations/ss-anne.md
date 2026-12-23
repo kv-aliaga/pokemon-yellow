@@ -773,3 +773,95 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/SSAnneB1FRooms.asm).
 - Posição — (3, 1).
 - [Declaração](../../../../data/events/hidden_events.asm#L180).
 - Ação — Pode ser recolhido ao interagir com o cenário.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Insegurança entre passageiros.
+**Eventos de referência** — Yellow: navio, tripulação e desafio de Blue. Hack: assalto e encontro com Giovanni no último quarto.
+**Referências narrativas** — [05-vermilion](../acts/05-vermilion.md).
+**Conhecimento local** — Passageiros veem a ocupação; só Giovanni conhece seus negócios.
+**Continuidade** — Vermilion mostra a carga; Celadon continua a operação.
+
+- [Waiter](../../../../data/maps/objects/SSAnne1F.asm#L24) · Interação existente · [Texto](../../../../text/SSAnne1F.asm#L1) · [Rotina](../../../../scripts/SSAnne1F.asm#L10). “Mandaram todos ficar nos quartos. Ainda ouço passos no corredor.”
+
+- [Marinheiro](../../../../data/maps/objects/SSAnne1F.asm#L25) · Interação existente · [Texto](../../../../text/SSAnne1F.asm#L14) · [Rotina](../../../../scripts/SSAnne1F.asm#L14). “Os homens passaram perguntando pela carga. A tripulação não quis explicar o destino.”
+
+**Exibição** — As falas propostas pertencem à ocupação planejada. Confirmar presença dos passageiros no estado de assalto e definir condição na hack.
+
+### Expansão de diálogos
+
+Condições narrativas — As falas sobre o alarme, a tripulação e a partida dependem do estado do navio. A ocupação é planejada para a hack. Preservar a saída e os bloqueios existentes; registrar uma flag da ocupação se necessário.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Cavalheiro](../../../../data/maps/objects/SSAnne2FRooms.asm#L36) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne2FRooms.asm#L35) · [Rotina](../../../../scripts/SSAnne2FRooms.asm#L44). “Voltar a desafiar treinadores mais jovens me faz esquecer a idade por um instante.”
+  - Original catalogado — `15 years ago, I would have won!`.
+  - Exibição — Interação existente em SSAnne2FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/SSAnne1FRooms.asm#L28) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne1FRooms.asm#L19) · [Rotina](../../../../scripts/SSAnne1FRooms.asm#L42). “Viajo sozinho há anos. Na cabine, deixo meus Pokémon escolherem onde dormir.”
+  - Original catalogado — `You should be nice to friends!`.
+  - Exibição — Interação existente em SSAnne1FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Marinheiro](../../../../data/maps/objects/SSAnneB1FRooms.asm#L32) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnneB1FRooms.asm#L17) · [Rotina](../../../../scripts/SSAnneB1FRooms.asm#L46). “No convés, uma boa disputa melhora o humor da tripulação. Hoje ninguém está com vontade.”
+  - Original catalogado — `Haha! Want to be a sailor, mate?`.
+  - Exibição — Interação existente em SSAnneB1FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cozinheiro](../../../../data/maps/objects/SSAnneKitchen.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SSAnneKitchen.asm#L1) · [Rotina](../../../../scripts/SSAnneKitchen.asm#L15). “O jantar exige atenção, mon petit. Se puder, deixe a passagem livre para os pratos.”
+  - Original catalogado — `You, mon petit! We're busy here! Out of the way!`.
+  - Exibição — Interação existente em SSAnneKitchen. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Marinheiro](../../../../data/maps/objects/SSAnneBow.asm#L21) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnneBow.asm#L31) · [Rotina](../../../../scripts/SSAnneBow.asm#L44). “Da proa vejo a água mudar de cor antes de chegar ao porto. Hoje quase não saímos daqui.”
+  - Original catalogado — `How many kinds of Pokémon do you think there are?`.
+  - Exibição — Interação existente em SSAnneBow. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Marinheiro](../../../../data/maps/objects/SSAnne3F.asm#L14) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SSAnne3F.asm#L1) · [Rotina](../../../../scripts/SSAnne3F.asm#L8). “Nosso capitão conhece Cut. Foi ele quem me explicou como usar a técnica fora da batalha.”
+  - Original catalogado — `Our CAPTAIN is a sword master! He even teaches CUT to Pokémon!`.
+  - Exibição — Interação existente em SSAnne3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Pescador](../../../../data/maps/objects/SSAnne2FRooms.asm#L37) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne2FRooms.asm#L50) · [Rotina](../../../../scripts/SSAnne2FRooms.asm#L50). “Pesquei algo que parecia uma caixa. O mar devolveu a tampa e guardou o resto.”
+  - Original catalogado — `Party? The cruise ship's party should be over by now.`.
+  - Exibição — Interação existente em SSAnne2FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/SSAnne1FRooms.asm#L29) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne1FRooms.asm#L34) · [Rotina](../../../../scripts/SSAnne1FRooms.asm#L48). “Bati na porta errada e encontrei minha cabine ocupada. Os números parecem todos iguais.”
+  - Original catalogado — `I wish to be left alone! Get out!`.
+  - Exibição — Interação existente em SSAnne1FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Marinheiro](../../../../data/maps/objects/SSAnneB1FRooms.asm#L33) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnneB1FRooms.asm#L32) · [Rotina](../../../../scripts/SSAnneB1FRooms.asm#L52). “O orgulho de um marinheiro é manter o equilíbrio. Hoje até parado no corredor eu perco o passo.”
+  - Original catalogado — `Did you see the FISHING GURU in VERMILION CITY?`.
+  - Exibição — Interação existente em SSAnneB1FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cozinheiro](../../../../data/maps/objects/SSAnneKitchen.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SSAnneKitchen.asm#L7) · [Rotina](../../../../scripts/SSAnneKitchen.asm#L19). “Achei uma bola estranha junto ao lixo. A cozinha já tem coisas demais para lavar.”
+  - Original catalogado — `I saw an odd ball in the trash.`.
+  - Exibição — Interação existente em SSAnneKitchen. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Marinheiro](../../../../data/maps/objects/SSAnneBow.asm#L22) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnneBow.asm#L47) · [Rotina](../../../../scripts/SSAnneBow.asm#L62). “Se o balanço incomodar, olhe para o horizonte. Da proa fica mais fácil.”
+  - Original catalogado — `My Pa said there are 100 kinds of Pokémon. I think there are more.`.
+  - Exibição — Interação existente em SSAnneBow. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/SSAnne2FRooms.asm#L38) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne2FRooms.asm#L69) · [Rotina](../../../../scripts/SSAnne2FRooms.asm#L56). “Prefiro Pokémon raros? Depende de quanto tempo tenho para conhecer cada um.”
+  - Original catalogado — `I prefer strong and rare Pokémon.`.
+  - Exibição — Interação existente em SSAnne2FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/SSAnne1FRooms.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne1FRooms.asm#L49) · [Rotina](../../../../scripts/SSAnne1FRooms.asm#L54). “Trouxe meus Pokémon para mostrar aos passageiros. Guardei as Poké Balls quando ouvi o alarme.”
+  - Original catalogado — `Let me be your friend, OK? Then we can trade Pokémon!`.
+  - Exibição — Interação existente em SSAnne1FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Marinheiro](../../../../data/maps/objects/SSAnneB1FRooms.asm#L34) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnneB1FRooms.asm#L48) · [Rotina](../../../../scripts/SSAnneB1FRooms.asm#L58). “Somos marinheiros e treinadores. Meus Pokémon ajudam a manter o convés livre.”
+  - Original catalogado — `We caught all our Pokémon while out at sea!`.
+  - Exibição — Interação existente em SSAnneB1FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cozinheiro](../../../../data/maps/objects/SSAnneKitchen.asm#L21) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SSAnneKitchen.asm#L12) · [Rotina](../../../../scripts/SSAnneKitchen.asm#L23). “O caldo quase passou do ponto. Com tanta gente no corredor, as bandejas demoram a sair.”
+  - Original catalogado — `I'm so busy I'm getting dizzy!`.
+  - Exibição — Interação existente em SSAnneKitchen. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/SSAnneBow.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SSAnneBow.asm#L1) · [Rotina](../../../../scripts/SSAnneBow.asm#L32). “A festa terminou cedo. A tripulação ainda não anunciou quando vamos partir.”
+  - Original catalogado — `The party's over. The ship will be departing soon.`.
+  - Exibição — Interação existente em SSAnneBow. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/SSAnne2FRooms.asm#L39) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne2FRooms.asm#L84) · [Rotina](../../../../scripts/SSAnne2FRooms.asm#L62). “Não me lembro de ter visto você na festa. Eu estava na mesa perto da janela.”
+  - Original catalogado — `Oh, I adore your strong Pokémon!`.
+  - Exibição — Interação existente em SSAnne2FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/SSAnne1FRooms.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SSAnne1FRooms.asm#L69) · [Rotina](../../../../scripts/SSAnne1FRooms.asm#L60). “Reuni Pokémon de vários portos. Cada um ainda estranha uma comida diferente da cozinha.”
+  - Original catalogado — `You hurt my poor worldly Pokémon! I demand that you heal them at a Pokémon CENTER!`.
+  - Exibição — Interação existente em SSAnne1FRooms. Manter as condições originais; conferir o ponto de inserção na rotina.

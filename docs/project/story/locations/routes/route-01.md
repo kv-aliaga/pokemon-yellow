@@ -52,3 +52,16 @@ Taxa de encontro — 25/256 por verificação.
 |---|---|---|
 | Pidgey | 2–7 | 179/256 (69,92%) |
 | Rattata | 2–4 | 77/256 (30,08%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Primeiros passos e confiança.
+**Eventos de referência** — Yellow: ligação Pallet–Viridian e degraus de mão única. Hack: partida com Pikachu.
+**Conhecimento local** — Treinadores conhecem a estrada e seus parceiros.
+**Continuidade** — Pallet apresenta o vínculo; Viridian amplia a jornada.
+
+- [Jovem treinador](../../../../../data/maps/objects/Route1.asm#L14) · Interação existente · [Texto](../../../../../text/Route1.asm#L1) · [Rotina](../../../../../scripts/Route1.asm#L11). “Se andar junto do seu Pokémon, ele aprende a acompanhar seu ritmo.”
+
+- [Jovem treinador](../../../../../data/maps/objects/Route1.asm#L15) · Interação existente · [Texto](../../../../../text/Route1.asm#L33) · [Rotina](../../../../../scripts/Route1.asm#L16). “Esses degraus ajudam na volta a Pallet. Só dá para saltar deste lado.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.

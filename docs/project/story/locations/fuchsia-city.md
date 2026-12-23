@@ -611,3 +611,60 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/FuchsiaGoodRodHouse.
 - Diálogo — *“Hello there, &lt;PLAYER&gt;! How are the fish biting?”* · [Texto](../../../../text/FuchsiaGoodRodHouse.asm#L31)
 - Sem espaço na mochila — *“Oh no! You have no room for my gift!”* · [Texto](../../../../text/FuchsiaGoodRodHouse.asm#L39)
 - Rotina — [Interação](../../../../scripts/FuchsiaGoodRodHouse.asm#L8).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Conservação e reflexão.
+**Eventos de referência** — Yellow: Safari Zone, ginásio e itens perdidos do warden. Hack: encontro de prova com Kavhsao na área de descanso.
+**Conhecimento local** — Moradores conhecem a reserva e os cuidados necessários aos Pokémon.
+**Continuidade** — Lavender lembra o valor dos vínculos; a reserva amplia a discussão para a vida selvagem.
+
+- [Pescador](../../../../data/maps/objects/FuchsiaCity.asm#L46) · Interação existente · [Texto](../../../../text/FuchsiaCity.asm#L18) · [Rotina](../../../../scripts/FuchsiaCity.asm#L39). “Perto da água da reserva, vi um Pokémon esperando a sombra baixar antes de sair.”
+
+- [Jovem treinador](../../../../data/maps/objects/FuchsiaCity.asm#L44) · Interação existente · [Texto](../../../../text/FuchsiaCity.asm#L1) · [Rotina](../../../../scripts/FuchsiaCity.asm#L31). “O diretor perde as coisas até lá dentro. As lentes dele são difíceis de achar no mato.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Roqueiro](../../../../data/maps/objects/FuchsiaGym.asm#L22) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/FuchsiaGym.asm#L93) · [Rotina](../../../../scripts/FuchsiaGym.asm#L167). “Koga observa como você reage quando perde de vista o adversário. Não deixe a fumaça decidir por você.”
+  - Original catalogado — `So, you mix brawn with brains? Good strategy!`.
+  - Exibição — Interação existente em FuchsiaGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mulher de meia-idade](../../../../data/maps/objects/FuchsiaBillsGrandpasHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/FuchsiaBillsGrandpasHouse.asm#L1) · [Rotina](../../../../scripts/FuchsiaBillsGrandpasHouse.asm#L11). “O diretor ainda percorre a reserva a pé. Disse que perdeu os dentes falsos numa visita e só percebeu na volta.”
+  - Original catalogado — `SAFARI ZONE's WARDEN is old, but still active! All his teeth are false, though.`.
+  - Exibição — Interação existente em FuchsiaBillsGrandpasHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Funcionário da Safari Zone](../../../../data/maps/objects/FuchsiaMeetingRoom.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/FuchsiaMeetingRoom.asm#L1) · [Rotina](../../../../scripts/FuchsiaMeetingRoom.asm#L11). “Chamamos o diretor de Slowpoke por brincadeira. Ele ouviu e respondeu com uma aula sobre fósseis.”
+  - Original catalogado — `We nicknamed the WARDEN SLOWPOKE. He and SLOWPOKE both look vacant!`.
+  - Exibição — Interação existente em FuchsiaMeetingRoom. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../data/maps/objects/FuchsiaCity.asm#L45) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/FuchsiaCity.asm#L8) · [Rotina](../../../../scripts/FuchsiaCity.asm#L35). “Na entrada há um zoológico. Para participar do Safari Game, passe pelo portão dos fundos.”
+  - Original catalogado — `SAFARI ZONE has a zoo in front of the entrance. Out back is the SAFARI GAME for catching Pokémon.`.
+  - Exibição — Interação existente em FuchsiaCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Homem de meia-idade](../../../../data/maps/objects/FuchsiaMart.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/FuchsiaMart.asm#L1) · [Rotina](../../../../scripts/FuchsiaMart.asm#L11). “Coleciono lembranças da Safari Zone. As bandeiras desbotam depressa; guardo os cartões longe da janela.”
+  - Original catalogado — `Do you have a SAFARI ZONE flag? What about cards or calendars?`.
+  - Exibição — Interação existente em FuchsiaMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Roqueiro](../../../../data/maps/objects/FuchsiaPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/FuchsiaPokecenter.asm#L1) · [Rotina](../../../../scripts/FuchsiaPokecenter.asm#L16). “Uma equipe depende de todos. Treinei meu parceiro mais fraco até ele conseguir ajudar os outros.”
+  - Original catalogado — `You can't win with just one strong Pokémon. It's tough, but you have to raise them evenly.`.
+  - Exibição — Interação existente em FuchsiaPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../data/maps/objects/FuchsiaGoodRodHouse.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../scripts/FuchsiaGoodRodHouse.asm#L8) · [Rotina](../../../../scripts/FuchsiaGoodRodHouse.asm#L8). “Pescar exige paciência. Com a Good Rod você tem chance de encontrar mais espécies. Quer experimentar?”
+  - Original catalogado — `つり　こそ おとこの　ロマン　だ！ へぼいつりざおは コイキングしか　つれ　なんだが この　いいつりざおなら もっと　いいもんが　つれるんじゃ！`.
+  - Exibição — Interação existente em FuchsiaGoodRodHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Roqueiro](../../../../data/maps/objects/FuchsiaGym.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/FuchsiaGym.asm#L110) · [Rotina](../../../../scripts/FuchsiaGym.asm#L185). “Koga prefere um plano bem pensado. Força sem direção deixa uma abertura que ele percebe depressa.”
+  - Original catalogado — `I will keep on training under KOGA, my ninja master!`.
+  - Exibição — Interação existente em FuchsiaGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../data/maps/objects/FuchsiaBillsGrandpasHouse.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/FuchsiaBillsGrandpasHouse.asm#L10) · [Rotina](../../../../scripts/FuchsiaBillsGrandpasHouse.asm#L15). “Bill é meu neto. Quando pequeno, guardava cada descoberta em uma caixa diferente.”
+  - Original catalogado — `Hmm? You've met BILL? He's my grandson! He always liked collecting things even as a child!`.
+  - Exibição — Interação existente em FuchsiaBillsGrandpasHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Funcionário da Safari Zone](../../../../data/maps/objects/FuchsiaMeetingRoom.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/FuchsiaMeetingRoom.asm#L9) · [Rotina](../../../../scripts/FuchsiaMeetingRoom.asm#L15). “O diretor sabe identificar fósseis extintos. Slowpoke ouviu a explicação inteira sentado ao lado dele.”
+  - Original catalogado — `SLOWPOKE is very knowledgeable about Pokémon! He even has some fossils of rare, extinct Pokémon!`.
+  - Exibição — Interação existente em FuchsiaMeetingRoom. Manter as condições originais; conferir o ponto de inserção na rotina.

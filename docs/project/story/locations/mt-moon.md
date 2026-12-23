@@ -420,3 +420,37 @@ Taxa de encontro — 10/256 por verificação.
 | Geodude | 11 | 51/256 (19,92%) |
 | Paras | 13 | 39/256 (15,23%) |
 | Clefairy | 9, 11, 13 | 27/256 (10,55%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Preocupação científica.
+**Eventos de referência** — Yellow: disputa pelos fósseis e agentes da Rocket. Hack: busca por DNA ancestral.
+**Referências narrativas** — [03-mt-moon](../acts/03-mt-moon.md) · [team-rocket](../arcs/team-rocket.md).
+**Conhecimento local** — Exploradores veem marcas de retirada; agentes conhecem o objetivo imediato.
+**Continuidade** — O museu de Pewter explica os fósseis; a ponte de Cerulean revela Mew.
+
+- [Montanhista](../../../../data/maps/objects/MtMoon1F.asm#L30) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/MtMoon1F.asm#L1) · [Rotina](../../../../scripts/MtMoon1F.asm#L51). “As pedras com marcas de Pokémon estavam nesta parede. Agora só vejo os buracos.”
+
+- [Super Nerd](../../../../data/maps/objects/MtMoon1F.asm#L33) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/MtMoon1F.asm#L50) · [Rotina](../../../../scripts/MtMoon1F.asm#L66). “A poeira fresca ainda cobre a trilha. Pela largura das marcas, alguém arrastou uma carga pesada.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Jovem treinador](../../../../data/maps/objects/MtMoon1F.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/MtMoon1F.asm#L28) · [Rotina](../../../../scripts/MtMoon1F.asm#L56). “Você veio explorar também? Trouxe uma lanterna e marquei a entrada para encontrar a saída.”
+  - Original catalogado — `I came down here to show off to girls.`.
+  - Exibição — Interação existente em MtMoon1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/MtMoonB2F.asm#L25) · Antes da batalha; preservar o início do desafio · [Texto](../../../../text/MtMoonB2F.asm#L59) · [Rotina](../../../../scripts/MtMoonB2F.asm#L477). “O fóssil deve ser dividido com cuidado. Um para cada um, e nada de pegar os dois!”
+  - Original catalogado — `We'll each take one! No being greedy!`.
+  - Exibição — Interação existente em MtMoonB2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/MtMoon1F.asm#L32) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/MtMoon1F.asm#L45) · [Rotina](../../../../scripts/MtMoon1F.asm#L61). “Não imaginei que a montanha tivesse tantos corredores. Demorei mais para voltar do que para entrar.”
+  - Original catalogado — `How do you get out of here?`.
+  - Exibição — Interação existente em MtMoon1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/MtMoonB2F.asm#L27) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/MtMoonB2F.asm#L92) · [Rotina](../../../../scripts/MtMoonB2F.asm#L508). “A Rocket procura material dos Pokémon antigos. Os fragmentos menores também servem para nossa pesquisa.”
+  - Original catalogado — `Darn it all! My associates won't stand for this!`.
+  - Exibição — Interação existente em MtMoonB2F. Manter as condições originais; conferir o ponto de inserção na rotina.

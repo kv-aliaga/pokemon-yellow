@@ -257,3 +257,34 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/BillsHouse.asm). 
 - Posição — (1, 4).
 - [Declaração](../../../../../data/events/hidden_events.asm#L268) · [Rotina](../../../../../engine/events/hidden_events/bills_house_pc.asm#L1).
 - Ação — A resposta depende do progresso na separação de Bill.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Transformação e identidade.
+**Eventos de referência** — Yellow: casa de Bill e transformação. Hack: Bill questiona o que permanece após mudar de forma.
+**Conhecimento local** — Bill conhece seu experimento; treinadores observam a trilha.
+**Continuidade** — A transformação antecipa Ditto e os testes da Mansion.
+
+- [Jovem treinador](../../../../../data/maps/objects/Route25.asm#L23) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route25.asm#L1) · [Rotina](../../../../../scripts/Route25.asm#L90). “Bill ficou preso na forma de um Pokémon. Será que ele pensava do mesmo jeito?”
+
+- [Jovem treinador](../../../../../data/maps/objects/Route25.asm#L24) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route25.asm#L19) · [Rotina](../../../../../scripts/Route25.asm#L96). “Bill guarda as anotações na casa ao fim da trilha. Eu me perco só de tentar ler os títulos.”
+
+**Exibição** — O relato sobre Bill só deve aparecer após o encontro com ele. Confirmar a flag de conclusão; manter a fala anterior neutra.
+
+### Expansão de diálogos
+
+Condições narrativas — A fala sobre a transformação de Bill exige que o jogador já tenha concluído a cena. Usar uma versão neutra antes dela.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route25.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route25.asm#L48) · [Rotina](../../../../../scripts/Route25.asm#L102). “Dizem que Bill virou Pokémon dentro da própria casa. Eu queria saber se ele ainda lembrava das palavras.”
+  - Original catalogado — `Oh well. My girl will cheer me up.`.
+  - Exibição — Interação existente em Route25. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../../data/maps/objects/Route25.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route25.asm#L63) · [Rotina](../../../../../scripts/Route25.asm#L108). “Bill recebe visitas no fim da trilha. Lá de cima dá para ver o mar que ele usa como referência nas pesquisas.”
+  - Original catalogado — `I wish my guy was as good as you!`.
+  - Exibição — Interação existente em Route25. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../../data/maps/objects/Route25.asm#L27) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route25.asm#L78) · [Rotina](../../../../../scripts/Route25.asm#L114). “Meu parceiro conhece esta trilha melhor que eu. Foi ele que me levou até a casa quando perdi a placa de vista.”
+  - Original catalogado — `If your Pokémon gets confused or falls asleep, switch it!`.
+  - Exibição — Interação existente em Route25. Manter as condições originais; conferir o ponto de inserção na rotina.

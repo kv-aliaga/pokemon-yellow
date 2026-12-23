@@ -144,3 +144,24 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route2Gate.asm). 
 - Movimento — Horizontal.
 - Diálogo — *“Once a Pokémon learns FLASH, you can get through ROCK TUNNEL.”* · [Texto](../../../../../text/Route2Gate.asm#L7)
 - Rotina — [Interação](../../../../../scripts/Route2Gate.asm#L38).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Passagem entre cidade e mata.
+**Eventos de referência** — Yellow: acesso à floresta e à Diglett’s Cave. Hack: sem cena própria definida.
+**Conhecimento local** — Viajantes conhecem os acessos; pesquisadores observam Pokémon locais.
+**Continuidade** — Viridian fica para trás e a floresta prepara Pewter.
+
+- [Cientista](../../../../../data/maps/objects/Route2Gate.asm#L17) · Interação existente · [Texto](../../../../../text/Route2Gate.asm#L1) · [Rotina](../../../../../scripts/Route2Gate.asm#L9). “Os Pokémon da mata deixam sinais nas folhas. Repare antes de entrar.”
+
+- [Jovem treinador](../../../../../data/maps/objects/Route2Gate.asm#L18) · Interação existente · [Texto](../../../../../text/Route2Gate.asm#L7) · [Rotina](../../../../../scripts/Route2Gate.asm#L38). “Os Diglett cavaram uma passagem até perto de Vermilion.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Mestre da pesca](../../../../../data/maps/objects/DiglettsCaveRoute2.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/DiglettsCaveRoute2.asm#L1) · [Rotina](../../../../../scripts/DiglettsCaveRoute2.asm#L10). “No túnel escuro, uma luz faz diferença. Ouvi dizer que certos Pokémon conseguem iluminar a passagem.”
+  - Original catalogado — `I went to ROCK TUNNEL, but it's dark and scary. If a Pokémon's FLASH could light it up...`.
+  - Exibição — Interação existente em DiglettsCaveRoute2. Manter as condições originais; conferir o ponto de inserção na rotina.

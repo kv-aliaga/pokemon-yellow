@@ -168,3 +168,28 @@ Distribuição após a fisgada.
 | Tentacool | 15, 30 | 153/256 (59,77%) |
 | Staryu | 20 | 76/256 (29,69%) |
 | Tentacruel | 30 | 27/256 (10,55%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Retorno às origens.
+**Eventos de referência** — Yellow: ligação por Surf entre Cinnabar e Pallet. Hack: sem cena própria definida.
+**Conhecimento local** — Nadadores conhecem o caminho marítimo.
+**Continuidade** — A ligação devolve o jogador à cidade de Oak.
+
+- [Pescador](../../../../../data/maps/objects/Route21.asm#L20) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route21.asm#L1) · [Rotina](../../../../../scripts/Route21.asm#L50). “Daqui dá para voltar a Pallet pelo mar. A viagem muda nossa visão de casa.”
+
+- [Pescador](../../../../../data/maps/objects/Route21.asm#L21) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route21.asm#L16) · [Rotina](../../../../../scripts/Route21.asm#L56). “Saí de Cinnabar pensando em pesquisa. Agora só quero descansar com meus Pokémon.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Nadador](../../../../../data/maps/objects/Route21.asm#L22) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route21.asm#L40) · [Rotina](../../../../../scripts/Route21.asm#L62). “Do mar, consigo reconhecer o caminho de Pallet pela faixa de terra. Em casa, nunca pensei nele como um porto.”
+  - Original catalogado — `I like the mountains too!`.
+  - Exibição — Interação existente em Route21. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Nadador](../../../../../data/maps/objects/Route21.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route21.asm#L55) · [Rotina](../../../../../scripts/Route21.asm#L68). “Quando nado contra a corrente, meu parceiro procura as águas mais calmas perto da costa.”
+  - Original catalogado — `I look like what? A studded inner tube? Get lost!`.
+  - Exibição — Interação existente em Route21. Manter as condições originais; conferir o ponto de inserção na rotina.

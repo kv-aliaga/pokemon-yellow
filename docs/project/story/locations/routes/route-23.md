@@ -147,3 +147,24 @@ Distribuição após a fisgada.
 |---|---|---|
 | Poliwag | 25, 30 | 178/256 (69,53%) |
 | Poliwhirl | 30, 40 | 78/256 (30,47%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Reconhecimento das conquistas.
+**Eventos de referência** — Yellow: postos verificam insígnias para a Liga. Hack: sem cena própria definida.
+**Conhecimento local** — Guardas conhecem as exigências de acesso.
+**Continuidade** — Cada insígnia remete a um ginásio de Kanto.
+
+- [Guarda](../../../../../data/maps/objects/Route23.asm#L23) · Interação existente · [Texto](../../../../../text/Route23.asm#L1) · [Rotina](../../../../../scripts/Route23.asm#L153). “Mostre suas insígnias aos guardas. Cada posto verifica uma conquista.”
+
+- [Guarda](../../../../../data/maps/objects/Route23.asm#L24) · Interação existente · [Texto](../../../../../text/Route23.asm#L1) · [Rotina](../../../../../scripts/Route23.asm#L159). “A estrada da Liga começa muito antes deste portão.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Nadador](../../../../../data/maps/objects/Route23.asm#L25) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/Route23.asm#L31) · [Rotina](../../../../../scripts/Route23.asm#L165). “Cada posto confere uma insígnia. Mostre a insígnia exigida aqui para passar.”
+  - Original catalogado — `OK then! Please, go right ahead!`.
+  - Exibição — Interação existente em Route23. Manter as condições originais; conferir o ponto de inserção na rotina.

@@ -66,3 +66,16 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route7Gate.asm). 
 - Diálogo — *“... Glug, glug... ... Gulp... If you want to go to SAFFRON CITY... ... You can go on through. I'll share this with the other guards!”* · [Texto](../../../../../text/SaffronGates.asm#L19)
 - Diálogo — *“Hi, thanks for the cool drinks!”* · [Texto](../../../../../text/SaffronGates.asm#L35)
 - Rotina — [Interação](../../../../../scripts/Route5Gate.asm#L70).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Entrada no comércio.
+**Eventos de referência** — Yellow: portão de Saffron e passagem para a Route 8. Hack: ocupação da cidade.
+**Conhecimento local** — O guarda conhece as regras de acesso.
+**Continuidade** — Celadon atrai visitantes enquanto Saffron permanece bloqueada.
+
+- [Guarda](../../../../../data/maps/objects/Route7Gate.asm#L16) · Interação existente · [Texto](../../../../../text/SaffronGates.asm#L1) · [Rotina](../../../../../scripts/Route5Gate.asm#L70). “A passagem subterrânea liga este lado à Route 8. A entrada fica perto de Celadon.”
+
+- Complemento da fala anterior — “O pessoal de Celadon não deixa de vir às compras por causa do portão.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.

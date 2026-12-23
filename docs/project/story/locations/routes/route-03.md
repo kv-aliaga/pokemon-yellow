@@ -155,3 +155,28 @@ Taxa de encontro — 20/256 por verificação.
 | Ekans | 9 | 25/256 (9,77%) |
 | Sandshrew | 8, 10 | 28/256 (10,94%) |
 | Rattata | 10, 12 | 26/256 (10,16%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Expectativa de expedição.
+**Eventos de referência** — Yellow: treinadores na estrada para Mt. Moon. Hack: pesquisa de fósseis em Mt. Moon.
+**Conhecimento local** — Exploradores conhecem a entrada da montanha.
+**Continuidade** — Pewter apresenta fósseis e Mt. Moon mostra sua retirada.
+
+- [Super Nerd](../../../../../data/maps/objects/Route3.asm#L21) · Interação existente · [Texto](../../../../../text/Route3.asm#L1) · [Rotina](../../../../../scripts/Route3.asm#L49). “Estou juntando coragem para entrar em Mt. Moon. Dizem que há fósseis lá dentro.”
+
+- [Jovem treinador](../../../../../data/maps/objects/Route3.asm#L22) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route3.asm#L11) · [Rotina](../../../../../scripts/Route3.asm#L53). “Trouxe uma lupa para examinar os fósseis. Com esta luz, até uma rachadura parece um olho.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Jovem treinador](../../../../../data/maps/objects/Route3.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route3.asm#L39) · [Rotina](../../../../../scripts/Route3.asm#L71). “Meus shorts têm bolsos fundos. Trouxe sementes para o caminho e esqueci o almoço.”
+  - Original catalogado — `Are you storing your Pokémon on PC? Each BOX can hold 20 Pokémon!`.
+  - Exibição — Interação existente em Route3. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../../data/maps/objects/Route3.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route3.asm#L56) · [Rotina](../../../../../scripts/Route3.asm#L89). “Você ficou olhando meu treino? Eu estava tentando fazer meu parceiro voltar ao meu lado.”
+  - Original catalogado — `Quit staring if you don't want to fight!`.
+  - Exibição — Interação existente em Route3. Manter as condições originais; conferir o ponto de inserção na rotina.

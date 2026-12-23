@@ -170,3 +170,14 @@ Taxa de encontro — 10/256 por verificação.
 | Grimer | 33, 37 | 38/256 (14,84%) |
 | Muk | 33 | 25/256 (9,77%) |
 | Electabuzz | 33 | 11/256 (4,30%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Indústria e estranheza.
+**Eventos de referência** — Yellow: usina abandonada e encontro com Zapdos. Hack: sem cena local definida.
+**Conhecimento local** — Não há testemunha humana regular na área catalogada.
+**Continuidade** — A Route 10 permite relatos externos sobre a usina.
+
+**Diálogos** — Sem NPC humano com fala própria identificado neste local. Preserve os encontros e interações existentes. Use relatos nas áreas vizinhas indicadas na continuidade.
+
+[Objetos](../../../../data/maps/objects/PowerPlant.asm) e [rotina](../../../../scripts/PowerPlant.asm) registram encontros na usina. Proponha relatos a viajantes da Route 10.

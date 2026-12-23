@@ -286,3 +286,36 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route11Gate2F.asm
 - Posição — (6, 2).
 - Diálogo — *“Looked into the binoculars. The only way to get from CERULEAN CITY to LAVENDER is by way of the ROCK TUNNEL.”* · [Texto](../../../../../text/Route11Gate2F.asm#L31)
 - Rotina — [Interação](../../../../../scripts/Route11Gate2F.asm#L70).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Trabalho subterrâneo.
+**Eventos de referência** — Yellow: treinadores e entrada da Diglett’s Cave. Hack: sem cena própria definida.
+**Conhecimento local** — Viajantes observam o terreno e os Diglett.
+**Continuidade** — A caverna cria um atalho até a Route 2.
+
+- [Apostador](../../../../../data/maps/objects/Route11.asm#L27) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route11.asm#L1) · [Rotina](../../../../../scripts/Route11.asm#L54). “Aqueles buracos mudam de lugar. Os Diglett estão sempre cavando.”
+
+- [Apostador](../../../../../data/maps/objects/Route11.asm#L28) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route11.asm#L16) · [Rotina](../../../../../scripts/Route11.asm#L72). “A caverna vai dar perto de Viridian. Foi um Diglett que me mostrou o caminho.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Jovem treinador](../../../../../data/maps/objects/Route11.asm#L29) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route11.asm#L42) · [Rotina](../../../../../scripts/Route11.asm#L90). “Cuidado com meus cabos! Estou esticando a ponta até a marca no chão.”
+  - Original catalogado — `I did my best! I have no regrets!`.
+  - Exibição — Interação existente em Route11. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../../data/maps/objects/DiglettsCaveRoute11.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/DiglettsCaveRoute11.asm#L1) · [Rotina](../../../../../scripts/DiglettsCaveRoute11.asm#L11). “Atravessei a caverna e voltei com terra até nos bolsos. Diglett abriu espaço de sobra.”
+  - Original catalogado — `What a surprise! DIGLETTs dug this long tunnel! It goes right to VIRIDIAN CITY!`.
+  - Exibição — Interação existente em DiglettsCaveRoute11. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../../data/maps/objects/Route11Gate2F.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/Route11Gate2F.asm#L1) · [Rotina](../../../../../scripts/Route11Gate2F.asm#L19). “O Itemfinder reage quando há algo escondido por perto. Já encontrei uma moeda onde só via terra.”
+  - Original catalogado — `There are items on the ground that can't be seen. ITEMFINDER will detect an item close to you. It can't pinpoint it, so you have to look yourself!`.
+  - Exibição — Interação existente em Route11Gate2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../../data/maps/objects/Route11.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route11.asm#L58) · [Rotina](../../../../../scripts/Route11.asm#L108). “O vento levou o papel do meu esquema. Agora preciso conferir cada ligação de novo.”
+  - Original catalogado — `Spread the word to save energy!`.
+  - Exibição — Interação existente em Route11. Manter as condições originais; conferir o ponto de inserção na rotina.

@@ -583,3 +583,65 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/PewterPokecenter.asm
 - Posição — (13, 3).
 - [Declaração](../../../../data/events/hidden_events.asm#L372) · [Rotina](../../../../engine/events/hidden_events/pokecenter_pc.asm#L1).
 - Ação — Abre o menu do computador.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Memória científica e orgulho.
+**Eventos de referência** — Yellow: museu e batalha contra Brock. Hack: notícia antiga sobre expedição de fósseis.
+**Referências narrativas** — [02-viridian-pewter](../acts/02-viridian-pewter.md).
+**Conhecimento local** — Funcionários conhecem acervos e expedições antigas.
+**Continuidade** — A exposição prepara a descoberta dos fósseis em Mt. Moon.
+
+- [Super Nerd](../../../../data/maps/objects/PewterCity.asm#L32) · Interação existente · [Texto](../../../../text/PewterCity.asm#L23) · [Rotina](../../../../scripts/PewterCity.asm#L209). “As camadas da rocha ajudam a estimar a idade de um fóssil.”
+
+- [Super Nerd](../../../../data/maps/objects/PewterCity.asm#L33) · Interação existente · [Texto](../../../../text/PewterCity.asm#L48) · [Rotina](../../../../scripts/PewterCity.asm#L255). “A expedição a Mt. Moon trouxe fragmentos. Até os menores receberam uma etiqueta.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Super Nerd](../../../../data/maps/objects/Museum1F.asm#L28) · Antes da batalha; preservar o início do desafio · [Texto](../../../../scripts/Museum1F.asm#L151) · [Rotina](../../../../scripts/Museum1F.asm#L104). “Ele está estudando os fósseis agora. No museu, a idade das camadas ajuda a situar cada descoberta.”
+  - Original catalogado — `He is studying the fossils for now.`.
+  - Exibição — Interação existente em Museum1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/Museum2F.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/Museum2F.asm#L1) · [Rotina](../../../../scripts/Museum2F.asm#L15). “A Moon Stone tem uma história curiosa. Dizem que os Clefairy apareceram depois que uma caiu em Mt. Moon.”
+  - Original catalogado — `MOON STONE? What's so special about it?`.
+  - Exibição — Interação existente em Museum2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/PewterCity.asm#L30) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PewterCity.asm#L1) · [Rotina](../../../../scripts/PewterCity.asm#L201). “Brock conhece bem o peso de cada parceiro. No ginásio, uma troca feita cedo pode mudar a batalha.”
+  - Original catalogado — `It's rumored that CLEFAIRYs came from the moon! They appeared after MOON STONE fell on MT.MOON.`.
+  - Exibição — Interação existente em PewterCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/PewterGym.asm#L17) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PewterGym.asm#L125) · [Rotina](../../../../scripts/PewterGym.asm#L163). “Fiquei esperando meu adversário atacar primeiro. Brock treina a defesa, mas eu ainda me adianto.”
+  - Original catalogado — `You're pretty hot, but not as hot as BROCK!`.
+  - Exibição — Interação existente em PewterGym. Preservar o estado e a conclusão da batalha.
+
+- [Jovem treinador](../../../../data/maps/objects/PewterMart.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PewterMart.asm#L1) · [Rotina](../../../../scripts/PewterMart.asm#L13). “Um vendedor me cobrou ¥500 por um peixe estranho. Magikarp parece fraco, mas ainda quero descobrir do que é capaz.”
+  - Original catalogado — `A shady old man got me to buy this really weird fish Pokémon! It's totally weak and it cost ¥500!`.
+  - Exibição — Interação existente em PewterMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Menino](../../../../data/maps/objects/PewterNidoranHouse.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PewterNidoranHouse.asm#L5) · [Rotina](../../../../scripts/PewterNidoranHouse.asm#L19). “Nidoran, sente aqui. Eles escutam melhor quando falo baixinho.”
+  - Original catalogado — `NIDORAN sit!`.
+  - Exibição — Interação existente em PewterNidoranHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/PewterPokecenter.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PewterPokecenter.asm#L1) · [Rotina](../../../../scripts/PewterPokecenter.asm#L20). “Ouvi ao telefone que a Rocket está em Mt. Moon. Preciso terminar esta ligação antes de contar tudo.”
+  - Original catalogado — `What!? TEAM ROCKET is at MT.MOON? Huh? I'm on the phone! Scram!`.
+  - Exibição — Interação existente em PewterPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../data/maps/objects/PewterSpeechHouse.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PewterSpeechHouse.asm#L1) · [Rotina](../../../../scripts/PewterSpeechHouse.asm#L9). “Algumas técnicas aparecem quando o Pokémon cresce. Outras precisam ser ensinadas pelo treinador.”
+  - Original catalogado — `Pokémon learn new techniques as they grow! But, some moves must be taught by the trainer!`.
+  - Exibição — Interação existente em PewterSpeechHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/Museum1F.asm#L23) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/Museum1F.asm#L1) · [Rotina](../../../../scripts/Museum1F.asm#L79). “Volte quando quiser ao museu. As etiquetas ajudam a relacionar cada exposição à expedição de origem.”
+  - Original catalogado — `Come again!`.
+  - Exibição — Interação existente em Museum1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Senhor idoso](../../../../data/maps/objects/Museum2F.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/Museum2F.asm#L8) · [Rotina](../../../../scripts/Museum2F.asm#L19). “Comprei uma TV colorida para acompanhar a notícia do pouso lunar. Ainda lembro da sala cheia de gente.”
+  - Original catalogado — `July 20, 1969! The 1st lunar landing! I bought a color TV to watch it!`.
+  - Exibição — Interação existente em Museum2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/PewterCity.asm#L31) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PewterCity.asm#L11) · [Rotina](../../../../scripts/PewterCity.asm#L205). “Brock é um dos treinadores mais dedicados daqui. Ele observa a defesa antes de escolher a hora de atacar.”
+  - Original catalogado — `There aren't many serious Pokémon trainers here! They're all like BUG CATCHERs, but PEWTER GYM's BROCK is totally into it!`.
+  - Exibição — Interação existente em PewterCity. Manter as condições originais; conferir o ponto de inserção na rotina.

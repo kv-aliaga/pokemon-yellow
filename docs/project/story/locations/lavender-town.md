@@ -334,3 +334,47 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/NameRatersHouse.asm)
 - Diálogo — *“OK! This Pokémon has been renamed [wBuffer] ! That's a better name than before!”* · [Texto](../../../../text/NameRatersHouse.asm#L34)
 - Diálogo — *“Fine! Come any- time you like!”* · [Texto](../../../../text/NameRatersHouse.asm#L45)
 - Rotina — [Interação](../../../../scripts/NameRatersHouse.asm#L15).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Luto e cuidado.
+**Eventos de referência** — Yellow: Pokémon Tower e espíritos. Hack: Blue protege Cubone e Ghost Marowak pode ser capturada.
+**Referências narrativas** — [06-lavender](../acts/06-lavender.md).
+**Conhecimento local** — Moradores conhecem o luto e os relatos da torre.
+**Continuidade** — Pallet apresenta confiança; aqui a perda torna o vínculo visível.
+
+- [Menina](../../../../data/maps/objects/LavenderTown.asm#L27) · Interação existente · [Texto](../../../../text/LavenderTown.asm#L1) · [Rotina](../../../../scripts/LavenderTown.asm#L18). “Cubone ainda procura a mãe. Tem gente que sobe a torre só para deixar flores.”
+
+- [Super Nerd](../../../../data/maps/objects/LavenderTown.asm#L29) · Interação existente · [Texto](../../../../text/LavenderTown.asm#L30) · [Rotina](../../../../scripts/LavenderTown.asm#L48). “Quem cuida dos Pokémon daqui aprende a respeitar o silêncio deles.”
+
+**Exibição** — O relato sobre Cubone pertence ao período anterior à sua saída da torre. Após a cena, adaptar para uma lembrança. Condição depende da cena da hack.
+
+### Variantes por progresso
+
+- **Após a saída de Blue com Cubone** · [Menina](../../../../data/maps/objects/LavenderTown.asm#L27) — “O pequeno Cubone saiu com um treinador. Espero que encontrem um lugar tranquilo.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Cavalheiro](../../../../data/maps/objects/LavenderPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/LavenderPokecenter.asm#L1) · [Rotina](../../../../scripts/LavenderPokecenter.asm#L19). “A Rocket tem fama de fazer qualquer coisa por dinheiro. O silêncio da torre mudou desde que chegaram.”
+  - Original catalogado — `TEAM ROCKET will do anything for the sake of gold!`.
+  - Exibição — Interação existente em LavenderPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/MrFujisHouse.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/MrFujisHouse.asm#L1) · [Rotina](../../../../scripts/MrFujisHouse.asm#L14). “Mr. Fuji não está em casa. Costumava receber aqui quem precisava de ajuda com Pokémon.”
+  - Original catalogado — `That's odd, MR.FUJI isn't here. Where'd he go?`.
+  - Exibição — Interação existente em MrFujisHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Brunette Girl](../../../../data/maps/objects/LavenderCuboneHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/LavenderCuboneHouse.asm#L5) · [Rotina](../../../../scripts/LavenderCuboneHouse.asm#L17). “A mãe de Cubone tentou protegê-lo da Rocket. Ainda penso no que ele deve ter sentido.”
+  - Original catalogado — `I hate those horrible ROCKETs! That poor CUBONE's mother... It was killed trying to escape from TEAM ROCKET!`.
+  - Exibição — Interação existente em LavenderCuboneHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/LavenderMart.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/LavenderMart.asm#L17) · [Rotina](../../../../scripts/LavenderMart.asm#L14). “Revive recupera um Pokémon desmaiado. Sempre levo um comigo, embora algumas perdas não tenham volta.”
+  - Original catalogado — `You know REVIVE? It revives any fainted Pokémon!`.
+  - Exibição — Interação existente em LavenderMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/LavenderTown.asm#L28) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/LavenderTown.asm#L20) · [Rotina](../../../../scripts/LavenderTown.asm#L44). “As famílias vêm à torre lembrar seus Pokémon. Cada andar guarda um jeito diferente de se despedir.”
+  - Original catalogado — `This town is known as the grave site of Pokémon. Memorial services are held in Pokémon TOWER.`.
+  - Exibição — Interação existente em LavenderTown. Manter as condições originais; conferir o ponto de inserção na rotina.

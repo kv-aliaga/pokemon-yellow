@@ -176,3 +176,32 @@ Taxa de encontro — 15/256 por verificação.
 | Gloom | 30 | 13/256 (5,08%) |
 | Weepinbell | 30 | 13/256 (5,08%) |
 | Venomoth | 30 | 3/256 (1,17%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Métodos de captura.
+**Eventos de referência** — Yellow: batalhas com treinadores no caminho a Fuchsia. Hack: sem cena própria definida.
+**Conhecimento local** — Treinadores podem comparar suas próprias tentativas de captura.
+**Continuidade** — A Safari Zone apresenta outro modo de encontrar Pokémon.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route14.asm#L22) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route14.asm#L1) · [Rotina](../../../../../scripts/Route14.asm#L54). “Um Pokémon que foge me ensina tanto quanto um que consigo capturar.”
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route14.asm#L23) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route14.asm#L19) · [Rotina](../../../../../scripts/Route14.asm#L72). “Na reserva, dizem que a aproximação muda a reação dos Pokémon.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route14.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route14.asm#L47) · [Rotina](../../../../../scripts/Route14.asm#L90). “As técnicas das máquinas mudam com o lugar. Em Celadon, passo horas escolhendo o que ensinar.”
+  - Original catalogado — `Teach Pokémon moves of the same element type for more power.`.
+  - Exibição — Interação existente em Route14. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route14.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route14.asm#L65) · [Rotina](../../../../../scripts/Route14.asm#L108). “Meu Pokémon voador conhece o caminho de volta. Com Fly, a viagem fica muito mais curta.”
+  - Original catalogado — `Bird Pokémon are my true love!`.
+  - Exibição — Interação existente em Route14. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route14.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route14.asm#L81) · [Rotina](../../../../../scripts/Route14.asm#L126). “Quando ouço histórias de Pokémon lendários, anoto quem contou. Até agora, os relatos não combinam.”
+  - Original catalogado — `The 3 legendary Pokémon are all birds of prey.`.
+  - Exibição — Interação existente em Route14. Manter as condições originais; conferir o ponto de inserção na rotina.

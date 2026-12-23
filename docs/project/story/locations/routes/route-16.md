@@ -262,3 +262,34 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route16FlyHouse.a
 - Movimento — Livre.
 - Diálogo — *“FEAROW: Kyueen!”* · [Texto](../../../../../text/Route16FlyHouse.asm#L30)
 - Rotina — [Interação](../../../../../scripts/Route16FlyHouse.asm#L45).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Interrupção da Cycling Road.
+**Eventos de referência** — Yellow: Snorlax bloqueia parte do acesso à Cycling Road. Hack: sem cena própria definida.
+**Conhecimento local** — Viajantes conhecem o bloqueio e o acesso de bicicleta.
+**Continuidade** — Celadon fornece acesso à estrada que desce até Fuchsia.
+
+- [Motoqueiro](../../../../../data/maps/objects/Route16.asm#L29) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route16.asm#L1) · [Rotina](../../../../../scripts/Route16.asm#L95). “Outro Snorlax dormindo na estrada! A bicicleta não vai passar por ele.”
+
+- [Motoqueiro](../../../../../data/maps/objects/Route16.asm#L30) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route16.asm#L16) · [Rotina](../../../../../scripts/Route16.asm#L113). “A Cycling Road exige bicicleta. Depois da descida, suas pernas vão agradecer.”
+
+**Exibição** — O relato do bloqueio vale enquanto Snorlax estiver presente. Depois, preservar a orientação sobre bicicleta e acesso.
+
+### Expansão de diálogos
+
+Condições narrativas — A menção a Snorlax vale enquanto ele bloquear a passagem. Preservar a exigência de bicicleta e a interação do refúgio.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Motoqueiro](../../../../../data/maps/objects/Route16.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route16.asm#L41) · [Rotina](../../../../../scripts/Route16.asm#L131). “Deixei a bicicleta junto ao portão. Enquanto Snorlax dorme, treino as curvas a pé.”
+  - Original catalogado — `I hate losing! Get away from me!`.
+  - Exibição — Interação existente em Route16. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Menino](../../../../../data/maps/objects/Route16Gate2F.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/Route16Gate2F.asm#L1) · [Rotina](../../../../../scripts/Route16Gate2F.asm#L11). “Vou pedalar com minha amiga. Ela já avisou que não vai esperar se eu parar para olhar a paisagem.”
+  - Original catalogado — `I'm going for a ride with my girl friend!`.
+  - Exibição — Interação existente em Route16Gate2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Brunette Girl](../../../../../data/maps/objects/Route16FlyHouse.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/Route16FlyHouse.asm#L1) · [Rotina](../../../../../scripts/Route16FlyHouse.asm#L9). “Este canto é meu refúgio. Prometa não contar a ninguém onde fica a casa.”
+  - Original catalogado — `Oh, you found my secret retreat! Please don't tell anyone I'm here. I'll make it up to you with this!`.
+  - Exibição — Interação existente em Route16FlyHouse. Manter as condições originais; conferir o ponto de inserção na rotina.

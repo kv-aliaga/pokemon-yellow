@@ -590,3 +590,65 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/CinnabarMart.asm). �
 - Posição — (3, 4).
 - Diálogo — *“It never hurts to have extra items!”* · [Texto](../../../../text/CinnabarMart.asm#L7)
 - Rotina — [Interação](../../../../scripts/CinnabarMart.asm#L14).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Responsabilidade e consequência.
+**Eventos de referência** — Yellow: laboratório, ginásio e Mansion. Hack: três estados da Mansion, chave, Mewtwo e ruínas.
+**Referências narrativas** — [09-cinnabar](../acts/09-cinnabar.md).
+**Conhecimento local** — Pesquisadores conhecem seus próprios testes; moradores veem efeitos externos.
+**Continuidade** — A pesquisa retoma os fósseis e prepara o confronto final em Viridian.
+
+- [Garota](../../../../data/maps/objects/CinnabarIsland.asm#L23) · Interação existente · [Texto](../../../../text/CinnabarIsland.asm#L6) · [Rotina](../../../../scripts/CinnabarIsland.asm#L69). “O laboratório consegue restaurar Pokémon de fósseis. Na Mansion, tentaram ir além disso.”
+
+- [Apostador](../../../../data/maps/objects/CinnabarIsland.asm#L24) · Interação existente · [Texto](../../../../text/CinnabarIsland.asm#L13) · [Rotina](../../../../scripts/CinnabarIsland.asm#L73). “Algumas noites as janelas da Mansion brilhavam depois que a energia caía.”
+
+**Exibição** — As janelas iluminadas pertencem ao período de pesquisa. Após a destruição, usar relato das ruínas. Os estados da Mansion exigem implementação.
+
+### Variantes por progresso
+
+- **Após a destruição da Mansion** · [Garota](../../../../data/maps/objects/CinnabarIsland.asm#L23) — “As janelas apagaram de vez. Agora só se vê a estrutura que ficou de pé.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Condições narrativas — As referências aos testes ativos pertencem aos estados 1 e 2 da Mansion. No estado 3, usar as variantes de ruínas. Preservar as mensagens de serviço e as condições da pesquisa de fósseis.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Super Nerd](../../../../data/maps/objects/CinnabarGym.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/CinnabarGym.asm#L82) · [Rotina](../../../../scripts/CinnabarGym.asm#L323). “O calor do ginásio muda perto das fontes. Blaine diz que observar a chama ajuda a entender seu parceiro.”
+  - Original catalogado — `Fire, or to be more precise, combustion... Blah, blah, blah, blah...`.
+  - Exibição — Interação existente em CinnabarGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/CinnabarLabMetronomeRoom.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CinnabarLabMetronomeRoom.asm#L1) · [Rotina](../../../../scripts/CinnabarLabMetronomeRoom.asm#L12). “Este TM produz efeitos inesperados. Anoto cada resultado para descobrir até onde a técnica pode variar.”
+  - Original catalogado — `Tch-tch-tch! I made a cool TM! It can cause all kinds of fun!`.
+  - Exibição — Interação existente em CinnabarLabMetronomeRoom. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Funcionária da Silph](../../../../data/maps/objects/CinnabarMart.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CinnabarMart.asm#L1) · [Rotina](../../../../scripts/CinnabarMart.asm#L10). “Trouxe X Attack para o treino. Uso só quando quero aumentar o ataque durante a batalha.”
+  - Original catalogado — `Don't they have X ATTACK? It's good for battles!`.
+  - Exibição — Interação existente em CinnabarMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/CinnabarPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CinnabarPokecenter.asm#L1) · [Rotina](../../../../scripts/CinnabarPokecenter.asm#L16). “É possível interromper a evolução. Às vezes prefiro esperar até o parceiro aprender a técnica que precisa.”
+  - Original catalogado — `You can cancel evolution. When a Pokémon is evolving, you can stop it and leave it the way it is.`.
+  - Exibição — Interação existente em CinnabarPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../data/maps/objects/CinnabarLab.asm#L21) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CinnabarLab.asm#L1) · [Rotina](../../../../scripts/CinnabarLab.asm#L13). “Aqui estudamos Pokémon trazidos por treinadores. Alguns chegam com marcas que nunca vimos nos livros.”
+  - Original catalogado — `We study Pokémon extensively here. People often bring us rare Pokémon for examination.`.
+  - Exibição — Interação existente em CinnabarLab. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/CinnabarLabFossilRoom.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CinnabarLabFossilRoom.asm#L1) · [Rotina](../../../../scripts/CinnabarLabFossilRoom.asm#L59). “Posso examinar seu fóssil. A restauração começa com o material que ainda resta na pedra.”
+  - Original catalogado — `Hiya! I am important doctor! I study here rare Pokémon fossils! You! Have you a fossil for me?`.
+  - Exibição — Interação existente em CinnabarLabFossilRoom. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/CinnabarLabTradeRoom.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CinnabarLabTradeRoom.asm#L1) · [Rotina](../../../../scripts/CinnabarLabTradeRoom.asm#L10). “Achei este fóssil em Mt. Moon. Trouxe comigo porque a forma parecia diferente das amostras do museu.”
+  - Original catalogado — `I found this very strange fossil in MT.MOON! I think it's a rare, prehistoric Pokémon!`.
+  - Exibição — Interação existente em CinnabarLabTradeRoom. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/CinnabarGym.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/CinnabarGym.asm#L102) · [Rotina](../../../../scripts/CinnabarGym.asm#L351). “O ginásio de Blaine tem perguntas entre os desafios. Responder certo poupa uma batalha.”
+  - Original catalogado — `I can't help stealing other people's Pokémon!`.
+  - Exibição — Interação existente em CinnabarGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/CinnabarLabMetronomeRoom.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CinnabarLabMetronomeRoom.asm#L32) · [Rotina](../../../../scripts/CinnabarLabMetronomeRoom.asm#L52). “Eevee reage a diferentes pedras de evolução. No laboratório, cada resultado ocupa uma página separada.”
+  - Original catalogado — `EEVEE can evolve into 1 of 3 kinds of Pokémon.`.
+  - Exibição — Interação existente em CinnabarLabMetronomeRoom. Manter as condições originais; conferir o ponto de inserção na rotina.

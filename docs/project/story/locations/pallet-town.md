@@ -475,3 +475,33 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/OaksLab.asm). · [Ca
 - Posição — (0, 1), (1, 1).
 - [Declaração](../../../../data/events/hidden_events.asm#L337) · [Rotina](../../../../engine/events/hidden_events/oaks_lab_email.asm#L1).
 - *“There's an e-mail message here!<br>...<br>Calling all Pokémon trainers!<br>The elite trainers of Pokémon LEAGUE are ready to take on all comers!<br>Bring your best Pokémon and see how you rate as a trainer!<br>Pokémon LEAGUE HQ INDIGO PLATEAU<br>PS: PROF.OAK, please visit us! ...”* · [Texto](../../../../data/text/text_2.asm#L453)
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Confiança e curiosidade.
+**Eventos de referência** — Yellow: Oak impede a saída sem parceiro e entrega Pikachu. Hack: início da rivalidade.
+**Referências narrativas** — [01-pallet](../acts/01-pallet.md).
+**Conhecimento local** — Moradores conhecem o trabalho de Oak e os hábitos locais.
+**Continuidade** — A Route 1 põe a confiança em prática; Lavender mostrará o valor de um vínculo perdido.
+
+- [Garota](../../../../data/maps/objects/PalletTown.asm#L22) · Interação existente · [Texto](../../../../text/PalletTown.asm#L32) · [Rotina](../../../../scripts/PalletTown.asm#L279). “Quando meu Pokémon fica perto de mim por vontade própria, sei que está confortável.”
+
+- [Pescador](../../../../data/maps/objects/PalletTown.asm#L23) · Interação existente · [Texto](../../../../text/PalletTown.asm#L41) · [Rotina](../../../../scripts/PalletTown.asm#L283). “Oak anda anotando como os Pokémon reagem às pessoas. Ele diz que cada um aprende de um jeito.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Garota](../../../../data/maps/objects/OaksLab.asm#L28) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/OaksLab.asm#L151) · [Rotina](../../../../scripts/OaksLab.asm#L925). “Oak conhece os Pokémon daqui há muito tempo. Ele pergunta como eles se comportam quando ninguém está dando ordens.”
+  - Original catalogado — `PROF.OAK is the authority on Pokémon! Many Pokémon trainers hold him in high regard!`.
+  - Exibição — Interação existente em OaksLab. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/OaksLab.asm#L29) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/OaksLab.asm#L400) · [Rotina](../../../../scripts/OaksLab.asm#L1136). “Anoto onde cada espécie aparece. Um registro de campo ajuda a comparar o que vemos em dias diferentes.”
+  - Original catalogado — `I study Pokémon as PROF.OAK's AIDE.`.
+  - Exibição — Interação existente em OaksLab. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/OaksLab.asm#L30) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/OaksLab.asm#L400) · [Rotina](../../../../scripts/OaksLab.asm#L1136). “Meu colega observa os Pokémon em outras rotas. Eu reúno os relatos e confiro as diferenças.”
+  - Original catalogado — `I study Pokémon as PROF.OAK's AIDE.`.
+  - Exibição — Interação existente em OaksLab. Manter as condições originais; conferir o ponto de inserção na rotina.

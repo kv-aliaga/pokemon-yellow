@@ -247,3 +247,36 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route15Gate2F.asm
 - Posição — (1, 2).
 - [Declaração](../../../../../data/events/hidden_events.asm#L240) · [Rotina](../../../../../engine/events/hidden_events/route_15_binoculars.asm#L1).
 - Ação — Permite observar a paisagem.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Expectativa de conservação.
+**Eventos de referência** — Yellow: estrada com treinadores e acesso a Fuchsia. Hack: sem cena própria definida.
+**Conhecimento local** — Viajantes conhecem a reserva como destino.
+**Continuidade** — Fuchsia apresenta as regras da Safari Zone.
+
+- [Treinadora](../../../../../data/maps/objects/Route15.asm#L27) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route15.asm#L1) · [Rotina](../../../../../scripts/Route15.asm#L55). “Lá em Fuchsia há uma reserva. Quero ver os Pokémon vivendo no próprio espaço.”
+
+- [Treinadora](../../../../../data/maps/objects/Route15.asm#L28) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route15.asm#L22) · [Rotina](../../../../../scripts/Route15.asm#L60). “Uma espécie escapou antes de eu registrar sua aparência. Desenhei de memória e agora nem reconheço o desenho.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route15.asm#L29) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route15.asm#L50) · [Rotina](../../../../../scripts/Route15.asm#L65). “Com um assobio, meu parceiro olha para cima. Queria saber se os pássaros selvagens fariam o mesmo.”
+  - Original catalogado — `Maybe I'm not cut out for battles.`.
+  - Exibição — Interação existente em Route15. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../../data/maps/objects/Route15Gate2F.asm#L14) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/Route15Gate2F.asm#L1) · [Rotina](../../../../../scripts/Route15Gate2F.asm#L9). “Hyper Beam é a técnica da TM15. Estou conferindo se meu parceiro consegue aprendê-la.”
+  - Original catalogado — `TM15 contains the move HYPER BEAM.`.
+  - Exibição — Interação existente em Route15Gate2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route15.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route15.asm#L66) · [Rotina](../../../../../scripts/Route15.asm#L70). “Meus pássaros tremem depois do treino. Vou deixá-los descansar antes de seguir para Fuchsia.”
+  - Original catalogado — `Did you know moves like EARTHQUAKE don't have any effect on birds?`.
+  - Exibição — Interação existente em Route15. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Dama](../../../../../data/maps/objects/Route15.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route15.asm#L83) · [Rotina](../../../../../scripts/Route15.asm#L75). “Treinei meu parceiro para chamar atenção sem fazer barulho. Hoje ele conseguiu antes de mim.”
+  - Original catalogado — `I forgive you! I can take it!`.
+  - Exibição — Interação existente em Route15. Manter as condições originais; conferir o ponto de inserção na rotina.

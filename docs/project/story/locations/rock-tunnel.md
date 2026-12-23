@@ -345,3 +345,44 @@ Taxa de encontro — 15/256 por verificação.
 | Machop | 18, 20 | 52/256 (20,31%) |
 | Onix | 14, 18 | 50/256 (19,53%) |
 | Lickitung | 18 | 11/256 (4,30%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Prudência e resistência.
+**Eventos de referência** — Yellow: travessia escura com treinadores e Pokémon selvagens. Hack: sem cena própria definida.
+**Conhecimento local** — Exploradores conhecem a escuridão e a dificuldade do caminho.
+**Continuidade** — A Route 10 liga a passagem à usina; Lavender recebe os viajantes.
+
+- [Cavalheiro](../../../../data/maps/objects/RockTunnelPokecenter.asm#L19) · Interação existente · [Texto](../../../../text/RockTunnelPokecenter.asm#L1) · [Rotina](../../../../scripts/RockTunnelPokecenter.asm#L16). “Na escuridão, até os passos parecem vir de outra direção.”
+
+- [Pescador](../../../../data/maps/objects/RockTunnelPokecenter.asm#L20) · Interação existente · [Texto](../../../../text/RockTunnelPokecenter.asm#L10) · [Rotina](../../../../scripts/RockTunnelPokecenter.asm#L20). “Aprendi a iluminar a passagem antes de seguir. Meus Pokémon enxergam melhor que eu.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinadora](../../../../data/maps/objects/RockTunnelB1F.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RockTunnelB1F.asm#L11) · [Rotina](../../../../scripts/RockTunnelB1F.asm#L47). “Uso galhos para marcar a trilha. Aqui dentro, uma marca no chão vale mais que um mapa mal desenhado.”
+  - Original catalogado — `I want to go home!`.
+  - Exibição — Interação existente em RockTunnelB1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Montanhista](../../../../data/maps/objects/RockTunnel1F.asm#L27) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RockTunnel1F.asm#L11) · [Rotina](../../../../scripts/RockTunnel1F.asm#L45). “A passagem vai longe. Aprendi a contar as curvas para saber quando estou chegando à saída.”
+  - Original catalogado — `Watch for ONIX! It can put the squeeze on you!`.
+  - Exibição — Interação existente em RockTunnel1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Montanhista](../../../../data/maps/objects/RockTunnelB1F.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RockTunnelB1F.asm#L26) · [Rotina](../../../../scripts/RockTunnelB1F.asm#L53). “Você percorreu a mesma distância que eu? Minha equipe precisou parar duas vezes antes do último trecho.”
+  - Original catalogado — `I go for power because I hate thinking!`.
+  - Exibição — Interação existente em RockTunnelB1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Montanhista](../../../../data/maps/objects/RockTunnel1F.asm#L28) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RockTunnel1F.asm#L28) · [Rotina](../../../../scripts/RockTunnel1F.asm#L50). “Acho que me perdi. A parede que vi antes tinha uma rachadura do tamanho da minha mão.”
+  - Original catalogado — `That sleeping Pokémon on ROUTE 12 forced me to take this detour.`.
+  - Exibição — Interação existente em RockTunnel1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/RockTunnelB1F.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RockTunnelB1F.asm#L43) · [Rotina](../../../../scripts/RockTunnelB1F.asm#L59). “Queria uma Pokédex para registrar os Pokémon do túnel. Ainda confundo alguns quando a luz é fraca.”
+  - Original catalogado — `When you finish your Pokédex, can I have it?`.
+  - Exibição — Interação existente em RockTunnelB1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Montanhista](../../../../data/maps/objects/RockTunnel1F.asm#L29) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RockTunnel1F.asm#L45) · [Rotina](../../../../scripts/RockTunnel1F.asm#L55). “Quem chega de fora precisa prestar atenção aos degraus. Já tropecei tentando andar depressa demais.”
+  - Original catalogado — `You're talented enough to hike!`.
+  - Exibição — Interação existente em RockTunnel1F. Manter as condições originais; conferir o ponto de inserção na rotina.

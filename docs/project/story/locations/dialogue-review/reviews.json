@@ -1,0 +1,2778 @@
+{
+  "celadon-city:1": {
+    "sha256": "47a0c4a69965f3b6b801970fb01499e0e557380fc0b6f6d143d2bab7fddba3ef",
+    "family": "comercio",
+    "contribution": "filas de prêmios",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: filas de prêmios",
+    "perspective": "Interlocutor vinculado à interação local · filas de prêmios"
+  },
+  "celadon-city:2": {
+    "sha256": "6afffdea226d03440b7539a42c50d907ad40f897a23ba688514f2ddd3746c90c",
+    "family": "fossil",
+    "contribution": "preço de fragmentos",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: preço de fragmentos",
+    "perspective": "Interlocutor vinculado à interação local · preço de fragmentos"
+  },
+  "celadon-city:3": {
+    "sha256": "1408c51bc395e3a020bf8f6e498de9fdd9cc71e98be3f75797ea4ebdd5da79a5",
+    "family": "rocket",
+    "contribution": "investigação policial",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: investigação policial",
+    "perspective": "Interlocutor vinculado à interação local · investigação policial"
+  },
+  "celadon-mansion:1": {
+    "sha256": "0dd9904167579b9e931e02a59eb9177c205aa2f20083c8366141b38373937319",
+    "family": "comercio",
+    "contribution": "notícias nas encomendas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: notícias nas encomendas",
+    "perspective": "Interlocutor vinculado à interação local · notícias nas encomendas"
+  },
+  "celadon-mansion:2": {
+    "sha256": "6cfa463fa8fd05b670b818fe47266dfe9b31fceb3a4ea1fa3e3d786cc342fb04",
+    "family": "impostor",
+    "contribution": "oferta suspeita",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: oferta suspeita",
+    "perspective": "Interlocutor vinculado à interação local · oferta suspeita"
+  },
+  "cerulean-cave:1": {
+    "sha256": "0493135aef52fd64e8bb1534de93af89fde3899695925d28c2e551eaedd917ed",
+    "family": "autonomia",
+    "contribution": "escolha do refúgio",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: escolha do refúgio",
+    "perspective": "Interlocutor vinculado à interação local · escolha do refúgio"
+  },
+  "cerulean-cave:2": {
+    "sha256": "9cb3eecc3a61fc70f5a22f52658af6c168153ef7d0f5777bd00774e7d7e95210",
+    "family": "transformacao",
+    "contribution": "presença no vidro",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: presença no vidro",
+    "perspective": "Interlocutor vinculado à interação local · presença no vidro"
+  },
+  "cerulean-city:1": {
+    "sha256": "0569c102907b06e96697c0cc08a319d5d9a60aacce297c3c43b711b571d60050",
+    "family": "roubo",
+    "contribution": "inventário de perdas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: inventário de perdas",
+    "perspective": "Interlocutor vinculado à interação local · inventário de perdas"
+  },
+  "cerulean-city:2": {
+    "sha256": "c8dbd0be55f40c9ee57e1d669dd91ccbdcfc02464f615be0389bb9bdde8def03",
+    "family": "misty",
+    "contribution": "ritmo de batalha",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: ritmo de batalha",
+    "perspective": "Interlocutor vinculado à interação local · ritmo de batalha"
+  },
+  "cerulean-city:3": {
+    "sha256": "9a80efe08314fbf10399bd5adefddf9d3e1e2d0ad941449bd58d3d3544915e00",
+    "family": "transformacao",
+    "contribution": "local de trabalho de Bill",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: local de trabalho de Bill",
+    "perspective": "Interlocutor vinculado à interação local · local de trabalho de Bill"
+  },
+  "cerulean-city:4": {
+    "sha256": "53ccb2a952a6658d1693d013014601f6e4e1d5905c0222eb1477b57bf7cadda5",
+    "family": "transformacao",
+    "contribution": "memória após mudança",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: memória após mudança",
+    "perspective": "Interlocutor vinculado à interação local · memória após mudança"
+  },
+  "cinnabar-island:1": {
+    "sha256": "473c573bf277baaf6f49c95c1ea397073ba95e7e9e17bef9b4bf4f70881f6400",
+    "family": "fossil",
+    "contribution": "restauração e Mansion",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: restauração e Mansion",
+    "perspective": "Interlocutor vinculado à interação local · restauração e Mansion"
+  },
+  "cinnabar-island:2": {
+    "sha256": "f6d4160ad612ccd821b670971b46fca7609276174d1a0b2d407eddf5133087db",
+    "family": "energia",
+    "contribution": "janelas acesas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: janelas acesas",
+    "perspective": "Interlocutor vinculado à interação local · janelas acesas"
+  },
+  "cinnabar-island:3": {
+    "sha256": "736c0b8a6c4ebcb000d31d21073580365da2651ad2e43995b9dabb50185e8565",
+    "family": "energia",
+    "contribution": "ruínas sem luz",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: ruínas sem luz",
+    "perspective": "Interlocutor vinculado à interação local · ruínas sem luz"
+  },
+  "fuchsia-city:1": {
+    "sha256": "d848b24f063455e688ced6ddd3cd9c73921acd85226d4f5eddc9bb7ee2317cbc",
+    "family": "safari",
+    "contribution": "espera junto à água",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: espera junto à água",
+    "perspective": "Interlocutor vinculado à interação local · espera junto à água"
+  },
+  "fuchsia-city:2": {
+    "sha256": "31b913f81887ceef906fda1532935be1703d5f0410d21285d43f4a9c96fa2fc6",
+    "family": "safari",
+    "contribution": "objetos perdidos",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: objetos perdidos",
+    "perspective": "Interlocutor vinculado à interação local · objetos perdidos"
+  },
+  "indigo-plateau:1": {
+    "sha256": "13b0933974e97c78dc7b8bca2f72f3b71cb958b229defc29fa45a8dea3699393",
+    "family": "liga",
+    "contribution": "avaliação de escolhas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: avaliação de escolhas",
+    "perspective": "Interlocutor vinculado à interação local · avaliação de escolhas"
+  },
+  "indigo-plateau:2": {
+    "sha256": "d0b1806ec8c570e46bcb9409f1d9391927a4ac7d73376080861eaed6385efabb",
+    "family": "vinculo",
+    "contribution": "lembrança dos parceiros",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: lembrança dos parceiros",
+    "perspective": "Interlocutor vinculado à interação local · lembrança dos parceiros"
+  },
+  "indigo-plateau:3": {
+    "sha256": "f9aa7bbe6d013ff2f4d145a71168da3e1e0336304bdb17115c2dfd59d59ab745",
+    "family": "liga",
+    "contribution": "novos desafios",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: novos desafios",
+    "perspective": "Interlocutor vinculado à interação local · novos desafios"
+  },
+  "lavender-town:1": {
+    "sha256": "1705d54e2fa8bd2ee544e387b84913bcbbc0c8e98f5d5428bd6b8088c23f3cf1",
+    "family": "luto",
+    "contribution": "busca da mãe",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: busca da mãe",
+    "perspective": "Interlocutor vinculado à interação local · busca da mãe"
+  },
+  "lavender-town:2": {
+    "sha256": "e2125298632c6b5b244b4d696919a38f82877c87dd9fe3b007450fa65569e1ef",
+    "family": "cuidados",
+    "contribution": "silêncio dos parceiros",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: silêncio dos parceiros",
+    "perspective": "Interlocutor vinculado à interação local · silêncio dos parceiros"
+  },
+  "lavender-town:3": {
+    "sha256": "4a724572ad23d6ae770aadbbdfbfdd4afd6e3edf7218bfd1f8bddc737e4f2bde",
+    "family": "luto",
+    "contribution": "partida de Cubone",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: partida de Cubone",
+    "perspective": "Interlocutor vinculado à interação local · partida de Cubone"
+  },
+  "mt-moon:1": {
+    "sha256": "918be0ea9239fe7aef2c6443237f17b87d9e8c82ce1ffdf5dd98cbe86b4f1732",
+    "family": "fossil",
+    "contribution": "parede esvaziada",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: parede esvaziada",
+    "perspective": "Interlocutor vinculado à interação local · parede esvaziada"
+  },
+  "mt-moon:2": {
+    "sha256": "becb6f1cefd91feb8dc3e4fe8f9827234c9fdc31c136779ff61f093326ec8d7e",
+    "family": "fossil",
+    "contribution": "marcas de transporte",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: marcas de transporte",
+    "perspective": "Interlocutor vinculado à interação local · marcas de transporte"
+  },
+  "pallet-town:1": {
+    "sha256": "74f876dd49055f8b65a7d211b8589ad37991625de7bc71666ed49207be1c8fd9",
+    "family": "vinculo",
+    "contribution": "proximidade voluntária",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: proximidade voluntária",
+    "perspective": "Interlocutor vinculado à interação local · proximidade voluntária"
+  },
+  "pallet-town:2": {
+    "sha256": "a3cd4224e06041072734d3e43f2d604f17bd74a26bd5ddfc9cf78fc44c356f20",
+    "family": "pesquisa",
+    "contribution": "observações de Oak",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: observações de Oak",
+    "perspective": "Interlocutor vinculado à interação local · observações de Oak"
+  },
+  "pewter-city:1": {
+    "sha256": "1516a5533025d348ba731f9fb18b6151b2837f0d2d6f9d5eaad92a92b72beb2f",
+    "family": "fossil",
+    "contribution": "idade pelas camadas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: idade pelas camadas",
+    "perspective": "Interlocutor vinculado à interação local · idade pelas camadas"
+  },
+  "pewter-city:2": {
+    "sha256": "ef675f46bb713745f41b1694ec040de1257fdc18a02b0e443d4ed3a90cf81ac0",
+    "family": "fossil",
+    "contribution": "etiquetas dos fragmentos",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: etiquetas dos fragmentos",
+    "perspective": "Interlocutor vinculado à interação local · etiquetas dos fragmentos"
+  },
+  "pokemon-mansion:1": {
+    "sha256": "86e5f00ddf128b53637fde8cca50ebfdd3dbbad8cf18875c2c64b5dd8674d15e",
+    "family": "transformacao",
+    "contribution": "reversão de Ditto",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: reversão de Ditto",
+    "perspective": "Interlocutor vinculado à interação local · reversão de Ditto"
+  },
+  "pokemon-mansion:2": {
+    "sha256": "f7d0aed9b4aa7e9d478224734387742fec07ec3139c6e41a6b3825aa795ccb7e",
+    "family": "energia",
+    "contribution": "forma após corte",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: forma após corte",
+    "perspective": "Interlocutor vinculado à interação local · forma após corte"
+  },
+  "pokemon-mansion:3": {
+    "sha256": "cb640dec2d4c14d6a0175dcfea55b1c9fc42725fce33db4170dfe5ca51017943",
+    "family": "silph",
+    "contribution": "frequência da chave",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: frequência da chave",
+    "perspective": "Interlocutor vinculado à interação local · frequência da chave"
+  },
+  "pokemon-mansion:4": {
+    "sha256": "02228dba6f116e18b61aa1bf40ed6dcabc489f345f8a366241db061b9fb4d213",
+    "family": "pesquisa",
+    "contribution": "recuperação dos cadernos",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: recuperação dos cadernos",
+    "perspective": "Interlocutor vinculado à interação local · recuperação dos cadernos"
+  },
+  "pokemon-tower:1": {
+    "sha256": "839eb4cd446ccd7a7cd0eda8a914cf3091608d954191d18fdf4d364c9f0adce8",
+    "family": "luto",
+    "contribution": "visita à lápide",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: visita à lápide",
+    "perspective": "Interlocutor vinculado à interação local · visita à lápide"
+  },
+  "pokemon-tower:2": {
+    "sha256": "02098b2d3b1f7cc915f6469aabaed75a13ce4d9a56616b247cb8de59b0796784",
+    "family": "luto",
+    "contribution": "espera de Cubone",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: espera de Cubone",
+    "perspective": "Interlocutor vinculado à interação local · espera de Cubone"
+  },
+  "rock-tunnel:1": {
+    "sha256": "c80a3855c9d5fcc0de363e55c43695f1e60ffcf4b714c793ab5843f281867869",
+    "family": "tunnel",
+    "contribution": "eco dos passos",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: eco dos passos",
+    "perspective": "Interlocutor vinculado à interação local · eco dos passos"
+  },
+  "rock-tunnel:2": {
+    "sha256": "1892d3100bdb7246a7c9512a86a309ef900be761aaff8002b82970453f9fdd56",
+    "family": "tunnel",
+    "contribution": "iluminação",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: iluminação",
+    "perspective": "Interlocutor vinculado à interação local · iluminação"
+  },
+  "rocket-hideout:1": {
+    "sha256": "6a8f5372a30123b83bbc487fcb188c6f479340b99acd2c702a13503a72a7277f",
+    "family": "rocket",
+    "contribution": "conferência de recibos",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: conferência de recibos",
+    "perspective": "Interlocutor vinculado à interação local · conferência de recibos"
+  },
+  "rocket-hideout:2": {
+    "sha256": "0e6fc12dc26dd77c37fa5fa495715a6af4202327d8ea26e0e00224da684ee1c4",
+    "family": "rocket",
+    "contribution": "custo e fuga de Mew",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: custo e fuga de Mew",
+    "perspective": "Interlocutor vinculado à interação local · custo e fuga de Mew"
+  },
+  "routes/route-01:1": {
+    "sha256": "55375b4baf13a1d700f03ab4ea9c494f527f6abbac0cefd35f6426dccd95f0d6",
+    "family": "vinculo",
+    "contribution": "ritmo da caminhada",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: ritmo da caminhada",
+    "perspective": "Interlocutor vinculado à interação local · ritmo da caminhada"
+  },
+  "routes/route-01:2": {
+    "sha256": "80f01ceb5788486fe69b10daee8aa78b05cffc2c321e71ddfd97f203d24cbcca",
+    "family": "route",
+    "contribution": "degraus de retorno",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: degraus de retorno",
+    "perspective": "Interlocutor vinculado à interação local · degraus de retorno"
+  },
+  "routes/route-02:1": {
+    "sha256": "1ec1ad4a4199d00ee5806912e1739174d657e3bc2f755ec72124bdd715029cdd",
+    "family": "forest",
+    "contribution": "sinais nas folhas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: sinais nas folhas",
+    "perspective": "Interlocutor vinculado à interação local · sinais nas folhas"
+  },
+  "routes/route-02:2": {
+    "sha256": "e4b7fe915b950a8c1c9cf02470215927ca4ef0f660da887234696dee8c89210c",
+    "family": "diglett",
+    "contribution": "passagem a Vermilion",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: passagem a Vermilion",
+    "perspective": "Interlocutor vinculado à interação local · passagem a Vermilion"
+  },
+  "routes/route-03:1": {
+    "sha256": "e9665c00bfc71cb166458f61c5cd1b37be22e3e8936840caeaffbebe2c57ee22",
+    "family": "fossil",
+    "contribution": "expectativa da visita",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: expectativa da visita",
+    "perspective": "Interlocutor vinculado à interação local · expectativa da visita"
+  },
+  "routes/route-03:2": {
+    "sha256": "6359324254d69348d0084ae1b2422b0fbcd4effecffbe59fad6b5fcf99c20ac6",
+    "family": "fossil",
+    "contribution": "efeito da luz na lupa",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: efeito da luz na lupa",
+    "perspective": "Interlocutor vinculado à interação local · efeito da luz na lupa"
+  },
+  "routes/route-04:1": {
+    "sha256": "26ba39d61a4c3255d1e481a7b6779fc36c486c7f853c47182ae8a186d6e00a0a",
+    "family": "fossil",
+    "contribution": "carga observada",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: carga observada",
+    "perspective": "Interlocutor vinculado à interação local · carga observada"
+  },
+  "routes/route-04:2": {
+    "sha256": "ecee93bb1cf31e4d703c124ece1ce65d3c1ae78f29d0a3895a2e4ef0d8c27665",
+    "family": "route",
+    "contribution": "marcas de caminho",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: marcas de caminho",
+    "perspective": "Interlocutor vinculado à interação local · marcas de caminho"
+  },
+  "routes/route-05:1": {
+    "sha256": "e2cb3b11538f55f30dd3f3b1c0cb5c4126fa07f6000d249fe98339026f9bf9a8",
+    "family": "saffron",
+    "contribution": "orientação do guarda",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: orientação do guarda",
+    "perspective": "Interlocutor vinculado à interação local · orientação do guarda"
+  },
+  "routes/route-05:2": {
+    "sha256": "8e74190d17c326e5fba16e4b7ef9b2869c290b626f0c049f35bce9cdf3ab28ba",
+    "family": "saffron",
+    "contribution": "desvio dos trabalhadores",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: desvio dos trabalhadores",
+    "perspective": "Interlocutor vinculado à interação local · desvio dos trabalhadores"
+  },
+  "routes/route-06:1": {
+    "sha256": "436f08adcfcf98fe1809aa47acf0fcaf18140c6099f5b8172cd7516a381b2a32",
+    "family": "saffron",
+    "contribution": "viajantes recorrentes",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: viajantes recorrentes",
+    "perspective": "Interlocutor vinculado à interação local · viajantes recorrentes"
+  },
+  "routes/route-06:2": {
+    "sha256": "4af4b95a1a8f6c48742c9522363505d299130752bdcfdbf36004de19da928ccf",
+    "family": "navio",
+    "contribution": "atraso no porto",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: atraso no porto",
+    "perspective": "Interlocutor vinculado à interação local · atraso no porto"
+  },
+  "routes/route-07:1": {
+    "sha256": "09f71b496c65e986abe0da4cbf79f4ef1073d9438c93fcb3704ea4dc16002423",
+    "family": "saffron",
+    "contribution": "orientação oeste",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: orientação oeste",
+    "perspective": "Interlocutor vinculado à interação local · orientação oeste"
+  },
+  "routes/route-07:2": {
+    "sha256": "413b8361aaacd972704a820add390e0e26f83dde0cdca0e59ea11640ceba2084",
+    "family": "saffron",
+    "contribution": "compras mantidas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: compras mantidas",
+    "perspective": "Interlocutor vinculado à interação local · compras mantidas"
+  },
+  "routes/route-08:1": {
+    "sha256": "15c0409e694d82a286ad5b7ef77595af3276ac2607796b5ebf67b29476b82f14",
+    "family": "comercio",
+    "contribution": "horário da passagem",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: horário da passagem",
+    "perspective": "Interlocutor vinculado à interação local · horário da passagem"
+  },
+  "routes/route-08:2": {
+    "sha256": "1f3b52da00d47f226b99c500e490d246d9bd8f1500ed37e2dcd548e30023a71d",
+    "family": "silph",
+    "contribution": "horas extras",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: horas extras",
+    "perspective": "Interlocutor vinculado à interação local · horas extras"
+  },
+  "routes/route-09:1": {
+    "sha256": "f9c5815c7a1566fe079e617dcc094aca86bb7c13bae946e5d5bf65344a4d14ee",
+    "family": "tunnel",
+    "contribution": "preparo dos parceiros",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: preparo dos parceiros",
+    "perspective": "Interlocutor vinculado à interação local · preparo dos parceiros"
+  },
+  "routes/route-09:2": {
+    "sha256": "896b632c54b8d0fbc5d6a70460fbad66eb5017a6cc1d87f2e41a4160ff87bb08",
+    "family": "route",
+    "contribution": "treino no terreno",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: treino no terreno",
+    "perspective": "Interlocutor vinculado à interação local · treino no terreno"
+  },
+  "routes/route-10:1": {
+    "sha256": "5b8fa5332a5d2ba30286d9c24be4c88700e9a2f1fd2239e258b0c509b7ae1283",
+    "family": "usina",
+    "contribution": "habitat elétrico",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: habitat elétrico",
+    "perspective": "Interlocutor vinculado à interação local · habitat elétrico"
+  },
+  "routes/route-10:2": {
+    "sha256": "d86187357164bec8b7942022362daa59c7f70f481df674ececbde3f4fd9db596",
+    "family": "tunnel",
+    "contribution": "perder-se sem luz",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: perder-se sem luz",
+    "perspective": "Interlocutor vinculado à interação local · perder-se sem luz"
+  },
+  "routes/route-11:1": {
+    "sha256": "4f13b02fcec227d6d078942071dfd01a94f293057aff84b18ff5d431501d04c8",
+    "family": "diglett",
+    "contribution": "buracos móveis",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: buracos móveis",
+    "perspective": "Interlocutor vinculado à interação local · buracos móveis"
+  },
+  "routes/route-11:2": {
+    "sha256": "ea546ea3987d98b8f645f419d91aa726aaa0ce520f2710bfdd0737bf25937faa",
+    "family": "diglett",
+    "contribution": "trajeto subterrâneo",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: trajeto subterrâneo",
+    "perspective": "Interlocutor vinculado à interação local · trajeto subterrâneo"
+  },
+  "routes/route-12:1": {
+    "sha256": "ea88b30a34dfa3521e1e8148947c626e80d07f67ee7c4a5e873cbb4b4ff790e7",
+    "family": "snorlax",
+    "contribution": "bloqueio e ruído",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: bloqueio e ruído",
+    "perspective": "Interlocutor vinculado à interação local · bloqueio e ruído"
+  },
+  "routes/route-12:2": {
+    "sha256": "0cec5798e7b50ff72ae5960d51fdd1ecb344c0896f8909dc48040743c400670f",
+    "family": "snorlax",
+    "contribution": "rumor da flauta",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: rumor da flauta",
+    "perspective": "Interlocutor vinculado à interação local · rumor da flauta"
+  },
+  "routes/route-13:1": {
+    "sha256": "87ba2ac986780c9263bb723c6448044e8fd00992f132f938ab8d707afa31e2ef",
+    "family": "cuidados",
+    "contribution": "descanso na caminhada",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: descanso na caminhada",
+    "perspective": "Interlocutor vinculado à interação local · descanso na caminhada"
+  },
+  "routes/route-13:2": {
+    "sha256": "b5c20a5ca17c1ff0cadb9c9e3b721bc402093b99827ce355719b1712f5c95912",
+    "family": "route",
+    "contribution": "mapa dobrado",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: mapa dobrado",
+    "perspective": "Interlocutor vinculado à interação local · mapa dobrado"
+  },
+  "routes/route-14:1": {
+    "sha256": "14220a3b312fdfc350f041bb50a2f2cbe6de6a32d81fe5c3fe8bff807ca79003",
+    "family": "safari",
+    "contribution": "aprendizado com fuga",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: aprendizado com fuga",
+    "perspective": "Interlocutor vinculado à interação local · aprendizado com fuga"
+  },
+  "routes/route-14:2": {
+    "sha256": "e1a2474f71b8673e935e62a6f451836bb43e3106687cd97083564238575da0be",
+    "family": "safari",
+    "contribution": "reação à aproximação",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: reação à aproximação",
+    "perspective": "Interlocutor vinculado à interação local · reação à aproximação"
+  },
+  "routes/route-15:1": {
+    "sha256": "e3853edce72aecf22e5262d13e3963999ee6799364f1890d91d58252e303c5d9",
+    "family": "safari",
+    "contribution": "observar no habitat",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: observar no habitat",
+    "perspective": "Interlocutor vinculado à interação local · observar no habitat"
+  },
+  "routes/route-15:2": {
+    "sha256": "8319f8d1d21be9f01172004f1bce60205917194c3b3fbef2028730293c184e33",
+    "family": "pokedex",
+    "contribution": "desenho de memória",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: desenho de memória",
+    "perspective": "Interlocutor vinculado à interação local · desenho de memória"
+  },
+  "routes/route-16:1": {
+    "sha256": "6d5b3b0cc60bbc5710480d336fb1cd65abedb1ff6e3e1e8a061ffd1319c209d8",
+    "family": "snorlax",
+    "contribution": "bicicleta bloqueada",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: bicicleta bloqueada",
+    "perspective": "Interlocutor vinculado à interação local · bicicleta bloqueada"
+  },
+  "routes/route-16:2": {
+    "sha256": "cb0f84912bb56eb42324a557fff69da4aee8edf4b6d65cc9ecd67b8a762777ce",
+    "family": "cycling",
+    "contribution": "exigência de bicicleta",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: exigência de bicicleta",
+    "perspective": "Interlocutor vinculado à interação local · exigência de bicicleta"
+  },
+  "routes/route-17:1": {
+    "sha256": "5af123c06a161ef3232d08f5e40ac6e172d2a77985c5c5f4d218a57e95476643",
+    "family": "cycling",
+    "contribution": "ritmo do parceiro",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: ritmo do parceiro",
+    "perspective": "Interlocutor vinculado à interação local · ritmo do parceiro"
+  },
+  "routes/route-17:2": {
+    "sha256": "b814364a0a79cea833c5d5b46c760e8acc66d5fe547faa2c040a0d1ffa3933ac",
+    "family": "cycling",
+    "contribution": "frenagem na curva",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: frenagem na curva",
+    "perspective": "Interlocutor vinculado à interação local · frenagem na curva"
+  },
+  "routes/route-18:1": {
+    "sha256": "123f392861059d28a2288ddea327a3c179711b35f76797b07dc1412ae4fc0811",
+    "family": "cuidados",
+    "contribution": "revisão da equipe",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: revisão da equipe",
+    "perspective": "Interlocutor vinculado à interação local · revisão da equipe"
+  },
+  "routes/route-18:2": {
+    "sha256": "1ffdf496600fea6807094f2b653e35afaefb7258df099d2e94974e73f80fd50c",
+    "family": "cycling",
+    "contribution": "observação perdida pela velocidade",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: observação perdida pela velocidade",
+    "perspective": "Interlocutor vinculado à interação local · observação perdida pela velocidade"
+  },
+  "routes/route-19:1": {
+    "sha256": "07be13175eef8785d453313bdbff4c7f93361012dcdbf85c8b720bad9ad97c93",
+    "family": "mar",
+    "contribution": "correntes próximas",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: correntes próximas",
+    "perspective": "Interlocutor vinculado à interação local · correntes próximas"
+  },
+  "routes/route-19:2": {
+    "sha256": "a3364b926be8eb0c1ea1c7cde0dfaa30a31faeafe3b15350a569496be4f9479e",
+    "family": "cuidados",
+    "contribution": "resistência na travessia",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: resistência na travessia",
+    "perspective": "Interlocutor vinculado à interação local · resistência na travessia"
+  },
+  "routes/route-20:1": {
+    "sha256": "9722ddf21184e3427e91a0c2e98492baa78af2dff45d7f8c7249389bf3ec5b50",
+    "family": "missingno",
+    "contribution": "imagem quebrada",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: imagem quebrada",
+    "perspective": "Interlocutor vinculado à interação local · imagem quebrada"
+  },
+  "routes/route-20:2": {
+    "sha256": "5de0a47b105f27085d10fe3361aee16aa951c3053a119a23db659d3f03d36d78",
+    "family": "mar",
+    "contribution": "onda e margem",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: onda e margem",
+    "perspective": "Interlocutor vinculado à interação local · onda e margem"
+  },
+  "routes/route-21:1": {
+    "sha256": "ebadbfa23c20efaf16a9dda074a91aa7da36c4d94b2dd87232e300e46ce99de4",
+    "family": "route",
+    "contribution": "retorno pelo mar",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: retorno pelo mar",
+    "perspective": "Interlocutor vinculado à interação local · retorno pelo mar"
+  },
+  "routes/route-21:2": {
+    "sha256": "d9f74bf34802f17cc447cf8f5e3c34a14b8d15fdbcedb883e922f4ba9baa34d0",
+    "family": "cuidados",
+    "contribution": "descanso após viagem",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: descanso após viagem",
+    "perspective": "Interlocutor vinculado à interação local · descanso após viagem"
+  },
+  "routes/route-22:1": {
+    "sha256": "82d758ce1d03720e395bf6c329f1bf736f04a8ec32b588456daf843038d00be0",
+    "family": "blue",
+    "contribution": "desafio com Pikachu",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: desafio com Pikachu",
+    "perspective": "Interlocutor vinculado à interação local · desafio com Pikachu"
+  },
+  "routes/route-22:2": {
+    "sha256": "fd13d229c1a41a97b348282b2f1d38e7ed467435fa701e4c98a8e487eb013e06",
+    "family": "blue",
+    "contribution": "mudança de equipe",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: mudança de equipe",
+    "perspective": "Interlocutor vinculado à interação local · mudança de equipe"
+  },
+  "routes/route-23:1": {
+    "sha256": "20e81d289306da13d04eb7cc4e139372fd7b99b4a481c24c89b14508e6c82a29",
+    "family": "liga",
+    "contribution": "verificação de insígnias",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: verificação de insígnias",
+    "perspective": "Interlocutor vinculado à interação local · verificação de insígnias"
+  },
+  "routes/route-23:2": {
+    "sha256": "772d13887a0fe163eec0d70640a32ef80955b1835d8ce5e68b33ecc28619a887",
+    "family": "liga",
+    "contribution": "preparação anterior ao portão",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: preparação anterior ao portão",
+    "perspective": "Interlocutor vinculado à interação local · preparação anterior ao portão"
+  },
+  "routes/route-24:1": {
+    "sha256": "e4f3ae4160ee2ae8f606243f604064a5d2224c71b93bbb72122a07474ecf4adc",
+    "family": "mew",
+    "contribution": "descoberta pelos fósseis",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: descoberta pelos fósseis",
+    "perspective": "Interlocutor vinculado à interação local · descoberta pelos fósseis"
+  },
+  "routes/route-24:2": {
+    "sha256": "e698b471dcf1b2ce961477ff08b50144936e3eaede7bb168c666608ecbb38246",
+    "family": "rocket",
+    "contribution": "promessa de reconhecimento",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: promessa de reconhecimento",
+    "perspective": "Interlocutor vinculado à interação local · promessa de reconhecimento"
+  },
+  "routes/route-25:1": {
+    "sha256": "0fdf99bdb241e803996e13526c99978079afa22d32525bbcff3dc8f53aef48e2",
+    "family": "transformacao",
+    "contribution": "dúvida sobre pensamento",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: dúvida sobre pensamento",
+    "perspective": "Interlocutor vinculado à interação local · dúvida sobre pensamento"
+  },
+  "routes/route-25:2": {
+    "sha256": "b85716c3d0226b6057ff19ab76b94a8f2d339d338a9af696beb463a4c4a509f1",
+    "family": "bill",
+    "contribution": "anotações difíceis",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: anotações difíceis",
+    "perspective": "Interlocutor vinculado à interação local · anotações difíceis"
+  },
+  "safari-zone:1": {
+    "sha256": "6bf756b19b19ebfadb2506828f9f6bc5b002c58ba5c612277299a003eaa28835",
+    "family": "safari",
+    "contribution": "espera pela sombra",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: espera pela sombra",
+    "perspective": "Interlocutor vinculado à interação local · espera pela sombra"
+  },
+  "safari-zone:2": {
+    "sha256": "a21aa23df700d76ae34a3f238c687ae395fe8eb56168c1949f294872e4502af7",
+    "family": "safari",
+    "contribution": "efeito de isca e aproximação",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: efeito de isca e aproximação",
+    "perspective": "Interlocutor vinculado à interação local · efeito de isca e aproximação"
+  },
+  "saffron-city:1": {
+    "sha256": "a73b64cc7836cfd778731fffe464a0646127133b7d3369ac154153d061d4672a",
+    "family": "silph",
+    "contribution": "olhar dos funcionários",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: olhar dos funcionários",
+    "perspective": "Interlocutor vinculado à interação local · olhar dos funcionários"
+  },
+  "saffron-city:2": {
+    "sha256": "5de33c2d404dd8e2760de49fecac5757d4f34ce5acb9c01699074fcfbf6a26aa",
+    "family": "silph",
+    "contribution": "ordens à líder",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: ordens à líder",
+    "perspective": "Interlocutor vinculado à interação local · ordens à líder"
+  },
+  "saffron-city:3": {
+    "sha256": "e98024e66a9d0634479db3deac1b3785b1ff7da4358e9025e0d414a8643d8f12",
+    "family": "silph",
+    "contribution": "memória fragmentada",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: memória fragmentada",
+    "perspective": "Interlocutor vinculado à interação local · memória fragmentada"
+  },
+  "silph-co:1": {
+    "sha256": "14f859632f05a888a04a431144c708702e0490b07a708ed58f9498d3418a7104",
+    "family": "silph",
+    "contribution": "lembrança de voz",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: lembrança de voz",
+    "perspective": "Interlocutor vinculado à interação local · lembrança de voz"
+  },
+  "silph-co:2": {
+    "sha256": "d91accfd292c18d9fc7540c3bffbe3fb622d32146d0c631d1216210eebaaacdc",
+    "family": "silph",
+    "contribution": "inversão do sinal",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: inversão do sinal",
+    "perspective": "Interlocutor vinculado à interação local · inversão do sinal"
+  },
+  "ss-anne:1": {
+    "sha256": "6082b9502644c5627da246e12ffc258716334e64582898dc915792c45b9383e4",
+    "family": "navio",
+    "contribution": "passos no corredor",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: passos no corredor",
+    "perspective": "Interlocutor vinculado à interação local · passos no corredor"
+  },
+  "ss-anne:2": {
+    "sha256": "ce2dbc2d30a86653b0dc73ff766432a8275a8d27500afb4279c2d328745045c3",
+    "family": "navio",
+    "contribution": "pergunta sobre carga",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: pergunta sobre carga",
+    "perspective": "Interlocutor vinculado à interação local · pergunta sobre carga"
+  },
+  "underground-path/route-5-to-6:1": {
+    "sha256": "dc8a2ba46c0b012de495c53a8728960b0c25aec7956d0b8aef0781da89a5f56d",
+    "family": "saffron",
+    "contribution": "uso do desvio",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: uso do desvio",
+    "perspective": "Interlocutor vinculado à interação local · uso do desvio"
+  },
+  "underground-path/route-7-to-8:1": {
+    "sha256": "776dbb3e0ffcd9160e7b8862857004e8f41fd1fd3be49930e56640f7d088fac5",
+    "family": "comercio",
+    "contribution": "sacolas dos viajantes",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: sacolas dos viajantes",
+    "perspective": "Interlocutor vinculado à interação local · sacolas dos viajantes"
+  },
+  "underground-path/route-7-to-8:2": {
+    "sha256": "e87b0c01dc4fa18915fba258b6b6b156316fd2bac4b5a402c3cf6935f1501a6d",
+    "family": "saffron",
+    "contribution": "tempo economizado",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: tempo economizado",
+    "perspective": "Interlocutor vinculado à interação local · tempo economizado"
+  },
+  "vermilion-city:1": {
+    "sha256": "18291c6da6f1c3af6abcacdc399d8d8f6979f829bed1db074ee1a3eebf11477f",
+    "family": "navio",
+    "contribution": "conferência da carga",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: conferência da carga",
+    "perspective": "Interlocutor vinculado à interação local · conferência da carga"
+  },
+  "vermilion-city:2": {
+    "sha256": "8c1cde242e967662aac68cda67051313e17bd4c9310421d6d8e85da415d0deeb",
+    "family": "navio",
+    "contribution": "relato dos quartos",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: relato dos quartos",
+    "perspective": "Interlocutor vinculado à interação local · relato dos quartos"
+  },
+  "vermilion-city:3": {
+    "sha256": "8f68bb95084c35db2c2fad848efb31a6f248610da0c257b9d65609acbcc85791",
+    "family": "navio",
+    "contribution": "perdas após partida",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: perdas após partida",
+    "perspective": "Interlocutor vinculado à interação local · perdas após partida"
+  },
+  "vermilion-city:4": {
+    "sha256": "3626ce94ba61a464ea8592fadfbcd04bf250cb1fc18aba0b2f8082b367f03745",
+    "family": "navio",
+    "contribution": "retorno ao caminhão",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: retorno ao caminhão",
+    "perspective": "Interlocutor vinculado à interação local · retorno ao caminhão"
+  },
+  "victory-road:1": {
+    "sha256": "fc8dce700166c897d2621a0c93225e6be4e3ed4db71f09f8eb5a58dd1367f6ad",
+    "family": "route",
+    "contribution": "paciência com pedras",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: paciência com pedras",
+    "perspective": "Interlocutor vinculado à interação local · paciência com pedras"
+  },
+  "victory-road:2": {
+    "sha256": "159ea9126b47a0cfe0459ca04f68ea36c92d7fd3a8ebf88bbb71feb84275aeae",
+    "family": "liga",
+    "contribution": "preparo da equipe",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: preparo da equipe",
+    "perspective": "Interlocutor vinculado à interação local · preparo da equipe"
+  },
+  "viridian-city:1": {
+    "sha256": "d97972fe621279ce3358f273bc50e30b64e7f9013b5a4fa58bb3a1e5e0fc9716",
+    "family": "rocket",
+    "contribution": "entradas no ginásio",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: entradas no ginásio",
+    "perspective": "Interlocutor vinculado à interação local · entradas no ginásio"
+  },
+  "viridian-city:2": {
+    "sha256": "e48131c32cc17e997d2050ceab4fbaaab5693d58807dd8e8c5416912d8943b69",
+    "family": "rocket",
+    "contribution": "caixas sem destino",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: caixas sem destino",
+    "perspective": "Interlocutor vinculado à interação local · caixas sem destino"
+  },
+  "viridian-city:3": {
+    "sha256": "ebfa72b36c96c2c50f4f90242aa3092a08ca0f7ead1dbf2be593f35e65d995c8",
+    "family": "blue",
+    "contribution": "novo líder",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: novo líder",
+    "perspective": "Interlocutor vinculado à interação local · novo líder"
+  },
+  "viridian-forest:1": {
+    "sha256": "22745c15aac25a603fb67d85fa9e355682de5fa1d15718bc1c179ab1a290d207",
+    "family": "forest",
+    "contribution": "reação aos Pidgey",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: reação aos Pidgey",
+    "perspective": "Interlocutor vinculado à interação local · reação aos Pidgey"
+  },
+  "viridian-forest:2": {
+    "sha256": "4a50a75aa8bf7dcc6260c2a5b670ecf6f7aef4d97f81faefa69847065d416a94",
+    "family": "forest",
+    "contribution": "Caterpie após silêncio",
+    "review": "distinta",
+    "knowledge": "Experiência ou relato proposto no contexto local: Caterpie após silêncio",
+    "perspective": "Interlocutor vinculado à interação local · Caterpie após silêncio"
+  },
+  "celadon-city:4": {
+    "sha256": "39d03f28dd40525a139062fada6f63fef6f608df3997a5ed6421fce512b9777f",
+    "family": "rocket",
+    "contribution": "vigília do cartaz",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em GameCorner",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "celadon-city:5": {
+    "sha256": "5d3e6a716f7d502f6c6cfe06ec64ca390545c50acfbe36037f9d69ed90f0c9b9",
+    "family": "erika",
+    "contribution": "crescimento das folhas",
+    "review": "distinta",
+    "knowledge": "Experiência proposta no treino do ginásio",
+    "perspective": "Treinadora · treino das plantas"
+  },
+  "celadon-city:6": {
+    "sha256": "376b150b23d53b8cb2ff2c70cbd457e2298e47b9c808dc162cd5b5a9de637525",
+    "family": "vinculo",
+    "contribution": "Koffing e comida",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonCity",
+    "perspective": "Menina · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:7": {
+    "sha256": "eed41e5647661c51c026d0eb989a290f765d9042fbd0b477970d536649107759",
+    "family": "comercio",
+    "contribution": "intervalo da cozinha",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonDiner",
+    "perspective": "Cozinheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:8": {
+    "sha256": "76d929180c034e96596e2985b34899c76cfc1c44d6faadada78db97df3c6a558",
+    "family": "registro",
+    "contribution": "ID de captura",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart3F",
+    "perspective": "Gameboy Kid · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:9": {
+    "sha256": "06c462d63f6dd857d7de4e95790612089246564218b80b1355aa11b0993bc6cf",
+    "family": "game",
+    "contribution": "moedas da noite",
+    "review": "distinta",
+    "knowledge": "relato ouvido em CeladonChiefHouse",
+    "perspective": "Senhor idoso · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:10": {
+    "sha256": "f75375b56827886df3c24101a512e259b6ab8e1b7fed718c212aede178fec728",
+    "family": "comercio",
+    "contribution": "lotação do hotel",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonHotel",
+    "perspective": "Senhora idosa · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:11": {
+    "sha256": "a8e526dc35216173babb6303e99b347317174c5aa91b68e22d88afd66439bd0f",
+    "family": "route",
+    "contribution": "repel na volta",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart2F",
+    "perspective": "Homem de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:12": {
+    "sha256": "4cd03e51434934873e607ebcc52bc8522610f360fd162f1010aaec2e934cf1a1",
+    "family": "impostor",
+    "contribution": "presente para Copycat",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart4F",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:13": {
+    "sha256": "066476cc458baf93dc2fd6d180f7b165418fb5960b426e764d6a78ae504b2457",
+    "family": "treino",
+    "contribution": "uso de Calcium",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart5F",
+    "perspective": "Cavalheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:14": {
+    "sha256": "dd0dca93fe1435b888a4ab33c47c98208c341a05e477d8d06174bb6f6c6e4317",
+    "family": "vinculo",
+    "contribution": "irmã e cadarços",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMartRoof",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:15": {
+    "sha256": "c441e2abb353d5f3745c69c3cac942058cfd203960d68dc69f36a95c794b3fab",
+    "family": "snorlax",
+    "contribution": "som da flauta",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonPokecenter",
+    "perspective": "Cavalheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:16": {
+    "sha256": "f8918d845726c938dd32f44943018b6a17fba93c0eda478f1c13f12ba69818dd",
+    "family": "game",
+    "contribution": "escolha do prêmio",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em GameCornerPrizeRoom",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:17": {
+    "sha256": "c0c8341d7381eec6862c4fc33ceac68367f2231c9692312773272020e062d4c1",
+    "family": "game",
+    "contribution": "troca de moedas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em GameCorner",
+    "perspective": "Dama · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:18": {
+    "sha256": "88e417942a1b513dc9dca7a0bfa241e5f016fe209e0ee65619c0e31fa0199921",
+    "family": "erika",
+    "contribution": "raízes e tempo de batalha",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonGym",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "celadon-city:19": {
+    "sha256": "bef22fa86bea72f0f62718584949c17e175a7dcf7d9dcd0315b2680b0de8f4c5",
+    "family": "erika",
+    "contribution": "cheiro do jardim",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonCity",
+    "perspective": "Senhor idoso · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:20": {
+    "sha256": "5a4387346d96c9cf154d02b16ed2574fdbeb4d813db3450bdb12f0e793f2b034",
+    "family": "cuidados",
+    "contribution": "fraqueza na subida",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonDiner",
+    "perspective": "Mulher de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:21": {
+    "sha256": "e44ef40d7d0afdca08115eb2611d8e6abd7443e020021414bb19368381237f76",
+    "family": "troca",
+    "contribution": "Graveler na sala",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart3F",
+    "perspective": "Gameboy Kid · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:22": {
+    "sha256": "3dc7db7a237c9f5c48e49238a5a2e776f36e3c4f61fab71aec6f32608047b136",
+    "family": "rocket",
+    "contribution": "recibo das caixas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonChiefHouse",
+    "perspective": "Membro da Rocket · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:23": {
+    "sha256": "c1ff32b58dd5c5a9b352f9c472ffc62b397c04d6ca9d29aca90561bcaa0e0a7c",
+    "family": "comercio",
+    "contribution": "visita à loja",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonHotel",
+    "perspective": "Dama · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:24": {
+    "sha256": "3674d4eb2d93d876befe284c18bb04c2fbf307b7e2815012898b829538ce92b6",
+    "family": "cuidados",
+    "contribution": "estoque de Revive",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart2F",
+    "perspective": "Garota · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:25": {
+    "sha256": "a7fd4fc92ea9bf6d0b7f5577fe59009c19ba6178fc21957d84fd254861dc2aa2",
+    "family": "fuga",
+    "contribution": "boneco para distração",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart4F",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:26": {
+    "sha256": "5b6bd8c924fa845ce9f49f19c976ad691c4359a7df4c3efda4220246e3fe33bb",
+    "family": "treino",
+    "contribution": "comparação de suplementos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMart5F",
+    "perspective": "Marinheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:27": {
+    "sha256": "8a57a510d57a23415e869efb782a24722569b62b1289451f74f415f68a206a35",
+    "family": "comercio",
+    "contribution": "escolha de bebida",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMartRoof",
+    "perspective": "Menina · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:28": {
+    "sha256": "dea6ba6c196694423ceaa0d31d9a36925b9216d7ecf149fad68bbc89e97b577d",
+    "family": "cycling",
+    "contribution": "volta de Fuchsia",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonPokecenter",
+    "perspective": "Dama · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:29": {
+    "sha256": "234099a27def1488db7b14f1e156cf150e1497fb35e7ece3a7897b167db8ebd2",
+    "family": "game",
+    "contribution": "máquinas após fechamento",
+    "review": "distinta",
+    "knowledge": "relato ouvido em GameCorner",
+    "perspective": "Homem de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:30": {
+    "sha256": "708fca1397b8777dc3028292be72c2b030f289a70bee1d97b915f96bc7a06c60",
+    "family": "game",
+    "contribution": "estoque dos prêmios",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonGym",
+    "perspective": "Dama · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "celadon-city:31": {
+    "sha256": "aa43ebee6344f621781a8e4c2157463d101ec0a5271df62f97390ace56f75f99",
+    "family": "erika",
+    "contribution": "folha sobre a marca",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonCity",
+    "perspective": "Garota · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-city:32": {
+    "sha256": "b6e0c27099d286498b79e4f7321653f2c0212691bfc481af1539d0b78dbeeaed",
+    "family": "rocket",
+    "contribution": "rumor do porão",
+    "review": "distinta",
+    "knowledge": "relato ouvido em CeladonDiner",
+    "perspective": "Homem de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "celadon-mansion:3": {
+    "sha256": "c5e73a5535a7855cca3821804663e78dfbfacf4f8b9d0af1d70288e76be9b49c",
+    "family": "lideres",
+    "contribution": "cartas dos líderes",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeladonMansion3F",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:5": {
+    "sha256": "f4b1a860ea8a6ef3875e53400f5f42ccbfd3d6d226553f0bc634db9fde8adccd",
+    "family": "roubo",
+    "contribution": "negação na rua",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanCity",
+    "perspective": "Membro da Rocket · Antes da batalha; preservar o início do desafio"
+  },
+  "cerulean-city:6": {
+    "sha256": "bed1bd0b195173ed8652fe2d97061db704a5ddde5b1bdb22c06b9bc15ffaeb77",
+    "family": "misty",
+    "contribution": "direção na piscina",
+    "review": "distinta",
+    "knowledge": "Experiência proposta no treino do ginásio",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "cerulean-city:7": {
+    "sha256": "d5cb14b33acc44f93ada094b440b3121fa755b2798794b8c4b9e6a893f2bd13c",
+    "family": "bicicleta",
+    "contribution": "cesta no guidão",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em BikeShop",
+    "perspective": "Mulher de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:8": {
+    "sha256": "545a921933f32074aa026e81ec91a19959f979017e24e41d3dae4a46be077969",
+    "family": "route",
+    "contribution": "repel à frente",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanMart",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:9": {
+    "sha256": "e8b96836a3bcd7a208a66aca4a2f51b4d62df7ce070b114816ecd3ba93e444cd",
+    "family": "bill",
+    "contribution": "anotações das visitas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanPokecenter",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:10": {
+    "sha256": "dc577a7acd9afae826551f34f57c8e2de24b75bd1b535475020a31df8784367c",
+    "family": "roubo",
+    "contribution": "TM desaparecida",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanTrashedHouse",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:11": {
+    "sha256": "39482333055c7934a4145d70d805276c48a270561339fc29c013f7f25ffc60ea",
+    "family": "insignia",
+    "contribution": "uso de Cut",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanBadgeHouse",
+    "perspective": "Homem de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:12": {
+    "sha256": "1ae29d5b240fc2873212fcd93e4c3c77f81edeffaec2d1a9299fb8693d3b1cc1",
+    "family": "cuidados",
+    "contribution": "recuperação de Bulbasaur",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanMelaniesHouse",
+    "perspective": "Garota · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:13": {
+    "sha256": "5b6dc3c41d029155ea61615408a59064589c0face0df96b090306260366abf2a",
+    "family": "vinculo",
+    "contribution": "descansar hoje",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanCity",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "cerulean-city:14": {
+    "sha256": "80a97e9345ae472e29f59f80dfe5a1e9152f8b5ef14f4576ae48e28e6d795bfd",
+    "family": "misty",
+    "contribution": "troca na água",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CeruleanGym",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "cinnabar-island:4": {
+    "sha256": "75c2a09b4c4090b0176a9bde0f49a5ada00ce6893a0a64b12d283b1320a313da",
+    "family": "blaine",
+    "contribution": "calor das fontes",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarGym",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "cinnabar-island:5": {
+    "sha256": "4d414ebde8beb93a0a81db40b47b1da74f466ce4a3f91c3e429879eb7055078b",
+    "family": "pesquisa",
+    "contribution": "variabilidade da TM",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarLabMetronomeRoom",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "cinnabar-island:6": {
+    "sha256": "6dcc5160b17d3660e73547fbd7de83a71457bcd8bede48ded0520c24a696b098",
+    "family": "treino",
+    "contribution": "uso de X Attack",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarMart",
+    "perspective": "Funcionária da Silph · Ambientação na interação existente; preservar os serviços"
+  },
+  "cinnabar-island:7": {
+    "sha256": "6810c48ff0ca90f5f15d798f3db4f4f38477b0200080ff6455ed49f98ca11018",
+    "family": "evolucao",
+    "contribution": "adiar evolução",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarPokecenter",
+    "perspective": "Treinadora · Ambientação na interação existente; preservar os serviços"
+  },
+  "cinnabar-island:8": {
+    "sha256": "7b5a5157912099c24d0508ba0e7be76f7520fb2794934c6d9002242ad7bb5e09",
+    "family": "pesquisa",
+    "contribution": "marcas dos visitantes",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarLab",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "cinnabar-island:9": {
+    "sha256": "d7041c3c2bd52147d382ed6344bc637e09c13efb9ea4d1a39b4bdf5cb4cf597d",
+    "family": "fossil",
+    "contribution": "material da restauração",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarLabFossilRoom",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "cinnabar-island:10": {
+    "sha256": "16a2a2ada8a5050c421b8390d6a0c69edd066e31710f666e6116173b167117bc",
+    "family": "fossil",
+    "contribution": "forma da amostra",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarLabTradeRoom",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "cinnabar-island:11": {
+    "sha256": "2feeaf43e280906056f2df027e520e9baba1500361f4d918291f3a8a351c5316",
+    "family": "blaine",
+    "contribution": "perguntas do ginásio",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarGym",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "cinnabar-island:12": {
+    "sha256": "950e1d2743add8d8ddb2e0687ec4f53c5419cbcaa4d45b83552f9dd1fb2e427b",
+    "family": "evolucao",
+    "contribution": "pedras e Eevee",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CinnabarLabMetronomeRoom",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:3": {
+    "sha256": "7927b5373d9af4fb9349d8ab18ced56d61959b08d87273db888faaf597885b95",
+    "family": "koga",
+    "contribution": "visibilidade na batalha",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaGym",
+    "perspective": "Roqueiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "fuchsia-city:4": {
+    "sha256": "83f6270f2d92c961bcaae5e728d25c9ee16eb917184e48a7b4b072b4faeac00f",
+    "family": "safari",
+    "contribution": "dentes perdidos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaBillsGrandpasHouse",
+    "perspective": "Mulher de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:5": {
+    "sha256": "7e1b25b392df0347b1796af465437d9374a77a80034bb1dcb896f8d73cbd1397",
+    "family": "safari",
+    "contribution": "apelido do diretor",
+    "review": "distinta",
+    "knowledge": "relato ouvido em FuchsiaMeetingRoom",
+    "perspective": "Funcionário da Safari Zone · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:6": {
+    "sha256": "642c58055f2c518e7ebb5c65fec75377ed92c4424d91b28db009e5f73f059548",
+    "family": "safari",
+    "contribution": "portão do jogo",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaCity",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:7": {
+    "sha256": "c9e566e97ecaffd671752648c50fed25bacb8a6f1d967a26dcc080ac91655d18",
+    "family": "comercio",
+    "contribution": "preservar cartões",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaMart",
+    "perspective": "Homem de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:8": {
+    "sha256": "9cbe7ab0890d0dc19f8e6e1b9c86517ebfcbcea842ea7d862e261023c4f3a222",
+    "family": "treino",
+    "contribution": "parceiro mais fraco",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaPokecenter",
+    "perspective": "Roqueiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:9": {
+    "sha256": "b13aa30e5f25847f013fa6c86cc5f31d0909022ffc0a9f856fa6573736006519",
+    "family": "pesca",
+    "contribution": "Good Rod",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaGoodRodHouse",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:10": {
+    "sha256": "f657c1c33f804022ce6f3ed7887d7fe99be23776596f2155b27aa46986879e11",
+    "family": "koga",
+    "contribution": "força sem direção",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaGym",
+    "perspective": "Roqueiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "fuchsia-city:11": {
+    "sha256": "6a35c18c2f86a76cb409913986fd06e55419a81cabeb9ce3038e103db38047b1",
+    "family": "bill",
+    "contribution": "caixas de infância",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FuchsiaBillsGrandpasHouse",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "fuchsia-city:12": {
+    "sha256": "01184e28dfb2d8bc587339ae27a1788daf7ac68f69021b40c602a4ce62c3e6b8",
+    "family": "safari",
+    "contribution": "fósseis do diretor",
+    "review": "distinta",
+    "knowledge": "relato ouvido em FuchsiaMeetingRoom",
+    "perspective": "Funcionário da Safari Zone · Ambientação na interação existente; preservar os serviços"
+  },
+  "lavender-town:4": {
+    "sha256": "c96cee51c9bf367f73d6ff4d4fb58e8e67c5a00b08957b1afaefb750ba802625",
+    "family": "rocket",
+    "contribution": "fama por dinheiro",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em LavenderPokecenter",
+    "perspective": "Cavalheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "lavender-town:5": {
+    "sha256": "6f330fb4dc44154df9f93d0b94faf082bbf9d6b7f7c34dffab6f97679add030b",
+    "family": "fuji",
+    "contribution": "ausência de casa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em MrFujisHouse",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "lavender-town:6": {
+    "sha256": "502ac12caec981770adb0f089344f2d0218696b1b5bffc235df8704ade44b226",
+    "family": "luto",
+    "contribution": "proteção de Cubone",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em LavenderCuboneHouse",
+    "perspective": "Brunette Girl · Ambientação na interação existente; preservar os serviços"
+  },
+  "lavender-town:7": {
+    "sha256": "0da594f19576952b826d55a848f540d2de9cfb3e76f38f6f85bd33c2985bdcd5",
+    "family": "cuidados",
+    "contribution": "limite de Revive",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em LavenderMart",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "lavender-town:8": {
+    "sha256": "63b8937bcf4eb283ddad50d8e0f3ea505c752f3e18e8d2cf98a18152c72cc335",
+    "family": "luto",
+    "contribution": "rituais por andar",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em LavenderTown",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "mt-moon:3": {
+    "sha256": "88e3336cc07bb4e1689ad69e6b46bd3d7286d1c25392184d07a087d9a51e65f1",
+    "family": "tunnel",
+    "contribution": "lanterna e marca",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em MtMoon1F",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "mt-moon:4": {
+    "sha256": "fa61be88c0c98f1775673b7e1550b55cd120c4f38cdc849f0b4458e1b241fa6c",
+    "family": "fossil",
+    "contribution": "divisão da amostra",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em MtMoonB2F",
+    "perspective": "Super Nerd · Antes da batalha; preservar o início do desafio"
+  },
+  "mt-moon:5": {
+    "sha256": "5931c3a99b520f8fa8f92d0b8efc3605af94db7693d0b43168bd3e93e60e4361",
+    "family": "tunnel",
+    "contribution": "distância da saída",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em MtMoon1F",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "mt-moon:6": {
+    "sha256": "f2f2810f99f55278917966038ab9adef20fddc799b10bd6c835028ff90313804",
+    "family": "fossil",
+    "contribution": "fragmentos genéticos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em MtMoonB2F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pallet-town:3": {
+    "sha256": "f08d3a19c496823421622d0aab33848fbc5e0508b3eb9452b4014c0fb29e52db",
+    "family": "vinculo",
+    "contribution": "comportamento sem ordens",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em OaksLab",
+    "perspective": "Garota · Ambientação na interação existente; preservar os serviços"
+  },
+  "pallet-town:4": {
+    "sha256": "b301beb3df82b34b02075d047b722297520af3bbbe28c506eba1334c3d864cfc",
+    "family": "pesquisa",
+    "contribution": "registro de campo",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em OaksLab",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "pallet-town:5": {
+    "sha256": "3390a108d71b23f44bd200ae9ed44c3a586b2ce49f44c325d90935236794ec50",
+    "family": "pesquisa",
+    "contribution": "comparação entre rotas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em OaksLab",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:3": {
+    "sha256": "99a949c6b3ca88d58da5afdceae5c1fb314d56a53061cc182e77d5f46dd1e737",
+    "family": "fossil",
+    "contribution": "idade das camadas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Museum1F",
+    "perspective": "Super Nerd · Antes da batalha; preservar o início do desafio"
+  },
+  "pewter-city:4": {
+    "sha256": "718d95a50503ad56e021d84ba293ae835d3bd2a419cae6c4611132bece2d0a20",
+    "family": "moonstone",
+    "contribution": "origem dos Clefairy",
+    "review": "distinta",
+    "knowledge": "relato ouvido em Museum2F",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:5": {
+    "sha256": "ca0d3ec5e26c9729d4e1095c50cbffad72478107dc88efca5c1a6a8750451fce",
+    "family": "brock",
+    "contribution": "troca antecipada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PewterCity",
+    "perspective": "Treinadora · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:6": {
+    "sha256": "fa82dd7b7737d9d8fa9395c44c4ba673a578bce2b288aafd3e791143893d67eb",
+    "family": "brock",
+    "contribution": "antecipação do ataque",
+    "review": "distinta",
+    "knowledge": "Experiência proposta no treino do ginásio",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pewter-city:7": {
+    "sha256": "a839bbbe1b1c15e67826bfd9160cc95d82e5cce48a29c26bcb3de8f45b39e8f1",
+    "family": "magikarp",
+    "contribution": "preço e expectativa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PewterMart",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:8": {
+    "sha256": "9e7f78c6bcb4e2d6440c7cead361a6f91a7f02d0f36d1d46ba5ecbe2dda9163c",
+    "family": "nidoran",
+    "contribution": "voz baixa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PewterNidoranHouse",
+    "perspective": "Menino · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:9": {
+    "sha256": "f58fd22ff963f3262901341b57bdc04f57cd616e94927c7688b5cadc97125300",
+    "family": "rocket",
+    "contribution": "telefonema",
+    "review": "distinta",
+    "knowledge": "relato ouvido em PewterPokecenter",
+    "perspective": "Cavalheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:10": {
+    "sha256": "4c96bbca41891bcdcb1a06f641ded824355a70ebe1151d872908db6bd5e03acf",
+    "family": "treino",
+    "contribution": "aprendizado de técnicas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PewterSpeechHouse",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:11": {
+    "sha256": "9607fd11a24dd481ee033be15d81b84f574d2a8834417c34a1a1a80ed58b0b04",
+    "family": "fossil",
+    "contribution": "etiquetas do acervo",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Museum1F",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:12": {
+    "sha256": "de4deb45927efa928bd844d2e785ef57f0249a2edb254ab67941548ab2589e3a",
+    "family": "moonstone",
+    "contribution": "memória do pouso",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Museum2F",
+    "perspective": "Senhor idoso · Ambientação na interação existente; preservar os serviços"
+  },
+  "pewter-city:13": {
+    "sha256": "856a544443b12ee96bdf47f0820fcb7e41eb819544cd0a9fabccbde44b230173",
+    "family": "brock",
+    "contribution": "defesa antes do ataque",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PewterCity",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "pokemon-mansion:5": {
+    "sha256": "ba1f03c86edf0e0abe453d3425decdd945a311b68f51c1416ac278f5f3ae0edd",
+    "family": "mansion",
+    "contribution": "salas e registros",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonMansion3F",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pokemon-tower:3": {
+    "sha256": "d765084172f3d412db49087beb1801e11606adb0997b8bed325b0317757ed3ad",
+    "family": "luto",
+    "contribution": "proteção do espírito",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower5F",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pokemon-tower:4": {
+    "sha256": "be51ab0cdc28aa6520b304383320de39e3c4d82a37d6193b4244b92759a264fd",
+    "family": "luto",
+    "contribution": "grito do sexto andar",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower3F",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pokemon-tower:5": {
+    "sha256": "f4acbd76afd803d61aab58c1e71db28031ce032710943a32015611a4a8e3f629",
+    "family": "ghost",
+    "contribution": "bloqueio da escada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower4F",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pokemon-tower:6": {
+    "sha256": "57bbdcf1e8ed476f1b72ae4d892eb5b5b70b69af70f7e8ad6c6e6e2b470c266a",
+    "family": "luto",
+    "contribution": "tristeza percebida",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower6F",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pokemon-tower:7": {
+    "sha256": "fc902adcf963f74c4bcd72ef8a4c5463d78fdaeebbbb73988ced0c534e472430",
+    "family": "luto",
+    "contribution": "janela de Growlithe",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower1F",
+    "perspective": "Garota · Ambientação na interação existente; preservar os serviços"
+  },
+  "pokemon-tower:8": {
+    "sha256": "134b005307732fcdedf6e735bc97eea2be24b0dc869b4a12f06406bf1fe04e94",
+    "family": "silph",
+    "contribution": "visão dos espíritos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower2F",
+    "perspective": "Médium · Ambientação na interação existente; preservar os serviços"
+  },
+  "pokemon-tower:9": {
+    "sha256": "2e2f74f7fe9a2a33e6bc4f0239c8ce3e0551dd840e009d79748d6278d57c9b9b",
+    "family": "ghost",
+    "contribution": "vozes no corredor",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower5F",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pokemon-tower:10": {
+    "sha256": "f7dde8d1e9e629fe6f4fd9a97a47d78bd2ad1174be573879cb7cc2a0641ff8aa",
+    "family": "luto",
+    "contribution": "passos na torre",
+    "review": "distinta",
+    "knowledge": "relato ouvido em PokemonTower3F",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "pokemon-tower:11": {
+    "sha256": "c2ef76f206680103b2a84f482c010fc30a691f4ba3c5ce68efd2a317b27402fb",
+    "family": "cubone",
+    "contribution": "recuo ao contato",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonTower4F",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rock-tunnel:3": {
+    "sha256": "201b959a8a53cf9313987550f70de2c32fef7505f0df384217e07825833ff5d9",
+    "family": "tunnel",
+    "contribution": "galhos de marcação",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RockTunnelB1F",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rock-tunnel:4": {
+    "sha256": "feaaa0c079c948160d0e43fbfa73d5c98da2f97e3374690ebc092f0eb7d640cc",
+    "family": "tunnel",
+    "contribution": "contagem de curvas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RockTunnel1F",
+    "perspective": "Montanhista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rock-tunnel:5": {
+    "sha256": "4a6d038875fccfab18a67e96af18aae82cbc1e22b0dfd9d5b61e2a0b402f150c",
+    "family": "cuidados",
+    "contribution": "pausas da equipe",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RockTunnelB1F",
+    "perspective": "Montanhista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rock-tunnel:6": {
+    "sha256": "e62e0cd3d7bb15e7789ddedd1876f151568fa49fc70eb33c3c5e7b0d824aa35d",
+    "family": "tunnel",
+    "contribution": "rachadura repetida",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RockTunnel1F",
+    "perspective": "Montanhista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rock-tunnel:7": {
+    "sha256": "b4f069c3d417a5ffddc29ce85b9495953f983d5f61ca3a825f95087470572c8a",
+    "family": "pesquisa",
+    "contribution": "identificação na penumbra",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RockTunnelB1F",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rock-tunnel:8": {
+    "sha256": "4722bd0746c8c93ac99225545a4191527c0c0e6a675f2ff9386f3e1826945d0b",
+    "family": "tunnel",
+    "contribution": "degraus e pressa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RockTunnel1F",
+    "perspective": "Montanhista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rocket-hideout:3": {
+    "sha256": "0ebfb1b351f5e854f05f7e574c5c9fa120940b7d7cac5f6611f509e34083fb0a",
+    "family": "rocket",
+    "contribution": "alarme do cartaz",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RocketHideoutB1F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rocket-hideout:4": {
+    "sha256": "2c38a6ae6d8c1c0c6051537d42d2ef493da67e50eb6d7a64ce2f4f426dc0d6bc",
+    "family": "rocket",
+    "contribution": "separação de relatórios",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RocketHideoutB3F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rocket-hideout:5": {
+    "sha256": "4342502f0d2470c18209304c0286256f999423bec6970819f2162866d6e49eb6",
+    "family": "silph",
+    "contribution": "escopo de fantasmas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RocketHideoutB2F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "rocket-hideout:6": {
+    "sha256": "bc5935837919528f089fff3d3568a26d592868a1d21f8bb3d5d629610574efe2",
+    "family": "rocket",
+    "contribution": "chave do elevador",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em RocketHideoutB4F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-02:3": {
+    "sha256": "64be36704a82eb13ddf52079b5fcac3eee1d603f085bbf145b2d8702041427ee",
+    "family": "tunnel",
+    "contribution": "luz de Pokémon",
+    "review": "distinta",
+    "knowledge": "relato ouvido em DiglettsCaveRoute2",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-03:3": {
+    "sha256": "a899fe922072d3b4960c697b3d8eca105f0ab76f9c6470eb626a447f9e74b5dc",
+    "family": "roupa",
+    "contribution": "bolsos e almoço",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route3",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-03:4": {
+    "sha256": "3af2cdba56c30e137999e4ba581fe391f41e6319ec05a48e38efc4f90dfccbd7",
+    "family": "vinculo",
+    "contribution": "retorno ao lado",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route3",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-04:3": {
+    "sha256": "cdc11e96e57b9525e267b5381fe3ff834158a2e5d947f5800561f276af7d3a46",
+    "family": "captura",
+    "contribution": "limite de seis",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em MtMoonPokecenter",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-06:3": {
+    "sha256": "5141f9b32336ed5da5d379d2022bc4ef4c6a66b348411d4a90c6b5fc75d33e12",
+    "family": "forest",
+    "contribution": "ausência do som",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route6",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-08:3": {
+    "sha256": "63c451ff8e796bc2bb3fd90ea0aab8cd8f0eee22ca1b9d2b70052686238c4a22",
+    "family": "treino",
+    "contribution": "troca adversária",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route8",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-08:4": {
+    "sha256": "dc5afe4470d7b729f423b60e33000e15494d2430898f5f802cfb60e0b8c29ff0",
+    "family": "captura",
+    "contribution": "tipos de Nidoran",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route8",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-08:5": {
+    "sha256": "29b7b60beb9aea0e8605eb87c32ad3d0cae45fa2a8589a1645b0e5ad6d977eca",
+    "family": "escola",
+    "contribution": "tabelas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route8",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-09:3": {
+    "sha256": "bb623dcd00fb7acb7b5cae318f28e63ee59aa52afd8f4fc342b373d7ce882750",
+    "family": "tunnel",
+    "contribution": "luz na bagagem",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route9",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-09:4": {
+    "sha256": "c3234cef84ffd2999c8aef24a274a1e59c76c943371fbbf6ae868ac5d8313419",
+    "family": "vinculo",
+    "contribution": "parceiro guia",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route9",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-10:3": {
+    "sha256": "156c31d94407f91824824fb634d3c3d561ff968d89264516fb2292fdf4da5ca1",
+    "family": "usina",
+    "contribution": "reação à energia",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route10",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-11:3": {
+    "sha256": "b93a2fa187469f8e213d17c9a35b65bca7f8ef6bd9867b0be14dadf28a664655",
+    "family": "cabos",
+    "contribution": "marcação no chão",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route11",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-11:4": {
+    "sha256": "17ad03aef238c1ab21d4d0fe99a9f677a24eacbc3ab31bd67a5c45e17f67277d",
+    "family": "diglett",
+    "contribution": "terra nos bolsos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em DiglettsCaveRoute11",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-11:5": {
+    "sha256": "06a0c1db23da89b68e15e3f871767c96c20d860d38d1b18bd39cdfa9dc0b0916",
+    "family": "itens",
+    "contribution": "Itemfinder e moeda",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route11Gate2F",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-11:6": {
+    "sha256": "7d29d2a20e387207d5cfecdd723bf721e7f1001039a259e311b3ca916564ed76",
+    "family": "cabos",
+    "contribution": "esquema perdido",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route11",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-12:3": {
+    "sha256": "57d8b0b504d6e5c5a3266b659688198971d14386d4fd915431a9b8754eb6470e",
+    "family": "moonstone",
+    "contribution": "pedra inteira",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route12",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-12:4": {
+    "sha256": "521fbdc6439315e94009571359a14cfb0efe8e9848cf09887a1d10e7d73e2f38",
+    "family": "luto",
+    "contribution": "doação de técnica",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route12Gate2F",
+    "perspective": "Brunette Girl · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-12:5": {
+    "sha256": "9df897d2475a049de85cf384efbf25c0c733fb88af26a7fd8206d2e18c4ba014",
+    "family": "pesca",
+    "contribution": "Super Rod",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route12SuperRodHouse",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-13:3": {
+    "sha256": "ea9141d477109b46939b60164e35e6f9bfde7fc70939bdf7effc7074be94f021",
+    "family": "insignia",
+    "contribution": "desafio mais difícil",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route13",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-13:4": {
+    "sha256": "4e2887d01829c8014e383b79a912a351d676436f73a8130cee58ec76a964b3d2",
+    "family": "vinculo",
+    "contribution": "observar antes da luta",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route13",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-13:5": {
+    "sha256": "dadbb3b7683fa0dcba14c967dd04efd58a27d0418b0915528e2b3e141e9a870a",
+    "family": "treino",
+    "contribution": "Carbos para o lento",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route13",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-14:3": {
+    "sha256": "85c002832414c21785729afae9664f30822340557eeb64636b9cc6690c40c1bc",
+    "family": "treino",
+    "contribution": "escolha de TM",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route14",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-14:4": {
+    "sha256": "22d04694f4ba23512c34c98ffed98dd2bdb7d9c55209d94a1c01cfd5da457333",
+    "family": "fly",
+    "contribution": "retorno pelo céu",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route14",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-14:5": {
+    "sha256": "748410ff7eabbd2c6aad5eff03f0ac70b30d1239d79ce2ac9f7bcdac3b0bccc3",
+    "family": "lendario",
+    "contribution": "fontes contraditórias",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route14",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-15:3": {
+    "sha256": "4ab60002b43748550a80e4e4d73f1cae61cf9aae41a37c1ee8e1918be6ccbebc",
+    "family": "forest",
+    "contribution": "assobio e aves",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route15",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-15:4": {
+    "sha256": "651f4b0d9364ab5d6543439868f54cae423e674c26f51d4915b4968b21210b25",
+    "family": "treino",
+    "contribution": "compatibilidade Hyper Beam",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route15Gate2F",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-15:5": {
+    "sha256": "9caab5db779e06244ae1a5988c7d01a3b0002e33177f7b38a56c89acd4112c37",
+    "family": "cuidados",
+    "contribution": "tremor das aves",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route15",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-15:6": {
+    "sha256": "73919df913c8e45a0761a7fccff381624f5eb0c60578ba9c1815d991eff5c586",
+    "family": "vinculo",
+    "contribution": "atenção sem ruído",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route15",
+    "perspective": "Dama · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-16:3": {
+    "sha256": "d5bb1cf0e38f007b688051f07eedd391f6285380a8eed1cea57bf268c0f2f6d2",
+    "family": "cycling",
+    "contribution": "curvas a pé",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route16",
+    "perspective": "Motoqueiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-16:4": {
+    "sha256": "d11af5e2dec293b2f86df66bb7a1e537c53d7881c1f335cbb861a2f152de34db",
+    "family": "cycling",
+    "contribution": "amiga apressada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route16Gate2F",
+    "perspective": "Menino · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-16:5": {
+    "sha256": "4c9450cf712bfbda7f19b7bafa0ec6bb1260561988b7c436318c8fc65128a83a",
+    "family": "segredo",
+    "contribution": "refúgio",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route16FlyHouse",
+    "perspective": "Brunette Girl · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-17:3": {
+    "sha256": "fe7a4e5ab92e667a34b9c04a0c0b8acbdfa12b1c98ac6a631793f4b0c5343b21",
+    "family": "cycling",
+    "contribution": "pausa no fim",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route17",
+    "perspective": "Motoqueiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-17:4": {
+    "sha256": "3bfff1feac8bf8af84a7be749eef1733ae07e4be2bba357a7b6cdb6a90162852",
+    "family": "cycling",
+    "contribution": "reconhecer motores",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route17",
+    "perspective": "Motoqueiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-17:5": {
+    "sha256": "c0d41fe2f92046495f78e186cd2897db377144401504ccfc41cb15b7abd16bdf",
+    "family": "vinculo",
+    "contribution": "susto de Voltorb",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route17",
+    "perspective": "Motoqueiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-18:3": {
+    "sha256": "b90092c888172b7afaee53a83b26cbb8157f3ac36624093b64c4d7dde69297b7",
+    "family": "cycling",
+    "contribution": "fim da estrada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route18",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-19:3": {
+    "sha256": "9aac01d859ed46f9a114431c974d5436bb663ff84a94f0f35757776df93d6825",
+    "family": "mar",
+    "contribution": "braçadas sincronizadas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route19",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-19:4": {
+    "sha256": "6d6538d6472df820c3fe3f57d3b6068b9af3ffa2b61eb6730769abe59320d09e",
+    "family": "surf",
+    "contribution": "desafio de Pikachu",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SummerBeachHouse",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-19:5": {
+    "sha256": "a040b4c93236d2b9fa08307651f1b369dfa3bd9f78ac433e3b3b9f7ead9726a2",
+    "family": "mar",
+    "contribution": "distância do horizonte",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route19",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-19:6": {
+    "sha256": "159306c273595cf89bcd024cb0a8890c837881773e65e5b1e2a061a1f752c8c2",
+    "family": "mar",
+    "contribution": "pedras na maré",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SummerBeachHouse",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-20:3": {
+    "sha256": "8f41bdf262031ea4f9b00b4c59957cf8ec75e57e2cbb7c7c0cf059bd7af3b9aa",
+    "family": "missingno",
+    "contribution": "água quebrada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route20",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-20:4": {
+    "sha256": "c448efaad99f7f614e284522ef98a048648fcc01f7f39dd18f1a5971925a157f",
+    "family": "mar",
+    "contribution": "fôlego na volta",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route20",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-20:5": {
+    "sha256": "96731da4956d663fe65c5299f0ea11eafd837c837de7e157ac9af1599a7c9ea3",
+    "family": "vinculo",
+    "contribution": "ponto de retorno",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route20",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-21:3": {
+    "sha256": "2823296a66898f560beed3b4a4c2eea79a74c33730059d1b7f57623993f2f68b",
+    "family": "route",
+    "contribution": "Pallet visto do mar",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route21",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-21:4": {
+    "sha256": "765b1d34dcbd1490e9f9ab9fd81d4f3d6739f9301179df8a08893259ea810a46",
+    "family": "mar",
+    "contribution": "corrente na costa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route21",
+    "perspective": "Nadador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-23:3": {
+    "sha256": "bec1bf269bfa7d3450015ced42cd73c076ac905dfe60a88085f9925425204d48",
+    "family": "liga",
+    "contribution": "verificação neste posto",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route23",
+    "perspective": "Nadador · Ambientação na interação existente; preservar os serviços"
+  },
+  "routes/route-24:3": {
+    "sha256": "de5c9fd6f1820482c4a68381c7d5f68fa922d3b94c1fa929e8acaa19c451d0e9",
+    "family": "rocket",
+    "contribution": "quinto desafio",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route24",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-24:4": {
+    "sha256": "9e918b681630834d60f2ab2d8cee1a66159a8601aa05165bea91f0d427c090ae",
+    "family": "liga",
+    "contribution": "prêmio da ponte",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route24",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-25:3": {
+    "sha256": "cbc68a4068497510f9a206fdd9d2308514531a352ec453892ba53736a7032464",
+    "family": "transformacao",
+    "contribution": "memória de Bill",
+    "review": "distinta",
+    "knowledge": "relato ouvido em Route25",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-25:4": {
+    "sha256": "1b2d1db86264ea4fbd771cca47423fb3664a25424a3477e946f0dd3ba8dc75ed",
+    "family": "bill",
+    "contribution": "referência marítima",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route25",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "routes/route-25:5": {
+    "sha256": "25e73880565f4445f03e39990c49e18b0bcb79663b30e0bbcc1681edcf2615fe",
+    "family": "vinculo",
+    "contribution": "parceiro conhece trilha",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em Route25",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "safari-zone:3": {
+    "sha256": "27dafbeba77bdf04dde758a1a5d8b3844e5903402a7b6a45c12ad868490b8264",
+    "family": "safari",
+    "contribution": "pausa após captura",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SafariZoneEastRestHouse",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "safari-zone:4": {
+    "sha256": "3b3cccbcd6c40ca2992f8dd5fa5ecd5443efc8c7a273e9af9858742c35036e7a",
+    "family": "safari",
+    "contribution": "tempo para itens",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SafariZoneNorthRestHouse",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "safari-zone:5": {
+    "sha256": "2f89abf1a29c788533b4cf0acbdec7a63e042b538fccde98c650dd727bf7ac52",
+    "family": "safari",
+    "contribution": "reação às pedras",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SafariZoneWestRestHouse",
+    "perspective": "Cientista · Ambientação na interação existente; preservar os serviços"
+  },
+  "safari-zone:6": {
+    "sha256": "01940681d5cb12a5d6402faed4bd3e42c1c4383c65aceeb849c98d1bd25cc468",
+    "family": "surf",
+    "contribution": "recompensa da casa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SafariZoneSecretHouse",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:4": {
+    "sha256": "ac4354f0a6ebaf3e809c1d90d79fb968efdbcec57ae3976f06e76fdabde051fb",
+    "family": "rocket",
+    "contribution": "rua ocupada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronCity",
+    "perspective": "Membro da Rocket · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:5": {
+    "sha256": "f53644616f9d8c6fc28dbe3f189131fc763c9ef4d0fb4c08404f492c9821661f",
+    "family": "silph",
+    "contribution": "reação antes da ordem",
+    "review": "distinta",
+    "knowledge": "Experiência proposta no treino do ginásio",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "saffron-city:6": {
+    "sha256": "6dda6192f7933ba79b5f6b63415b83d1df1efb1fcef5568babe0a779628f8abb",
+    "family": "dojo",
+    "contribution": "sapatos e piso",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FightingDojo",
+    "perspective": "Montanhista · Antes da batalha; preservar o início do desafio"
+  },
+  "saffron-city:7": {
+    "sha256": "314ee9619cca2f28cfe84c8acb4faec258279e5eab229a99b003e2f841330a2b",
+    "family": "impostor",
+    "contribution": "imitação em casa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CopycatsHouse1F",
+    "perspective": "Mulher de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:8": {
+    "sha256": "b74a0a285b633e4f499c3d0d675e31e9cf47119e4ddd489d95e3235f60f975b3",
+    "family": "treino",
+    "contribution": "preço do Max Repel",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronMart",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:9": {
+    "sha256": "cb2c2460e3353cc1d49811b9a314e74f7858653985785841cfc4a7762d5812e3",
+    "family": "navio",
+    "contribution": "carta ao norte",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronPidgeyHouse",
+    "perspective": "Brunette Girl · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:10": {
+    "sha256": "a7f53f90098114133cbe92a69d71554749f0145f331377da92d89fb71edb532a",
+    "family": "pesquisa",
+    "contribution": "ritmos de crescimento",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronPokecenter",
+    "perspective": "Dama · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:11": {
+    "sha256": "3c83ffb529312e1e1975cb9a113aa7948c55381231c0aca506c345460570460c",
+    "family": "impostor",
+    "contribution": "repetição da visita",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CopycatsHouse2F",
+    "perspective": "Brunette Girl · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:12": {
+    "sha256": "57b669fb2785867e6e05bcaafa339781088da3711dcb9fcaa8f5974c2e79c2f3",
+    "family": "silph",
+    "contribution": "adivinhar intenção",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em MrPsychicsHouse",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:13": {
+    "sha256": "213ad1c71f753a3578b7181197ae8a00a927f274471cfc744a7b74e5cff19c4f",
+    "family": "rocket",
+    "contribution": "rua livre",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronCity",
+    "perspective": "Membro da Rocket · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:14": {
+    "sha256": "607d220ca32aab2a0a4d334019129e5da0590f1b620a0e6635259da732b4ad50",
+    "family": "sabrina",
+    "contribution": "mudanças percebidas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronGym",
+    "perspective": "Médium · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "saffron-city:15": {
+    "sha256": "8371649e03c9041e17fc12a07cc314827dd4d754fc0dab6c9148889d3a4a877d",
+    "family": "dojo",
+    "contribution": "equilíbrio no tatame",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em FightingDojo",
+    "perspective": "Montanhista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "saffron-city:16": {
+    "sha256": "9d8e709da67cb013281b6568049ea49757fc367839a614d344a9da72956999fb",
+    "family": "impostor",
+    "contribution": "vozes dos bonecos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em CopycatsHouse1F",
+    "perspective": "Homem de meia-idade · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:17": {
+    "sha256": "8b4b9c8ca1326cb70f9cbf8a7f64c404480344bbe54ed76fc5149cf717b10ef4",
+    "family": "cuidados",
+    "contribution": "custo de Revive",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronMart",
+    "perspective": "Treinadora · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:18": {
+    "sha256": "21c615b7e001f647a51b6be982b3282b7d8843601b1fc7719026ac51070f3983",
+    "family": "impostor",
+    "contribution": "escolha do boneco",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronPidgeyHouse",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "saffron-city:19": {
+    "sha256": "e20d56ea40460e30ff22bba66f4caad5d74b3253134e27a7985cef29d1a410b8",
+    "family": "rocket",
+    "contribution": "reputação da Silph",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SaffronPokecenter",
+    "perspective": "Cavalheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "silph-co:3": {
+    "sha256": "5991436c5fd2ba4cae68de48e43116242bda7b6e894aea1ccae1850ee9785a47",
+    "family": "silph",
+    "contribution": "ordem desconhecida",
+    "review": "distinta",
+    "knowledge": "relato ouvido em SilphCo6F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:4": {
+    "sha256": "c4bd1b24080dd26e7934dbc9cd2877962aeab949214b0efd82b315b717087c50",
+    "family": "registro",
+    "contribution": "portas dos arquivos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo7F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:5": {
+    "sha256": "24e3f173f93b44754fde7e5a84adaba26dea373dabd8f4ea9102df76a132b566",
+    "family": "silph",
+    "contribution": "conferência de visitantes",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo5F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:6": {
+    "sha256": "a0f6f26ad0f778e3f054335fc99257cbc5d87ed5cac898f686acd5dadcfdf2e7",
+    "family": "silph",
+    "contribution": "telefone sem resposta",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo4F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:7": {
+    "sha256": "02ef01f739ea066e602f8a7242586bf49aca2ab9ee38aeddf6715c5193964e01",
+    "family": "energia",
+    "contribution": "luz no elevador",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo8F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:8": {
+    "sha256": "9a683e18f8c0c8148c0d9404f6264ce70a1fe0ef70570d11c50a6474f874529f",
+    "family": "rocket",
+    "contribution": "destinatário riscado",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo10F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:9": {
+    "sha256": "b86fff34e2cfb7b578f9703ea5318123c1536c9f1177af366144e28d82689a5e",
+    "family": "registro",
+    "contribution": "ficha de Poké Ball",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo2F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:10": {
+    "sha256": "c2ca35ffac4a9fc4cc40b5c0da9c2cac107c8e129dda76f2782aeae2c96e78d7",
+    "family": "silph",
+    "contribution": "permissões do crachá",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo3F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:11": {
+    "sha256": "77059221edfb481d7acd0b72794d7cc37383758b5f4e91e58c09ab22a7cf4431",
+    "family": "silph",
+    "contribution": "origem da voz",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo9F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:12": {
+    "sha256": "7e695f831e25d00780ad75142e2396d18dac79a457230a9e74d0ecd84e9dfd3b",
+    "family": "rocket",
+    "contribution": "cuidado com a caixa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo11F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:13": {
+    "sha256": "3c78eb8a92b915c7a776d9cb9a90039429a301542a44d31fff904906d4f08339",
+    "family": "silph",
+    "contribution": "transferência a Wyndon",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo6F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:14": {
+    "sha256": "245bdaee27c9ef3ec6e13ac128ae971053d4bebf3f2c2aec5865540556b1a623",
+    "family": "rocket",
+    "contribution": "disfarce",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo7F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:15": {
+    "sha256": "406a171935aef894043d857ee9d46c7099b30b42316ed756900e5a3a0e9e4d0e",
+    "family": "registro",
+    "contribution": "protótipos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo5F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:16": {
+    "sha256": "66d2b3172ae881428a67512d8ddcb681b916b3e362cedad69b614698d61563f3",
+    "family": "vinculo",
+    "contribution": "nomes dos parceiros",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo4F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:17": {
+    "sha256": "0d3b1a69e1b1d91d8e96a8b7216553a2d6329457872b0acb9a85ff7d2a5449f5",
+    "family": "silph",
+    "contribution": "painel desligado",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo8F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:18": {
+    "sha256": "2b0101e5da38a4732afe80b71f27d8aa43579fc07cb727fe9456695398c9351d",
+    "family": "silph",
+    "contribution": "registro da calibração",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo10F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:19": {
+    "sha256": "38198eaf6d5843888ad3c3a5b1b47728a47bb67b99d9730f758e16720b4b90fd",
+    "family": "silph",
+    "contribution": "lista de acesso",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo2F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:20": {
+    "sha256": "7dc60948f5a237e2d393c74344128f2c63a09fce2cc9129a5036b6193c4cc264",
+    "family": "rocket",
+    "contribution": "pesquisa sob ocupação",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo3F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:21": {
+    "sha256": "64d1f0ca200f6bdc2e301f706033d867c8f52816b97895d332f0016f1d667281",
+    "family": "vinculo",
+    "contribution": "resistência à ordem",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo9F",
+    "perspective": "Cientista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "silph-co:22": {
+    "sha256": "f8a541869a7de08cb095a7dd310468b4974a0fa37f4963d0c652ada33f9f987e",
+    "family": "silph",
+    "contribution": "ramal sem resposta",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SilphCo6F",
+    "perspective": "Membro da Rocket · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:3": {
+    "sha256": "9ff30a93ca96ce956835385596f4e5bdce6bbcaae1ff09f561a14822dcdd3c5b",
+    "family": "treino",
+    "contribution": "idade e desafio",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne2FRooms",
+    "perspective": "Cavalheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:4": {
+    "sha256": "8e1b92b5108628372c3683de9abf86a7e8021b7215b7743d218ec38c9009a7df",
+    "family": "vinculo",
+    "contribution": "dormida na cabine",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne1FRooms",
+    "perspective": "Cavalheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:5": {
+    "sha256": "e9a7b729c21a4d0fb59bafb0522b543d21f304e4d1ac76ee2fac1a77c045b37e",
+    "family": "treino",
+    "contribution": "disputa no convés",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneB1FRooms",
+    "perspective": "Marinheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:6": {
+    "sha256": "8dea6e5cb55229ed6b9743e55374e24f85c93293074acbb1bd9e97d16ef944ff",
+    "family": "comercio",
+    "contribution": "passagem da cozinha",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneKitchen",
+    "perspective": "Cozinheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "ss-anne:7": {
+    "sha256": "5b269e84cbcd1cc6c0b8ad4b52fe27cf270f53d967ef896d5a819c27cee7311f",
+    "family": "mar",
+    "contribution": "cor da água",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneBow",
+    "perspective": "Marinheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:8": {
+    "sha256": "de988348d6a09eed847a3aa1107cbc6f459dda045fc0460ebaa6833366a4968e",
+    "family": "cut",
+    "contribution": "capitão ensina",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne3F",
+    "perspective": "Marinheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "ss-anne:9": {
+    "sha256": "744ea906f5cc9ea4ca6697ce165afddb0ab9db30bde4733ba64124d4ff30be78",
+    "family": "pesca",
+    "contribution": "tampa da caixa",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne2FRooms",
+    "perspective": "Pescador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:10": {
+    "sha256": "8a87dbd749549b329e3096699dde62ee8b60e3c0b349983f24642d9f8c32f724",
+    "family": "navio",
+    "contribution": "cabine errada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne1FRooms",
+    "perspective": "Cavalheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:11": {
+    "sha256": "1748796e79cf0022d66844ad8a6b06ab74e2f3fc7d32fd88cf617d169b18a442",
+    "family": "mar",
+    "contribution": "equilíbrio do marinheiro",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneB1FRooms",
+    "perspective": "Marinheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:12": {
+    "sha256": "e940937b4050ff3207b8abb63b8bd883efe0744e19e5b3d8ed0a840f5940d37f",
+    "family": "navio",
+    "contribution": "bola no lixo",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneKitchen",
+    "perspective": "Cozinheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "ss-anne:13": {
+    "sha256": "1e91969260b2c9ea3ab980c7441a463b6d2a18e1550864acbe0682805d9c666a",
+    "family": "mar",
+    "contribution": "horizonte contra enjoo",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneBow",
+    "perspective": "Marinheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:14": {
+    "sha256": "f1885250fb5c0b4bb58166564e14fdcd2a6ca5746301e3c84703fac83284e205",
+    "family": "captura",
+    "contribution": "raridade e convivência",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne2FRooms",
+    "perspective": "Cavalheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:15": {
+    "sha256": "68bb4c8fcedd60f5b6ec5b3dcb2f983c95a587142c2d094bd15f78e99ca589bb",
+    "family": "navio",
+    "contribution": "alarme e Poké Balls",
+    "review": "distinta",
+    "knowledge": "relato ouvido em SSAnne1FRooms",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:16": {
+    "sha256": "474744aadceda64c61e2998379d078842abe22019d00b8045e591e95a3d627d8",
+    "family": "vinculo",
+    "contribution": "parceiros no convés",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneB1FRooms",
+    "perspective": "Marinheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:17": {
+    "sha256": "0ee1176f8ab558192e28f09874ce8c95c353f436770b26464615ec3583b3b28e",
+    "family": "comercio",
+    "contribution": "caldo atrasado",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneKitchen",
+    "perspective": "Cozinheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "ss-anne:18": {
+    "sha256": "fc718e61de970a8d1465abeca7dd92db1ea708b11c8829a2f2647d5c4f689b56",
+    "family": "navio",
+    "contribution": "festa encerrada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnneBow",
+    "perspective": "Super Nerd · Ambientação na interação existente; preservar os serviços"
+  },
+  "ss-anne:19": {
+    "sha256": "261fc9166d73ea7fddccbb4998ffc06e7705ecae0a5371067cc6c4e2b89d2eb2",
+    "family": "navio",
+    "contribution": "mesa junto à janela",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne2FRooms",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "ss-anne:20": {
+    "sha256": "64d5db7926cdc429ceff250000ae2f195fa8c55de9df2f91c60fc46626ca8e82",
+    "family": "vinculo",
+    "contribution": "Pokémon e comida dos portos",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em SSAnne1FRooms",
+    "perspective": "Treinadora · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "vermilion-city:5": {
+    "sha256": "9053a6ab1c345b79a99d7958070a6af16d09a0a32d95aea71af219638d01bf81",
+    "family": "surge",
+    "contribution": "tempo de troca",
+    "review": "distinta",
+    "knowledge": "Experiência proposta no treino do ginásio",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "vermilion-city:6": {
+    "sha256": "9dc6afecc8b650e9abf8a790b8dec4c2321f52c6fab1d210471120b73589badd",
+    "family": "mar",
+    "contribution": "manchas no porto",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em VermilionCity",
+    "perspective": "Treinadora · Ambientação na interação existente; preservar os serviços"
+  },
+  "vermilion-city:7": {
+    "sha256": "f0762422bfdebf359182f3a3a3da305a94832735c62a2d583fbcf605ccaa98ba",
+    "family": "vinculo",
+    "contribution": "cauda de Clefairy",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em PokemonFanClub",
+    "perspective": "Pescador · Ambientação na interação existente; preservar os serviços"
+  },
+  "vermilion-city:8": {
+    "sha256": "a14dc8d6c225a7dc86d8faf179ac57855423ed3a2b88fae9b154e48203d8d8f2",
+    "family": "rocket",
+    "contribution": "tráfico de raros",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em VermilionMart",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "vermilion-city:9": {
+    "sha256": "221bb2f9ecaae37dfac8cee5d3164c54b4761b2677cc3403edaca07152acf9cb",
+    "family": "treino",
+    "contribution": "diferença de capacidades",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em VermilionPokecenter",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "vermilion-city:10": {
+    "sha256": "283ac8c8446f63555b4a4ae9c63747236b4730ef1ca888b14254f998b491b62e",
+    "family": "pesca",
+    "contribution": "Old Rod",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em VermilionOldRodHouse",
+    "perspective": "Mestre da pesca · Ambientação na interação existente; preservar os serviços"
+  },
+  "vermilion-city:11": {
+    "sha256": "8fadcc3e4a94af994a3158503aed36e237a9f4cd8f9f79b854f2085a89f9e089",
+    "family": "navio",
+    "contribution": "nó na carta",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em VermilionPidgeyHouse",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "vermilion-city:12": {
+    "sha256": "8d2f195e08af2b4f18545a49c2b8682238c5198e994fafc462bd5a794876841f",
+    "family": "surge",
+    "contribution": "disciplina militar",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em VermilionGym",
+    "perspective": "Cavalheiro · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "vermilion-city:13": {
+    "sha256": "28182d6e21e0efa49f16153304521e9bac58795a33e3508b8c6380831080f2e8",
+    "family": "navio",
+    "contribution": "ausência do apito",
+    "review": "distinta",
+    "knowledge": "relato ouvido em VermilionCity",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "victory-road:3": {
+    "sha256": "6a08547619ce19f511252030cfd85f8d6d8368b7df61847ec2609bbdd87e6728",
+    "family": "liga",
+    "contribution": "descanso na travessia",
+    "review": "distinta",
+    "knowledge": "relato ouvido em VictoryRoad2F",
+    "perspective": "Montanhista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "victory-road:4": {
+    "sha256": "0508a9d3cf92ff270223ca6e5e56b42d17426a74f4e1c1d1b0b4ff7fdbd0bfb7",
+    "family": "blue",
+    "contribution": "rumor do prodígio",
+    "review": "distinta",
+    "knowledge": "relato ouvido em VictoryRoad3F",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "victory-road:5": {
+    "sha256": "84fd17347ac6a6063b006930b021c3f6ba3d8bc6d64dc0928302ec343b757d7c",
+    "family": "liga",
+    "contribution": "ansiedade do primeiro ginásio",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em VictoryRoad2F",
+    "perspective": "Super Nerd · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "viridian-city:4": {
+    "sha256": "3bd5a9072dc1b90ef60f25fc20d99f9dec36f1680c97f7bb09e116892a8fb135",
+    "family": "rocket",
+    "contribution": "espera atrás do escudo",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianGym",
+    "perspective": "Treinador (masculino) · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "viridian-city:5": {
+    "sha256": "379a91b3a1f2ce224cefdfbe5b8c593225e4bba9f0bfcc134e5984ba03c5066c",
+    "family": "rocket",
+    "contribution": "passos no piso superior",
+    "review": "distinta",
+    "knowledge": "relato ouvido em ViridianCity",
+    "perspective": "Apostador · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:6": {
+    "sha256": "19de23e2f389fc85cde6cf6b62dc24b9c3d627a65bd267301595712a9a1973b8",
+    "family": "escola",
+    "contribution": "quadro de técnicas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianSchoolHouse",
+    "perspective": "Brunette Girl · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:7": {
+    "sha256": "4bb81c450bdfb362478d03d5d8e3608874a7fa52a27dfb4e1170c744270a02ec",
+    "family": "cuidados",
+    "contribution": "estoque de Parlyz Heal",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianMart",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:8": {
+    "sha256": "9476ee6b1f0177a06a6e1e94b9b18bf7f778179d0d4a20cf2322de0bf7da506e",
+    "family": "pc",
+    "contribution": "acesso aos itens",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianPokecenter",
+    "perspective": "Cavalheiro · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:9": {
+    "sha256": "6dc67ae3e401fe98f8c24ff7cda1d4051aa9197cfc6d0478360bc317fb3e7387",
+    "family": "vinculo",
+    "contribution": "apelido antes da espécie",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianNicknameHouse",
+    "perspective": "Menina · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:10": {
+    "sha256": "af5ffc63b6e2970f48bc0f615a2c477e16211d960d23391ea3f75b2f483d4fa6",
+    "family": "vinculo",
+    "contribution": "parceiro espera passagem",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianGym",
+    "perspective": "Montanhista · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "viridian-city:11": {
+    "sha256": "458e601820683e0ce5822804ad71b428e05d55eadf8aece61d3c6b4a9e617a99",
+    "family": "forest",
+    "contribution": "identificar lagartas",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianCity",
+    "perspective": "Jovem treinador · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:12": {
+    "sha256": "e715c3e86465995bf2ac0ac3c360172528bde6db689d5e37b2ea165d73877670",
+    "family": "escola",
+    "contribution": "experiência e nível",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianSchoolHouse",
+    "perspective": "Treinadora · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:13": {
+    "sha256": "fd4e1bc1e343d4788a858e4c5073abee00aefbee5edcfb5f953979c499eb81d2",
+    "family": "cuidados",
+    "contribution": "Potion na estrada",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianMart",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-city:14": {
+    "sha256": "1b4a820ee973e526d91a8b9f0112f59f095346547c83a495830652689e4b7869",
+    "family": "centro",
+    "contribution": "recuperação gratuita",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianPokecenter",
+    "perspective": "Treinador (masculino) · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-forest:3": {
+    "sha256": "db5feed40a30c15785c80dc35fa1e4e0e57a97a41b00a591c07f3771bf6dbd35",
+    "family": "forest",
+    "contribution": "Pidgey assusta Caterpie",
+    "review": "distinta",
+    "knowledge": "relato ouvido em ViridianForest",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  },
+  "viridian-forest:4": {
+    "sha256": "8dbd5762e6d09328fc8032aa6249b1df0f1de73532ab16d64386679c8d102b95",
+    "family": "forest",
+    "contribution": "folhas como guia",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianForestSouthGate",
+    "perspective": "Garota · Ambientação na interação existente; preservar os serviços"
+  },
+  "viridian-forest:5": {
+    "sha256": "490c3621e1d7830b2ce924b2958ac119edf31b1660dbe0e740d21702c839c3fe",
+    "family": "route",
+    "contribution": "clareira circular",
+    "review": "distinta",
+    "knowledge": "experiência ou observação local em ViridianForest",
+    "perspective": "Jovem treinador · Após a batalha, preservando a conclusão e recompensas"
+  }
+}

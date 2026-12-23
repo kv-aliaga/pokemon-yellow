@@ -264,3 +264,17 @@ Distribuição após a fisgada.
 |---|---|---|
 | Goldeen | 25 | 102/256 (39,84%) |
 | Seaking | 35, 45, 55 | 154/256 (60,16%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Autonomia e isolamento.
+**Eventos de referência** — Yellow: encontro com Mewtwo. Hack: conversa após a Liga e retorno após rematch se derrotado.
+**Referências narrativas** — [cerulean-cave](../postgame/cerulean-cave.md).
+**Conhecimento local** — A presença de Mewtwo conhece sua experiência; moradores só conhecem rumores.
+**Continuidade** — A fuga de Viridian encontra aqui sua consequência.
+
+- [Pokémon](../../../../data/maps/objects/CeruleanCaveB1F.asm#L17) · Conversa proposta com Mewtwo · [Texto](../../../../text/CeruleanCaveB1F.asm#L1) · [Rotina](../../../../scripts/CeruleanCaveB1F.asm#L30). “Passei tempo demais ouvindo ordens. Agora escolho onde ficar.”
+
+  Continuação opcional de Mewtwo — “Havia algo mudando no vidro comigo. Nunca soube se também queria sair.”
+
+**Exibição** — Fala exclusiva de Mewtwo após a Liga; o segundo trecho é opcional na mesma conversa. A conversa e a condição de acesso são planejadas.

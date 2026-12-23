@@ -24,3 +24,12 @@ Origem — Yellow, sala de conexão.
 - Posição — (4, 4).
 - [Declaração](../../../../../../data/events/hidden_events.asm#L291) · [Rotina](../../../../../../engine/pokemon/bills_pc.asm#L567).
 - Ação — Interação da sala de conexão.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Confronto entre parceiros.
+**Eventos de referência** — Yellow: sala de conexão para batalhas entre jogadores.
+**Conhecimento local** — O oponente é outro jogador; preserve a interação serial.
+**Continuidade** — A Liga apresenta desafios locais. Aqui, a equipe enfrenta parceiros de outro treinador.
+
+**Diálogos** — Preserve as interações funcionais. Esta página reúne referências para propostas locais e não acrescenta falas ao jogador remoto.

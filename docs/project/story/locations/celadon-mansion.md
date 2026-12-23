@@ -247,3 +247,25 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/CeladonMansionRoofHo
 
 - Posição — (3, 4).
 - [Declaração](../../../../data/events/hidden_events.asm#L476) · [Rotina](../../../../engine/events/hidden_events/school_notebooks.asm#L1).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Circulação de notícias e comércio.
+**Eventos de referência** — Yellow: moradores, acesso ao terraço e serviços no prédio. Hack: missão futura de Imposter Oak em Celadon.
+**Referências narrativas** — [imposter-oak](../postgame/imposter-oak.md).
+**Conhecimento local** — Moradores conhecem visitas e negócios locais.
+**Continuidade** — As notícias de Celadon chegam a Pallet pela carta da missão pós-Liga.
+
+- [Senhora idosa](../../../../data/maps/objects/CeladonMansion1F.asm#L22) · Interação existente · [Texto](../../../../text/CeladonMansion1F.asm#L20) · [Rotina](../../../../scripts/CeladonMansion1F.asm#L20). “Todo mundo passa por Celadon para fazer compras. As notícias chegam junto com as encomendas.”
+
+- [Bike Shop Clerk](../../../../data/maps/objects/CeladonMansion3F.asm#L23) · Interação existente · [Texto](../../../../text/CeladonMansion3F.asm#L6) · [Rotina](../../../../scripts/CeladonMansion3F.asm#L23). “Vi um vendedor oferecendo Pokémon por preços estranhos. Eu conferiria a entrega antes de pagar.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Super Nerd](../../../../data/maps/objects/CeladonMansion3F.asm#L25) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMansion3F.asm#L48) · [Rotina](../../../../scripts/CeladonMansion3F.asm#L104). “Escrevi sobre os líderes de Kanto. Cada um me respondeu de um jeito; Erika foi a única que mandou flores.”
+  - Original catalogado — `I wrote the story! Isn't ERIKA cute? I like MISTY a lot too! Oh, and SABRINA, I like her!`.
+  - Exibição — Interação existente em CeladonMansion3F. Manter as condições originais; conferir o ponto de inserção na rotina.

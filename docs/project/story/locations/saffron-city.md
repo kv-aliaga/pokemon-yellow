@@ -845,3 +845,93 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/MrPsychicsHouse.asm)
 - Após receber o item — *“TM29 is PSYCHIC! It can lower the target's SPECIAL abilities.”* · [Texto](../../../../text/MrPsychicsHouse.asm#L15)
 - Sem espaço na mochila — *“Where do you plan to put this?”* · [Texto](../../../../text/MrPsychicsHouse.asm#L23)
 - Rotina — [Interação](../../../../scripts/MrPsychicsHouse.asm#L8).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Pressão e perda de autonomia.
+**Eventos de referência** — Yellow: Silph Co., Sabrina e Dojo. Hack: Silph Sync, chave de Blaine e intervenção de Sabrina.
+**Referências narrativas** — [08-saffron](../acts/08-saffron.md).
+**Conhecimento local** — Moradores percebem mudanças de rotina; funcionários conhecem apenas seu setor.
+**Continuidade** — Cinnabar guarda a chave; a Silph revela o uso do controle.
+
+- [Cientista](../../../../data/maps/objects/SaffronCity.asm#L52) · Interação existente · [Texto](../../../../text/SaffronCity.asm#L38) · [Rotina](../../../../scripts/SaffronCity.asm#L61). “Os funcionários saem do prédio com o mesmo olhar. Quase ninguém para para conversar.”
+
+- [Membro da Rocket](../../../../data/maps/objects/SaffronCity.asm#L45) · Interação existente · [Texto](../../../../text/SaffronCity.asm#L1) · [Rotina](../../../../scripts/SaffronCity.asm#L33). “As ordens chegam de cima. Até a líder do ginásio parece ouvir alguém.”
+
+**Exibição** — Falas sobre influência pertencem à ocupação planejada. Após neutralizar o sinal, usar lembranças fragmentadas. Depende das flags da hack.
+
+### Variantes por progresso
+
+- **Após a neutralização do sinal** · [Cientista](../../../../data/maps/objects/SaffronCity.asm#L52) — “Lembro de receber ordens pelo emissor. Algumas partes daquele dia ainda parecem distantes.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Condições narrativas — Falas sobre ordens e presença da Rocket valem durante a ocupação. Após a neutralização, usar as variantes de memória já registradas ou manter a fala local neutra. A condição da hack exige implementação.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Membro da Rocket](../../../../data/maps/objects/SaffronCity.asm#L46) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronCity.asm#L6) · [Rotina](../../../../scripts/SaffronCity.asm#L37). “O chefe disse que tomaria a cidade. Agora as pessoas atravessam a rua quando nos veem.”
+  - Original catalogado — `BOSS said he'll take this town!`.
+  - Exibição — Interação existente em SaffronCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/SaffronGym.asm#L54) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SaffronGym.asm#L135) · [Rotina](../../../../scripts/SaffronGym.asm#L174). “Antes de ouvir a ordem, tento perceber a reação do meu parceiro. Aqui dentro, até isso ficou difícil.”
+  - Original catalogado — `Psychic Pokémon fear only bugs!`.
+  - Exibição — Interação existente em SaffronGym. Preservar o estado e a conclusão da batalha.
+
+- [Montanhista](../../../../data/maps/objects/FightingDojo.asm#L20) · Antes da batalha; preservar o início do desafio · [Texto](../../../../text/FightingDojo.asm#L1) · [Rotina](../../../../scripts/FightingDojo.asm#L106). “Antes de treinar, tire os sapatos. O piso do dojo precisa ficar limpo para o próximo desafio.”
+  - Original catalogado — `Grunt! I am the KARATE MASTER! I am the LEADER here! You wish to challenge us? Expect no mercy! Fwaaa!`.
+  - Exibição — Interação existente em FightingDojo. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mulher de meia-idade](../../../../data/maps/objects/CopycatsHouse1F.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CopycatsHouse1F.asm#L1) · [Rotina](../../../../scripts/CopycatsHouse1F.asm#L10). “Minha filha imita minhas frases. Quando tento contar uma história, às vezes escuto o final na voz dela.”
+  - Original catalogado — `My daughter is so self-centered. She only has a few friends.`.
+  - Exibição — Interação existente em CopycatsHouse1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/SaffronMart.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronMart.asm#L1) · [Rotina](../../../../scripts/SaffronMart.asm#L10). “Max Repel dura mais que Super Repel. Para uma viagem longa, comparo o tempo com o preço.”
+  - Original catalogado — `MAX REPEL lasts longer than SUPER REPEL for keeping weaker Pokémon away!`.
+  - Exibição — Interação existente em SaffronMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Brunette Girl](../../../../data/maps/objects/SaffronPidgeyHouse.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronPidgeyHouse.asm#L1) · [Rotina](../../../../scripts/SaffronPidgeyHouse.asm#L11). “Escrevi uma carta e pedi ao meu Pidgey que a levasse. Ainda espero a resposta.”
+  - Original catalogado — `Thank you for writing. I hope to see you soon! Hey! Don't look at my letter!`.
+  - Exibição — Interação existente em SaffronPidgeyHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Dama](../../../../data/maps/objects/SaffronPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronPokecenter.asm#L1) · [Rotina](../../../../scripts/SaffronPokecenter.asm#L16). “O ritmo de crescimento varia entre espécies. Dois parceiros que começaram juntos podem aprender em momentos diferentes.”
+  - Original catalogado — `Pokémon growth rates differ from specie to specie.`.
+  - Exibição — Interação existente em SaffronPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Brunette Girl](../../../../data/maps/objects/CopycatsHouse2F.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CopycatsHouse2F.asm#L1) · [Rotina](../../../../scripts/CopycatsHouse2F.asm#L14). “Você veio conversar? Às vezes repito a última frase de alguém sem perceber. Me diga seu nome devagar.”
+  - Original catalogado — `&lt;PLAYER&gt;: Hi! Do you like Pokémon? &lt;PLAYER&gt;: Uh no, I just asked you. &lt;PLAYER&gt;: Huh? You're strange! COPYCAT: Hmm? Quit mimicking? But, that's my favorite hobby!`.
+  - Exibição — Interação existente em CopycatsHouse2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../data/maps/objects/MrPsychicsHouse.asm#L14) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/MrPsychicsHouse.asm#L1) · [Rotina](../../../../scripts/MrPsychicsHouse.asm#L8). “Não precisa dizer nada. Deixe que eu tente adivinhar o que veio buscar.”
+  - Original catalogado — `...Wait! Don't say a word! You wanted this!`.
+  - Exibição — Interação existente em MrPsychicsHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SaffronCity.asm#L47) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronCity.asm#L11) · [Rotina](../../../../scripts/SaffronCity.asm#L41). “Saia da frente. Recebi ordens para manter esta rua livre.”
+  - Original catalogado — `Get out of the way!`.
+  - Exibição — Interação existente em SaffronCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/SaffronGym.asm#L53) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SaffronGym.asm#L114) · [Rotina](../../../../scripts/SaffronGym.asm#L168). “Respeito Sabrina. Quero saber se você consegue acompanhar as mudanças que ela percebe antes de nós.”
+  - Original catalogado — `In a battle of equals, the one with the stronger will wins! If you wish to beat SABRINA, focus on winning!`.
+  - Exibição — Interação existente em SaffronGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Montanhista](../../../../data/maps/objects/FightingDojo.asm#L21) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/FightingDojo.asm#L54) · [Rotina](../../../../scripts/FightingDojo.asm#L154). “Pise no centro do tatame. Aqui aprendemos a manter o equilíbrio antes de avançar.”
+  - Original catalogado — `You wait 'til you see our Master! I'm a small fry compared to him!`.
+  - Exibição — Interação existente em FightingDojo. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Homem de meia-idade](../../../../data/maps/objects/CopycatsHouse1F.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CopycatsHouse1F.asm#L8) · [Rotina](../../../../scripts/CopycatsHouse1F.asm#L14). “Copycat passa horas no quarto com os bonecos. Diz que cada um tem uma voz diferente.”
+  - Original catalogado — `My daughter likes to mimic people. Her mimicry has earned her the nickname COPYCAT around here!`.
+  - Exibição — Interação existente em CopycatsHouse1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/SaffronMart.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronMart.asm#L9) · [Rotina](../../../../scripts/SaffronMart.asm#L14). “Revive custa caro, mas pode recuperar um parceiro desmaiado. Levo um quando a estrada é longa.”
+  - Original catalogado — `REVIVE is costly, but it revives fainted Pokémon!`.
+  - Exibição — Interação existente em SaffronMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/SaffronPidgeyHouse.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronPidgeyHouse.asm#L14) · [Rotina](../../../../scripts/SaffronPidgeyHouse.asm#L22). “Escolhi um boneco de presente para Copycat. Ainda não decidi qual dos modelos combina com ela.”
+  - Original catalogado — `The COPYCAT is cute! I'm getting her a # DOLL!`.
+  - Exibição — Interação existente em SaffronPidgeyHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/SaffronPokecenter.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SaffronPokecenter.asm#L7) · [Rotina](../../../../scripts/SaffronPokecenter.asm#L20). “A Silph Co. ficou conhecida por suas pesquisas. Depois disso, gente da Rocket começou a rondar o prédio.”
+  - Original catalogado — `SILPH CO. is very famous. That's why it attracted TEAM ROCKET!`.
+  - Exibição — Interação existente em SaffronPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.

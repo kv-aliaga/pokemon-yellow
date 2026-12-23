@@ -252,3 +252,32 @@ Distribuição após a fisgada.
 | Tentacool | 5, 15 | 178/256 (69,53%) |
 | Shellder | 25 | 51/256 (19,92%) |
 | Seel | 15 | 27/256 (10,55%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Velocidade e controle.
+**Eventos de referência** — Yellow: Cycling Road e treinadores motoqueiros. Hack: sem cena própria definida.
+**Conhecimento local** — Os treinadores conhecem a velocidade da descida.
+**Continuidade** — A estrada de Celadon termina perto de Fuchsia.
+
+- [Motoqueiro](../../../../../data/maps/objects/Route17.asm#L27) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route17.asm#L1) · [Rotina](../../../../../scripts/Route17.asm#L59). “Na descida, até meu Pokémon precisa prestar atenção ao meu ritmo.”
+
+- [Motoqueiro](../../../../../data/maps/objects/Route17.asm#L28) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route17.asm#L17) · [Rotina](../../../../../scripts/Route17.asm#L77). “Na última curva, freie antes de chegar aos outros. Já fui parar no acostamento por esquecer disso.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Motoqueiro](../../../../../data/maps/objects/Route17.asm#L29) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route17.asm#L42) · [Rotina](../../../../../scripts/Route17.asm#L95). “Você vai até Fuchsia? Minha equipe gosta da descida, mas precisa de uma pausa no fim.”
+  - Original catalogado — `I love racing downhill!`.
+  - Exibição — Interação existente em Route17. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Motoqueiro](../../../../../data/maps/objects/Route17.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route17.asm#L56) · [Rotina](../../../../../scripts/Route17.asm#L113). “Somos os motoqueiros da estrada! Cada um reconhece o motor dos outros antes de vê-los.”
+  - Original catalogado — `Are you looking for adventure?`.
+  - Exibição — Interação existente em Route17. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Motoqueiro](../../../../../data/maps/objects/Route17.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route17.asm#L71) · [Rotina](../../../../../scripts/Route17.asm#L131). “Voltorb parece uma bola quieta até perceber que você chegou perto. Meu parceiro nunca perde a chance de me assustar.”
+  - Original catalogado — `I got my VOLTORB at the abandoned POWER PLANT.`.
+  - Exibição — Interação existente em Route17. Manter as condições originais; conferir o ponto de inserção na rotina.

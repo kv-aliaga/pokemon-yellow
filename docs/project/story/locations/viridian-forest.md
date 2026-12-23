@@ -282,3 +282,32 @@ Taxa de encontro — 25/256 por verificação.
 #### [Leavingsigntext](../../../../text/ViridianForest.asm#L153)
 
 *“LEAVING VIRIDIAN FOREST PEWTER CITY AHEAD”*
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Observação natural.
+**Eventos de referência** — Yellow: travessia e treinadores com Pokémon inseto. Hack: sem cena própria definida.
+**Conhecimento local** — Treinadores observam espécies e mudanças de comportamento locais.
+**Continuidade** — A saída leva ao museu de Pewter e à pesquisa sobre vida antiga.
+
+- [Super Nerd](../../../../data/maps/objects/ViridianForestNorthGate.asm#L17) · Interação existente · [Texto](../../../../text/ViridianForestNorthGate.asm#L1) · [Rotina](../../../../scripts/ViridianForestNorthGate.asm#L9). “Os Pokémon pequenos se escondem quando os Pidgey passam. Repare nas folhas.”
+
+- [Senhor idoso](../../../../data/maps/objects/ViridianForestNorthGate.asm#L18) · Interação existente · [Texto](../../../../text/ViridianForestNorthGate.asm#L11) · [Rotina](../../../../scripts/ViridianForestNorthGate.asm#L13). “Esperei quietinho e vi um Caterpie sair de novo. Ele conhece bem este caminho.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Jovem treinador](../../../../data/maps/objects/ViridianForest.asm#L34) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/ViridianForest.asm#L21) · [Rotina](../../../../scripts/ViridianForest.asm#L53). “Ouvi um Pidgey passar e meu Caterpie se escondeu. Vamos ver se você consegue encontrá-lo.”
+  - Original catalogado — `Ssh! You'll scare the bugs away!`.
+  - Exibição — Interação existente em ViridianForest. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Garota](../../../../data/maps/objects/ViridianForestSouthGate.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianForestSouthGate.asm#L1) · [Rotina](../../../../scripts/ViridianForestSouthGate.asm#L10). “Na grama, meu Pokémon se orienta pelas folhas. Eu ainda preciso das marcas nas árvores.”
+  - Original catalogado — `Are you going to VIRIDIAN FOREST? Be careful, it's a natural maze!`.
+  - Exibição — Interação existente em ViridianForestSouthGate. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/ViridianForest.asm#L35) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/ViridianForest.asm#L38) · [Rotina](../../../../scripts/ViridianForest.asm#L58). “Cheguei a uma clareira que parecia a saída. Era o mesmo tronco que eu tinha visto antes.”
+  - Original catalogado — `Darn! I'm going to catch some stronger ones!`.
+  - Exibição — Interação existente em ViridianForest. Manter as condições originais; conferir o ponto de inserção na rotina.

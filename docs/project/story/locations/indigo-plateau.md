@@ -309,3 +309,23 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/AgathasRoom.asm). ·
 - Após a batalha — *“You win! I see what the old duff sees in you now! I have nothing else to say! Run along now, child!”* · [Texto](../../../../text/AgathasRoom.asm#L31)
 - Diálogo — *“Someone's voice: Don't run away!”* · [Texto](../../../../text/AgathasRoom.asm#L41)
 - Rotina — [Interação](../../../../scripts/AgathasRoom.asm#L131).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Solenidade e reconhecimento.
+**Eventos de referência** — Yellow: Elite dos Quatro, campeão e Hall da Fama. Hack: Blue reconhece a vitória e rematches ficam disponíveis.
+**Referências narrativas** — [11-league](../acts/11-league.md).
+**Conhecimento local** — Treinadores conhecem as regras da Liga e seus próprios desafios.
+**Continuidade** — A confiança de Pallet retorna como medida da jornada; o pós-jogo reabre os desafios.
+
+- [Guia do ginásio](../../../../data/maps/objects/IndigoPlateauLobby.asm#L21) · Interação existente · [Texto](../../../../text/IndigoPlateauLobby.asm#L1) · [Rotina](../../../../scripts/IndigoPlateauLobby.asm#L29). “Todo treinador chega aqui com uma história. A Liga põe suas escolhas à prova.”
+
+- [Treinadora](../../../../data/maps/objects/IndigoPlateauLobby.asm#L22) · Interação existente · [Texto](../../../../text/IndigoPlateauLobby.asm#L16) · [Rotina](../../../../scripts/IndigoPlateauLobby.asm#L33). “Seus parceiros percorreram Kanto com você. Lembre disso antes de entrar.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Variantes por progresso
+
+- **Após a primeira Liga** · [Guia do ginásio](../../../../data/maps/objects/IndigoPlateauLobby.asm#L21) — “Os líderes aceitaram novos desafios. Você pode voltar para treinar com eles.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.

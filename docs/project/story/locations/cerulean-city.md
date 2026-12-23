@@ -601,3 +601,70 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/CeruleanBadgeHouse.a
 - Diálogo — *“Now then... Which of the 8 BADGEs should I describe?”* · [Texto](../../../../text/CeruleanBadgeHouse.asm#L13)
 - Diálogo — *“Come visit me any- time you wish.”* · [Texto](../../../../text/CeruleanBadgeHouse.asm#L21)
 - Rotina — [Interação](../../../../scripts/CeruleanBadgeHouse.asm#L12).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Curiosidade inquieta.
+**Eventos de referência** — Yellow: casa vandalizada, Bill e Misty. Hack: roubo de dados de captura e revelação de Mew na ponte.
+**Referências narrativas** — [04-cerulean](../acts/04-cerulean.md).
+**Conhecimento local** — Moradores viram a casa revirada; Bill conhece seu próprio experimento.
+**Continuidade** — A pesquisa de transformação antecipa a Mansion; a ponte liga fósseis a Mew.
+
+- [Officer Jenny](../../../../data/maps/objects/CeruleanCity.asm#L43) · Interação existente · [Texto](../../../../text/CeruleanCity.asm#L125) · [Rotina](../../../../scripts/CeruleanCity.asm#L339). “A casa foi revirada. Estou registrando as perdas para comparar com outras queixas.”
+
+- [Super Nerd](../../../../data/maps/objects/CeruleanCity.asm#L41) · Interação existente · [Texto](../../../../text/CeruleanCity.asm#L109) · [Rotina](../../../../scripts/CeruleanCity.asm#L331). “Os pesquisadores pediram que eu registrasse tudo o que faltava na casa. Ainda estou comparando as listas.”
+
+**Exibição** — A fala sobre Bill pressupõe que o jogador já o ajudou. Usar fala neutra antes; confirmar flag de conclusão ou registrar pendência.
+
+### Variantes por progresso
+
+- **Antes de ajudar Bill** · [Officer Jenny](../../../../data/maps/objects/CeruleanCity.asm#L43) — “Bill costuma trabalhar na casa além da ponte. Pouca gente entende as pesquisas dele.”
+- **Após ajudar Bill** · [Officer Jenny](../../../../data/maps/objects/CeruleanCity.asm#L43) — “Bill mudou de forma e voltou ao normal. Será que ele pensava do mesmo jeito enquanto estava diferente?”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Condições narrativas — A lista da casa vandalizada pressupõe o roubo. As falas sobre Bill e a técnica Cut dependem de seus respectivos acontecimentos ou da posse da insígnia. Preservar as verificações existentes e registrar flags novas se necessárias.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Membro da Rocket](../../../../data/maps/objects/CeruleanCity.asm#L39) · Antes da batalha; preservar o início do desafio · [Texto](../../../../text/CeruleanCity.asm#L61) · [Rotina](../../../../scripts/CeruleanCity.asm#L267). “Só estava olhando a rua. Se alguém perguntar pela casa, eu nem vi quem entrou.”
+  - Original catalogado — `Hey! Stay out! It's not your yard! Huh? Me? I'm an innocent bystander! Don't you believe me?`.
+  - Exibição — Interação existente em CeruleanCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Nadador](../../../../data/maps/objects/CeruleanGym.asm#L19) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/CeruleanGym.asm#L102) · [Rotina](../../../../scripts/CeruleanGym.asm#L170). “Na piscina, meu parceiro muda de direção mais rápido que eu. Ainda estou aprendendo a acompanhá-lo.”
+  - Original catalogado — `MISTY is going to keep improving! She won't lose to someone like you!`.
+  - Exibição — Interação existente em CeruleanGym. Preservar o estado e a conclusão da batalha.
+
+- [Mulher de meia-idade](../../../../data/maps/objects/BikeShop.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/BikeShop.asm#L52) · [Rotina](../../../../scripts/BikeShop.asm#L123). “Uma cesta cabe na bicicleta da cidade. Na minha mountain bike, ela fica batendo no guidão.”
+  - Original catalogado — `A plain city BIKE is good enough for me! You can't put a shopping basket on an MTB!`.
+  - Exibição — Interação existente em BikeShop. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/CeruleanMart.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeruleanMart.asm#L1) · [Rotina](../../../../scripts/CeruleanMart.asm#L10). “Repel ajuda a afastar encontros na estrada. Ainda assim, deixo meu parceiro mais forte à frente.”
+  - Original catalogado — `Use REPEL to keep bugs and weak Pokémon away. Put your strongest Pokémon at the top of the list for best results!`.
+  - Exibição — Interação existente em CeruleanMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/CeruleanPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeruleanPokecenter.asm#L1) · [Rotina](../../../../scripts/CeruleanPokecenter.asm#L19). “Bill estuda Pokémon raros na casa além da ponte. As visitas deixam pilhas de anotações.”
+  - Original catalogado — `That BILL! I heard that he'll do whatever it takes to get rare Pokémon!`.
+  - Exibição — Interação existente em CeruleanPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../data/maps/objects/CeruleanTrashedHouse.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeruleanTrashedHouse.asm#L1) · [Rotina](../../../../scripts/CeruleanTrashedHouse.asm#L11). “Levaram a técnica Dig da minha casa. Estou fazendo uma lista do que sumiu para entregar à polícia.”
+  - Original catalogado — `Those miserable ROCKETs! Look what they did here! They stole a TM for teaching Pokémon how to DIG holes! That cost me a bundle, it did!`.
+  - Exibição — Interação existente em CeruleanTrashedHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Homem de meia-idade](../../../../data/maps/objects/CeruleanBadgeHouse.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeruleanBadgeHouse.asm#L26) · [Rotina](../../../../scripts/CeruleanBadgeHouse.asm#L12). “A insígnia Cascade ajuda o ataque e permite usar Cut fora da batalha. Guardei a técnica para uma árvore no caminho.”
+  - Original catalogado — `The ATTACK of all Pokémon increases a little bit. It also lets you use FLASH any- time you desire.`.
+  - Exibição — Interação existente em CeruleanBadgeHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Garota](../../../../data/maps/objects/CeruleanMelaniesHouse.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeruleanMelaniesHouse.asm#L1) · [Rotina](../../../../scripts/CeruleanMelaniesHouse.asm#L12). “Cuido dos Pokémon feridos que chegam aqui. Bulbasaur já se recuperou e precisa de alguém que o acompanhe.”
+  - Original catalogado — `I take care of injured Pokémon. I nursed this BULBASAUR back to health. It needs a good trainer to take care of it now.`.
+  - Exibição — Interação existente em CeruleanMelaniesHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/CeruleanCity.asm#L40) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeruleanCity.asm#L102) · [Rotina](../../../../scripts/CeruleanCity.asm#L327). “Ser treinador é escolher entre treinar e deixar o parceiro descansar. Hoje escolhi descansar.”
+  - Original catalogado — `You're a trainer too? Collecting, fighting, it's a tough life.`.
+  - Exibição — Interação existente em CeruleanCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/CeruleanGym.asm#L18) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/CeruleanGym.asm#L83) · [Rotina](../../../../scripts/CeruleanGym.asm#L152). “Quando Misty observa a água do tanque, sei que a próxima troca de Pokémon vai surpreender.”
+  - Original catalogado — `You have to face other trainers to find out how good you really are.`.
+  - Exibição — Interação existente em CeruleanGym. Manter as condições originais; conferir o ponto de inserção na rotina.

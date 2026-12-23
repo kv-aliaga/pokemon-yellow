@@ -219,3 +219,35 @@ Distribuição após a fisgada.
 | Tentacool | 20 | 102/256 (39,84%) |
 | Tentacruel | 20, 40 | 103/256 (40,23%) |
 | Staryu | 30 | 51/256 (19,92%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Anomalia na água.
+**Eventos de referência** — Yellow: ligação marítima e Seafoam Islands. Hack: encontro com MissingNo. após ler a página da Mansion e usar Surf.
+**Referências narrativas** — [missingno](../../arcs/missingno.md).
+**Conhecimento local** — Nadadores só podem relatar a interferência que perceberam.
+**Continuidade** — O registro da Mansion dá sentido à anomalia nesta rota.
+
+- [Nadador](../../../../../data/maps/objects/Route20.asm#L26) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route20.asm#L1) · [Rotina](../../../../../scripts/Route20.asm#L136). “Vi um tremor na água, como se a imagem se quebrasse por um instante.”
+
+- [Nadador](../../../../../data/maps/objects/Route20.asm#L27) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route20.asm#L15) · [Rotina](../../../../../scripts/Route20.asm#L142). “Na travessia, mantenho os olhos na corrente. A última onda me afastou bastante da margem.”
+
+**Exibição** — Os relatos costeiros são rumores. O encontro existente verifica leitura da página da Mansion, Surf e captura anterior; manter essa condição separada da fala.
+
+### Expansão de diálogos
+
+Condições narrativas — O relato da água quebrada é uma pista opcional. O encontro com MissingNo. mantém as condições de leitura, Surf e captura registradas no script.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Nadador](../../../../../data/maps/objects/Route20.asm#L28) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route20.asm#L39) · [Rotina](../../../../../scripts/Route20.asm#L148). “Fico boiando para observar os peixes. Uma vez a água pareceu se quebrar bem diante dos meus olhos.”
+  - Original catalogado — `Want to float with me?`.
+  - Exibição — Interação existente em Route20. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Nadador](../../../../../data/maps/objects/Route20.asm#L29) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route20.asm#L54) · [Rotina](../../../../../scripts/Route20.asm#L154). “Na minha folga, nado até onde ainda consigo ver a margem. A volta exige mais fôlego do que a ida.”
+  - Original catalogado — `SEAFOAM used to be one island!`.
+  - Exibição — Interação existente em Route20. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Nadador](../../../../../data/maps/objects/Route20.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route20.asm#L68) · [Rotina](../../../../../scripts/Route20.asm#L160). “Meu parceiro gosta de disputar distância. Eu marco o ponto de retorno antes que ele se empolgue.”
+  - Original catalogado — `I should've been buffing up my Pokémon, not me!`.
+  - Exibição — Interação existente em Route20. Manter as condições originais; conferir o ponto de inserção na rotina.

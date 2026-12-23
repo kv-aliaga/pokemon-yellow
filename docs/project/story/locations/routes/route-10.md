@@ -169,3 +169,24 @@ Distribuição após a fisgada.
 | Krabby | 15, 20 | 178/256 (69,53%) |
 | Horsea | 10 | 51/256 (19,92%) |
 | Kingler | 25 | 27/256 (10,55%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Energia e passagem.
+**Eventos de referência** — Yellow: Rock Tunnel, centro Pokémon e acesso à Power Plant. Hack: sem cena própria definida.
+**Conhecimento local** — Exploradores conhecem a passagem e a instalação próxima.
+**Continuidade** — A usina contrasta com o silêncio de Rock Tunnel.
+
+- [Super Nerd](../../../../../data/maps/objects/Route10.asm#L25) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route10.asm#L1) · [Rotina](../../../../../scripts/Route10.asm#L45). “Há uma usina perto daqui. Mesmo abandonada, a região abriga Pokémon elétricos.”
+
+- [Montanhista](../../../../../data/maps/objects/Route10.asm#L26) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route10.asm#L18) · [Rotina](../../../../../scripts/Route10.asm#L63). “Leve luz para o túnel. Eu só entendi isso depois de me perder.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Super Nerd](../../../../../data/maps/objects/Route10.asm#L27) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route10.asm#L45) · [Rotina](../../../../../scripts/Route10.asm#L81). “Trouxe meu Pokémon para perto da usina. Ele percebe uma mudança de energia antes de mim.”
+  - Original catalogado — `I don't like you for beating me!`.
+  - Exibição — Interação existente em Route10. Manter as condições originais; conferir o ponto de inserção na rotina.

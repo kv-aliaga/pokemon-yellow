@@ -101,3 +101,16 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Daycare.asm). · 
 - Diálogo — *“Thank you! Here's your Pokémon!”* · [Texto](../../../../../text/Daycare.asm#L89)
 - Diálogo — *“Hey, you don't have enough ¥!”* · [Texto](../../../../../text/Daycare.asm#L94)
 - Rotina — [Interação](../../../../../scripts/Daycare.asm#L8).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Desvio urbano.
+**Eventos de referência** — Yellow: portão de Saffron fechado e passagem subterrânea. Hack: ocupação de Saffron.
+**Conhecimento local** — Guardas e viajantes conhecem o bloqueio, sem saber sua causa secreta.
+**Continuidade** — A passagem leva à Route 6 enquanto o acesso a Saffron está fechado.
+
+- [Guarda](../../../../../data/maps/objects/Route5Gate.asm#L16) · Interação existente · [Texto](../../../../../text/SaffronGates.asm#L1) · [Rotina](../../../../../scripts/Route5Gate.asm#L70). “O portão de Saffron está fechado. Use a passagem subterrânea para chegar à Route 6.”
+
+- Complemento da fala anterior — “Todo mundo que ia trabalhar em Saffron está dando a volta por baixo.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.

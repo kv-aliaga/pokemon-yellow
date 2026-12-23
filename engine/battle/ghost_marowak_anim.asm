@@ -16,7 +16,7 @@ MarowakAnim:
 	ld [wChangeMonPicEnemyTurnSpecies], a
 	ld a, $1
 	ldh [hWhoseTurn], a
-	callfar ChangeMonPic
+	call LoadGhostMarowakPic
  ; alternate between black and light gray 8 times.
  ; this makes the ghost's body appear to flash
 	ld d, $80
@@ -50,6 +50,31 @@ MarowakAnim:
 	ldh [hAutoBGTransferEnabled], a ; enable BG transfer so the BG Marowak pic will be visible after the sprite one is cleared
 	call Delay3
 	jp ClearSprites
+
+; Use the spectral artwork only for the revealed tower encounter.
+LoadGhostMarowakPic:
+	ld a, RESTLESS_SOUL
+	ld [wCurPartySpecies], a
+	ld [wCurSpecies], a
+	xor a
+	ld [wSpriteFlipped], a
+	call GetMonHeader
+	ld a, LOW(GhostMarowakPic)
+	ld [wSpriteInputPtr], a
+	ld a, HIGH(GhostMarowakPic)
+	ld [wSpriteInputPtr + 1], a
+	ld a, BANK(GhostMarowakPic)
+	call UncompressSpriteData
+	xor a
+	ld [wSpriteFlipped], a
+	ld a, $66
+	ld [wMonHSpriteDim], a
+	ld c, a
+	ld de, vFrontPic
+	call LoadUncompressedSpriteData
+	callfar CopyGhostMarowakPicToTilemap
+	ld b, SET_PAL_BATTLE
+	jp RunPaletteCommand
 
 ; copies a mon pic's from background VRAM to sprite VRAM and sets up OAM
 CopyMonPicFromBGToSpriteVRAM:

@@ -1101,3 +1101,103 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/SilphCoElevator.asm)
 
 - Posição — (3, 0).
 - Rotina — [Interação](../../../../scripts/SilphCoElevator.asm#L83).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Obediência e tensão.
+**Eventos de referência** — Yellow: prédio ocupado e resgate do presidente. Hack: Silph Sync, chave e Sabrina.
+**Referências narrativas** — [08-saffron](../acts/08-saffron.md) · [silph-sync](../world/silph-sync.md).
+**Conhecimento local** — Funcionários conhecem ordens recebidas e calibração conforme o setor.
+**Continuidade** — A chave de Cinnabar permite a Sabrina neutralizar o sinal.
+
+- [Funcionária da Silph](../../../../data/maps/objects/SilphCo2F.asm#L23) · Interação existente · [Texto](../../../../text/SilphCo2F.asm#L1) · [Rotina](../../../../scripts/SilphCo2F.asm#L115). “A ordem chegou pelo emissor. Eu me lembro de ouvir a voz e depois seguir pelo corredor.”
+
+- [Cientista](../../../../data/maps/objects/SilphCo2F.asm#L24) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/SilphCo2F.asm#L34) · [Rotina](../../../../scripts/SilphCo2F.asm#L151). “O emissor se ajusta ao ritmo psíquico do alvo. A chave permite emitir a frequência inversa.”
+
+**Exibição** — A fala sobre a chave exige acesso ao manual ou conhecimento técnico do funcionário. A chave e a neutralização são planejadas.
+
+### Expansão de diálogos
+
+Condições narrativas — Exibir referências à ocupação enquanto a Silph estiver tomada. As falas sobre o quadro e a frequência exigem conhecimento técnico do aparelho. Após a liberação, usar a rotina normal ou registrar uma lembrança em variante futura. A chave e o sinal dependem dos eventos planejados.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo6F.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo6F.asm#L68) · [Rotina](../../../../scripts/SilphCo6F.asm#L151). “Meu irmão dizia que bastava seguir as ordens. Depois ouvi uma voz no emissor que ele nunca reconheceu.”
+  - Original catalogado — `No matter! My brothers will avenge me!`.
+  - Exibição — Interação existente em SilphCo6F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo7F.asm#L33) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo7F.asm#L109) · [Rotina](../../../../scripts/SilphCo7F.asm#L393). “No sétimo andar, os arquivos ficam atrás de portas numeradas. Ainda sei a sequência de cor.”
+  - Original catalogado — `Despite your age, you are a skilled trainer!`.
+  - Exibição — Interação existente em SilphCo7F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo5F.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo5F.asm#L23) · [Rotina](../../../../scripts/SilphCo5F.asm#L115). “O elevador trazia visitantes sem crachá. Eu conferia os nomes na lista antes de abrir a porta.”
+  - Original catalogado — `It's not smart to pick a fight with TEAM ROCKET!`.
+  - Exibição — Interação existente em SilphCo5F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo4F.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo4F.asm#L21) · [Rotina](../../../../scripts/SilphCo4F.asm#L130). “A central recebe chamadas de fora. Desde a ocupação, deixamos o telefone tocar até parar.”
+  - Original catalogado — `Fwahahaha! My BOSS has been after this place!`.
+  - Exibição — Interação existente em SilphCo4F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo8F.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo8F.asm#L21) · [Rotina](../../../../scripts/SilphCo8F.asm#L114). “Entre os andares, o elevador parou por um instante. Eu contei os segundos até a luz voltar.”
+  - Original catalogado — `If you don't turn back, I'll call for backup!`.
+  - Exibição — Interação existente em SilphCo8F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo10F.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo10F.asm#L22) · [Rotina](../../../../scripts/SilphCo10F.asm#L60). “O chefe riscou o nome do destinatário na requisição. Eu ainda tenho de entregar a caixa.”
+  - Original catalogado — `Nice try, but the boardroom is up one more floor!`.
+  - Exibição — Interação existente em SilphCo10F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo2F.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo2F.asm#L61) · [Rotina](../../../../scripts/SilphCo2F.asm#L157). “Trabalhei neste laboratório. Os modelos de Poké Ball registram dados de maneiras diferentes.”
+  - Original catalogado — `Can you solve the maze in here?`.
+  - Exibição — Interação existente em SilphCo2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo3F.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo3F.asm#L22) · [Rotina](../../../../scripts/SilphCo3F.asm#L92). “O crachá não abre todas as portas. O pessoal da segurança mudou as permissões.”
+  - Original catalogado — `A hint? You can open doors with a CARD KEY!`.
+  - Exibição — Interação existente em SilphCo3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo9F.asm#L21) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo9F.asm#L25) · [Rotina](../../../../scripts/SilphCo9F.asm#L175). “A voz mandou que eu ficasse aqui. Não consigo lembrar quem ligou o aparelho.”
+  - Original catalogado — `If I had started as a trainer at your age...`.
+  - Exibição — Interação existente em SilphCo9F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo11F.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo11F.asm#L111) · [Rotina](../../../../scripts/SilphCo11F.asm#L578). “A caixa lacrada para a presidência pesa pouco. O chefe mandou carregá-la com as duas mãos.”
+  - Original catalogado — `Watch your step, my BOSS likes his Pokémon tough!`.
+  - Exibição — Interação existente em SilphCo11F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo6F.asm#L32) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo6F.asm#L87) · [Rotina](../../../../scripts/SilphCo6F.asm#L169). “Fui transferido para a filial de Wyndon. Até hoje não entendi o motivo da mudança.”
+  - Original catalogado — `WYNDON BRANCH? It's in Galar's WILD AREA!`.
+  - Exibição — Interação existente em SilphCo6F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo7F.asm#L34) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo7F.asm#L125) · [Rotina](../../../../scripts/SilphCo7F.asm#L411). “Você olhou meu uniforme e achou que eu era da Silph? Funcionou com outros também.”
+  - Original catalogado — `Doesn't matter. My brothers will repay the favor!`.
+  - Exibição — Interação existente em SilphCo7F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo5F.asm#L31) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo5F.asm#L40) · [Rotina](../../../../scripts/SilphCo5F.asm#L133). “Neste andar pesquisamos a tecnologia das Poké Balls. Cada protótipo tem uma ficha de teste.”
+  - Original catalogado — `We worked on the ultimate # BALL which would catch anything!`.
+  - Exibição — Interação existente em SilphCo5F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo4F.asm#L27) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo4F.asm#L37) · [Rotina](../../../../scripts/SilphCo4F.asm#L148). “O chefe chama meus Pokémon de soldados. Eu lembro de ter escolhido cada um pelo nome.”
+  - Original catalogado — `The doors are electronically locked! A CARD KEY opens them!`.
+  - Exibição — Interação existente em SilphCo4F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo8F.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo8F.asm#L37) · [Rotina](../../../../scripts/SilphCo8F.asm#L120). “Desliguei o painel, mas a ordem continuou chegando. O manual menciona uma frequência de referência.”
+  - Original catalogado — `So, what do you think of SILPH BUILDING's maze?`.
+  - Exibição — Interação existente em SilphCo8F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo10F.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo10F.asm#L38) · [Rotina](../../../../scripts/SilphCo10F.asm#L66). “O quadro de calibração mostra a frequência de referência. Os engenheiros anotam cada ajuste antes de inverter o sinal.”
+  - Original catalogado — `Are you satisfied with beating me? Then go on home!`.
+  - Exibição — Interação existente em SilphCo10F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo2F.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo2F.asm#L75) · [Rotina](../../../../scripts/SilphCo2F.asm#L163). “O uniforme não basta para entrar no laboratório. A lista de acesso está comigo.”
+  - Original catalogado — `Diamond-shaped tiles are teleport blocks! They're hi-tech transporters!`.
+  - Exibição — Interação existente em SilphCo2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo3F.asm#L27) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo3F.asm#L39) · [Rotina](../../../../scripts/SilphCo3F.asm#L110). “Eu pesquisava materiais para Poké Balls. Agora tenho de entregar meus resultados aos Rockets.”
+  - Original catalogado — `Humph... TEAM ROCKET said that if I helped them, they'd let me study Pokémon!`.
+  - Exibição — Interação existente em SilphCo3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SilphCo9F.asm#L22) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo9F.asm#L42) · [Rotina](../../../../scripts/SilphCo9F.asm#L181). “Se um Pokémon resiste a uma ordem, observo primeiro a reação dele. Às vezes o problema está no comando.”
+  - Original catalogado — `Exploiting weak spots does work! Think about element types!`.
+  - Exibição — Interação existente em SilphCo9F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/SilphCo6F.asm#L33) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/SilphCo6F.asm#L103) · [Rotina](../../../../scripts/SilphCo6F.asm#L187). “Passei a manhã encaminhando chamadas para o mesmo ramal. Só depois percebi que ninguém atendia.”
+  - Original catalogado — `If you stand for justice, you betray evil!`.
+  - Exibição — Interação existente em SilphCo6F. Manter as condições originais; conferir o ponto de inserção na rotina.

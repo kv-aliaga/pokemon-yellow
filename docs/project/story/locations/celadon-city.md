@@ -1201,3 +1201,145 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/CeladonHotel.asm). �
 - [Declaração](../../../../data/events/hidden_events.asm#L466) · [Rotina](../../../../engine/events/hidden_events/bench_guys.asm#L1).
 - Ação — Fala ao interagir pelo lado indicado.
 - *“My sis brought me on this vacation!”* · [Texto](../../../../data/text/text_2.asm#L286)
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Brilho comercial e suspeita.
+**Eventos de referência** — Yellow: Game Corner e esconderijo. Hack: documentos financiam pesquisa genética e Giovanni comenta a fuga de Mew.
+**Referências narrativas** — [07-celadon](../acts/07-celadon.md).
+**Conhecimento local** — Moradores percebem dinheiro e entregas; os registros internos pertencem à Rocket.
+**Continuidade** — O dinheiro liga Mt. Moon ao projeto de Cinnabar e à operação em Saffron.
+
+- [Membro da Rocket](../../../../data/maps/objects/CeladonCity.asm#L50) · Interação existente · [Texto](../../../../text/CeladonCity.asm#L79) · [Rotina](../../../../scripts/CeladonCity.asm#L106). “Os prêmios do Game Corner mudam de lugar toda manhã. Ontem vi uma fila crescer antes de abrirem o balcão.”
+
+- [Senhor idoso](../../../../data/maps/objects/CeladonCity.asm#L46) · Interação existente · [Texto](../../../../text/CeladonCity.asm#L22) · [Rotina](../../../../scripts/CeladonCity.asm#L51). “Ouvi falar de um comprador de fósseis. Pagava mais pelos fragmentos que ninguém queria.”
+
+**Exibição** — Os relatos precedem a derrota de Giovanni. Após a vitória, mencionar a investigação encerrada sem revelar documentos que o morador não leu.
+
+### Variantes por progresso
+
+- **Após a derrota de Giovanni** · [Membro da Rocket](../../../../data/maps/objects/CeladonCity.asm#L50) — “A polícia fez perguntas sobre as entregas do Game Corner. Ninguém aqui sabia ao certo para onde iam.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Condições narrativas — As falas sobre pagamentos e cartaz cabem aos agentes enquanto a operação estiver ativa. Após a derrota de Giovanni, usar a variante de repercussão quando aplicável. As falas comerciais mantêm os serviços originais.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Membro da Rocket](../../../../data/maps/objects/GameCorner.asm#L36) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/GameCorner.asm#L173) · [Rotina](../../../../scripts/GameCorner.asm#L425). “O cartaz parece comum, mas ninguém pode mexer nele. O chefe mandou vigiar o tempo todo.”
+  - Original catalogado — `Our hideout might be discovered! I better tell BOSS!`.
+  - Exibição — Interação existente em GameCorner. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/CeladonGym.asm#L24) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/CeladonGym.asm#L136) · [Rotina](../../../../scripts/CeladonGym.asm#L202). “Depois do treino, conto as folhas novas. As plantas também precisam de tempo para crescer.”
+  - Original catalogado — `Oh, you weren't peeping? We get a lot of gawkers!`.
+  - Exibição — Interação existente em CeladonGym. Preservar o estado e a conclusão da batalha.
+
+- [Menina](../../../../data/maps/objects/CeladonCity.asm#L43) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonCity.asm#L1) · [Rotina](../../../../scripts/CeladonCity.asm#L39). “Meu Koffing parecia assustador. Agora ele fica perto de mim quando sente cheiro de comida.”
+  - Original catalogado — `I got my KOFFING from my friend! We get along now, because I was very nice to it!`.
+  - Exibição — Interação existente em CeladonCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cozinheiro](../../../../data/maps/objects/CeladonDiner.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonDiner.asm#L1) · [Rotina](../../../../scripts/CeladonDiner.asm#L13). “Estamos em nosso intervalo. Até o caldo fica melhor depois que a cozinha esfria.”
+  - Original catalogado — `Hi! We're taking a break now.`.
+  - Exibição — Interação existente em CeladonDiner. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Gameboy Kid](../../../../data/maps/objects/CeladonMart3F.asm#L32) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart3F.asm#L1) · [Rotina](../../../../scripts/CeladonMart3F.asm#L29). “O número de identificação fica registrado junto do nome de quem capturou. Trocar de dono não apaga esse registro.”
+  - Original catalogado — `Captured Pokémon are registered with an ID No. and OT, the name of the Original Trainer that caught it!`.
+  - Exibição — Interação existente em CeladonMart3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Senhor idoso](../../../../data/maps/objects/CeladonChiefHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonChiefHouse.asm#L1) · [Rotina](../../../../scripts/CeladonChiefHouse.asm#L11). “Ouvi o tilintar das moedas até tarde. O gerente diz que uma boa noite paga a semana inteira.”
+  - Original catalogado — `Hehehe! The slots just reel in the dough, big time!`.
+  - Exibição — Interação existente em CeladonChiefHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Senhora idosa](../../../../data/maps/objects/CeladonHotel.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonHotel.asm#L1) · [Rotina](../../../../scripts/CeladonHotel.asm#L10). “Os quartos estão cheios. Alguns hóspedes vieram para a feira, outros só querem ver as lojas.”
+  - Original catalogado — `Pokémon? No, this is a hotel for people. We're full up.`.
+  - Exibição — Interação existente em CeladonHotel. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Homem de meia-idade](../../../../data/maps/objects/CeladonMart2F.asm#L21) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart2F.asm#L1) · [Rotina](../../../../scripts/CeladonMart2F.asm#L12). “Comprei Super Repel para voltar pela estrada. Meu parceiro ainda prefere caminhar fora da grama.”
+  - Original catalogado — `SUPER REPEL keeps weak Pokémon at bay... Hmm, it's a more powerful REPEL!`.
+  - Exibição — Interação existente em CeladonMart2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/CeladonMart4F.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart4F.asm#L1) · [Rotina](../../../../scripts/CeladonMart4F.asm#L11). “Escolher um presente para Copycat é difícil. Ela já conhece todos os modelos de bonecos desta loja.”
+  - Original catalogado — `I'm getting a gift for COPYCAT in CERULEAN CITY. It's got to be a # DOLL. They are trendy!`.
+  - Exibição — Interação existente em CeladonMart4F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/CeladonMart5F.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart5F.asm#L1) · [Rotina](../../../../scripts/CeladonMart5F.asm#L13). “Calcium ajuda a desenvolver a capacidade especial. Leia a etiqueta antes de escolher o suplemento.”
+  - Original catalogado — `Pokémon ability enhancers can be bought only here. Use CALCIUM to increase SPECIAL abilities. Use CARBOS to increase SPEED.`.
+  - Exibição — Interação existente em CeladonMart5F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../data/maps/objects/CeladonMartRoof.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMartRoof.asm#L97) · [Rotina](../../../../scripts/CeladonMartRoof.asm#L222). “Minha irmã sai para treinar cedo. De manhã ela ainda pede que eu amarre os cadarços.”
+  - Original catalogado — `My sister is a trainer, believe it or not. But, she's so immature, she drives me nuts!`.
+  - Exibição — Interação existente em CeladonMartRoof. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/CeladonPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonPokecenter.asm#L1) · [Rotina](../../../../scripts/CeladonPokecenter.asm#L19). “Uma Poké Flute pode despertar Pokémon adormecidos. O som viaja até eles de um jeito curioso.”
+  - Original catalogado — `# FLUTE awakens Pokémon with a sound that only they can hear!`.
+  - Exibição — Interação existente em CeladonPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../data/maps/objects/GameCornerPrizeRoom.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/GameCornerPrizeRoom.asm#L9) · [Rotina](../../../../scripts/GameCornerPrizeRoom.asm#L17). “Ganhei moedas suficientes para um prêmio. Passei mais tempo escolhendo do que jogando.”
+  - Original catalogado — `I had a major haul today!`.
+  - Exibição — Interação existente em GameCornerPrizeRoom. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Dama](../../../../data/maps/objects/GameCorner.asm#L26) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/GameCorner.asm#L1) · [Rotina](../../../../scripts/GameCorner.asm#L140). “As moedas são trocadas por prêmios aqui ao lado. Guarde sua caixa de moedas para fazer a troca.”
+  - Original catalogado — `Welcome! You can exchange your coins for fabulous prizes next door.`.
+  - Exibição — Interação existente em GameCorner. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/CeladonGym.asm#L22) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/CeladonGym.asm#L100) · [Rotina](../../../../scripts/CeladonGym.asm#L166). “No corredor do ginásio, espere sua vez de passar. As flores precisam de espaço também.”
+  - Original catalogado — `Bleaah! I hope ERIKA wipes you out!`.
+  - Exibição — Interação existente em CeladonGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Senhor idoso](../../../../data/maps/objects/CeladonCity.asm#L44) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonCity.asm#L10) · [Rotina](../../../../scripts/CeladonCity.asm#L43). “Venho ao ginásio sentir o perfume das flores. Saio de lá com vontade de cuidar do jardim.”
+  - Original catalogado — `Heheh! This GYM is great! It's full of women!`.
+  - Exibição — Interação existente em CeladonCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mulher de meia-idade](../../../../data/maps/objects/CeladonDiner.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonDiner.asm#L8) · [Rotina](../../../../scripts/CeladonDiner.asm#L17). “Meu parceiro ficou fraco na subida. Uma visita à loja de remédios nos salvou de voltar carregados.”
+  - Original catalogado — `My Pokémon are weak, so I often have to go to the DRUG STORE.`.
+  - Exibição — Interação existente em CeladonDiner. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Gameboy Kid](../../../../data/maps/objects/CeladonMart3F.asm#L33) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart3F.asm#L11) · [Rotina](../../../../scripts/CeladonMart3F.asm#L33). “Meu amigo quer trocar Graveler por Kangaskhan. Vou perguntar se ele já pensou no tamanho da sala.”
+  - Original catalogado — `All right! My buddy's going to trade me his KANGASKHAN for my GRAVELER!`.
+  - Exibição — Interação existente em CeladonMart3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/CeladonChiefHouse.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonChiefHouse.asm#L7) · [Rotina](../../../../scripts/CeladonChiefHouse.asm#L15). “As caixas de prêmios saíram com a marca do Game Corner, chefe. O recibo ficou na mesa dos fundos.”
+  - Original catalogado — `CHIEF! We just shipped 2000 Pokémon as slot prizes!`.
+  - Exibição — Interação existente em CeladonChiefHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Dama](../../../../data/maps/objects/CeladonHotel.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonHotel.asm#L9) · [Rotina](../../../../scripts/CeladonHotel.asm#L14). “Vim com minha família conhecer a cidade. Ainda não conseguimos sair da seção de presentes.”
+  - Original catalogado — `I'm on vacation with my brother and boy friend. CELADON is such a pretty city!`.
+  - Exibição — Interação existente em CeladonHotel. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Garota](../../../../data/maps/objects/CeladonMart2F.asm#L22) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart2F.asm#L10) · [Rotina](../../../../scripts/CeladonMart2F.asm#L16). “Para viagens longas, levo Revive. Confiro a quantidade antes de cada saída.”
+  - Original catalogado — `For long outings, you should buy REVIVE.`.
+  - Exibição — Interação existente em CeladonMart2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/CeladonMart4F.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart4F.asm#L11) · [Rotina](../../../../scripts/CeladonMart4F.asm#L15). “Uma Poké Doll pode distrair um Pokémon selvagem e ajudar a fugir. Guardei uma na mochila.”
+  - Original catalogado — `I heard something useful. You can run from wild Pokémon by distracting them with a # DOLL!`.
+  - Exibição — Interação existente em CeladonMart4F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Marinheiro](../../../../data/maps/objects/CeladonMart5F.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMart5F.asm#L14) · [Rotina](../../../../scripts/CeladonMart5F.asm#L17). “Protein e Iron têm usos diferentes. Estou comparando os suplementos com o que anotei nos treinos.”
+  - Original catalogado — `I'm here for Pokémon ability enhancers. PROTEIN increases ATTACK power. IRON increases DEFENSE!`.
+  - Exibição — Interação existente em CeladonMart5F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Menina](../../../../data/maps/objects/CeladonMartRoof.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonMartRoof.asm#L1) · [Rotina](../../../../scripts/CeladonMartRoof.asm#L226). “No terraço, gosto de escolher uma bebida diferente a cada visita. Hoje fiquei olhando a máquina por muito tempo.”
+  - Original catalogado — `Give her which drink?`.
+  - Exibição — Interação existente em CeladonMartRoof. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Dama](../../../../data/maps/objects/CeladonPokecenter.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonPokecenter.asm#L8) · [Rotina](../../../../scripts/CeladonPokecenter.asm#L23). “Desci de bicicleta até Fuchsia e precisei voltar por outro caminho. Minhas pernas ainda lembram.”
+  - Original catalogado — `I rode uphill on CYCLING ROAD from FUCHSIA!`.
+  - Exibição — Interação existente em CeladonPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Homem de meia-idade](../../../../data/maps/objects/GameCorner.asm#L28) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/GameCorner.asm#L47) · [Rotina](../../../../scripts/GameCorner.asm#L233). “Da rua dá para ouvir as máquinas do Game Corner. O movimento aumenta quando as lojas fecham.”
+  - Original catalogado — `Keep this quiet. It's rumored that this place is run by TEAM ROCKET.`.
+  - Exibição — Interação existente em GameCorner. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Dama](../../../../data/maps/objects/CeladonGym.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/CeladonGym.asm#L116) · [Rotina](../../../../scripts/CeladonGym.asm#L184). “Fiquei olhando os canteiros do ginásio. Uma folha nova já cobre a marca que fiz ontem.”
+  - Original catalogado — `Grass-type Pokémon are tough against the water-type! They also have an edge on rock and ground Pokémon!`.
+  - Exibição — Interação existente em CeladonGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Garota](../../../../data/maps/objects/CeladonCity.asm#L45) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonCity.asm#L16) · [Rotina](../../../../scripts/CeladonCity.asm#L47). “O ginásio parece uma estufa. Até o chão muda de cheiro depois que regam as plantas.”
+  - Original catalogado — `The GAME CORNER is bad for our city's image!`.
+  - Exibição — Interação existente em CeladonCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Homem de meia-idade](../../../../data/maps/objects/CeladonDiner.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/CeladonDiner.asm#L15) · [Rotina](../../../../scripts/CeladonDiner.asm#L21). “Ouvi dizer que há um porão sob o Game Corner. O cozinheiro pediu que eu baixasse a voz.”
+  - Original catalogado — `Psst! There's a basement under the GAME CORNER.`.
+  - Exibição — Interação existente em CeladonDiner. Manter as condições originais; conferir o ponto de inserção na rotina.

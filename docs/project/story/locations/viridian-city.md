@@ -597,3 +597,73 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/ViridianGym.asm). ·
 - Ação — A mensagem muda após obter a insígnia.
 - *“Pokémon GYM LEADER: <br>WINNING TRAINERS: &lt;RIVAL&gt;”* · [Texto](../../../../data/text/text_2.asm#L142)
 - *“Pokémon GYM LEADER: <br>WINNING TRAINERS: &lt;RIVAL&gt; &lt;PLAYER&gt;”* · [Texto](../../../../data/text/text_2.asm#L154)
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Desconfiança e silêncio.
+**Eventos de referência** — Yellow: ginásio fechado no início. Hack: base da Rocket e confronto com Giovanni; Blue assume após a Liga.
+**Referências narrativas** — [02-viridian-pewter](../acts/02-viridian-pewter.md) · [10-viridian-gym](../acts/10-viridian-gym.md).
+**Conhecimento local** — Moradores observam entradas e saídas sem conhecer o projeto de Giovanni.
+**Continuidade** — Mt. Moon mostra o que a organização procura; a volta ao ginásio revela quem o controla.
+
+- [Jovem treinador](../../../../data/maps/objects/ViridianCity.asm#L30) · Interação existente · [Texto](../../../../text/ViridianCity.asm#L38) · [Rotina](../../../../scripts/ViridianCity.asm#L277). “O ginásio continua fechado. Mesmo assim, vi gente entrando pela porta da frente.”
+
+- [Garota](../../../../data/maps/objects/ViridianCity.asm#L33) · Interação existente · [Texto](../../../../text/ViridianCity.asm#L82) · [Rotina](../../../../scripts/ViridianCity.asm#L292). “Carregavam caixas cobertas. Perguntei pelo líder e ninguém respondeu.”
+
+**Exibição** — As falas sobre caixas são rumores anteriores à revelação de Giovanni. Após a Liga, revisar para refletir Blue como líder. Variantes dependem de eventos da hack.
+
+### Variantes por progresso
+
+- **Após a primeira Liga, com Blue no ginásio** · [Jovem treinador](../../../../data/maps/objects/ViridianCity.asm#L30) — “O ginásio voltou a receber desafios. Ouvi dizer que Blue assumiu o lugar.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Condições narrativas — Os relatos de entradas no ginásio cabem antes da revelação de Giovanni. Após a primeira Liga, usar a variante de Blue. Preservar os testes de acesso ao ginásio.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../data/maps/objects/ViridianGym.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/ViridianGym.asm#L98) · [Rotina](../../../../scripts/ViridianGym.asm#L279). “Atrás do escudo, espero o adversário decidir para onde vai. Você demorou a encontrar meu parceiro.”
+  - Original catalogado — `You need power to keep up with our GYM LEADER!`.
+  - Exibição — Interação existente em ViridianGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../data/maps/objects/ViridianCity.asm#L31) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianCity.asm#L49) · [Rotina](../../../../scripts/ViridianCity.asm#L282). “No ginásio fechado, ouvi passos no piso de cima. O cartaz da porta continua sem nome.”
+  - Original catalogado — `This Pokémon GYM is always closed. I wonder who the LEADER is?`.
+  - Exibição — Interação existente em ViridianCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Brunette Girl](../../../../data/maps/objects/ViridianSchoolHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianSchoolHouse.asm#L1) · [Rotina](../../../../scripts/ViridianSchoolHouse.asm#L11). “Estou tentando decorar o que cada espécie aprende. A professora sempre manda conferir o quadro.”
+  - Original catalogado — `Whew! I'm trying to memorize all my notes.`.
+  - Exibição — Interação existente em ViridianSchoolHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/ViridianMart.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianMart.asm#L23) · [Rotina](../../../../scripts/ViridianMart.asm#L105). “A loja voltou a receber itens. Hoje procurei uma Parlyz Heal para a viagem.”
+  - Original catalogado — `This shop sells a lot of PARLYZ HEALs.`.
+  - Exibição — Interação existente em ViridianMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/ViridianPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianPokecenter.asm#L1) · [Rotina](../../../../scripts/ViridianPokecenter.asm#L16). “Aquele PC do Centro permite acessar seus itens. A recepcionista me mostrou onde fica.”
+  - Original catalogado — `You can use that PC in the corner. The receptionist told me. So kind!`.
+  - Exibição — Interação existente em ViridianPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Menina](../../../../data/maps/objects/ViridianNicknameHouse.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianNicknameHouse.asm#L11) · [Rotina](../../../../scripts/ViridianNicknameHouse.asm#L15). “Meu pai gosta de dar apelidos. Às vezes escolhe um antes de descobrir a espécie.”
+  - Original catalogado — `My Daddy loves Pokémon too.`.
+  - Exibição — Interação existente em ViridianNicknameHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Montanhista](../../../../data/maps/objects/ViridianGym.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/ViridianGym.asm#L114) · [Rotina](../../../../scripts/ViridianGym.asm#L297). “Atrás daquela parede, meu parceiro espera o adversário escolher por onde passar.”
+  - Original catalogado — `I'm still not worthy!`.
+  - Exibição — Interação existente em ViridianGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/ViridianCity.asm#L32) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianCity.asm#L62) · [Rotina](../../../../scripts/ViridianCity.asm#L287). “Há dois tipos de Pokémon parecidos com lagartas por aqui. Olhe a cabeça para distinguir os dois.”
+  - Original catalogado — `You want to know about the 2 kinds of caterpillar Pokémon?`.
+  - Exibição — Interação existente em ViridianCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../data/maps/objects/ViridianSchoolHouse.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianSchoolHouse.asm#L14) · [Rotina](../../../../scripts/ViridianSchoolHouse.asm#L15). “O quadro mostra a diferença entre ganhar experiência e subir de nível. Confira a última linha.”
+  - Original catalogado — `Okay! Be sure to read the blackboard carefully!`.
+  - Exibição — Interação existente em ViridianSchoolHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/ViridianMart.asm#L18) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianMart.asm#L29) · [Rotina](../../../../scripts/ViridianMart.asm#L109). “Vim buscar Potion para a estrada. Sempre separo uma para o parceiro que anda à frente.”
+  - Original catalogado — `The shop finally has some POTIONs in stock.`.
+  - Exibição — Interação existente em ViridianMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/ViridianPokecenter.asm#L20) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/ViridianPokecenter.asm#L9) · [Rotina](../../../../scripts/ViridianPokecenter.asm#L20). “Nos Centros Pokémon, recuperar a equipe não custa nada. Eu devia ter parado no último.”
+  - Original catalogado — `There's a Pokémon CENTER in every town ahead. They don't charge any money either!`.
+  - Exibição — Interação existente em ViridianPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.

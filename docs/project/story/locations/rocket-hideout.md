@@ -436,3 +436,39 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/RocketHideoutElevato
 - Posição — (1, 1).
 - Diálogo — *“It appears to need a key.”* · [Texto](../../../../text/RocketHideoutElevator.asm#L1)
 - Rotina — [Interação](../../../../scripts/RocketHideoutElevator.asm#L67).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Burocracia secreta e controle.
+**Eventos de referência** — Yellow: esconderijo e Giovanni. Hack: documentos de financiamento, fuga de Mew e Ditto.
+**Referências narrativas** — [07-celadon](../acts/07-celadon.md) · [team-rocket](../arcs/team-rocket.md).
+**Conhecimento local** — Agentes conhecem suas tarefas; documentos internos revelam parcelas do projeto.
+**Continuidade** — O Game Corner financia a pesquisa que chega a Cinnabar.
+
+- [Membro da Rocket](../../../../data/maps/objects/RocketHideoutB1F.asm#L23) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/RocketHideoutB1F.asm#L5) · [Rotina](../../../../scripts/RocketHideoutB1F.asm#L64). “Os recibos de hoje vão junto dos relatórios. O chefe quer os valores conferidos.”
+
+- [Membro da Rocket](../../../../data/maps/objects/RocketHideoutB1F.asm#L24) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../text/RocketHideoutB1F.asm#L20) · [Rotina](../../../../scripts/RocketHideoutB1F.asm#L70). “A pesquisa custou uma fortuna. E agora dizem que Mew escapou.”
+
+**Exibição** — A fala sobre a fuga de Mew exige conhecimento interno e deve acompanhar o confronto com Giovanni ou ocorrer depois da revelação.
+
+### Expansão de diálogos
+
+Condições narrativas — As falas de relatórios e ordens pressupõem o esconderijo ocupado. A menção à fuga de Mew exige a revelação planejada em Celadon.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Membro da Rocket](../../../../data/maps/objects/RocketHideoutB1F.asm#L25) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RocketHideoutB1F.asm#L44) · [Rotina](../../../../scripts/RocketHideoutB1F.asm#L76). “Alarme no corredor. Se você viu o poster, já sabe por onde entrou.”
+  - Original catalogado — `SILPH SCOPE? I don't know where it is!`.
+  - Exibição — Interação existente em RocketHideoutB1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/RocketHideoutB3F.asm#L17) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RocketHideoutB3F.asm#L12) · [Rotina](../../../../scripts/RocketHideoutB3F.asm#L143). “O chefe mandou manter os relatórios separados. Cada andar responde pelo próprio trabalho.”
+  - Original catalogado — `SILPH SCOPE? The machine the BOSS stole. It's here somewhere.`.
+  - Exibição — Interação existente em RocketHideoutB3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/RocketHideoutB2F.asm#L21) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RocketHideoutB2F.asm#L12) · [Rotina](../../../../scripts/RocketHideoutB2F.asm#L287). “A Silph Scope permite ver os fantasmas. O chefe queria saber o que havia por trás das aparições da torre.”
+  - Original catalogado — `The TEAM ROCKET HQ has 4 basement floors. Can you reach the BOSS?`.
+  - Exibição — Interação existente em RocketHideoutB2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Membro da Rocket](../../../../data/maps/objects/RocketHideoutB4F.asm#L28) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/RocketHideoutB4F.asm#L64) · [Rotina](../../../../scripts/RocketHideoutB4F.asm#L411). “O elevador parou de novo. Alguém levou a Lift Key e esqueceu de avisar o próximo turno.”
+  - Original catalogado — `Oh no! I dropped the LIFT KEY!`.
+  - Exibição — Interação existente em RocketHideoutB4F. Manter as condições originais; conferir o ponto de inserção na rotina.

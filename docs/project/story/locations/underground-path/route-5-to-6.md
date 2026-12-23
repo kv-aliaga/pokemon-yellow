@@ -65,3 +65,14 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/UndergroundPathNo
 - Posição — (4, 34).
 - [Declaração](../../../../../data/events/hidden_events.asm#L191).
 - Ação — Pode ser recolhido ao interagir com o cenário.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Passagem discreta.
+**Eventos de referência** — Yellow: túnel entre Routes 5 e 6. Hack: sem cena própria definida.
+**Conhecimento local** — Viajantes conhecem o desvio de Saffron.
+**Continuidade** — A travessia liga o bloqueio urbano à chegada a Vermilion.
+
+- [Garota](../../../../../data/maps/objects/UndergroundPathRoute6.asm#L15) · Interação existente · [Texto](../../../../../text/UndergroundPathRoute6.asm#L1) · [Rotina](../../../../../scripts/UndergroundPathRoute6.asm#L10). “Uso este caminho quando o portão de Saffron está fechado.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.

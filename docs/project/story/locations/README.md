@@ -2,6 +2,10 @@
 
 Catálogo de Yellow e da narrativa da hack. Cada local reúne seus mapas, interiores, personagens e interações. As falas de Yellow permanecem em inglês. As seções de narrativa registram as decisões da hack.
 
+## Worldbuilding
+
+Consulte a seção “Worldbuilding — proposta de diálogos” de cada local para encontrar eventos, conhecimento local, falas e condições. As propostas em português ficam separadas dos textos originais catalogados em inglês. Para a ordem e as decisões da hack, consulte [cronologia](../timeline.md) e [direção](../direction.md).
+
 ## Cidades
 
 - [Pallet Town](pallet-town.md)

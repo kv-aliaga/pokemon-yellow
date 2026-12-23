@@ -197,3 +197,32 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route8Gate.asm). 
 - Diálogo — *“... Glug, glug... ... Gulp... If you want to go to SAFFRON CITY... ... You can go on through. I'll share this with the other guards!”* · [Texto](../../../../../text/SaffronGates.asm#L19)
 - Diálogo — *“Hi, thanks for the cool drinks!”* · [Texto](../../../../../text/SaffronGates.asm#L35)
 - Rotina — [Interação](../../../../../scripts/Route5Gate.asm#L70).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Rumores urbanos.
+**Eventos de referência** — Yellow: treinadores e passagem subterrânea para a Route 7. Hack: pressão sobre Saffron.
+**Conhecimento local** — Viajantes observam o bloqueio e o movimento comercial.
+**Continuidade** — A passagem liga a região de Lavender a Celadon sem cruzar Saffron.
+
+- [Super Nerd](../../../../../data/maps/objects/Route8.asm#L26) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route8.asm#L1) · [Rotina](../../../../../scripts/Route8.asm#L51). “De manhã a passagem enche de gente indo para Celadon.”
+
+- [Apostador](../../../../../data/maps/objects/Route8.asm#L27) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route8.asm#L17) · [Rotina](../../../../../scripts/Route8.asm#L69). “Ouvi dizer que o pessoal da Silph anda trabalhando até tarde.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Super Nerd](../../../../../data/maps/objects/Route8.asm#L28) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route8.asm#L42) · [Rotina](../../../../../scripts/Route8.asm#L87). “Um plano muda quando o adversário troca de Pokémon. Aprendi isso perdendo a primeira rodada.”
+  - Original catalogado — `Go with GRIMER first...and... ...and...then...`.
+  - Exibição — Interação existente em Route8. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../../data/maps/objects/Route8.asm#L29) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route8.asm#L57) · [Rotina](../../../../../scripts/Route8.asm#L105). “Coleciono Nidoran. No papel parecem iguais até eu anotar as diferenças de cada um.”
+  - Original catalogado — `When Pokémon grow up they get ugly! They shouldn't evolve!`.
+  - Exibição — Interação existente em Route8. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Super Nerd](../../../../../data/maps/objects/Route8.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route8.asm#L74) · [Rotina](../../../../../scripts/Route8.asm#L123). “A escola me ensinou a fazer tabelas. Meus Pokémon acabam ocupando todas as páginas.”
+  - Original catalogado — `We're stuck here because of the gates at SAFFRON.`.
+  - Exibição — Interação existente em Route8. Manter as condições originais; conferir o ponto de inserção na rotina.

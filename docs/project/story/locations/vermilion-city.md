@@ -610,3 +610,66 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/VermilionTradeHouse.
 - Sprite — [Cavalheiro](../../../../data/maps/objects/VermilionTradeHouse.asm#L14).
 - Posição — (3, 5).
 - Rotina — [Interação](../../../../scripts/VermilionTradeHouse.asm#L8).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Insegurança portuária.
+**Eventos de referência** — Yellow: SS Anne atracado e acesso ao navio. Hack: assalto, encontro com Giovanni, Old Amber e Mew após Celadon.
+**Referências narrativas** — [05-vermilion](../acts/05-vermilion.md).
+**Conhecimento local** — Marinheiros e passageiros conhecem a interrupção da viagem.
+**Continuidade** — Celadon explica a operação; a doca guarda uma pista para o retorno.
+
+- [Marinheiro](../../../../data/maps/objects/VermilionCity.asm#L36) · Interação existente · [Texto](../../../../text/VermilionCity.asm#L24) · [Rotina](../../../../scripts/VermilionCity.asm#L178). “O navio devia ter partido. A tripulação ainda está conferindo a carga.”
+
+- [Marinheiro](../../../../data/maps/objects/VermilionCity.asm#L39) · Interação existente · [Texto](../../../../text/VermilionCity.asm#L82) · [Rotina](../../../../scripts/VermilionCity.asm#L257). “Ouvi os passageiros falando de gente procurando alguma coisa nos quartos.”
+
+**Exibição** — Usar durante o assalto planejado. Após a resolução, substituir pelo relato da partida. A flag da hack precisa ser implementada.
+
+### Variantes por progresso
+
+- **Após a resolução planejada do assalto** · [Marinheiro](../../../../data/maps/objects/VermilionCity.asm#L36) — “A viagem terminou. Ainda estamos conferindo o que levaram do navio.”
+- **Após derrotar Giovanni em Celadon** · [Marinheiro](../../../../data/maps/objects/VermilionCity.asm#L36) — “Ouvi dizer que alguém voltou para examinar aquele caminhão da doca.”
+
+Propostas de exibição. As variantes locais usam a interação vinculada; as cenas planejadas dependem dos eventos da hack. Confirmar a presença antes de implementar.
+
+### Expansão de diálogos
+
+Condições narrativas — As referências ao assalto exigem o estado planejado do SS Anne. Após a resolução, usar as variantes de partida. Preservar as condições do cais e dos serviços.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Super Nerd](../../../../data/maps/objects/VermilionGym.asm#L20) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/VermilionGym.asm#L109) · [Rotina](../../../../scripts/VermilionGym.asm#L194). “Passei a treinar com um cronômetro. Perco tempo pensando na troca quando o adversário acelera.”
+  - Original catalogado — `OK, I'll talk! LT.SURGE said he hid door switches inside something!`.
+  - Exibição — Interação existente em VermilionGym. Preservar o estado e a conclusão da batalha.
+
+- [Treinadora](../../../../data/maps/objects/VermilionCity.asm#L34) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/VermilionCity.asm#L1) · [Rotina](../../../../scripts/VermilionCity.asm#L153). “Na água do porto aparecem manchas estranhas. Evito levar meus Pokémon até lá.”
+  - Original catalogado — `We're careful about pollution! We've heard GRIMER multiplies in toxic sludge!`.
+  - Exibição — Interação existente em VermilionCity. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Pescador](../../../../data/maps/objects/PokemonFanClub.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PokemonFanClub.asm#L1) · [Rotina](../../../../scripts/PokemonFanClub.asm#L82). “Venha conhecer a cauda da minha Clefairy. Ela a balança assim quando gosta de alguém.”
+  - Original catalogado — `Won't you admire my CLEFAIRY's adorable tail?`.
+  - Exibição — Interação existente em PokemonFanClub. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinador (masculino)](../../../../data/maps/objects/VermilionMart.asm#L17) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/VermilionMart.asm#L1) · [Rotina](../../../../scripts/VermilionMart.asm#L10). “A Rocket negocia Pokémon raros. Vi gente perguntando por treinadores que viajavam sozinhos.”
+  - Original catalogado — `There are evil people who will use Pokémon for criminal acts. TEAM ROCKET traffics in rare Pokémon. They also abandon Pokémon that they consider not to be popular or useful.`.
+  - Exibição — Interação existente em VermilionMart. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../data/maps/objects/VermilionPokecenter.asm#L19) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/VermilionPokecenter.asm#L1) · [Rotina](../../../../scripts/VermilionPokecenter.asm#L16). “Dois Pokémon do mesmo nível podem ter capacidades diferentes. O treino deixa marcas nas estatísticas.”
+  - Original catalogado — `Even if they are the same level, Pokémon can have very different abilities. A Pokémon raised by a trainer is stronger than one in the wild.`.
+  - Exibição — Interação existente em VermilionPokecenter. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../data/maps/objects/VermilionOldRodHouse.asm#L14) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/VermilionOldRodHouse.asm#L1) · [Rotina](../../../../scripts/VermilionOldRodHouse.asm#L8). “Com uma Old Rod, até um trecho pequeno da margem pode render uma boa pescaria. Quer uma?”
+  - Original catalogado — `I'm the FISHING GURU! I simply Looove fishing! Do you like to fish?`.
+  - Exibição — Interação existente em VermilionOldRodHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Jovem treinador](../../../../data/maps/objects/VermilionPidgeyHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/VermilionPidgeyHouse.asm#L1) · [Rotina](../../../../scripts/VermilionPidgeyHouse.asm#L11). “Prendi a carta à pata do meu Pidgey com cuidado. Ele recusou sair até eu afrouxar o nó.”
+  - Original catalogado — `I'm getting my PIDGEY to fly a letter to SAFFRON in the north!`.
+  - Exibição — Interação existente em VermilionPidgeyHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cavalheiro](../../../../data/maps/objects/VermilionGym.asm#L19) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/VermilionGym.asm#L91) · [Rotina](../../../../scripts/VermilionGym.asm#L176). “Servi sob o comando de Lt. Surge. Ele cobrava disciplina até na hora de preparar a equipe.”
+  - Original catalogado — `The door won't open? LT.SURGE always was cautious!`.
+  - Exibição — Interação existente em VermilionGym. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Apostador](../../../../data/maps/objects/VermilionCity.asm#L35) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/VermilionCity.asm#L10) · [Rotina](../../../../scripts/VermilionCity.asm#L157). “Gosto de ouvir o apito do SS Anne. Faz tempo que não escuto o sinal de partida.”
+  - Original catalogado — `Did you see S.S. ANNE moored in the harbor?`.
+  - Exibição — Interação existente em VermilionCity. Manter as condições originais; conferir o ponto de inserção na rotina.

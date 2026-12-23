@@ -570,3 +570,59 @@ Taxa de encontro — 20/256 por verificação.
 | Gastly | 23–29 | 229/256 (89,45%) |
 | Cubone | 24 | 13/256 (5,08%) |
 | Haunter | 24, 29 | 14/256 (5,47%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Luto e proteção.
+**Eventos de referência** — Yellow: espíritos e Marowak. Hack: Blue protege Cubone no primeiro andar e Ghost Marowak é capturável.
+**Referências narrativas** — [06-lavender](../acts/06-lavender.md).
+**Conhecimento local** — Visitantes conhecem os túmulos; o espírito conhece a própria história.
+**Continuidade** — Lavender introduz o luto; Blue leva Cubone consigo antes do sexto andar.
+
+- [Mulher de meia-idade](../../../../data/maps/objects/PokemonTower1F.asm#L20) · Interação existente · [Texto](../../../../text/PokemonTower1F.asm#L8) · [Rotina](../../../../scripts/PokemonTower1F.asm#L17). “Venho limpar esta lápide toda semana. Meu Pokémon também gostava de visitar este lugar.”
+
+- [Médium](../../../../data/maps/objects/PokemonTower1F.asm#L23) · Interação existente · [Texto](../../../../text/PokemonTower1F.asm#L27) · [Rotina](../../../../scripts/PokemonTower1F.asm#L29). “O pequeno Cubone esperava perto da entrada. Espero que encontre alguém em quem confiar.”
+
+**Exibição** — A lembrança de Cubone depende da cena de proteção por Blue. Antes dela, evitar afirmar que ele já saiu.
+
+### Expansão de diálogos
+
+Condições narrativas — Relatos de Cubone e do espírito dependem das cenas e do estado da torre. Preservar as restrições da Silph Scope e dos encontros. Quando a cena de Blue ainda não ocorreu, manter a fala de espera.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Médium](../../../../data/maps/objects/PokemonTower5F.asm#L20) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonTower5F.asm#L18) · [Rotina](../../../../scripts/PokemonTower5F.asm#L78). “Quando esse espírito apareceu, senti que tentava proteger alguém. A Silph Scope pode revelar sua forma.”
+  - Original catalogado — `I was under possession!`.
+  - Exibição — Interação existente em PokemonTower5F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/PokemonTower3F.asm#L17) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonTower3F.asm#L11) · [Rotina](../../../../scripts/PokemonTower3F.asm#L33). “O grito do sexto andar me fez parar na escada. Até os outros espíritos pareciam inquietos.”
+  - Original catalogado — `The GHOSTs can be identified by the SILPH SCOPE.`.
+  - Exibição — Interação existente em PokemonTower3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/PokemonTower4F.asm#L19) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonTower4F.asm#L11) · [Rotina](../../../../scripts/PokemonTower4F.asm#L35). “Tentei chegar ao andar de cima e vi um fantasma diante de mim. Recuar foi tudo que consegui fazer.”
+  - Original catalogado — `I must have been dreaming...`.
+  - Exibição — Interação existente em PokemonTower4F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/PokemonTower6F.asm#L18) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonTower6F.asm#L24) · [Rotina](../../../../scripts/PokemonTower6F.asm#L119). “Há uma presença no sexto andar. Sinto sua tristeza mesmo quando o corredor fica quieto.”
+  - Original catalogado — `I feel anemic and weak...`.
+  - Exibição — Interação existente em PokemonTower6F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Garota](../../../../data/maps/objects/PokemonTower1F.asm#L22) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PokemonTower1F.asm#L22) · [Rotina](../../../../scripts/PokemonTower1F.asm#L25). “Meu Growlithe gostava de deitar perto da janela. Ainda olho para lá quando chego em casa.”
+  - Original catalogado — `My GROWLITHE... Why did you die?`.
+  - Exibição — Interação existente em PokemonTower1F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/PokemonTower2F.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/PokemonTower2F.asm#L49) · [Rotina](../../../../scripts/PokemonTower2F.asm#L176). “Os médiuns não conseguem identificar todos os espíritos. Uma Silph Scope pode ajudar a enxergar sua forma.”
+  - Original catalogado — `Even we could not identify the wayward GHOSTs! A SILPH SCOPE might be able to unmask them.`.
+  - Exibição — Interação existente em PokemonTower2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/PokemonTower5F.asm#L21) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonTower5F.asm#L33) · [Rotina](../../../../scripts/PokemonTower5F.asm#L96). “Às vezes o corredor parece cheio de vozes. Parei de tentar responder a cada uma delas.”
+  - Original catalogado — `I was possessed!`.
+  - Exibição — Interação existente em PokemonTower5F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/PokemonTower3F.asm#L18) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonTower3F.asm#L27) · [Rotina](../../../../scripts/PokemonTower3F.asm#L39). “A torre guarda lembranças de muitas famílias. Hoje ouvi passos que terminaram antes de chegar à escada.”
+  - Original catalogado — `Sorry! I was possessed!`.
+  - Exibição — Interação existente em PokemonTower3F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Médium](../../../../data/maps/objects/PokemonTower4F.asm#L20) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../text/PokemonTower4F.asm#L25) · [Rotina](../../../../scripts/PokemonTower4F.asm#L41). “Eu queria ajudar Cubone, mas ele se encolheu quando me aproximei. Deixei espaço para ele respirar.”
+  - Original catalogado — `We can't crack the identity of the GHOSTs.`.
+  - Exibição — Interação existente em PokemonTower4F. Manter as condições originais; conferir o ponto de inserção na rotina.

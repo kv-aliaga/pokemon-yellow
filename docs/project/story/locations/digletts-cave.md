@@ -34,3 +34,12 @@ Taxa de encontro — 20/256 por verificação.
 |---|---|---|
 | Diglett | 15–22 | 242/256 (94,53%) |
 | Dugtrio | 29, 31 | 14/256 (5,47%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Geologia viva e curiosidade.
+**Eventos de referência** — Yellow: túnel entre Routes 2 e 11 e troca de Pokémon. Hack: nenhuma cena específica definida.
+**Conhecimento local** — Viajantes conhecem a passagem e o trabalho dos Diglett.
+**Continuidade** — A Route 11 e a Route 2 se conectam pelo trabalho dos Pokémon.
+
+**Diálogos** — O [NPC de troca](../../../../scripts/DiglettsCave.asm) presta um serviço. Preserve as falas da troca e distribua os relatos sobre o túnel nas Routes 2 e 11.

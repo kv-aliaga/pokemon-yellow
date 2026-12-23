@@ -224,3 +224,32 @@ Distribuição após a fisgada.
 | Horsea | 15, 20 | 178/256 (69,53%) |
 | Tentacool | 10 | 51/256 (19,92%) |
 | Seadra | 20 | 27/256 (10,55%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Resistência dos parceiros.
+**Eventos de referência** — Yellow: treinadores na estrada para Fuchsia. Hack: sem cena própria definida.
+**Conhecimento local** — Treinadores conhecem o esforço da caminhada.
+**Continuidade** — A estrada ao sul prepara a chegada à reserva de Fuchsia.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route13.asm#L24) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route13.asm#L1) · [Rotina](../../../../../scripts/Route13.asm#L56). “Depois de tanta caminhada, aprendi a reconhecer quando meu parceiro precisa descansar.”
+
+- [Treinadora](../../../../../data/maps/objects/Route13.asm#L25) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route13.asm#L17) · [Rotina](../../../../../scripts/Route13.asm#L74). “Meu mapa está cheio de dobras. Já confundi esta curva com a próxima duas vezes.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinadora](../../../../../data/maps/objects/Route13.asm#L26) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route13.asm#L43) · [Rotina](../../../../../scripts/Route13.asm#L92). “Suas insígnias brilham até na poeira da estrada. Qual delas deu mais trabalho para conquistar?”
+  - Original catalogado — `You got those BADGEs from GYM LEADERs. I know!`.
+  - Exibição — Interação existente em Route13. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../../data/maps/objects/Route13.asm#L27) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route13.asm#L60) · [Rotina](../../../../../scripts/Route13.asm#L110). “Meu parceiro gosta de conhecer gente. Antes da batalha, deixo que ele observe você.”
+  - Original catalogado — `You have to make Pokémon fight to toughen them up!`.
+  - Exibição — Interação existente em Route13. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../../data/maps/objects/Route13.asm#L28) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route13.asm#L76) · [Rotina](../../../../../scripts/Route13.asm#L128). “Encontrei Carbos numa caverna. Guardei para o parceiro que vive ficando para trás.”
+  - Original catalogado — `CARBOS boosted the SPEED of my Pokémon.`.
+  - Exibição — Interação existente em Route13. Manter as condições originais; conferir o ponto de inserção na rotina.

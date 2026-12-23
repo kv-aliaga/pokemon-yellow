@@ -290,3 +290,32 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route12Gate2F.asm
 - Posição — (6, 2).
 - Diálogo — *“Looked into the binoculars. It's Pokémon TOWER!”* · [Texto](../../../../../text/Route12Gate2F.asm#L38)
 - Rotina — [Interação](../../../../../scripts/Route12Gate2F.asm#L59).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Estrada bloqueada.
+**Eventos de referência** — Yellow: Snorlax bloqueia a passagem e há pescadores. Hack: sem cena própria definida.
+**Conhecimento local** — Pescadores conhecem o obstáculo e a espera.
+**Continuidade** — Lavender fornece a pista da Poké Flute para despertar Snorlax.
+
+- [Pescador](../../../../../data/maps/objects/Route12.asm#L28) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route12.asm#L20) · [Rotina](../../../../../scripts/Route12.asm#L111). “Esse Snorlax ocupa a estrada inteira. Nem os gritos o fazem levantar.”
+
+- [Pescador](../../../../../data/maps/objects/Route12.asm#L29) · Após a batalha, preservando desafio e recompensa · [Texto](../../../../../text/Route12.asm#L35) · [Rotina](../../../../../scripts/Route12.asm#L129). “Ouvi dizer que uma Poké Flute desperta até um Snorlax. O som deve chegar bem longe.”
+
+**Exibição** — O relato do bloqueio vale enquanto Snorlax estiver presente. Preservar a orientação sobre Poké Flute.
+
+### Expansão de diálogos
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route12.asm#L30) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route12.asm#L61) · [Rotina](../../../../../scripts/Route12.asm#L147). “Essa pedra de Lua que procuram em Mt. Moon me intriga. Será que caiu inteira?”
+  - Original catalogado — `I could have made my Pokémon evolve with MOON STONE!`.
+  - Exibição — Interação existente em Route12. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Brunette Girl](../../../../../data/maps/objects/Route12Gate2F.asm#L15) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/Route12Gate2F.asm#L1) · [Rotina](../../../../../scripts/Route12Gate2F.asm#L10). “As cinzas do meu Pokémon estão na torre. Guardei esta técnica por tempo demais; pode ficar com ela.”
+  - Original catalogado — `My Pokémon's ashes are stored in Pokémon TOWER. You can have this TM. I don't need it anymore...`.
+  - Exibição — Interação existente em Route12Gate2F. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../../data/maps/objects/Route12SuperRodHouse.asm#L14) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../../text/Route12SuperRodHouse.asm#L1) · [Rotina](../../../../../scripts/Route12SuperRodHouse.asm#L8). “Gosto de pescar onde a margem fica quieta. Com a Super Rod, descobri quanto uma boa vara muda a espera.”
+  - Original catalogado — `I'm the FISHING GURU's brother! I simply Looove fishing! Do you like to fish?`.
+  - Exibição — Interação existente em Route12SuperRodHouse. Manter as condições originais; conferir o ponto de inserção na rotina.

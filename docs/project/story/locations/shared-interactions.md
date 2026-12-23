@@ -297,3 +297,12 @@ Os vendedores oferecem prêmios mediante moedas. As listas e custos constam nos 
 | TM Substitute | 7700 |
 
 [Dados de Yellow](../../../../data/events/prizes.asm).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Serviços recorrentes.
+**Eventos de referência** — Yellow: serviços e textos reutilizados em mapas diferentes.
+**Conhecimento local** — Cada atendente conhece seu serviço e o local onde trabalha.
+**Continuidade** — Ao propor uma fala local, mantenha as instruções de troca, recuperação e compra. Use a página da cidade para identificar o NPC e a rotina.
+
+**Diálogos** — Preserve as interações funcionais. Esta página reúne referências para propostas locais e não acrescenta falas ao jogador remoto.

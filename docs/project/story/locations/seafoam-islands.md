@@ -354,3 +354,14 @@ Taxa de encontro — 15/256 por verificação.
 | Krabby | 25, 27 | 90/256 (35,16%) |
 | Slowpoke | 28, 30 | 38/256 (14,84%) |
 | Golbat | 27, 36 | 14/256 (5,47%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Correntes e mistério.
+**Eventos de referência** — Yellow: correntes, pedras e Articuno. Hack: sem cena própria definida.
+**Conhecimento local** — Não há interlocutores humanos regulares na caverna.
+**Continuidade** — Routes 19 e 20 permitem relatos externos sobre a travessia.
+
+**Diálogos** — Sem NPC humano com fala própria identificado neste local. Preserve os encontros e interações existentes. Use relatos nas áreas vizinhas indicadas na continuidade.
+
+[Articuno e pedras](../../../../data/maps/objects/SeafoamIslandsB4F.asm) pertencem à exploração da caverna. Os relatos costeiros cabem aos nadadores das Routes 19 e 20.

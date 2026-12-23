@@ -175,3 +175,31 @@ Distribuição após a fisgada.
 |---|---|---|
 | Goldeen | 20, 25, 30 | 229/256 (89,45%) |
 | Seaking | 30 | 27/256 (10,55%) |
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Recrutamento e revelação.
+**Eventos de referência** — Yellow: sequência da Nugget Bridge e convite da Rocket. Hack: o homem revela que a pesquisa dos fósseis levou a Mew.
+**Referências narrativas** — [04-cerulean](../../acts/04-cerulean.md).
+**Conhecimento local** — O recrutador conhece a descoberta; os demais só conhecem a ponte.
+**Continuidade** — A pista de Mt. Moon ganha significado antes da visita a Bill.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route24.asm#L20) · Recrutador após o desafio · [Texto](../../../../../text/Route24.asm#L1) · [Rotina](../../../../../scripts/Route24.asm#L108). “Foi pesquisando os fósseis que encontramos Mew, o Pokémon ancestral. Era por isso que estávamos em Mt. Moon.”
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route24.asm#L21) · Após a batalha · [Texto](../../../../../text/Route24.asm#L64) · [Rotina](../../../../../scripts/Route24.asm#L177). “Os homens da ponte prometem reconhecimento a quem vence. Isso me deixou desconfiado.”
+
+**Exibição** — A revelação de Mew é proposta para o recrutador após o desafio. Preservar a entrega da Nugget e o convite da Rocket; a fala do outro treinador ocorre após a batalha dele.
+
+### Expansão de diálogos
+
+Condições narrativas — Preservar a sequência da ponte, o prêmio e o convite. A revelação sobre Mew pertence ao recrutador na cena planejada.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Treinador (masculino)](../../../../../data/maps/objects/Route24.asm#L22) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route24.asm#L90) · [Rotina](../../../../../scripts/Route24.asm#L183). “Sou o quinto da sequência. Na ponte, cada adversário prepara um desafio diferente para quem passa.”
+  - Original catalogado — `I did my best, I have no regrets!`.
+  - Exibição — Interação existente em Route24. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Treinadora](../../../../../data/maps/objects/Route24.asm#L23) · Após a batalha, preservando a conclusão e recompensas · [Texto](../../../../../text/Route24.asm#L105) · [Rotina](../../../../../scripts/Route24.asm#L189). “Chegou ao quarto desafio? Guarde fôlego para o fim. O prêmio espera quem vencer a sequência.”
+  - Original catalogado — `I did my best, so I've no regrets!`.
+  - Exibição — Interação existente em Route24. Manter as condições originais; conferir o ponto de inserção na rotina.

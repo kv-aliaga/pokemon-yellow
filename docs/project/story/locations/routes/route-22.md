@@ -104,3 +104,16 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/Route22Gate.asm).
 - Diálogo — *“The rules are rules. I can't let you pass.”* · [Texto](../../../../../text/Route22Gate.asm#L10)
 - Diálogo — *“Oh! That is the BOULDERBADGE! Go right ahead!”* · [Texto](../../../../../text/Route22Gate.asm#L18)
 - Rotina — [Interação](../../../../../scripts/Route22Gate.asm#L64).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Rivalidade e escolha.
+**Eventos de referência** — Yellow: confrontos condicionais com Blue. Hack: amizade cresce e Blue assume Viridian após a Liga.
+**Conhecimento local** — Treinadores conhecem a estrada; Blue conhece suas próprias motivações.
+**Continuidade** — A rivalidade iniciada em Pallet chega à Liga.
+
+- [Blue](../../../../../data/maps/objects/Route22.asm#L15) · Blue, primeiro desafio · [Texto](../../../../../text/Route22.asm#L53) · [Rotina](../../../../../scripts/Route22.asm#L382). “Você trouxe Pikachu até aqui? Quero ver como vocês se saem juntos.”
+
+- [Blue](../../../../../data/maps/objects/Route22.asm#L16) · Blue, desafio posterior · [Texto](../../../../../text/Route22.asm#L88) · [Rotina](../../../../../scripts/Route22.asm#L387). “Minha equipe mudou desde a última vez. Ainda temos muito a aprender.”
+
+**Exibição** — Preservar os gatilhos dos desafios de Blue. Usar cada fala na cena correspondente, preservando as condições dos desafios.

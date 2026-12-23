@@ -638,3 +638,39 @@ Mapa — [Objetos e entradas](../../../../data/maps/objects/SafariZoneNorthRestH
 - Movimento — Vertical.
 - Diálogo — *“My EEVEE evolved into FLAREON! But, a friend's EEVEE turned into a VAPOREON! I wonder why?”* · [Texto](../../../../text/SafariZoneNorthRestHouse.asm#L19)
 - Rotina — [Interação](../../../../scripts/SafariZoneNorthRestHouse.asm#L19).
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Observação e preservação.
+**Eventos de referência** — Yellow: Safari Game, itens e prêmio Surf. Hack: prova de batalha de Kavhsao na casa de descanso.
+**Referências narrativas** — [kavhsao](../postgame/kavhsao.md).
+**Conhecimento local** — Funcionários conhecem as regras da reserva.
+**Continuidade** — Fuchsia discute o cuidado com espécies; a casa de descanso pode receber o desafio planejado.
+
+- [Funcionário da Safari Zone](../../../../data/maps/objects/SafariZoneGate.asm#L17) · Interação existente · [Texto](../../../../text/SafariZoneGate.asm#L1) · [Rotina](../../../../scripts/SafariZoneGate.asm#L156). “Na Safari Zone, leve os passos com calma. Observe onde os Pokémon preferem ficar.”
+
+- [Funcionário da Safari Zone](../../../../data/maps/objects/SafariZoneGate.asm#L18) · Interação existente · [Texto](../../../../text/SafariZoneGate.asm#L88) · [Rotina](../../../../scripts/SafariZoneGate.asm#L211). “Cada área tem seus habitantes. As iscas e a aproximação mudam a reação deles.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
+
+### Expansão de diálogos
+
+Condições narrativas — Preservar as regras, o limite de tempo e a entrega de Surf. A fala da casa secreta acompanha a recompensa e usa a condição original.
+
+Propostas adicionais para objetos existentes. Preservar as ações, condições e informações funcionais da rotina original. O trecho proposto substitui a fala de ambientação ou pode ser inserido no ponto indicado após a preservação das mensagens obrigatórias.
+
+- [Cientista](../../../../data/maps/objects/SafariZoneEastRestHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SafariZoneEastRestHouse.asm#L1) · [Rotina](../../../../scripts/SafariZoneEastRestHouse.asm#L11). “Encontrei menos Pokémon do que esperava hoje. Vou me sentar um pouco antes de voltar à trilha.”
+  - Original catalogado — `How many did you catch? I'm bushed from the work!`.
+  - Exibição — Interação existente em SafariZoneEastRestHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SafariZoneNorthRestHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SafariZoneNorthRestHouse.asm#L1) · [Rotina](../../../../scripts/SafariZoneNorthRestHouse.asm#L11). “Posso guardar os itens que encontro na reserva. O difícil é ter tempo para procurar todos eles.”
+  - Original catalogado — `You can keep any item you find on the ground here. But, you'll run out of time if you try for all of them at once!`.
+  - Exibição — Interação existente em SafariZoneNorthRestHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Cientista](../../../../data/maps/objects/SafariZoneWestRestHouse.asm#L16) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SafariZoneWestRestHouse.asm#L1) · [Rotina](../../../../scripts/SafariZoneWestRestHouse.asm#L11). “Uma pedra pode facilitar a captura, mas também afugentar o Pokémon. Observe a reação antes de tentar outra vez.”
+  - Original catalogado — `Tossing ROCKs at Pokémon might make them run, but they'll be easier to catch.`.
+  - Exibição — Interação existente em SafariZoneWestRestHouse. Manter as condições originais; conferir o ponto de inserção na rotina.
+
+- [Mestre da pesca](../../../../data/maps/objects/SafariZoneSecretHouse.asm#L14) · Ambientação na interação existente; preservar os serviços · [Texto](../../../../text/SafariZoneSecretHouse.asm#L1) · [Rotina](../../../../scripts/SafariZoneSecretHouse.asm#L8). “A casa secreta fica longe da entrada. Aqui está a técnica Surf pela sua visita; confira quem pode aprendê-la.”
+  - Original catalogado — `Ah! Finally! You're the first person to reach the SECRET HOUSE! I was getting worried that no one would win our campaign prize. Congratulations! You have won!`.
+  - Exibição — Interação existente em SafariZoneSecretHouse. Manter as condições originais; conferir o ponto de inserção na rotina.

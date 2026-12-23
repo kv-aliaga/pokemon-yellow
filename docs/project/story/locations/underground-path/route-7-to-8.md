@@ -87,3 +87,16 @@ Mapa — [Objetos e entradas](../../../../../data/maps/objects/UndergroundPathWe
 - Posição — (21, 5).
 - [Declaração](../../../../../data/events/hidden_events.asm#L196).
 - Ação — Pode ser recolhido ao interagir com o cenário.
+
+## Worldbuilding — proposta de diálogos
+
+**Identidade e tom** — Circulação comercial.
+**Eventos de referência** — Yellow: túnel entre Routes 7 e 8. Hack: sem cena própria definida.
+**Conhecimento local** — Viajantes conhecem o desvio e o movimento de compras.
+**Continuidade** — A passagem liga Celadon à região de Lavender.
+
+- [Garota](../../../../../data/maps/objects/UndergroundPathRoute7Copy.asm#L16) · Interação existente · [Texto](../../../../../text/UndergroundPathRoute7Copy.asm#L1) · [Rotina](../../../../../scripts/UndergroundPathRoute7Copy.asm#L11). “Encontro gente voltando de Celadon com sacolas até os braços.”
+
+- [Homem de meia-idade](../../../../../data/maps/objects/UndergroundPathRoute7Copy.asm#L17) · Interação existente · [Texto](../../../../../text/UndergroundPathRoute7Copy.asm#L17) · [Rotina](../../../../../scripts/UndergroundPathRoute7Copy.asm#L19). “Esta passagem economiza a volta por Saffron.”
+
+**Exibição** — Usar a interação existente. Se a fala mencionar um acontecimento ainda não ocorrido, manter uma versão neutra até sua conclusão; confirmar a flag disponível antes de implementar a variante.
