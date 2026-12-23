@@ -165,6 +165,9 @@ INCLUDE "data/pokemon/cries.asm"
 INCLUDE "engine/battle/trainer_ai.asm"
 INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
 INCLUDE "gfx/trade.asm"
+
+SECTION "Evolution and learnset engine", ROMX
+
 INCLUDE "engine/pokemon/evos_moves.asm"
 
 
