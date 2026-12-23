@@ -25,6 +25,13 @@ python3 tools/check_move_expansion.py
 python3 tools/check_move_learning.py
 python3 tools/move_expansion_save.py
 python3 tools/move_expansion_save.py --verify
+if [ -e pokeyellow.sav ]; then
+  backup=$(mktemp build/saves/pokeyellow.before-rebuild.XXXXXX.sav)
+  cp -p pokeyellow.sav "$backup"
+fi
+cp build/saves/move-expansion-test.sav pokeyellow.sav
+cmp build/saves/move-expansion-test.sav pokeyellow.sav
+test -s pokeyellow.gbc
 ```
 
 O gerador usa `build/saves/pokeyellow.sav` como base e grava `build/saves/move-expansion-test.sav` e `build/move-expansion/manifest.json`. A primeira box contém 19 Pokémon com 76 golpes novos. As demais contêm os golpes anteriores. Struggle é testado esgotando os PP disponíveis. O manifesto identifica box, posição, espécie, apelido e golpes. Os Pokémon recebem apelidos únicos no formato MOVETEST01, respeitando o limite de 10 caracteres de Yellow. A equipe inicial continua com suas espécies e golpes e recebe a numeração seguinte.
@@ -54,8 +61,8 @@ python3 tools/test_move_expansion_battles.py --controlled --report build/move-ex
 
 O modo controlado força acertos e efeitos secundários para verificar os caminhos de sucesso. Na versão testada, os 76 golpes concluíram a execução, consumiram um PP e solicitaram a animação correspondente. Foram observados dano ou alterações de estado esperadas, incluindo condições específicas para os golpes com efeitos secundários. O modo normal também percorre os 76 golpes e registra as tentativas que erraram.
 
-Os relatórios ficam em `build/move-expansion/`. O teste observa chamadas de animação e estados em memória. A opção `--capture-dir build/move-expansion/frames` habilita áudio e captura quadros renderizados. O [registro por golpe](battle-verification.csv) reúne os resultados da execução controlada sobre a ROM SHA-256 `39bfef5eed45e888d2898cafc26c101a42e02c8291663507b0e96a1578288193`. Foram observados os 76 IDs de animação esperados em `PlayAnimation`, comandos de som durante as animações, atividade no buffer de áudio e quadros distintos da área de batalha. As folhas de contato ficam em `build/move-expansion/frames/`.
+Os relatórios ficam em `build/move-expansion/`. O teste observa chamadas de animação e estados em memória. A opção `--capture-dir build/move-expansion/frames` habilita áudio e captura quadros renderizados. O [registro por golpe](battle-verification.csv) reúne os resultados da execução controlada sobre a ROM SHA-256 `6bb2ef54921cd41d788a0367c2b1bd32aacb11b92761139e0f06902f36b084d6`. Foram observados os 76 IDs de animação esperados em `PlayAnimation`, comandos de som durante as animações, atividade no buffer de áudio e quadros distintos da área de batalha. As folhas de contato ficam em `build/move-expansion/frames/`.
 
-O teste verifica dano para ataques e alterações de estado para efeitos secundários e golpes de status. Há verificações específicas para recuperação, múltiplos acertos, telas, duração de Outrage e fuga por Dragon Tail. Os acertos e efeitos secundários são forçados no modo controlado. A qualidade sonora percebida, cada quadro visual, as probabilidades naturais e todas as combinações de alvos e turnos continuam sujeitos a verificação adicional.
+O teste verifica dano para ataques e alterações de estado para efeitos secundários e golpes de status. Há verificações específicas para recuperação, múltiplos acertos, telas, duração de Outrage e fuga por Dragon Tail. A cura de Draining Kiss é comparada a 75% do dano. O seletor de Dragon Tail também foi exercitado com posições ativas e desmaiadas. Os acertos e efeitos secundários são forçados no modo controlado. A qualidade sonora percebida, cada quadro visual, as probabilidades naturais e todas as combinações de alvos e turnos continuam sujeitos a verificação adicional.
 
 Também passaram as regressões de efetividade de tipos, Counter em batalha e em link simulado, e animação de envio. O teste de rotinas compara os dados compilados dos 76 golpes com a tabela revisada e resolve os learnsets das 151 espécies pelo código do ROM.

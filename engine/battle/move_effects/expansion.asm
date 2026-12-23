@@ -668,31 +668,29 @@ ExpansionForceSwitch_::
 	ld a, [wIsInBattle]
 	cp WILD_BATTLE
 	jr z, .wildTarget
-	; EnemySendOut chooses the next available opposing party member.
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
 	jp z, ExpansionFailed
-	; Count viable replacements, excluding the active Pokémon.
 	ld a, [wEnemyPartyCount]
 	ld b, a
-	ld hl, wEnemyMon1HP
-	ld c, 0
-	ld de, PARTYMON_STRUCT_LENGTH
-.loopEnemy
 	ld a, [wEnemyMonPartyPos]
-	cp c
-	jr z, .skipEnemy
-	ld a, [hli]
-	or [hl]
-	jr nz, .switchEnemy
-	dec hl
-.skipEnemy
-	add hl, de
-	inc c
-	dec b
-	jr nz, .loopEnemy
-	jp ExpansionFailed
-.switchEnemy
+	ld d, a
+	ld hl, wEnemyMon1HP
+	call .choose
+	jp nc, ExpansionFailed
+	ld [wWhichPokemon], a
+	; Save the outgoing enemy's HP and status to its party slot.
+	ld a, [wEnemyMonPartyPos]
+	ld hl, wEnemyMon1HP
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ld d, h
+	ld e, l
+	ld hl, wEnemyMonHP
+	ld bc, MON_STATUS + 1 - MON_HP
+	call CopyData
+	ld a, 1
+	ld [wExpansionForcedEnemy], a
 	jpfar EnemySendOut
 .wildTarget
 	ld a, 1
@@ -705,28 +703,80 @@ ExpansionForceSwitch_::
 	jp z, ExpansionFailed
 	ld a, [wPartyCount]
 	ld b, a
-	ld c, 0
-	ld hl, wPartyMon1HP
-	ld de, PARTYMON_STRUCT_LENGTH
-.loopPlayer
 	ld a, [wPlayerMonNumber]
-	cp c
-	jr z, .skipPlayer
-	ld a, [hli]
-	or [hl]
-	jr nz, .switchPlayer
-	dec hl
-.skipPlayer
-	add hl, de
-	inc c
-	dec b
-	jr nz, .loopPlayer
-	jp ExpansionFailed
-.switchPlayer
-	ld a, c
+	ld d, a
+	ld hl, wPartyMon1HP
+	call .choose
+	jp nc, ExpansionFailed
 	ld [wWhichPokemon], a
 	callfar ReadPlayerMonCurHPAndStatus
 	jpfar SwitchPlayerMon
+
+; Select uniformly from living, inactive party members.
+; B = count, D = active index, HL = first HP. Carry indicates success.
+.choose
+	push de
+	push hl
+	ld c, 0
+	ld e, 0
+.scan
+	ld a, e
+	cp d
+	jr z, .skip
+	ld a, [hli]
+	or [hl]
+	dec hl
+	jr z, .skip
+	inc c
+.skip
+	push de
+	ld de, PARTYMON_STRUCT_LENGTH
+	add hl, de
+	pop de
+	inc e
+	dec b
+	jr nz, .scan
+	ld a, c
+	and a
+	jr z, .none
+	ld b, a
+.roll
+	call ExpansionRandom
+	and 7
+	cp b
+	jr nc, .roll
+	ld c, a
+	pop hl
+	pop de
+	ld e, 0
+.find
+	ld a, e
+	cp d
+	jr z, .advance
+	ld a, [hli]
+	or [hl]
+	dec hl
+	jr z, .advance
+	ld a, c
+	and a
+	jr z, .found
+	dec c
+.advance
+	push de
+	ld de, PARTYMON_STRUCT_LENGTH
+	add hl, de
+	pop de
+	inc e
+	jr .find
+.found
+	ld a, e
+	scf
+	ret
+.none
+	pop hl
+	pop de
+	and a
+	ret
 
 ; Entry hazards run after the incoming Pokémon's data and graphics load.
 ExpansionPlayerEntry_::

@@ -1562,6 +1562,7 @@ wPlayerEncoreMove:: db
 wEnemyEncoreMove:: db
 wExpansionMoved:: db
 wExpansionArgs:: ds 3
+wExpansionForcedEnemy:: db
 wExpansionResult:: db
 wPlayerCharged:: db
 wEnemyCharged:: db
