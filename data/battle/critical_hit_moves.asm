@@ -3,4 +3,9 @@ HighCriticalMoves:
 	db RAZOR_LEAF
 	db CRABHAMMER
 	db SLASH
+	db AIR_CUTTER
+	db STONE_EDGE
+	db SHADOW_CLAW
+	db LEAF_BLADE
+	db NIGHT_SLASH
 	db -1 ; end

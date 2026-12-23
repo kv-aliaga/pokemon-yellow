@@ -3763,7 +3763,7 @@ PlayPlayerMoveAnimation:
 	pop af
 	ld [wAnimationType], a
 	ld a, [wPlayerMoveNum]
-	call PlayMoveAnimation
+	call PlaySelectedMoveAnimation
 	call HandleExplodingAnimation
 	call DrawPlayerHUDAndHPBar
 	ld a, [wPlayerBattleStatus2]
@@ -6251,7 +6251,7 @@ PlayEnemyMoveAnimation:
 	pop af
 	ld [wAnimationType], a
 	ld a, [wEnemyMoveNum]
-	call PlayMoveAnimation
+	call PlaySelectedMoveAnimation
 	call HandleExplodingAnimation
 	call DrawEnemyHUDAndHPBar
 	ld a, [wEnemyBattleStatus2]
@@ -7322,6 +7322,21 @@ HandleExplodingAnimation:
 	ASSERT ANIMATIONTYPE_SHAKE_SCREEN_HORIZONTALLY_LIGHT == MEGA_PUNCH
 	; ld a, MEGA_PUNCH
 ; fallthrough
+; Translate selected move IDs to existing Yellow animations. Other animation
+; callers pass special animation IDs directly to PlayMoveAnimation.
+PlaySelectedMoveAnimation:
+	cp FIRST_EXPANSION_MOVE
+	jr c, PlayMoveAnimation
+	sub FIRST_EXPANSION_MOVE
+	ld e, a
+	ld d, 0
+	ld hl, ExpansionMoveAnimations
+	add hl, de
+	ld a, [hl]
+	jr PlayMoveAnimation
+
+INCLUDE "data/moves/expansion_animations.asm"
+
 PlayMoveAnimation:
 	ld [wAnimationID], a
 	call Delay3
