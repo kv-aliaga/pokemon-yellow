@@ -14,12 +14,11 @@
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset
-	tmhm TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  BUBBLEBEAM,   \
-	     WATER_GUN,    ICE_BEAM,     BLIZZARD,     PAY_DAY,      RAGE,         \
-	     EARTHQUAKE,   FISSURE,      DIG,          PSYCHIC_M,    TELEPORT,     \
-	     MIMIC,        DOUBLE_TEAM,  REFLECT,      BIDE,         FIRE_BLAST,   \
-	     SWIFT,        SKULL_BASH,   REST,         THUNDER_WAVE, PSYWAVE,      \
-	     TRI_ATTACK,   SUBSTITUTE,   SURF,         STRENGTH,     FLASH
+	tmhm TOXIC, BODY_SLAM, DOUBLE_EDGE, ICE_BEAM, EARTHQUAKE  \
+	     PSYCHIC_M, TELEPORT, MIMIC, DOUBLE_TEAM, REFLECT  \
+	     BIDE, FIRE_BLAST, SWIFT, SKULL_BASH, REST  \
+	     THUNDER_WAVE, PSYWAVE, TRI_ATTACK, SUBSTITUTE, SURF  \
+	     STRENGTH, FLASH, AQUA_TAIL, SCALD
 	; end
 
 	db 0 ; padding

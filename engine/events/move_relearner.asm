@@ -467,20 +467,20 @@ SafariZoneMoveRelearner::
 	db "FORGET WHICH?@"
 
 .IntroText
-	text "Hello! I'm the"
-	line "MOVE RELEARNER.@"
+	text "I'm a move tutor"
+	line "and relearn moves.@"
 	text_waitbutton
 	text_end
 .OfferText
-	text "Recall a move"
+	text "Learn a move"
 	line "for ¥1000?@"
 	text_end
 .WhichPokemonText
 	text "Which #MON?@"
 	text_end
 .NoMovesText
-	text "No forgotten moves"
-	line "at this level.@"
+	text "No moves available"
+	line "for this #MON.@"
 	text_waitbutton
 	text_end
 .HMCantForgetText
