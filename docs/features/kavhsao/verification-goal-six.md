@@ -13,6 +13,10 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
 - `tools/test_raichu_graphics.py` conferiu 62 cabeçalhos gráficos em cada build.
 - `tools/test_raichu_map.py` conferiu colisão da aproximação e dos dois warps
   de Indigo Plateau.
+- `tools/test_kavhsao_battle.py` passou nos dois builds em PyBoy. Uma batalha
+  iniciada por teste percorreu os seis oponentes e chegou à vitória do treinador.
+  O teste acelera o texto e zera o HP adversário a cada ataque, portanto não
+  cobre a conversa inicial nem a sequência completa de desbloqueio e recompensa.
 - O save canônico de seis Pokémon foi preservado. SHA-256
   `5520f780bbe8aa3d5aa4436fede5528f229db9fabba8fd936a692c0127b8c278`.
 
