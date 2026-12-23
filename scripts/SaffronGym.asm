@@ -85,6 +85,7 @@ SaffronGym_TextPointers:
 	dw_const SaffronGymSabrinaMarshBadgeInfoText, TEXT_SAFFRONGYM_SABRINA_MARSH_BADGE_INFO
 	dw_const SaffronGymSabrinaReceivedTM46Text,   TEXT_SAFFRONGYM_SABRINA_RECEIVED_TM46
 	dw_const SaffronGymSabrinaTM46NoRoomText,     TEXT_SAFFRONGYM_SABRINA_TM46_NO_ROOM
+	dw_const SaffronGymMoveTutorText, TEXT_SAFFRONGYM_MOVE_TUTOR
 
 SaffronGymTrainerHeaders:
 	def_trainers 2
@@ -311,3 +312,10 @@ SaffronGymYoungster4EndBattleText:
 SaffronGymYoungster4AfterBattleText:
 	text_far _SaffronGymYoungster4AfterBattleText
 	text_end
+
+SaffronGymMoveTutorText:
+	text_asm
+	ld a, CALM_MIND
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

@@ -6,6 +6,7 @@ CeladonMansionRoofHouse_TextPointers:
 	def_text_pointers
 	dw_const CeladonMansionRoofHouseHikerText,         TEXT_CELADONMANSION_ROOF_HOUSE_HIKER
 	dw_const CeladonMansionRoofHouseEeveePokeballText, TEXT_CELADONMANSION_ROOF_HOUSE_EEVEE_POKEBALL
+	dw_const CeladonMansionRoofHouseMoveTutorText, TEXT_CELADONMANSIONROOFHOUSE_MOVE_TUTOR
 
 CeladonMansionRoofHouseHikerText:
 	text_far _CeladonMansionRoofHouseHikerText
@@ -20,4 +21,11 @@ CeladonMansionRoofHouseEeveePokeballText:
 	ld [wToggleableObjectIndex], a
 	predef HideObject
 .party_full
+	jp TextScriptEnd
+
+CeladonMansionRoofHouseMoveTutorText:
+	text_asm
+	ld a, CHARM
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
 	jp TextScriptEnd

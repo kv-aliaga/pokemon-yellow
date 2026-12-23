@@ -1141,6 +1141,7 @@ wRelearnerSelectedSlot:: db
 wRelearnerPageStart:: db
 wRelearnerCursor:: db
 wRelearnerDrawRow:: db
+wRelearnerTutorMove:: db
 wRelearnerScratch:: db
 wRelearnerPrice:: ds 3
 

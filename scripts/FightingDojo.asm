@@ -90,6 +90,7 @@ FightingDojo_TextPointers:
 	dw_const FightingDojoHitmonleePokeBallText,                     TEXT_FIGHTINGDOJO_HITMONLEE_POKE_BALL
 	dw_const FightingDojoHitmonchanPokeBallText,                    TEXT_FIGHTINGDOJO_HITMONCHAN_POKE_BALL
 	dw_const FightingDojoKarateMasterText.IWillGiveYouAPokemonText, TEXT_FIGHTINGDOJO_KARATE_MASTER_I_WILL_GIVE_YOU_A_POKEMON
+	dw_const FightingDojoMoveTutorText, TEXT_FIGHTINGDOJO_MOVE_TUTOR
 
 FightingDojoTrainerHeaders:
 	def_trainers 2
@@ -294,3 +295,10 @@ FightingDojoHitmonchanPokeBallText:
 FightingDojoBetterNotGetGreedyText:
 	text_far _FightingDojoBetterNotGetGreedyText
 	text_end
+
+FightingDojoMoveTutorText:
+	text_asm
+	ld a, MEGA_KICK
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

@@ -108,6 +108,7 @@ Route20_TextPointers:
 	dw_const Route20SeafoamIslandsSignText, TEXT_ROUTE20_SEAFOAM_ISLANDS_EAST_SIGN
 
 	dw_const Route20MissingNoWaterText, TEXT_ROUTE20_MISSINGNO_WATER
+	dw_const Route20MoveTutorText, TEXT_ROUTE20_MOVE_TUTOR
 
 Route20TrainerHeaders:
 	def_trainers
@@ -316,3 +317,10 @@ Route20Swimmer9AfterBattleText:
 Route20SeafoamIslandsSignText:
 	text_far _Route20SeafoamIslandsSignText
 	text_end
+
+Route20MoveTutorText:
+	text_asm
+	ld a, ICE_SHARD
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

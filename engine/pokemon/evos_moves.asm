@@ -725,7 +725,6 @@ RelearnerBuildCandidates::
 	inc [hl]
 	ret
 .tutors
-	callfar BuildMoveTutorCandidates
 	ret
 
 .AlreadyKnown

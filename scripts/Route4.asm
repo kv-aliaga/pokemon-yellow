@@ -21,6 +21,7 @@ Route4_TextPointers:
 	dw_const PokeCenterSignText,      TEXT_ROUTE4_POKECENTER_SIGN
 	dw_const Route4MtMoonSignText,    TEXT_ROUTE4_MT_MOON_SIGN
 	dw_const Route4SignText,          TEXT_ROUTE4_SIGN
+	dw_const Route4MoveTutorText, TEXT_ROUTE4_MOVE_TUTOR
 
 Route4TrainerHeaders:
 	def_trainers 2
@@ -57,3 +58,10 @@ Route4MtMoonSignText:
 Route4SignText:
 	text_far _Route4SignText
 	text_end
+
+Route4MoveTutorText:
+	text_asm
+	ld a, TAKE_DOWN
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

@@ -4,6 +4,7 @@ MrPsychicsHouse_Script:
 MrPsychicsHouse_TextPointers:
 	def_text_pointers
 	dw_const MrPsychicsHouseMrPsychicText, TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC
+	dw_const MrPsychicsHouseMoveTutorText, TEXT_MRPSYCHICSHOUSE_MOVE_TUTOR
 
 MrPsychicsHouseMrPsychicText:
 	text_asm
@@ -44,3 +45,10 @@ MrPsychicsHouseMrPsychicText:
 .TM29NoRoomText:
 	text_far _MrPsychicsHouseMrPsychicTM29NoRoomText
 	text_end
+
+MrPsychicsHouseMoveTutorText:
+	text_asm
+	ld a, EXTRASENSORY
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

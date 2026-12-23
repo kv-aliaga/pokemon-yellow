@@ -429,6 +429,7 @@ MtMoonB2F_TextPointers:
 	dw_const MtMoonB2FText12,                       TEXT_MTMOONB2F_TEXT12
 	dw_const MtMoonB2FText13,                       TEXT_MTMOONB2F_TEXT13
 	dw_const MtMoonB2FText14,                       TEXT_MTMOONB2F_TEXT14
+	dw_const MtMoonB2FMoveTutorText, TEXT_MTMOONB2F_MOVE_TUTOR
 
 MtMoon3TrainerHeaders:
 	def_trainers 3
@@ -652,3 +653,10 @@ MtMoonB2FRocket4EndBattleText:
 MtMoonB2FRocket4AfterBattleText:
 	text_far _MtMoonB2FRocket4AfterBattleText
 	text_end
+
+MtMoonB2FMoveTutorText:
+	text_asm
+	ld a, HORN_DRILL
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

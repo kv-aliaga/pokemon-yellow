@@ -88,6 +88,7 @@ Route24_TextPointers:
 	dw_const Route24Youngster2Text,    TEXT_ROUTE24_YOUNGSTER2
 	dw_const PickUpItemText,           TEXT_ROUTE24_TM_THUNDER_WAVE
 	dw_const Route24CooltrainerM4Text, TEXT_ROUTE24_COOLTRAINER_M4
+	dw_const Route24MoveTutorText, TEXT_ROUTE24_MOVE_TUTOR
 
 Route24TrainerHeaders:
 	def_trainers 2
@@ -337,3 +338,10 @@ Route24DamianText3:
 Route24DamianText4:
 	text_far _Route24DamianText4
 	text_end
+
+Route24MoveTutorText:
+	text_asm
+	ld a, BUBBLEBEAM
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

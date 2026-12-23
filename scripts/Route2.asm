@@ -7,6 +7,7 @@ Route2_TextPointers:
 	dw_const PickUpItemText,             TEXT_ROUTE2_HP_UP
 	dw_const Route2SignText,             TEXT_ROUTE2_SIGN
 	dw_const Route2DiglettsCaveSignText, TEXT_ROUTE2_DIGLETTS_CAVE_SIGN
+	dw_const Route2MoveTutorText, TEXT_ROUTE2_MOVE_TUTOR
 
 Route2SignText:
 	text_far _Route2SignText
@@ -15,3 +16,10 @@ Route2SignText:
 Route2DiglettsCaveSignText:
 	text_far _Route2DiglettsCaveSignText
 	text_end
+
+Route2MoveTutorText:
+	text_asm
+	ld a, FISSURE
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

@@ -22,6 +22,7 @@ IndigoPlateauLobby_TextPointers:
 	dw_const IndigoPlateauLobbyClerkText,            TEXT_INDIGOPLATEAULOBBY_CLERK
 	dw_const IndigoPlateauLobbyLinkReceptionistText, TEXT_INDIGOPLATEAULOBBY_LINK_RECEPTIONIST
 	dw_const IndigoPlateauLobbyChanseyText,          TEXT_INDIGOPLATEAULOBBY_CHANSEY
+	dw_const IndigoPlateauLobbyMoveTutorText, TEXT_INDIGOPLATEAULOBBY_MOVE_TUTOR
 
 IndigoPlateauLobbyNurseText:
 	script_pokecenter_nurse
@@ -40,4 +41,11 @@ IndigoPlateauLobbyLinkReceptionistText:
 IndigoPlateauLobbyChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
+	jp TextScriptEnd
+
+IndigoPlateauLobbyMoveTutorText:
+	text_asm
+	ld a, OUTRAGE
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
 	jp TextScriptEnd

@@ -28,7 +28,8 @@ PowerPlant_TextPointers:
 	dw_const PickUpItemText,           TEXT_POWERPLANT_HP_UP
 	dw_const PickUpItemText,           TEXT_POWERPLANT_RARE_CANDY
 	dw_const PickUpItemText,           TEXT_POWERPLANT_TM_THUNDER
-	dw_const PickUpItemText,           TEXT_POWERPLANT_TM_REFLECT
+	dw_const PowerPlantReflectText,   TEXT_POWERPLANT_TM_REFLECT
+	dw_const PowerPlantMoveTutorText, TEXT_POWERPLANT_MOVE_TUTOR
 
 PowerPlantTrainerHeaders:
 	def_trainers
@@ -114,3 +115,46 @@ PowerPlantZapdosBattleText:
 	call PlayCry
 	call WaitForSoundToFinish
 	jp TextScriptEnd
+
+PowerPlantMoveTutorText:
+	text_asm
+	ld a, THUNDER
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd
+
+; The original item ball occupied the last usable sprite slot. Keep its
+; collected flag and location while freeing that slot for the tutor.
+PowerPlantReflectText:
+	text_asm
+	farcall CheckPowerPlantReflect
+	and a
+	jr nz, .done
+	ld b, TM_REFLECT
+	ld c, 1
+	call GiveItem
+	jr nc, .full
+	farcall SetPowerPlantReflect
+	ld a, TM_REFLECT
+	ld [wNamedObjectIndex], a
+	call GetItemName
+	ld hl, .found
+	call PrintText
+	ld a, SFX_GET_ITEM_2
+	call PlaySoundWaitForCurrent
+	call WaitForSoundToFinish
+.done
+	jp TextScriptEnd
+.full
+	ld hl, .bagFull
+	call PrintText
+	jr .done
+.found
+	text "Found @"
+	text_ram wNameBuffer
+	text "!@"
+	text_end
+.bagFull
+	text "No room in the"
+	line "BAG!@"
+	text_end

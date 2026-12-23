@@ -31,6 +31,7 @@ ViridianForest_TextPointers:
 	dw_const ViridianForestTrainerTips3Text,    TEXT_VIRIDIANFOREST_TRAINER_TIPS3
 	dw_const ViridianForestTrainerTips4Text,    TEXT_VIRIDIANFOREST_TRAINER_TIPS4
 	dw_const ViridianForestLeavingSignText,     TEXT_VIRIDIANFOREST_LEAVING_SIGN
+	dw_const ViridianForestMoveTutorText, TEXT_VIRIDIANFOREST_MOVE_TUTOR
 
 ViridianForestTrainerHeaders:
 	def_trainers 2
@@ -172,4 +173,11 @@ ViridianForestLeavingSignText:
 ViridianForestSign_Common:
 	ld b, BANK(ViridianForestPrintTrainerTips1Text)
 	call Bankswitch
+	jp TextScriptEnd
+
+ViridianForestMoveTutorText:
+	text_asm
+	ld a, QUIVER_DANCE
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
 	jp TextScriptEnd

@@ -6,6 +6,7 @@ LavenderCuboneHouse_TextPointers:
 	def_text_pointers
 	dw_const LavenderCuboneHouseCuboneText,       TEXT_LAVENDERCUBONEHOUSE_CUBONE
 	dw_const LavenderCuboneHouseBrunetteGirlText, TEXT_LAVENDERCUBONEHOUSE_BRUNETTE_GIRL
+	dw_const LavenderCuboneHouseMoveTutorText, TEXT_LAVENDERCUBONEHOUSE_MOVE_TUTOR
 
 LavenderCuboneHouseCuboneText:
 	text_far _LavenderCuboneHouseCuboneText
@@ -34,3 +35,10 @@ LavenderCuboneHouseBrunetteGirlText:
 .TheGhostIsGoneText:
 	text_far _LavenderCuboneHouseBrunetteGirlGhostIsGoneText
 	text_end
+
+LavenderCuboneHouseMoveTutorText:
+	text_asm
+	ld a, DARK_PULSE
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

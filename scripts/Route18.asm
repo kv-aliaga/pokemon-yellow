@@ -20,6 +20,7 @@ Route18_TextPointers:
 	dw_const Route18CooltrainerM3Text,   TEXT_ROUTE18_COOLTRAINER_M3
 	dw_const Route18SignText,            TEXT_ROUTE18_SIGN
 	dw_const Route18CyclingRoadSignText, TEXT_ROUTE18_CYCLING_ROAD_SIGN
+	dw_const Route18MoveTutorText, TEXT_ROUTE18_MOVE_TUTOR
 
 Route18TrainerHeaders:
 	def_trainers
@@ -92,3 +93,10 @@ Route18SignText:
 Route18CyclingRoadSignText:
 	text_far _Route18CyclingRoadSignText
 	text_end
+
+Route18MoveTutorText:
+	text_asm
+	ld a, SUCKER_PUNCH
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

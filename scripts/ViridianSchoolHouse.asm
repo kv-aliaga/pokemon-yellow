@@ -7,6 +7,7 @@ ViridianSchoolHouse_TextPointers:
 	dw_const ViridianSchoolHouseBrunetteGirlText, TEXT_VIRIDIANSCHOOLHOUSE_BRUNETTE_GIRL
 	dw_const ViridianSchoolHouseCooltrainerFText, TEXT_VIRIDIANSCHOOLHOUSE_COOLTRAINER_F
 	dw_const ViridianSchoolHouseLittleGirlText,   TEXT_VIRIDIANSCHOOLHOUSE_LITTLE_GIRL
+	dw_const ViridianSchoolHouseMoveTutorText, TEXT_VIRIDIANSCHOOLHOUSE_MOVE_TUTOR
 
 ViridianSchoolHouseBrunetteGirlText:
 	text_far _ViridianSchoolHouseBrunetteGirlText
@@ -20,4 +21,11 @@ ViridianSchoolHouseCooltrainerFText:
 ViridianSchoolHouseLittleGirlText:
 	text_asm
 	farcall ViridianSchoolHousePrintLittleGirlText
+	jp TextScriptEnd
+
+ViridianSchoolHouseMoveTutorText:
+	text_asm
+	ld a, RAGE
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
 	jp TextScriptEnd

@@ -4,6 +4,7 @@ VermilionOldRodHouse_Script:
 VermilionOldRodHouse_TextPointers:
 	def_text_pointers
 	dw_const VermilionOldRodHouseFishingGuruText, TEXT_VERMILIONOLDRODHOUSE_FISHING_GURU
+	dw_const VermilionOldRodHouseMoveTutorText, TEXT_VERMILIONOLDRODHOUSE_MOVE_TUTOR
 
 VermilionOldRodHouseFishingGuruText:
 	text_asm
@@ -56,3 +57,10 @@ VermilionOldRodHouseFishingGuruText:
 .NoRoomText:
 	text_far _VermilionOldRodHouseFishingGuruNoRoomText
 	text_end
+
+VermilionOldRodHouseMoveTutorText:
+	text_asm
+	ld a, DIG
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

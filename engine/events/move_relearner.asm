@@ -1,8 +1,28 @@
 ; The scientist in the Safari Zone Center Rest House. Both menus are drawn on
 ; the saved party screen; the overworld stays in buffer 2 until the dialogue ends.
+MoveTutor::
+	jp SafariZoneMoveRelearner.TutorEntry
+
 SafariZoneMoveRelearner::
+	xor a
+	ld [wRelearnerTutorMove], a
 	call SaveScreenTilesToBuffer2
 	ld hl, .IntroText
+	call PrintText
+	ld hl, .OfferText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jp nz, .goodbye
+	jr .party
+
+.TutorEntry
+	call SaveScreenTilesToBuffer2
+	ld a, [wRelearnerTutorMove]
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+	ld hl, .TutorIntroText
 	call PrintText
 	ld hl, .OfferText
 	call PrintText
@@ -32,7 +52,36 @@ SafariZoneMoveRelearner::
 	ld a, b
 	ld [wRelearnerPartyIndex], a
 	call SaveScreenTilesToBuffer1
+
 	farcall RelearnerBuildCandidates
+	ld a, [wRelearnerTutorMove]
+	and a
+	jr z, .reminderCandidates
+	xor a
+	ld [wRelearnerCount], a
+	farcall BuildMoveTutorCandidates
+	ld a, [wRelearnerCount]
+	and a
+	jr z, .noTutorMove
+	ld b, a
+	ld hl, wRelearnerCandidates
+	ld a, [wRelearnerTutorMove]
+	ld c, a
+.findTutorMove
+	ld a, [hli]
+	cp c
+	jr z, .tutorMoveFound
+	dec b
+	jr nz, .findTutorMove
+.noTutorMove
+	ld hl, .NoMovesText
+	call PrintText
+	jp .partyMenu
+.tutorMoveFound
+	ld a, c
+	ld [wRelearnerSelectedMove], a
+	jr .chooseSlot
+.reminderCandidates
 	ld a, [wRelearnerCount]
 	and a
 	jr nz, .chooseMove
@@ -43,6 +92,7 @@ SafariZoneMoveRelearner::
 .chooseMove
 	call .ChooseCandidate
 	jp c, .partyMenu
+.chooseSlot
 	call .FindEmptySlot
 	jr c, .teach
 	call .ChooseForgetSlot
@@ -466,6 +516,12 @@ SafariZoneMoveRelearner::
 .ForgetString
 	db "FORGET WHICH?@"
 
+.TutorIntroText
+	text "I can teach your"
+	line "#MON @"
+	text_ram wNameBuffer
+	text ".@"
+	text_end
 .IntroText
 	text "I'm a move tutor"
 	line "and relearn moves.@"

@@ -218,6 +218,7 @@ CeladonMartRoof_TextPointers:
 	dw_const CeladonMartRoofVendingMachineText,   TEXT_CELADONMARTROOF_VENDING_MACHINE2
 	dw_const CeladonMartRoofVendingMachineText,   TEXT_CELADONMARTROOF_VENDING_MACHINE3
 	dw_const CeladonMartRoofCurrentFloorSignText, TEXT_CELADONMARTROOF_CURRENT_FLOOR_SIGN
+	dw_const CeladonMartRoofMoveTutorText, TEXT_CELADONMARTROOF_MOVE_TUTOR
 
 CeladonMartRoofSuperNerdText:
 	text_far _CeladonMartRoofSuperNerdText
@@ -259,3 +260,10 @@ CeladonMartRoofVendingMachineText:
 CeladonMartRoofCurrentFloorSignText:
 	text_far _CeladonMartRoofCurrentFloorSignText
 	text_end
+
+CeladonMartRoofMoveTutorText:
+	text_asm
+	ld a, DAZZLING_GLEAM
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

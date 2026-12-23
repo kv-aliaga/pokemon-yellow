@@ -26,6 +26,7 @@ Route14_TextPointers:
 	dw_const Route14Biker3Text,        TEXT_ROUTE14_BIKER3
 	dw_const Route14Biker4Text,        TEXT_ROUTE14_BIKER4
 	dw_const Route14SignText,          TEXT_ROUTE14_SIGN
+	dw_const Route14MoveTutorText, TEXT_ROUTE14_MOVE_TUTOR
 
 Route14TrainerHeaders:
 	def_trainers
@@ -234,3 +235,10 @@ Route14Biker4AfterBattleText:
 Route14SignText:
 	text_far _Route14SignText
 	text_end
+
+Route14MoveTutorText:
+	text_asm
+	ld a, FAIRY_WIND
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

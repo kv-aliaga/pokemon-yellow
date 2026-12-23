@@ -207,3 +207,20 @@ ToggleableObjectFlagAction:
 	pop hl
 	ld c, a
 	ret
+
+; The Power Plant's last item is now collected from a background event,
+; using its original toggle flag for compatibility with existing saves.
+CheckPowerPlantReflect::
+	ld hl, wToggleableObjectFlags
+	ld c, TOGGLE_POWER_PLANT_ITEM_5
+	ld b, FLAG_TEST
+	call ToggleableObjectFlagAction
+	ld a, c
+	and a
+	ret
+
+SetPowerPlantReflect::
+	ld hl, wToggleableObjectFlags
+	ld c, TOGGLE_POWER_PLANT_ITEM_5
+	ld b, FLAG_SET
+	jp ToggleableObjectFlagAction

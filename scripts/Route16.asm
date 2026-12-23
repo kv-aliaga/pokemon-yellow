@@ -75,6 +75,7 @@ Route16_TextPointers:
 	dw_const Route16SignText,                       TEXT_ROUTE16_SIGN
 	dw_const Route16SnorlaxWokeUpText,              TEXT_ROUTE16_SNORLAX_WOKE_UP
 	dw_const Route16SnorlaxReturnedToMountainsText, TEXT_ROUTE16_SNORLAX_RETURNED_TO_MOUNTAINS
+	dw_const Route16MoveTutorText, TEXT_ROUTE16_MOVE_TUTOR
 
 Route16TrainerHeaders:
 	def_trainers
@@ -219,3 +220,10 @@ Route16CyclingRoadSignText:
 Route16SignText:
 	text_far _Route16SignText
 	text_end
+
+Route16MoveTutorText:
+	text_asm
+	ld a, FEINT_ATTACK
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

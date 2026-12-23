@@ -25,6 +25,7 @@ Route10_TextPointers:
 	dw_const PokeCenterSignText,        TEXT_ROUTE10_POKECENTER_SIGN
 	dw_const Route10RockTunnelSignText, TEXT_ROUTE10_ROCKTUNNEL_SOUTH_SIGN
 	dw_const Route10PowerPlantSignText, TEXT_ROUTE10_POWERPLANT_SIGN
+	dw_const Route10MoveTutorText, TEXT_ROUTE10_MOVE_TUTOR
 
 Route10TrainerHeaders:
 	def_trainers
@@ -157,3 +158,10 @@ Route10RockTunnelSignText:
 Route10PowerPlantSignText:
 	text_far _Route10PowerPlantSignText
 	text_end
+
+Route10MoveTutorText:
+	text_asm
+	ld a, DRAGON_RAGE
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

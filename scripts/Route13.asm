@@ -28,6 +28,7 @@ Route13_TextPointers:
 	dw_const Route13TrainerTips1Text,  TEXT_ROUTE13_TRAINER_TIPS1
 	dw_const Route13TrainerTips2Text,  TEXT_ROUTE13_TRAINER_TIPS2
 	dw_const Route13SignText,          TEXT_ROUTE13_SIGN
+	dw_const Route13MoveTutorText, TEXT_ROUTE13_MOVE_TUTOR
 
 Route13TrainerHeaders:
 	def_trainers
@@ -244,3 +245,10 @@ Route13TrainerTips2Text:
 Route13SignText:
 	text_far _Route13SignText
 	text_end
+
+Route13MoveTutorText:
+	text_asm
+	ld a, DRAINING_KISS
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd
