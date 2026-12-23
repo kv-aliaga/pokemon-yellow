@@ -8,6 +8,7 @@ CeruleanMelaniesHouse_TextPointers:
 	dw_const CeruleanMelaniesHouseBulbasaurText, TEXT_CERULEANMELANIESHOUSE_BULBASAUR
 	dw_const CeruleanMelaniesHouseOddishText,    TEXT_CERULEANMELANIESHOUSE_ODDISH
 	dw_const CeruleanMelaniesHouseSandshrewText, TEXT_CERULEANMELANIESHOUSE_SANDSHREW
+	dw_const CeruleanMelaniesHouseMoveTutorText, TEXT_CERULEANMELANIESHOUSE_MOVE_TUTOR
 
 CeruleanMelaniesHouseMelanieText:
 	text_asm
@@ -104,4 +105,11 @@ CeruleanMelaniesHouseSandshrewText:
 	text_asm
 	ld a, SANDSHREW
 	call PlayCry
+	jp TextScriptEnd
+
+CeruleanMelaniesHouseMoveTutorText:
+	text_asm
+	ld a, MOONBLAST
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
 	jp TextScriptEnd

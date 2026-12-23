@@ -1,5 +1,32 @@
-; Append species-compatible tutor moves to the Safari scientist's candidate list.
+; Build the species-compatible moves for the selected Kanto tutor.
 ; The caller has already validated the party index and species.
+; Return carry if the loaded party species can learn wRelearnerTutorMove.
+CanLearnTutorMove::
+	ld hl, MoveTutorCompatibility
+.findSpecies
+	ld a, [hli]
+	and a
+	ret z ; clear carry
+	ld b, a
+	ld a, [wLoadedMonSpecies]
+	cp b
+	jr z, .findMove
+.skipMoves
+	ld a, [hli]
+	and a
+	jr nz, .skipMoves
+	jr .findSpecies
+.findMove
+	ld a, [hli]
+	and a
+	ret z
+	ld b, a
+	ld a, [wRelearnerTutorMove]
+	cp b
+	jr nz, .findMove
+	scf
+	ret
+
 BuildMoveTutorCandidates::
 	ld hl, MoveTutorCompatibility
 .findSpecies

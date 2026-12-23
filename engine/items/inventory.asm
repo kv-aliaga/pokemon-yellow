@@ -11,6 +11,14 @@ AddItemToInventory_::
 	ld a, l
 	cp LOW(wNumBagItems)
 	jr nz, .ordinary
+	ld a, [wCurItem]
+	cp TM01
+	jr c, .bag
+	cp TM01 + NUM_TMS
+	jr nc, .bag
+	farcall AddOriginalTM
+	ret
+.bag
 	push hl
 	ld a, BANK("Sprite Buffers")
 	call OpenSRAM

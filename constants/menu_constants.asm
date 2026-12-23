@@ -1,4 +1,4 @@
-DEF BAG_ITEM_CAPACITY EQU 100
+DEF BAG_ITEM_CAPACITY EQU 101
 ; Shared list menus use byte offsets for pairs and reserve a Cancel entry.
 ASSERT BAG_ITEM_CAPACITY <= 127
 DEF PC_ITEM_CAPACITY  EQU 50
@@ -73,6 +73,7 @@ DEF CHOSE_SECOND_ITEM EQU 2
 	const TMHM_PARTY_MENU      ; $03
 	const SWAP_MONS_PARTY_MENU ; $04
 	const EVO_STONE_PARTY_MENU ; $05
+	const TUTOR_PARTY_MENU     ; $06
 ; party menu message IDs
 ; PartyMenuItemUseMessagePointers indexes (see engine/menus/party_menu.asm)
 	const_next $F0

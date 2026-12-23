@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Exercise the compiled Yellow reminder against the proposal using PyBoy."""
+import argparse
+import re
+from pathlib import Path
+from pyboy_test_helpers import read_symbols, start_routine_test
+from check_learnset_proposal import proposal, source, read, move_ids
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("rom", type=Path)
+    parser.add_argument("symbols", type=Path)
+    parser.add_argument("--allow-legacy-tutors", action="store_true")
+    args = parser.parse_args()
+    symbols = read_symbols(args.symbols)
+    rom = args.rom.read_bytes()
+    ids = move_ids()
+    dex, mapping, _, _ = source()
+    ptrs = re.findall(r"^\s*dw (\w+)EvosMoves", read("data/pokemon/evos_moves.asm")
+                      .split("EvosMovesPointerTable:")[1].split("assert_table_length")[0], re.M)
+    game, mem, regs = start_routine_test(args.rom)
+
+    def addr(label):
+        return symbols[label][1]
+
+    def call(label):
+        bank, pc = symbols[label]
+        mem[0x2000] = bank or 1
+        mem[addr("hLoadedROMBank")] = bank or 1
+        mem[0xdff0:0xdff2] = [0, 0xc0]
+        regs.A, regs.F, regs.SP, regs.PC = 0, 0, 0xdff0, pc
+        for _ in range(12):
+            game.tick(1, False)
+            if regs.PC == 0xc000:
+                return
+        raise AssertionError((label, hex(regs.PC)))
+
+    entries = proposal()
+    ghost = read("docs/features/move-expansion/learnset-proposal.md").split("##### Variante de encontro — Ghost Marowak")[1].split("#### #106")[0]
+    ghost_levels = [(int(a), b) for a, b in re.findall(r"^\| (\d+) \| .*?\(`([A-Z0-9_]+)`\)", ghost.split("###### Level up")[1].split("###### TM")[0], re.M)]
+    cases = [(name, levels, ptrs.index(mapping[dex[n-1]]) + 1)
+             for n, (name, levels, _) in entries.items()]
+    cases.append(("Ghost Marowak", ghost_levels, ptrs.index("GhostMarowak") + 1))
+    checks = 0
+    for name, levels, species in cases:
+        for level in (1, 30, 100):
+            mem[addr("wPartyCount")] = 1
+            mem[addr("wPartySpecies")] = species
+            mem[addr("wRelearnerPartyIndex")] = 0
+            mem[addr("wPartyMon1Level")] = level
+            known = [ids[levels[0][1]], 0, 0, 0] if level == 30 else [0] * 4
+            mem[addr("wPartyMon1Moves"):addr("wPartyMon1Moves")+4] = known
+            call("RelearnerBuildCandidates")
+            count = mem[addr("wRelearnerCount")]
+            got = list(mem[addr("wRelearnerCandidates"):addr("wRelearnerCandidates")+count]) if count else []
+            expected = [ids[move] for lv, move in levels if lv <= level and ids[move] not in known]
+            # The reminder must offer exactly the eligible level moves.
+            assert (got[:len(expected)] if args.allow_legacy_tutors else got) == expected, (name, level, got, expected)
+            # Wild encounter move construction starts with the header moves.
+            initial = [ids[m] for lv, m in levels if lv == 1]
+            mem[0xc100:0xc104] = (initial + [0] * 4)[:4]
+            mem[addr("wPredefDE"):addr("wPredefDE")+2] = [0xc1, 0x00]
+            mem[addr("wCurPartySpecies")] = species
+            mem[addr("wCurEnemyLevel")] = level
+            mem[addr("wLearningMovesFromDayCare")] = 0
+            call("WriteMonMoves")
+            generated = list(mem[0xc100:0xc104])
+            learned = [ids[m] for lv, m in levels if lv <= level]
+            expected_slots = (learned[-4:] + [0] * 4)[:4]
+            assert generated == expected_slots, (name, level, generated, expected_slots)
+            checks += 1
+    game.stop(save=False)
+    print(f"{checks} compiled reminder and encounter cases passed for 154 forms")
+
+
+if __name__ == "__main__":
+    main()

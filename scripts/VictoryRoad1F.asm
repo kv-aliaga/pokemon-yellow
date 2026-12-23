@@ -51,6 +51,7 @@ VictoryRoad1F_TextPointers:
 	dw_const BoulderText,                   TEXT_VICTORYROAD1F_BOULDER1
 	dw_const BoulderText,                   TEXT_VICTORYROAD1F_BOULDER2
 	dw_const BoulderText,                   TEXT_VICTORYROAD1F_BOULDER3
+	dw_const VictoryRoad1FMoveTutorText, TEXT_VICTORYROAD1F_MOVE_TUTOR
 
 VictoryRoad1TrainerHeaders:
 	def_trainers
@@ -95,3 +96,10 @@ VictoryRoad1FCooltrainerMEndBattleText:
 VictoryRoad1FCooltrainerMAfterBattleText:
 	text_far _VictoryRoad1FCooltrainerMAfterBattleText
 	text_end
+
+VictoryRoad1FMoveTutorText:
+	text_asm
+	ld a, DRAGON_CLAW
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

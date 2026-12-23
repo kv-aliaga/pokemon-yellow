@@ -1,4 +1,6 @@
 GetItemPrice::
+	farcall GetSpecialTMPrice
+	ret c
 ; Stores item's price as BCD at hItemPrice (3 bytes)
 ; Input: [wCurItem] = item id
 	ldh a, [hLoadedROMBank]

@@ -9,6 +9,7 @@ CinnabarPokecenter_TextPointers:
 	dw_const CinnabarPokecenterGentlemanText,        TEXT_CINNABARPOKECENTER_GENTLEMAN
 	dw_const CinnabarPokecenterLinkReceptionistText, TEXT_CINNABARPOKECENTER_LINK_RECEPTIONIST
 	dw_const CinnabarPokecenterChanseyText,          TEXT_CINNABARPOKECENTER_CHANSEY
+	dw_const CinnabarPokecenterMoveTutorText, TEXT_CINNABARPOKECENTER_MOVE_TUTOR
 
 CinnabarPokecenterNurseText:
 	script_pokecenter_nurse
@@ -27,4 +28,11 @@ CinnabarPokecenterLinkReceptionistText:
 CinnabarPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
+	jp TextScriptEnd
+
+CinnabarPokecenterMoveTutorText:
+	text_asm
+	ld a, HAIL
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
 	jp TextScriptEnd

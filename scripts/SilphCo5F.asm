@@ -84,6 +84,7 @@ SilphCo5F_TextPointers:
 	dw_const SilphCo5FPokemonReport1Text, TEXT_SILPHCO5F_POKEMON_REPORT1
 	dw_const SilphCo5FPokemonReport2Text, TEXT_SILPHCO5F_POKEMON_REPORT2
 	dw_const SilphCo5FPokemonReport3Text, TEXT_SILPHCO5F_POKEMON_REPORT3
+	dw_const SilphCo5FMoveTutorText, TEXT_SILPHCO5F_MOVE_TUTOR
 
 SilphCo5TrainerHeaders:
 	def_trainers 2
@@ -195,3 +196,10 @@ SilphCo5FPokemonReport2Text:
 SilphCo5FPokemonReport3Text:
 	text_far _SilphCo5FPokemonReport3Text
 	text_end
+
+SilphCo5FMoveTutorText:
+	text_asm
+	ld a, FLASH_CANNON
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

@@ -18,6 +18,40 @@ GetName::
 	ld a, [wNameListIndex]
 	ld [wNamedObjectIndex], a
 
+	ld a, [wNameListType]
+	cp ITEM_NAME
+	jr nz, .notExpandedTM
+	ld a, [wNameListIndex]
+	cp EXPANDED_TM_FIRST
+	jr c, .notExpandedTM
+	cp EXPANDED_TM_END
+	jr nc, .notExpandedTM
+	push bc
+	sub EXPANDED_TM_FIRST
+	add 51
+	ld b, '0'
+.tens
+	sub 10
+	jr c, .ones
+	inc b
+	jr .tens
+.ones
+	add 10
+	add '0'
+	ld [wNameBuffer + 3], a
+	ld a, b
+	ld [wNameBuffer + 2], a
+	ld a, 'T'
+	ld [wNameBuffer], a
+	ld a, 'M'
+	ld [wNameBuffer + 1], a
+	ld a, '@'
+	ld [wNameBuffer + 4], a
+	ld de, wNameBuffer
+	pop bc
+	ret
+.notExpandedTM
+	ld a, [wNamedObjectIndex]
 	; TM names are separate from item names.
 	ASSERT NUM_POKEMON_INDEXES < HM01, \
 		"A bug in GetName will get TM/HM names for Pokémon above ${x:HM01}."
@@ -93,9 +127,7 @@ GetName::
 	call CopyData
 .gotPtr
 	ld a, e
-	ld [wUnusedNamePointer], a
 	ld a, d
-	ld [wUnusedNamePointer + 1], a
 	pop de
 	pop bc
 	pop hl

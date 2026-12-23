@@ -5,6 +5,7 @@ CinnabarLab_Script:
 CinnabarLab_TextPointers:
 	def_text_pointers
 	dw_const CinnabarLabFishingGuruText,     TEXT_CINNABARLAB_FISHING_GURU
+	dw_const CinnabarLabMoveTutorText, TEXT_CINNABARLAB_MOVE_TUTOR
 	dw_const CinnabarLabPhotoText,           TEXT_CINNABARLAB_PHOTO
 	dw_const CinnabarLabMeetingRoomSignText, TEXT_CINNABARLAB_MEETING_ROOM_SIGN
 	dw_const CinnabarLabRAndDSignText,       TEXT_CINNABARLAB_R_AND_D_SIGN
@@ -29,3 +30,10 @@ CinnabarLabRAndDSignText:
 CinnabarLabTestingRoomSignText:
 	text_far _CinnabarLabTestingRoomSignText
 	text_end
+
+CinnabarLabMoveTutorText:
+	text_asm
+	ld a, METEOR_MASH
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

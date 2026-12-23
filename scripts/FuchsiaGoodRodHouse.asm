@@ -4,6 +4,7 @@ FuchsiaGoodRodHouse_Script:
 FuchsiaGoodRodHouse_TextPointers:
 	def_text_pointers
 	dw_const FuchsiaGoodRodHouseFishingGuruText, TEXT_FUCHSIAGOODRODHOUSE_FISHING_GURU
+	dw_const FuchsiaGoodRodHouseMoveTutorText, TEXT_FUCHSIAGOODRODHOUSE_MOVE_TUTOR
 
 FuchsiaGoodRodHouseFishingGuruText:
 	text_asm
@@ -65,3 +66,10 @@ FuchsiaGoodRodHouseFishingGuruText:
 .NoRoomText:
 	text_far _FuchsiaGoodRodHouseFishingGuruNoRoomText
 	text_end
+
+FuchsiaGoodRodHouseMoveTutorText:
+	text_asm
+	ld a, TOXIC_SPIKES
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
+	jp TextScriptEnd

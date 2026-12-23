@@ -159,18 +159,7 @@ Evolution_PartyMonLoop: ; loop over party mons
 	call RenameEvolvedMon
 	ld a, [wPokedexNum]
 	push af
-	ld a, [wCurSpecies]
-	ld [wPokedexNum], a
-	predef IndexToPokedex
-	ld a, [wPokedexNum]
-	dec a
-	ld hl, BaseStats
-	ld bc, BASE_DATA_SIZE
-	call AddNTimes
-	ld de, wMonHeader
-	call CopyData
-	ld a, [wCurSpecies]
-	ld [wMonHIndex], a
+	call GetMonHeader
 	pop af
 	ld [wPokedexNum], a
 	ld hl, wLoadedMonHPExp - 1
@@ -335,6 +324,7 @@ LearnMoveFromLevelUp:
 	cp b ; is the move learnt at the mon's current level?
 	ld a, [hli] ; move ID
 	jr nz, .learnSetLoop
+	push hl ; retain the next entry, including another move at this level
 	ld d, a ; ID of move to learn
 	ld a, [wMonDataLocation]
 	and a
@@ -352,7 +342,7 @@ LearnMoveFromLevelUp:
 .checkCurrentMovesLoop ; check if the move to learn is already known
 	ld a, [hli]
 	cp d
-	jr z, .done ; if already known, jump
+	jr z, .continue ; if already known, check the next entry
 	dec b
 	jr nz, .checkCurrentMovesLoop
 	ld a, d
@@ -363,19 +353,22 @@ LearnMoveFromLevelUp:
 	predef LearnMove
 	ld a, b
 	and a
-	jr z, .done
+	jr z, .continue
 	callfar IsThisPartyMonStarterPikachu
-	jr nc, .done
+	jr nc, .continue
 	ld a, [wMoveNum]
 	cp THUNDERBOLT
 	jr z, .foundThunderOrThunderbolt
 	cp THUNDER
-	jr nz, .done
+	jr nz, .continue
 .foundThunderOrThunderbolt
 	ld a, $5
 	ld [wPikachuEmotionModifier], a
 	ld a, $85
 	ld [wPikachuMood], a
+.continue
+	pop hl
+	jp .learnSetLoop
 .done
 	ld a, [wCurPartySpecies]
 	ld [wPokedexNum], a
@@ -665,6 +658,29 @@ RelearnerBuildCandidates::
 	call AddNTimes
 	ld a, [hl]
 	ld [wRelearnerLevel], a
+	; Initial moves live in the base-stat header rather than the level table.
+	ld a, [wCurSpecies]
+	push af
+	ld a, [wRelearnerSpecies]
+	ld [wCurSpecies], a
+	call GetMonHeader
+	pop af
+	ld [wCurSpecies], a
+	ld hl, wMonHMoves
+	ld c, NUM_MOVES
+.initial
+	ld a, [hli]
+	and a
+	jr z, .initialNext
+	ld [wRelearnerScratch], a
+	push bc
+	push hl
+	call .addCandidate
+	pop hl
+	pop bc
+.initialNext
+	dec c
+	jr nz, .initial
 	call GetMonLearnset
 .scan
 	ld a, [hli]
@@ -681,13 +697,17 @@ RelearnerBuildCandidates::
 	cp b
 	jr c, .scan ; later data can still contain a lower-level move
 	push hl
+	call .addCandidate
+	pop hl
+	jr .scan
+.addCandidate
 	call .AlreadyKnown
-	jr c, .next
+	ret c
 	call .AlreadyListed
-	jr c, .next
+	ret c
 	ld a, [wRelearnerCount]
 	cp RELEARNER_CAPACITY
-	jr nc, .next ; bounded scratch, no out-of-range write
+	ret nc ; bounded scratch, no out-of-range write
 	ld c, a
 	ld b, 0
 	ld hl, wRelearnerCandidates
@@ -696,11 +716,8 @@ RelearnerBuildCandidates::
 	ld [hl], a
 	ld hl, wRelearnerCount
 	inc [hl]
-.next
-	pop hl
-	jr .scan
+	ret
 .tutors
-	callfar BuildMoveTutorCandidates
 	ret
 
 .AlreadyKnown
@@ -745,7 +762,8 @@ RelearnerLoadBasePP::
 	ld hl, Moves + MOVE_PP
 	ld bc, MOVE_LENGTH
 	call AddNTimes
-	ld a, [hl]
+	ld a, BANK(Moves)
+	call GetFarByte
 	ld [wRelearnerScratch], a
 	ret
 

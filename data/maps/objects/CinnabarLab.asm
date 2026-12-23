@@ -20,4 +20,6 @@ CinnabarLab_Object:
 	def_object_events
 	object_event  1,  3, SPRITE_FISHING_GURU, STAY, NONE, TEXT_CINNABARLAB_FISHING_GURU
 
+	object_event  1,  5, SPRITE_FISHING_GURU, STAY, LEFT, TEXT_CINNABARLAB_MOVE_TUTOR
+
 	def_warps_to CINNABAR_LAB

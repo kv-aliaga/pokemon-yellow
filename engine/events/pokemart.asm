@@ -132,6 +132,8 @@ DisplayPokemartDialogue_::
 	call PrintText
 	call SaveScreenTilesToBuffer1
 .buyMenuLoop
+	xor a
+	ldh [hHalveItemPrices], a
 	call LoadScreenTilesFromBuffer1
 	ld a, MONEY_BOX
 	ld [wTextBoxID], a
@@ -148,14 +150,29 @@ DisplayPokemartDialogue_::
 	inc a ; a = 2 (PRICEDITEMLISTMENU)
 	ld [wListMenuID], a
 	call DisplayListMenuID
-	jr c, .returnToMainPokemartMenu ; if the player closed the menu
+	jp c, .returnToMainPokemartMenu ; if the player closed the menu
 	ld a, 99
 	ld [wMaxItemQuantity], a
+	ld a, [wCurItem]
+	cp EXPANDED_TM_FIRST
+	jr c, .quantityReady
+	cp EXPANDED_TM_END
+	jr nc, .quantityReady
+	sub EXPANDED_TM_FIRST
+	ld e, a
+	ld d, 0
+	ld hl, wExpandedTMCounts
+	add hl, de
+	ld a, 99
+	sub [hl]
+	jp z, .bagFull
+	ld [wMaxItemQuantity], a
+.quantityReady
 	xor a
 	ldh [hHalveItemPrices], a ; don't halve item prices when buying
 	call DisplayChooseQuantityMenu
 	inc a
-	jr z, .buyMenuLoop ; if the player closed the choose quantity menu with the B button
+	jp z, .buyMenuLoop ; if the player closed the choose quantity menu with the B button
 	ld a, [wCurItem]
 	ld [wNamedObjectIndex], a
 	call GetItemName
@@ -175,14 +192,32 @@ DisplayPokemartDialogue_::
 ; check already catches it.
 	ld a, [wChosenMenuItem]
 	dec a
-	jr z, .buyMenuLoop
+	jp z, .buyMenuLoop
 
 ; buy item
 	call .isThereEnoughMoney
-	jr c, .notEnoughMoney
+	jp c, .notEnoughMoney
+	ld a, [wCurItem]
+	cp EXPANDED_TM_FIRST
+	jr c, .buyPhysical
+	cp EXPANDED_TM_END
+	jr c, .buyExpandedTM
+.buyPhysical
 	ld hl, wNumBagItems
 	call AddItemToInventory
-	jr nc, .bagFull
+	jp nc, .bagFull
+	jr .paidInventory
+.buyExpandedTM
+	ld a, [wCurItem]
+	sub EXPANDED_TM_FIRST
+	ld e, a
+	ld d, 0
+	ld hl, wExpandedTMCounts
+	add hl, de
+	ld a, [wItemQuantity]
+	add [hl]
+	ld [hl], a
+.paidInventory
 	call SubtractAmountPaidFromMoney
 	ld a, [wBoughtOrSoldItemInMart]
 	and a

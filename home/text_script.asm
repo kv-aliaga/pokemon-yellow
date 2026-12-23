@@ -141,6 +141,7 @@ DisplayPokemartDialogue::
 	pop hl
 	inc hl
 	call LoadItemList
+	farcall AddShopTMs
 	ld a, PRICEDITEMLISTMENU
 	ld [wListMenuID], a
 	homecall DisplayPokemartDialogue_

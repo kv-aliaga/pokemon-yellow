@@ -377,6 +377,7 @@ Route22_TextPointers:
 	def_text_pointers
 	dw_const Route22Rival1Text,            TEXT_ROUTE22_RIVAL1
 	dw_const Route22Rival2Text,            TEXT_ROUTE22_RIVAL2
+	dw_const Route22MoveTutorText, TEXT_ROUTE22_MOVE_TUTOR
 	dw_const Route22PokemonLeagueSignText, TEXT_ROUTE22_POKEMON_LEAGUE_SIGN
 
 Route22Rival1Text:
@@ -392,4 +393,11 @@ Route22Rival2Text:
 Route22PokemonLeagueSignText:
 	text_asm
 	farcall Route22PrintPokemonLeagueSignText
+	jp TextScriptEnd
+
+Route22MoveTutorText:
+	text_asm
+	ld a, DRAGON_TAIL
+	ld [wRelearnerTutorMove], a
+	farcall MoveTutor
 	jp TextScriptEnd

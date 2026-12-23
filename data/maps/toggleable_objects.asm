@@ -199,7 +199,7 @@ ToggleableObjectStates:
 	toggle_object_state POWERPLANT_HP_UP,      ON
 	toggle_object_state POWERPLANT_RARE_CANDY, ON
 	toggle_object_state POWERPLANT_TM_THUNDER, ON
-	toggle_object_state POWERPLANT_TM_REFLECT, ON
+	toggle_object_state $ff, ON ; retained flag for the hidden TM Reflect
 
 	toggleable_objects_for VICTORY_ROAD_2F
 	toggle_object_state VICTORYROAD2F_MOLTRES,       ON

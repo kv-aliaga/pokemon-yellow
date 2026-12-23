@@ -1141,6 +1141,7 @@ wRelearnerSelectedSlot:: db
 wRelearnerPageStart:: db
 wRelearnerCursor:: db
 wRelearnerDrawRow:: db
+wRelearnerTutorMove:: db
 wRelearnerScratch:: db
 wRelearnerPrice:: ds 3
 
@@ -1303,16 +1304,16 @@ NEXTU
 wPartyHPBarAttributes:: ds PARTY_LENGTH
 ENDU
 
+UNION
+; Gym names are loaded on entering the gym and used by its guide/sign text.
 wGymCityName:: ds GYM_CITY_LENGTH
-
 wGymLeaderName:: ds NAME_LENGTH
-
-wItemList:: ds 16
+NEXTU
+; Count, seventeen TM/count pairs, and terminator for the TM case.
+wItemList:: ds 1 + EXPANDED_TM_COUNT * 2 + 1
+ENDU
 
 wListPointer:: dw
-
-; used to store pointers, but never read
-wUnusedNamePointer:: dw
 
 wItemPrices:: dw
 
@@ -1993,7 +1994,8 @@ wPokedexSeenEnd::
 wNumBagItems:: db
 ; Legacy footprint. Bag entries now live in SRAM.
 wListROMBank:: db ; ROM bank containing a shared menu's list
-	ds 20 * 2
+wExpandedTMCounts:: ds EXPANDED_TM_COUNT
+	ds 20 * 2 - EXPANDED_TM_COUNT
 
 wPlayerMoney:: ds 3 ; BCD
 

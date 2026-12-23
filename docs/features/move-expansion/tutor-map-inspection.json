@@ -1,0 +1,306 @@
+[
+  {
+    "id": 18,
+    "map": "FuchsiaGoodRodHouse",
+    "x": 1,
+    "y": 2,
+    "face": "LEFT",
+    "sprite": "SPRITE_FISHING_GURU",
+    "approach": [
+      0,
+      2
+    ],
+    "tile": 29,
+    "approach_tile": 29,
+    "tileset": "Ship",
+    "reachable_cells": 48,
+    "layout": "maps/FuchsiaGoodRodHouse.blk",
+    "blockset": "gfx/blocksets/ship.bst",
+    "graphics": "gfx/tilesets/ship.png"
+  },
+  {
+    "id": 19,
+    "map": "ViridianForest",
+    "x": 1,
+    "y": 3,
+    "face": "DOWN",
+    "sprite": "SPRITE_YOUNGSTER",
+    "approach": [
+      1,
+      4
+    ],
+    "tile": 48,
+    "approach_tile": 48,
+    "tileset": "Forest",
+    "reachable_cells": 703,
+    "layout": "maps/ViridianForest.blk",
+    "blockset": "gfx/blocksets/forest.bst",
+    "graphics": "gfx/tilesets/forest.png"
+  },
+  {
+    "id": 21,
+    "map": "PokemonTower1F",
+    "x": 9,
+    "y": 15,
+    "face": "LEFT",
+    "sprite": "SPRITE_CHANNELER",
+    "approach": [
+      8,
+      15
+    ],
+    "tile": 1,
+    "approach_tile": 1,
+    "tileset": "Cemetery",
+    "reachable_cells": 167,
+    "layout": "maps/PokemonTower1F.blk",
+    "blockset": "gfx/blocksets/cemetery.bst",
+    "graphics": "gfx/tilesets/cemetery.png"
+  },
+  {
+    "id": 22,
+    "map": "SilphCo5F",
+    "x": 22,
+    "y": 1,
+    "face": "LEFT",
+    "sprite": "SPRITE_SILPH_WORKER_M",
+    "approach": [
+      21,
+      1
+    ],
+    "tile": 1,
+    "approach_tile": 1,
+    "tileset": "Facility",
+    "reachable_cells": 272,
+    "layout": "maps/SilphCo5F.blk",
+    "blockset": "gfx/blocksets/facility.bst",
+    "graphics": "gfx/tilesets/facility.png"
+  },
+  {
+    "id": 23,
+    "map": "CinnabarLab",
+    "x": 1,
+    "y": 5,
+    "face": "LEFT",
+    "sprite": "SPRITE_FISHING_GURU",
+    "approach": [
+      0,
+      5
+    ],
+    "tile": 38,
+    "approach_tile": 38,
+    "tileset": "Lab",
+    "reachable_cells": 61,
+    "layout": "maps/CinnabarLab.blk",
+    "blockset": "gfx/blocksets/lab.bst",
+    "graphics": "gfx/tilesets/lab.png"
+  },
+  {
+    "id": 26,
+    "map": "SaffronGym",
+    "x": 9,
+    "y": 10,
+    "face": "LEFT",
+    "sprite": "SPRITE_COOLTRAINER_F",
+    "approach": [
+      8,
+      10
+    ],
+    "tile": 1,
+    "approach_tile": 1,
+    "tileset": "Facility",
+    "reachable_cells": 28,
+    "layout": "maps/SaffronGym.blk",
+    "blockset": "gfx/blocksets/facility.bst",
+    "graphics": "gfx/tilesets/facility.png"
+  },
+  {
+    "id": 28,
+    "map": "CinnabarPokecenter",
+    "x": 3,
+    "y": 4,
+    "face": "LEFT",
+    "sprite": "SPRITE_NURSE",
+    "approach": [
+      2,
+      4
+    ],
+    "tile": 17,
+    "approach_tile": 17,
+    "tileset": "Pokecenter",
+    "reachable_cells": 49,
+    "layout": "maps/FuchsiaPokecenter.blk",
+    "blockset": "gfx/blocksets/pokecenter.bst",
+    "graphics": "gfx/tilesets/pokecenter.png"
+  },
+  {
+    "id": 29,
+    "map": "VictoryRoad1F",
+    "x": 7,
+    "y": 15,
+    "face": "DOWN",
+    "sprite": "SPRITE_COOLTRAINER_F",
+    "approach": [
+      7,
+      16
+    ],
+    "tile": 32,
+    "approach_tile": 32,
+    "tileset": "Cavern",
+    "reachable_cells": 180,
+    "layout": "maps/VictoryRoad1F.blk",
+    "blockset": "gfx/blocksets/cavern.bst",
+    "graphics": "gfx/tilesets/cavern.png"
+  },
+  {
+    "id": 30,
+    "map": "Route23",
+    "x": 6,
+    "y": 137,
+    "face": "UP",
+    "sprite": "SPRITE_GUARD",
+    "approach": [
+      6,
+      136
+    ],
+    "tile": 35,
+    "approach_tile": 35,
+    "tileset": "Plateau",
+    "reachable_cells": 368,
+    "layout": "maps/Route23.blk",
+    "blockset": "gfx/blocksets/plateau.bst",
+    "graphics": "gfx/tilesets/plateau.png"
+  },
+  {
+    "id": 33,
+    "map": "IndigoPlateauLobby",
+    "x": 5,
+    "y": 10,
+    "face": "LEFT",
+    "sprite": "SPRITE_NURSE",
+    "approach": [
+      4,
+      10
+    ],
+    "tile": 17,
+    "approach_tile": 17,
+    "tileset": "Mart",
+    "reachable_cells": 83,
+    "layout": "maps/IndigoPlateauLobby.blk",
+    "blockset": "gfx/blocksets/pokecenter.bst",
+    "graphics": "gfx/tilesets/pokecenter.png"
+  },
+  {
+    "id": 34,
+    "map": "Route22",
+    "x": 6,
+    "y": 6,
+    "face": "LEFT",
+    "sprite": "SPRITE_YOUNGSTER",
+    "approach": [
+      5,
+      6
+    ],
+    "tile": 91,
+    "approach_tile": 91,
+    "tileset": "Overworld",
+    "reachable_cells": 109,
+    "layout": "maps/Route22.blk",
+    "blockset": "gfx/blocksets/overworld.bst",
+    "graphics": "gfx/tilesets/overworld.png"
+  },
+  {
+    "id": 36,
+    "map": "LavenderCuboneHouse",
+    "x": 1,
+    "y": 5,
+    "face": "LEFT",
+    "sprite": "SPRITE_MONSTER",
+    "approach": [
+      0,
+      5
+    ],
+    "tile": 1,
+    "approach_tile": 1,
+    "tileset": "House",
+    "reachable_cells": 41,
+    "layout": "maps/ViridianNicknameHouse.blk",
+    "blockset": "gfx/blocksets/house.bst",
+    "graphics": "gfx/tilesets/house.png"
+  },
+  {
+    "id": 37,
+    "map": "LavenderPokecenter",
+    "x": 2,
+    "y": 5,
+    "face": "LEFT",
+    "sprite": "SPRITE_NURSE",
+    "approach": [
+      1,
+      5
+    ],
+    "tile": 17,
+    "approach_tile": 26,
+    "tileset": "Pokecenter",
+    "reachable_cells": 50,
+    "layout": "maps/PewterPokecenter.blk",
+    "blockset": "gfx/blocksets/pokecenter.bst",
+    "graphics": "gfx/tilesets/pokecenter.png"
+  },
+  {
+    "id": 40,
+    "map": "Route18",
+    "x": 31,
+    "y": 7,
+    "face": "LEFT",
+    "sprite": "SPRITE_COOLTRAINER_M",
+    "approach": [
+      30,
+      7
+    ],
+    "tile": 44,
+    "approach_tile": 44,
+    "tileset": "Overworld",
+    "reachable_cells": 158,
+    "layout": "maps/Route18.blk",
+    "blockset": "gfx/blocksets/overworld.bst",
+    "graphics": "gfx/tilesets/overworld.png"
+  },
+  {
+    "id": 42,
+    "map": "FuchsiaBillsGrandpasHouse",
+    "x": 1,
+    "y": 5,
+    "face": "LEFT",
+    "sprite": "SPRITE_MIDDLE_AGED_WOMAN",
+    "approach": [
+      0,
+      5
+    ],
+    "tile": 1,
+    "approach_tile": 1,
+    "tileset": "House",
+    "reachable_cells": 40,
+    "layout": "maps/FuchsiaBillsGrandpasHouse.blk",
+    "blockset": "gfx/blocksets/house.bst",
+    "graphics": "gfx/tilesets/house.png"
+  },
+  {
+    "id": 47,
+    "map": "CeruleanMelaniesHouse",
+    "x": 3,
+    "y": 5,
+    "face": "RIGHT",
+    "sprite": "SPRITE_GIRL",
+    "approach": [
+      4,
+      5
+    ],
+    "tile": 1,
+    "approach_tile": 1,
+    "tileset": "House",
+    "reachable_cells": 39,
+    "layout": "maps/ViridianNicknameHouse.blk",
+    "blockset": "gfx/blocksets/house.bst",
+    "graphics": "gfx/tilesets/house.png"
+  }
+]

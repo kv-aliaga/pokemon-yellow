@@ -1,8 +1,29 @@
 ; The scientist in the Safari Zone Center Rest House. Both menus are drawn on
 ; the saved party screen; the overworld stays in buffer 2 until the dialogue ends.
+MoveTutor::
+	jp SafariZoneMoveRelearner.TutorEntry
+
 SafariZoneMoveRelearner::
+	xor a
+	ld [wRelearnerTutorMove], a
 	call SaveScreenTilesToBuffer2
 	ld hl, .IntroText
+	call PrintText
+	ld hl, .OfferText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jp nz, .goodbye
+	jr .party
+
+.TutorEntry
+	call SaveScreenTilesToBuffer2
+	ld a, [wRelearnerTutorMove]
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+	call CopyToStringBuffer ; keep the offered move name for the dialogue
+	ld hl, .TutorIntroText
 	call PrintText
 	ld hl, .OfferText
 	call PrintText
@@ -17,6 +38,13 @@ SafariZoneMoveRelearner::
 .partyMenu
 	xor a
 	ld [wPartyMenuTypeOrMessageID], a
+	ld a, [wRelearnerTutorMove]
+	and a
+	jr z, .partyMenuTypeReady
+	ld a, TUTOR_PARTY_MENU
+	ld [wPartyMenuTypeOrMessageID], a
+.partyMenuTypeReady
+	xor a
 	ld [wUpdateSpritesEnabled], a
 	ld [wMenuItemToSwap], a
 	call DisplayPartyMenu
@@ -32,7 +60,36 @@ SafariZoneMoveRelearner::
 	ld a, b
 	ld [wRelearnerPartyIndex], a
 	call SaveScreenTilesToBuffer1
+
 	farcall RelearnerBuildCandidates
+	ld a, [wRelearnerTutorMove]
+	and a
+	jr z, .reminderCandidates
+	xor a
+	ld [wRelearnerCount], a
+	farcall BuildMoveTutorCandidates
+	ld a, [wRelearnerCount]
+	and a
+	jr z, .noTutorMove
+	ld b, a
+	ld hl, wRelearnerCandidates
+	ld a, [wRelearnerTutorMove]
+	ld c, a
+.findTutorMove
+	ld a, [hli]
+	cp c
+	jr z, .tutorMoveFound
+	dec b
+	jr nz, .findTutorMove
+.noTutorMove
+	ld hl, .NoMovesText
+	call PrintText
+	jp .partyMenu
+.tutorMoveFound
+	ld a, c
+	ld [wRelearnerSelectedMove], a
+	jr .chooseSlot
+.reminderCandidates
 	ld a, [wRelearnerCount]
 	and a
 	jr nz, .chooseMove
@@ -43,6 +100,7 @@ SafariZoneMoveRelearner::
 .chooseMove
 	call .ChooseCandidate
 	jp c, .partyMenu
+.chooseSlot
 	call .FindEmptySlot
 	jr c, .teach
 	call .ChooseForgetSlot
@@ -60,6 +118,10 @@ SafariZoneMoveRelearner::
 	jr .feedback
 .learned
 	ld hl, .LearnedText
+	ld a, [wRelearnerTutorMove]
+	and a
+	jr z, .feedback
+	ld hl, .TutorLearnedText
 .feedback
 	push hl
 	call .RestorePartyScreen
@@ -466,6 +528,13 @@ SafariZoneMoveRelearner::
 .ForgetString
 	db "FORGET WHICH?@"
 
+.TutorIntroText
+	text "I can teach you"
+	line "@"
+	text_ram wStringBuffer
+	text ".@"
+	text_waitbutton
+	text_end
 .IntroText
 	text "I'm a move tutor"
 	line "and relearn moves.@"
@@ -490,7 +559,7 @@ SafariZoneMoveRelearner::
 	text_end
 .NotEnoughMoneyText
 	text "You need ¥1000"
-	line "to recall a move.@"
+	line "for this service.@"
 	text_waitbutton
 	text_end
 .InvalidText
@@ -500,6 +569,11 @@ SafariZoneMoveRelearner::
 	text_end
 .LearnedText
 	text "Move remembered!"
+	line "Paid ¥1000.@"
+	text_waitbutton
+	text_end
+.TutorLearnedText
+	text "Move learned!"
 	line "Paid ¥1000.@"
 	text_waitbutton
 	text_end

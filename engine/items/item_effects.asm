@@ -60,7 +60,7 @@ ItemUsePtrTable:
 	dw UnusableItem      ; DOME_FOSSIL
 	dw UnusableItem      ; HELIX_FOSSIL
 	dw UnusableItem      ; SECRET_KEY
-	dw UnusableItem      ; ITEM_2C
+	dw ItemUseTMCase     ; ITEM_2C
 	dw UnusableItem      ; BIKE_VOUCHER
 	dw ItemUseXAccuracy  ; X_ACCURACY
 	dw ItemUseEvoStone   ; LEAF_STONE
@@ -176,16 +176,6 @@ ItemUseBall:
 	jp nz, .setAnimData
 	jp .captured
 .notOldManBattle
-; If the player is fighting the ghost Marowak, set the value that indicates the
-; Pokémon can't be caught and skip the capture calculations.
-	ld a, [wCurMap]
-	cp POKEMON_TOWER_6F
-	jr nz, .loop
-	ld a, [wEnemyMonSpecies2]
-	cp RESTLESS_SOUL
-	ld b, $10 ; can't be caught value
-	jp z, .setAnimData
-
 ; Get the first random number. Let it be called Rand1.
 ; Rand1 must be within a certain range according the kind of ball being thrown.
 ; The ranges are as follows.
@@ -2473,10 +2463,59 @@ PPRestoredText:
 UnusableItem:
 	jp ItemUseNotTime
 
-ItemUseTMHM:
+ItemUseTMCase:
 	ld a, [wIsInBattle]
 	and a
 	jp nz, ItemUseNotTime
+	farcall BuildTMCaseList
+	ld a, [wItemList]
+	and a
+	jr z, .empty
+	ld hl, sTMCaseList
+	ld a, l
+	ld [wListPointer], a
+	ld a, h
+	ld [wListPointer + 1], a
+	xor a
+	ld [wListScrollOffset], a
+	ld [wCurrentMenuItem], a
+	ld [wPrintItemPrices], a
+	ld a, ITEMLISTMENU
+	ld [wListMenuID], a
+	call DisplayListMenuID
+	ret c
+	jp ItemUseTMHM
+.empty
+	ld hl, .emptyText
+	call PrintText
+	ret
+.emptyText
+	text "The TM CASE is"
+	line "empty.@"
+	text_waitbutton
+	text_end
+
+ItemUseTMHM::
+	ld a, [wIsInBattle]
+	and a
+	jp nz, ItemUseNotTime
+	ld a, [wCurItem]
+	cp EXPANDED_TM_FIRST
+	jr c, .physical
+	cp EXPANDED_TM_END
+	jr nc, .physical
+	sub EXPANDED_TM_FIRST
+	add NUM_TM_HM + 1
+	ld [wTempTMHM], a
+	predef TMToMove
+	ld a, [wTempTMHM]
+	ld [wMoveNum], a
+	call GetMoveName
+	call CopyToStringBuffer
+	ld hl, BootedUpTMText
+	call PrintText
+	jr .teach
+.physical
 	ld a, [wCurItem]
 	sub TM01 ; underflows below 0 for HM items (before TM items)
 	push af
@@ -2496,6 +2535,7 @@ ItemUseTMHM:
 	ld hl, BootedUpHMText
 .printBootedUpMachineText
 	call PrintText
+.teach
 	ld hl, TeachMachineMoveText
 	call PrintText
 	hlcoord 14, 7
@@ -2540,6 +2580,8 @@ ItemUseTMHM:
 	call RunDefaultPaletteCommand
 	jp LoadScreenTilesFromBuffer1 ; restore saved screen
 .checkIfAbleToLearnMove
+	callfar CheckIfMoveIsKnown
+	jr c, .chooseMon
 	predef CanLearnTM ; check if the pokemon can learn the move
 	push bc
 	ld a, [wWhichPokemon]
@@ -2557,8 +2599,6 @@ ItemUseTMHM:
 	jr .chooseMon
 
 .checkIfAlreadyLearnedMove
-	callfar CheckIfMoveIsKnown ; check if the pokemon already knows the move
-	jr c, .chooseMon
 	predef LearnMove ; teach move
 	ld a, [wWhichPokemon]
 	ld d, a
@@ -2591,6 +2631,19 @@ ItemUseTMHM:
 	pop af
 	ld [wWhichPokemon], a
 
+	ld a, [wCurItem]
+	cp EXPANDED_TM_FIRST
+	jr c, .physicalFinished
+	cp EXPANDED_TM_END
+	jr nc, .physicalFinished
+	sub EXPANDED_TM_FIRST
+	ld e, a
+	ld d, 0
+	ld hl, wExpandedTMCounts
+	add hl, de
+	dec [hl]
+	ret
+.physicalFinished
 	ld a, [wCurItem]
 	call IsItemHM
 	ret c ; HMs are key items and remain reusable.

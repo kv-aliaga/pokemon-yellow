@@ -80,6 +80,7 @@ LoadMainData:
 	call DisableSRAM
 	farcall BagLoad
 	ret c
+	farcall ExpandedTMLoad
 	farcall ReleasedLoadSnapshot
 	and a
 	ret
@@ -283,6 +284,7 @@ SaveGameData::
 	call SaveCurrentBoxData
 	call SavePartyAndDexData
 	farcall BagSave
+	farcall ExpandedTMSave
 	farcall ReleasedCommitSnapshot
 	ret
 
