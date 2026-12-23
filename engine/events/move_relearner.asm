@@ -22,6 +22,7 @@ SafariZoneMoveRelearner::
 	ld a, [wRelearnerTutorMove]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	call CopyToStringBuffer ; keep the offered move name for the dialogue
 	ld hl, .TutorIntroText
 	call PrintText
 	ld hl, .OfferText
@@ -110,6 +111,10 @@ SafariZoneMoveRelearner::
 	jr .feedback
 .learned
 	ld hl, .LearnedText
+	ld a, [wRelearnerTutorMove]
+	and a
+	jr z, .feedback
+	ld hl, .TutorLearnedText
 .feedback
 	push hl
 	call .RestorePartyScreen
@@ -517,9 +522,9 @@ SafariZoneMoveRelearner::
 	db "FORGET WHICH?@"
 
 .TutorIntroText
-	text "I can teach your"
-	line "#MON @"
-	text_ram wNameBuffer
+	text "I can teach the"
+	line "move @"
+	text_ram wStringBuffer
 	text ".@"
 	text_end
 .IntroText
@@ -546,7 +551,7 @@ SafariZoneMoveRelearner::
 	text_end
 .NotEnoughMoneyText
 	text "You need ¥1000"
-	line "to recall a move.@"
+	line "for this service.@"
 	text_waitbutton
 	text_end
 .InvalidText
@@ -556,6 +561,11 @@ SafariZoneMoveRelearner::
 	text_end
 .LearnedText
 	text "Move remembered!"
+	line "Paid ¥1000.@"
+	text_waitbutton
+	text_end
+.TutorLearnedText
+	text "Move learned!"
 	line "Paid ¥1000.@"
 	text_waitbutton
 	text_end
