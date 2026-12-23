@@ -26,6 +26,7 @@ GetName::
 	jr c, .notExpandedTM
 	cp EXPANDED_TM_END
 	jr nc, .notExpandedTM
+	push bc
 	sub EXPANDED_TM_FIRST
 	add 51
 	ld b, '0'
@@ -47,6 +48,7 @@ GetName::
 	ld a, '@'
 	ld [wNameBuffer + 4], a
 	ld de, wNameBuffer
+	pop bc
 	ret
 .notExpandedTM
 	ld a, [wNamedObjectIndex]
