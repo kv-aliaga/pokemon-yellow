@@ -378,27 +378,13 @@ MainInBattleLoop:
 	callfar SwitchEnemyMon
 .noLinkBattle
 	ld a, [wPlayerSelectedMove]
-	cp QUICK_ATTACK
-	jr nz, .playerDidNotUseQuickAttack
+	call GetMovePriority
+	ld b, a
 	ld a, [wEnemySelectedMove]
-	cp QUICK_ATTACK
-	jr z, .compareSpeed  ; if both used Quick Attack
-	jp .playerMovesFirst ; if player used Quick Attack and enemy didn't
-.playerDidNotUseQuickAttack
-	ld a, [wEnemySelectedMove]
-	cp QUICK_ATTACK
-	jr z, .enemyMovesFirst ; if enemy used Quick Attack and player didn't
-	ld a, [wPlayerSelectedMove]
-	cp COUNTER
-	jr nz, .playerDidNotUseCounter
-	ld a, [wEnemySelectedMove]
-	cp COUNTER
-	jr z, .compareSpeed ; if both used Counter
-	jr .enemyMovesFirst ; if player used Counter and enemy didn't
-.playerDidNotUseCounter
-	ld a, [wEnemySelectedMove]
-	cp COUNTER
-	jr z, .playerMovesFirst ; if enemy used Counter and player didn't
+	call GetMovePriority
+	cp b
+	jp c, .playerMovesFirst
+	jp nz, .enemyMovesFirst
 .compareSpeed
 	ld de, wBattleMonSpeed ; player speed value
 	ld hl, wEnemyMonSpeed ; enemy speed value
@@ -3777,7 +3763,7 @@ PlayPlayerMoveAnimation:
 	pop af
 	ld [wAnimationType], a
 	ld a, [wPlayerMoveNum]
-	call PlayMoveAnimation
+	call PlaySelectedMoveAnimation
 	call HandleExplodingAnimation
 	call DrawPlayerHUDAndHPBar
 	ld a, [wPlayerBattleStatus2]
@@ -5655,9 +5641,10 @@ MetronomePickMove:
 	call BattleRandom
 	and a
 	jr z, .pickMoveLoop
-	cp STRUGGLE
-	ASSERT NUM_ATTACKS == STRUGGLE ; random numbers greater than STRUGGLE are not moves
+	cp NUM_ATTACKS + 1
 	jr nc, .pickMoveLoop
+	cp STRUGGLE
+	jr z, .pickMoveLoop
 	cp METRONOME
 	jr z, .pickMoveLoop
 	ld [hl], a
@@ -6264,7 +6251,7 @@ PlayEnemyMoveAnimation:
 	pop af
 	ld [wAnimationType], a
 	ld a, [wEnemyMoveNum]
-	call PlayMoveAnimation
+	call PlaySelectedMoveAnimation
 	call HandleExplodingAnimation
 	call DrawEnemyHUDAndHPBar
 	ld a, [wEnemyBattleStatus2]
@@ -7335,9 +7322,55 @@ HandleExplodingAnimation:
 	ASSERT ANIMATIONTYPE_SHAKE_SCREEN_HORIZONTALLY_LIGHT == MEGA_PUNCH
 	; ld a, MEGA_PUNCH
 ; fallthrough
+; Translate selected move IDs to existing Yellow animations. Other animation
+; callers pass special animation IDs directly to PlayMoveAnimation.
+PlaySelectedMoveAnimation:
+	cp FIRST_EXPANSION_MOVE
+	jr c, PlayMoveAnimation
+	sub FIRST_EXPANSION_MOVE
+	ld e, a
+	ld d, 0
+	ld hl, ExpansionMoveAnimations
+	add hl, de
+	ld a, [hl]
+	jr PlayMoveAnimation
+
+INCLUDE "data/moves/expansion_animations.asm"
+
 PlayMoveAnimation:
 	ld [wAnimationID], a
 	call Delay3
 	predef MoveAnimation
 	callfar SaveScreenTilesAndTransferBGMap
+	ret
+
+; Return the turn-order priority of move a. Values preserve Yellow's
+; Quick Attack and Counter ordering and include the expansion's priorities.
+GetMovePriority:
+	cp QUICK_ATTACK
+	jr z, .positive
+	cp MACH_PUNCH
+	jr z, .positive
+	cp SHADOW_SNEAK
+	jr z, .positive
+	cp ICE_SHARD
+	jr z, .positive
+	cp SUCKER_PUNCH
+	jr z, .positive
+	cp BABY_DOLL_EYES
+	jr z, .positive
+	cp DRAGON_TAIL
+	jr z, .phazing
+	cp COUNTER
+	jr z, .counter
+	ld a, 6
+	ret
+.positive
+	ld a, 7
+	ret
+.counter
+	ld a, 5
+	ret
+.phazing
+	xor a
 	ret

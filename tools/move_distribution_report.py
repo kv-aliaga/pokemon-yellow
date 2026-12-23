@@ -21,7 +21,10 @@ def main():
     source = (ROOT / "data/moves/moves.asm").read_text()
     rows = re.findall(r'^\s*move\s+(\w+),\s*(\w+),\s*(\d+),\s*(\w+),\s*(\d+),\s*(\d+)', source, re.M)
     names = re.findall(r'^\s*li "([^"]+)"', (ROOT / "data/moves/names.asm").read_text(), re.M)
-    ids = re.findall(r'^\s*const (\w+)', (ROOT / "constants/move_constants.asm").read_text().split("DEF NUM_ATTACKS")[0], re.M)
+    constants = (ROOT / "constants/move_constants.asm").read_text()
+    original = constants.split("; Moves do double duty")[0]
+    expansion = constants.split("const_def $a6", 1)[1].split("DEF NUM_ATTACKS", 1)[0] if "const_def $a6" in constants else ""
+    ids = re.findall(r'^\s*const (\w+)', original + "\n" + expansion, re.M)
     assert len(rows) == len(names) == len(ids) - 1
     assert [r[0] for r in rows] == ids[1:]
     categories = Counter()
