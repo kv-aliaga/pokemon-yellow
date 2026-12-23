@@ -374,6 +374,16 @@ ExpansionMovePower_::
 	jr nz, .enemy
 	ld a, [wPlayerMovePower]
 	ld d, a
+	ld a, [wPlayerMoveNum]
+	cp TWISTER
+	jr nz, .playerEffect
+	ld a, [wEnemyMoveNum]
+	cp FLY
+	jr nz, .playerEffect
+	ld a, [wEnemyBattleStatus1]
+	bit INVULNERABLE, a
+	jr nz, .double
+.playerEffect
 	ld a, [wPlayerMoveEffect]
 	cp FACADE_EFFECT
 	jr nz, .playerCharge
@@ -393,6 +403,16 @@ ExpansionMovePower_::
 .enemy
 	ld a, [wEnemyMovePower]
 	ld d, a
+	ld a, [wEnemyMoveNum]
+	cp TWISTER
+	jr nz, .enemyEffect
+	ld a, [wPlayerMoveNum]
+	cp FLY
+	jr nz, .enemyEffect
+	ld a, [wPlayerBattleStatus1]
+	bit INVULNERABLE, a
+	jr nz, .double
+.enemyEffect
 	ld a, [wEnemyMoveEffect]
 	cp FACADE_EFFECT
 	jr nz, .enemyCharge
