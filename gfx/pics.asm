@@ -394,3 +394,7 @@ SECTION "MissingNo Pics", ROMX
 MissingNoPicFront:: INCBIN "gfx/pokemon/front/missingno_rb.pic"
 MissingNoPicBack::  INCBIN "gfx/pokemon/back/missingno_rb.pic"
 ASSERT BANK(MissingNoPicFront) == BANK(MissingNoPicBack)
+
+SECTION "Ghost Marowak Pic", ROMX
+GhostMarowakPic:: INCBIN "gfx/battle/ghost_marowak.pic"
+GhostMarowakPicBack:: INCBIN "gfx/battle/ghost_marowak_back.pic"
