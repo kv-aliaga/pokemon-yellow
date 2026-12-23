@@ -255,6 +255,7 @@ CopyUncompressedPicToTilemap:
 	ld a, [wPredefHL + 1]
 	ld l, a
 	ldh a, [hStartTileID]
+	jr CopyUncompressedPicToHL
 CopyGhostMarowakPicToTilemap::
 	hlcoord 12, 0
 	xor a
