@@ -522,10 +522,11 @@ SafariZoneMoveRelearner::
 	db "FORGET WHICH?@"
 
 .TutorIntroText
-	text "I can teach the"
-	line "move @"
+	text "I can teach you"
+	line "@"
 	text_ram wStringBuffer
 	text ".@"
+	text_waitbutton
 	text_end
 .IntroText
 	text "I'm a move tutor"

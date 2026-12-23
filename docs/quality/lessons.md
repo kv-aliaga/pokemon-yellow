@@ -311,3 +311,13 @@ Ao adicionar um NPC externo, confira o ID no evento, a entrada em `data/sprites/
 Os builds `yellow` e `yellow_debug` passaram após a alteração. Para verificar em jogo, abra a ROM nova, entre em Celadon e confira o NPC em `(19, 23)`. Saia e entre novamente para conferir a recarga. A aparência após a correção ainda não foi confirmada em gameplay.
 
 Uma checagem estática de IDs dos eventos contra os conjuntos externos ativos pode detectar esse erro antes do build. A compilação atual, sozinha, não valida essa correspondência.
+
+## FAQ: por que o tutor não mostra o golpe oferecido?
+
+O jogador relatou que o nome continuava invisível após a primeira correção do buffer. A execução do interpretador em PyBoy mostrou o nome no tilemap da primeira mensagem. A chamada seguinte a `PrintText` desenhava uma nova caixa imediatamente, pois a introdução terminava apenas com `text_end`.
+
+A introdução agora termina com `text_waitbutton` antes de `text_end`. O jogador pode ler o nome antes da pergunta de pagamento. A linha do nome começa na primeira coluna útil para acomodar nomes longos.
+
+O teste `tools/test_tutor_text_render.py` executa o interpretador real e confere os tiles do nome na entrada de `TextCommand_WAIT_BUTTON` para os 48 tutores. Passou nos ROMs normal e debug. O teste intercepta a espera e a atualização gráfica, portanto a confirmação visual no emulador permanece pendente.
+
+Ao encadear chamadas de `PrintText`, confira onde o jogador poderá ler cada mensagem. `text_end` devolve o controle ao chamador sem garantir uma pausa. Uma chamada seguinte pode redesenhar a caixa antes que a mensagem anterior seja legível.
