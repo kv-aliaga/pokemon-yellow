@@ -1,0 +1,31 @@
+# Verificação de Kavhsao e Raichu
+
+A revisão da master após a PR #39 confirmou a presença do fluxo de evolução,
+da identidade do inicial, da batalha e da entrega da Special Stone.
+
+## Executado
+
+- `make -B yellow yellow_debug` concluiu os dois alvos.
+- `tools/test_raichu.py` passou nos dois builds em PyBoy. Verificou as equipes,
+  golpes e PP, ciclos da Liga, liberação permanente, entrega única com retry
+  de bolsa cheia, cancelamento e recusa da pedra, evolução e identidade em
+  equipe, caixa, creche e SRAM.
+- `tools/test_raichu_graphics.py` conferiu 62 cabeçalhos gráficos em cada build.
+- `tools/test_raichu_map.py` conferiu colisão da aproximação e dos dois warps
+  de Indigo Plateau.
+- O save canônico de seis Pokémon foi preservado. SHA-256
+  `5520f780bbe8aa3d5aa4436fede5528f229db9fabba8fd936a692c0127b8c278`.
+
+## Pendente
+
+Os testes de rotina interceptam partes da interface, áudio e animação. A
+sequência completa com os oito rematches, Liga, batalha, entrega e evolução
+ainda requer observação em jogo. A skill computer-use para Emulicious não
+estava disponível nesta sessão. O épico permanece aberto até essa validação.
+
+O roteiro reproduzível está em [Raichu](../raichu/implementation.md#roteiro-em-jogo).
+Use uma cópia do save forte, confira a indisponibilidade antes dos requisitos,
+complete os oito rematches e a Liga, vença Kavhsao, teste bolsa cheia e retry,
+e confirme a evolução e o seguidor após salvar e recarregar. Confira também
+a derrota e uma segunda conversa sem nova recompensa. SameBoy fica para
+verificação humana.
