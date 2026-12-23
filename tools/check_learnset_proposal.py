@@ -42,7 +42,8 @@ def source():
         m = re.search(r"db DEX_(\w+).*pokedex id", t)
         if m:
             stats[m[1]] = t
-    stats["MISSINGNO"] = asm[:0] + read("data/pokemon/base_stats.asm").split("MissingNoBaseStats::")[1]
+    stats["HO_OH"] = read("data/pokemon/base_stats/ho_oh.asm")
+    stats["MISSINGNO"] = read("data/pokemon/base_stats.asm").split("MissingNoBaseStats::")[1]
     return dex, mapping, stats, asm
 
 
