@@ -17,6 +17,12 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
   iniciada por teste percorreu os seis oponentes e chegou à vitória do treinador.
   O teste acelera o texto e zera o HP adversário a cada ataque, portanto não
   cobre a conversa inicial nem a sequência completa de desbloqueio e recompensa.
+- `tools/test_kavhsao_interaction.py` passou nos dois builds. O teste entrou
+  em Indigo Plateau, interagiu com o NPC pela direção e botão A, verificou a
+  espera antes do desbloqueio, venceu os seis oponentes, recebeu uma pedra e
+  confirmou que a segunda conversa não duplicou o item. O teste fornece a
+  flag de desbloqueio e acelera texto e dano. A progressão da Liga foi
+  verificada separadamente por `tools/test_raichu.py`.
 - O save canônico de seis Pokémon foi preservado. SHA-256
   `5520f780bbe8aa3d5aa4436fede5528f229db9fabba8fd936a692c0127b8c278`.
 
