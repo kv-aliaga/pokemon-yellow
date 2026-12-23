@@ -665,6 +665,29 @@ RelearnerBuildCandidates::
 	call AddNTimes
 	ld a, [hl]
 	ld [wRelearnerLevel], a
+	; Initial moves live in the base-stat header rather than the level table.
+	ld a, [wCurSpecies]
+	push af
+	ld a, [wRelearnerSpecies]
+	ld [wCurSpecies], a
+	call GetMonHeader
+	pop af
+	ld [wCurSpecies], a
+	ld hl, wMonHMoves
+	ld c, NUM_MOVES
+.initial
+	ld a, [hli]
+	and a
+	jr z, .initialNext
+	ld [wRelearnerScratch], a
+	push bc
+	push hl
+	call .addCandidate
+	pop hl
+	pop bc
+.initialNext
+	dec c
+	jr nz, .initial
 	call GetMonLearnset
 .scan
 	ld a, [hli]
@@ -681,13 +704,17 @@ RelearnerBuildCandidates::
 	cp b
 	jr c, .scan ; later data can still contain a lower-level move
 	push hl
+	call .addCandidate
+	pop hl
+	jr .scan
+.addCandidate
 	call .AlreadyKnown
-	jr c, .next
+	ret c
 	call .AlreadyListed
-	jr c, .next
+	ret c
 	ld a, [wRelearnerCount]
 	cp RELEARNER_CAPACITY
-	jr nc, .next ; bounded scratch, no out-of-range write
+	ret nc ; bounded scratch, no out-of-range write
 	ld c, a
 	ld b, 0
 	ld hl, wRelearnerCandidates
@@ -696,9 +723,7 @@ RelearnerBuildCandidates::
 	ld [hl], a
 	ld hl, wRelearnerCount
 	inc [hl]
-.next
-	pop hl
-	jr .scan
+	ret
 .tutors
 	callfar BuildMoveTutorCandidates
 	ret
