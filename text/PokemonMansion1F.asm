@@ -27,3 +27,10 @@ _PokemonMansion1FSwitchPressedText::
 _PokemonMansion1FSwitchNotPressedText::
 	text "Not quite yet!"
 	done
+
+_PokemonMansionRuinsDiscoveryText::
+	text "The laboratory"
+	line "is in ruins..."
+	cont "What happened"
+	cont "here?"
+	done

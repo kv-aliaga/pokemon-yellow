@@ -8,6 +8,7 @@
 - [Arcos](arcs/README.md)
 - [Pós-jogo](postgame/README.md)
 - [Imposter Oak](side-quests/imposter-oak.md)
+- [Diálogos da mãe](mom-dialogue.md)
 - [Notas de implementação](implementation-notes.md)
 
 ## Documentos de apoio

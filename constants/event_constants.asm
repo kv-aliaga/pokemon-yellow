@@ -810,6 +810,13 @@ const_next $9EB
 	const EVENT_CAUGHT_MISSINGNO
 	const EVENT_SEEN_MISSINGNO
 
+; Mother's story dialogue. Scene flags are set only after the scene completes.
+const_next $9EE
+const EVENT_MOM_SS_ANNE_GIOVANNI
+const EVENT_MOM_SABRINA_SYNC
+const EVENT_MOM_MANSION_RUINS
+const EVENT_MOM_MEWTWO_ESCAPED
+
 ; End of events
 	const_next $A00
 DEF NUM_EVENTS EQU const_value
