@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Audit identifiers and references in the reviewed Yellow learning catalog."""
 import re
+import argparse
+from pathlib import Path
+import subprocess
 from check_learnset_proposal import read, proposal
 
 
@@ -42,8 +45,38 @@ def main():
     coverage = re.findall(r"^\| .*?\(`(\w+)`\) \| (\w+) \| \d+ \| \d+ \| \d+ \| \d+ \|", text.split("## 5.")[1], re.M)
     assert len(coverage) == 241 and {m for m, _ in coverage} == set(moves)
     assert all(types[m] == typ for m, typ in coverage)
-    print("241 move IDs/types, 153 species, 67 TMs and 48 tutor references checked")
+    return tms, entries
+
+
+def audit_pret(root, tms, entries):
+    revision = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    assert revision == "b452f2ab07185075140061c5084ab866d5e4a794", revision
+    constants = (root / "constants/item_constants.asm").read_text()
+    original_tms = re.findall(r"^\s*add_tm (\w+)", constants, re.M)
+    assert len(original_tms) == 50
+    assert original_tms == [tms[i] for i in range(1, 51)]
+    from check_learnset_proposal import source
+    dex = source()[0]
+    count = 0
+    for path in (root / "data/pokemon/base_stats").glob("*.asm"):
+        text = path.read_text()
+        key = re.search(r"db DEX_(\w+).*pokedex id", text)
+        flags = re.search(r"\btmhm\b(.*?); end", text, re.S)
+        if not key or not flags or key[1] not in dex:
+            continue
+        n = dex.index(key[1]) + 1
+        original = set(re.findall(r"\b[A-Z][A-Z0-9_]+\b", flags[1]))
+        proposed = set(re.findall(r"\(`(\w+)`\)", entries[n][2].split("##### TM")[1].split("##### Tutor")[0]))
+        assert original <= proposed, (n, original - proposed)
+        count += len(original)
+    print(f"pret/pokeyellow {revision}: 50 TM mappings and {count} original flags retained")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pret-root", type=Path)
+    args = parser.parse_args()
+    tms, entries = main()
+    if args.pret_root:
+        audit_pret(args.pret_root, tms, entries)
+    print("241 move IDs/types, 153 species, 67 TMs and 48 tutor references checked")
