@@ -144,7 +144,7 @@ def generate(base, sym, output, manifest):
     current = offset(syms, "sMainData") + syms["wCurrentBoxNum"][1] - syms["wMainDataStart"][1]
     data[current] = 0x80
     for bank in (2, 3):
-        start = (bank-1)*6 + 1
+        start = (bank-2)*6 + 1
         all_end = offset(syms, f"sBank{bank}AllBoxesChecksum")
         bank_start = offset(syms, f"sBox{start}")
         data[all_end] = checksum(data[bank_start:all_end])
@@ -165,7 +165,7 @@ def verify(save, sym, manifest):
     main, end = (offset(syms, s) for s in ("sGameData", "sGameDataEnd"))
     assert data[end] == checksum(data[main:end])
     for bank in (2, 3):
-        start = (bank-1)*6 + 1
+        start = (bank-2)*6 + 1
         check = offset(syms, f"sBank{bank}AllBoxesChecksum")
         assert data[check] == checksum(data[offset(syms, f"sBox{start}"):check])
         for i in range(6):
