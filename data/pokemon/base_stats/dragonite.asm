@@ -14,12 +14,11 @@
 	db GROWTH_SLOW ; growth rate
 
 	; tm/hm learnset
-	tmhm RAZOR_WIND,   TOXIC,        HORN_DRILL,   BODY_SLAM,    TAKE_DOWN,    \
-	     DOUBLE_EDGE,  BUBBLEBEAM,   WATER_GUN,    ICE_BEAM,     BLIZZARD,     \
-	     HYPER_BEAM,   RAGE,         DRAGON_RAGE,  THUNDERBOLT,  THUNDER,      \
-	     MIMIC,        DOUBLE_TEAM,  REFLECT,      BIDE,         FIRE_BLAST,   \
-	     SWIFT,        SKULL_BASH,   REST,         THUNDER_WAVE, SUBSTITUTE,   \
-	     SURF,         STRENGTH
+	tmhm TOXIC, BODY_SLAM, DOUBLE_EDGE, ICE_BEAM, HYPER_BEAM,  \
+	     MIMIC, DOUBLE_TEAM, REFLECT, BIDE, FIRE_BLAST,  \
+	     SWIFT, SKULL_BASH, REST, THUNDER_WAVE, SUBSTITUTE,  \
+	     SURF, STRENGTH, CRUSH_CLAW, AIR_CUTTER, FACADE,  \
+	     DRAGON_PULSE
 	; end
 
 	db 0 ; padding

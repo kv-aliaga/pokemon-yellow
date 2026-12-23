@@ -2,7 +2,7 @@
 
 ## Decisão de escopo
 
-Proposta de 76 golpes adicionais, mantendo os 165 golpes atuais. A meta é ter pelo menos oito golpes por tipo. O total projetado é 241. A seleção usa golpes de outras gerações e prevê distribuição por nível, TMs e tutores. Os efeitos e a compatibilidade por espécie ainda precisam ser implementados e verificados.
+Expansão de 76 golpes adicionais, mantendo os 165 golpes atuais. Consulte o [registro de implementação e verificação](implementation.md). A meta é ter pelo menos oito golpes por tipo. O total projetado é 241. A seleção usa golpes de outras gerações e prevê distribuição por nível, TMs e tutores. Os efeitos e a compatibilidade por espécie estão implementados no código da expansão.
 
 ## Contagem projetada
 

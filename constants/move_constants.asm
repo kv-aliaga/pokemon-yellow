@@ -171,7 +171,7 @@
 	const SLASH        ; a3
 	const SUBSTITUTE   ; a4
 	const STRUGGLE     ; a5
-DEF NUM_ATTACKS EQU const_value - 1
+
 
 DEF CANNOT_MOVE EQU $ff
 
@@ -216,3 +216,85 @@ DEF CANNOT_MOVE EQU $ff
 	const BAIT_ANIM ; throw bait
 
 DEF NUM_ATTACK_ANIMS EQU const_value - 1
+
+; Move IDs share values with non-move animation IDs. Selected moves are
+; translated to existing animations before the animation engine is called.
+	const_def $a6
+	const CRUSH_CLAW          ; a6
+	const FACADE              ; a7
+	const ENCORE              ; a8
+	const BRICK_BREAK         ; a9
+	const MACH_PUNCH          ; aa
+	const BULK_UP             ; ab
+	const AIR_CUTTER          ; ac
+	const AERIAL_ACE          ; ad
+	const FEATHER_DANCE       ; ae
+	const SLUDGE_BOMB         ; af
+	const POISON_JAB          ; b0
+	const TOXIC_SPIKES        ; b1
+	const EARTH_POWER         ; b2
+	const BULLDOZE            ; b3
+	const MUD_SPORT           ; b4
+	const ROCK_TOMB           ; b5
+	const POWER_GEM           ; b6
+	const ROCK_POLISH         ; b7
+	const ROCK_BLAST          ; b8
+	const STONE_EDGE          ; b9
+	const SANDSTORM           ; ba
+	const X_SCISSOR           ; bb
+	const BUG_BUZZ            ; bc
+	const QUIVER_DANCE        ; bd
+	const BUG_BITE            ; be
+	const SHADOW_BALL         ; bf
+	const SHADOW_CLAW         ; c0
+	const SPITE               ; c1
+	const SHADOW_SNEAK        ; c2
+	const OMINOUS_WIND        ; c3
+	const IRON_HEAD           ; c4
+	const FLASH_CANNON        ; c5
+	const IRON_DEFENSE        ; c6
+	const METAL_CLAW          ; c7
+	const STEEL_WING          ; c8
+	const METEOR_MASH         ; c9
+	const METAL_SOUND         ; ca
+	const FIRE_FANG           ; cb
+	const HEAT_WAVE           ; cc
+	const WILL_O_WISP         ; cd
+	const AQUA_TAIL           ; ce
+	const SCALD               ; cf
+	const RAIN_DANCE          ; d0
+	const LEAF_BLADE          ; d1
+	const ENERGY_BALL         ; d2
+	const COTTON_SPORE        ; d3
+	const THUNDER_FANG        ; d4
+	const DISCHARGE           ; d5
+	const CHARGE              ; d6
+	const EXTRASENSORY        ; d7
+	const ZEN_HEADBUTT        ; d8
+	const CALM_MIND           ; d9
+	const ICE_SHARD           ; da
+	const ICY_WIND            ; db
+	const HAIL                ; dc
+	const DRAGON_CLAW         ; dd
+	const DRAGON_PULSE        ; de
+	const DRAGON_DANCE        ; df
+	const DRAGON_BREATH       ; e0
+	const TWISTER             ; e1
+	const OUTRAGE             ; e2
+	const DRAGON_TAIL         ; e3
+	const CRUNCH              ; e4
+	const DARK_PULSE          ; e5
+	const NASTY_PLOT          ; e6
+	const FEINT_ATTACK        ; e7
+	const NIGHT_SLASH         ; e8
+	const SUCKER_PUNCH        ; e9
+	const FAKE_TEARS          ; ea
+	const PLAY_ROUGH          ; eb
+	const DAZZLING_GLEAM      ; ec
+	const CHARM               ; ed
+	const FAIRY_WIND          ; ee
+	const DRAINING_KISS       ; ef
+	const MOONBLAST           ; f0
+	const BABY_DOLL_EYES      ; f1
+DEF NUM_ATTACKS EQU const_value - 1
+DEF FIRST_EXPANSION_MOVE EQU CRUSH_CLAW

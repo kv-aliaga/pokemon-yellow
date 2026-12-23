@@ -1131,7 +1131,7 @@ wSaraHMPrice:: ds 3
 NEXTU
 ; Scratch for the scientist's Move Relearner. Built only after the party menu
 ; returns; no other wBuffer user may run while the candidate list is live.
-wRelearnerCandidates:: ds 16
+wRelearnerCandidates:: ds RELEARNER_CAPACITY
 wRelearnerCount:: db
 wRelearnerPartyIndex:: db
 wRelearnerSpecies:: db
@@ -1550,6 +1550,21 @@ wLinkByteTimeout:: dw
 ENDU
 
 	ds 2
+; Move expansion state, reset when a battle starts.
+wMoveWeather:: db
+wMoveWeatherTurns:: db
+wPlayerToxicSpikes:: db
+wEnemyToxicSpikes:: db
+wMudSportTurns:: db
+wPlayerEncoreTurns:: db
+wEnemyEncoreTurns:: db
+wPlayerEncoreMove:: db
+wEnemyEncoreMove:: db
+wExpansionMoved:: db
+wExpansionArgs:: ds 3
+wExpansionResult:: db
+wPlayerCharged:: db
+wEnemyCharged:: db
 wBattleStatusDataEnd::
 
 ; non-zero when an item or move that allows escape from battle was used
@@ -2582,7 +2597,7 @@ wBGPPalsBuffer:: ds NUM_ACTIVE_PALS * PAL_SIZE
 SECTION "Stack", WRAM0
 
 ; the stack grows downward
-	ds $eb - 1
+	ds $c0 - 1
 wStack:: db
 
 ENDSECTION

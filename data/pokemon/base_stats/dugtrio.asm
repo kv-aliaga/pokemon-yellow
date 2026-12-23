@@ -14,10 +14,9 @@
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset
-	tmhm TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  HYPER_BEAM,   \
-	     RAGE,         EARTHQUAKE,   FISSURE,      DIG,          MIMIC,        \
-	     DOUBLE_TEAM,  BIDE,         REST,         ROCK_SLIDE,   SUBSTITUTE,   \
-	     CUT
+	tmhm TOXIC, BODY_SLAM, DOUBLE_EDGE, HYPER_BEAM, EARTHQUAKE,  \
+	     MIMIC, DOUBLE_TEAM, BIDE, REST, ROCK_SLIDE,  \
+	     SUBSTITUTE, CUT, BULLDOZE, EARTH_POWER
 	; end
 
 	db 0 ; padding

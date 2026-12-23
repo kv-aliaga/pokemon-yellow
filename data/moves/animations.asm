@@ -165,7 +165,7 @@ AttackAnimationPointers:
 	dw SlashAnim
 	dw SubstituteAnim
 	dw StruggleAnim
-	assert_table_length NUM_ATTACKS
+	assert_table_length FIRST_EXPANSION_MOVE - 1
 	dw ShowPicAnim
 	dw EnemyFlashAnim
 	dw PlayerFlashAnim

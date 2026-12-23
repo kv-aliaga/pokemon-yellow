@@ -14,10 +14,9 @@
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset
-	tmhm SWORDS_DANCE, TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  \
-	     RAGE,         MEGA_DRAIN,   SOLARBEAM,    DIG,          MIMIC,        \
-	     DOUBLE_TEAM,  REFLECT,      BIDE,         SKULL_BASH,   REST,         \
-	     SUBSTITUTE,   CUT
+	tmhm SWORDS_DANCE, TOXIC, BODY_SLAM, DOUBLE_EDGE, MEGA_DRAIN,  \
+	     SOLARBEAM, MIMIC, DOUBLE_TEAM, REFLECT, BIDE,  \
+	     SKULL_BASH, REST, SUBSTITUTE, CUT, X_SCISSOR
 	; end
 
 	db 0 ; padding

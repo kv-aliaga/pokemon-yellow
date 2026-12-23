@@ -14,12 +14,11 @@
 	db GROWTH_MEDIUM_SLOW ; growth rate
 
 	; tm/hm learnset
-	tmhm MEGA_PUNCH,   SWORDS_DANCE, MEGA_KICK,    TOXIC,        BODY_SLAM,    \
-	     TAKE_DOWN,    DOUBLE_EDGE,  HYPER_BEAM,   SUBMISSION,   COUNTER,      \
-	     SEISMIC_TOSS, RAGE,         DRAGON_RAGE,  EARTHQUAKE,   FISSURE,      \
-	     DIG,          MIMIC,        DOUBLE_TEAM,  REFLECT,      BIDE,         \
-	     FIRE_BLAST,   SWIFT,        SKULL_BASH,   REST,         SUBSTITUTE,   \
-	     CUT,          FLY,          STRENGTH
+	tmhm SWORDS_DANCE, TOXIC, BODY_SLAM, DOUBLE_EDGE, HYPER_BEAM,  \
+	     SUBMISSION, EARTHQUAKE, MIMIC, DOUBLE_TEAM, REFLECT,  \
+	     BIDE, FIRE_BLAST, SWIFT, SKULL_BASH, REST,  \
+	     SUBSTITUTE, CUT, FLY, STRENGTH, CRUSH_CLAW,  \
+	     AIR_CUTTER, FACADE, HEAT_WAVE
 	; end
 
 	db 0 ; padding

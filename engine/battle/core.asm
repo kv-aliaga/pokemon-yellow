@@ -287,6 +287,8 @@ EnemyRanText:
 	text_end
 
 MainInBattleLoop:
+	xor a
+	ld [wExpansionMoved], a
 	call ReadPlayerMonCurHPAndStatus
 	ld hl, wBattleMonHP
 	ld a, [hli]
@@ -378,27 +380,13 @@ MainInBattleLoop:
 	callfar SwitchEnemyMon
 .noLinkBattle
 	ld a, [wPlayerSelectedMove]
-	cp QUICK_ATTACK
-	jr nz, .playerDidNotUseQuickAttack
+	call GetMovePriority
+	ld b, a
 	ld a, [wEnemySelectedMove]
-	cp QUICK_ATTACK
-	jr z, .compareSpeed  ; if both used Quick Attack
-	jp .playerMovesFirst ; if player used Quick Attack and enemy didn't
-.playerDidNotUseQuickAttack
-	ld a, [wEnemySelectedMove]
-	cp QUICK_ATTACK
-	jr z, .enemyMovesFirst ; if enemy used Quick Attack and player didn't
-	ld a, [wPlayerSelectedMove]
-	cp COUNTER
-	jr nz, .playerDidNotUseCounter
-	ld a, [wEnemySelectedMove]
-	cp COUNTER
-	jr z, .compareSpeed ; if both used Counter
-	jr .enemyMovesFirst ; if player used Counter and enemy didn't
-.playerDidNotUseCounter
-	ld a, [wEnemySelectedMove]
-	cp COUNTER
-	jr z, .playerMovesFirst ; if enemy used Counter and player didn't
+	call GetMovePriority
+	cp b
+	jp c, .playerMovesFirst
+	jp nz, .enemyMovesFirst
 .compareSpeed
 	ld de, wBattleMonSpeed ; player speed value
 	ld hl, wEnemyMonSpeed ; enemy speed value
@@ -532,6 +520,9 @@ HandlePoisonBurnLeechSeed:
 	call PrintText
 	pop hl
 .notLeechSeeded
+	push hl
+	callfar ExpansionWeatherResidual_
+	pop hl
 	ld a, [hli]
 	or [hl]
 	ret nz          ; test if fainted
@@ -691,6 +682,7 @@ UpdateCurMonHPBar:
 	ret
 
 CheckNumAttacksLeft:
+	callfar ExpansionEndTurn_
 	ld a, [wPlayerNumAttacksLeft]
 	and a
 	jr nz, .checkEnemy
@@ -1366,6 +1358,8 @@ EnemySendOut:
 ; don't change wPartyGainExpFlags or wPartyFoughtCurrentEnemyFlags
 EnemySendOutFirstMon:
 	xor a
+	ld [wEnemyEncoreTurns], a
+	ld [wEnemyCharged], a
 	ld [wCounterDamageSource], a
 	ld hl, wEnemyStatsToDouble ; clear enemy statuses
 	ld [hli], a
@@ -1509,6 +1503,7 @@ EnemySendOutFirstMon:
 	ld a, [wEnemyMonSpecies2]
 	call PlayCry
 	call DrawEnemyHUDAndHPBar
+	callfar ExpansionEnemyEntry_
 	ld a, [wCurrentMenuItem]
 	and a
 	ret nz
@@ -1800,6 +1795,8 @@ LoadEnemyMonFromParty:
 
 SendOutMon:
 	xor a
+	ld [wPlayerEncoreTurns], a
+	ld [wPlayerCharged], a
 	ld [wCounterDamageSource], a
 	callfar PrintSendOutMonMessage
 	ld hl, wEnemyMonHP
@@ -1862,6 +1859,7 @@ SendOutMon:
 	call PlayCry
 .done
 	call PrintEmptyString
+	callfar ExpansionPlayerEntry_
 	jp SaveScreenTilesToBuffer1
 
 ; show 2 stages of the player mon getting smaller before disappearing
@@ -3188,6 +3186,15 @@ ENDC
 	ld a, [hl]
 	and PP_MASK
 	jr z, .noPP
+	ld a, [wPlayerEncoreTurns]
+	and a
+	jr z, .notEncored
+	ld hl, wBattleMonMoves
+	add hl, bc
+	ld a, [wPlayerEncoreMove]
+	cp [hl]
+	jr nz, .disabled
+.notEncored
 	ld a, [wPlayerDisabledMove]
 	swap a
 	and $f
@@ -3557,6 +3564,8 @@ SelectEnemyMove:
 	ld a, $ff
 	jr .done
 .canSelectMove
+	callfar ExpansionSelectEnemyEncore_
+	ret c
 	ld hl, wEnemyMonMoves+1 ; 2nd enemy move
 	ld a, [hld]
 	and a
@@ -3673,6 +3682,9 @@ ENDC
 	ret
 
 ExecutePlayerMove:
+	ld a, [wExpansionMoved]
+	or 1
+	ld [wExpansionMoved], a
 	xor a
 	ldh [hWhoseTurn], a ; set player's turn
 	ld a, [wPlayerSelectedMove]
@@ -3722,6 +3734,12 @@ PlayerCanExecuteMove:
 	ld de, wPlayerSelectedMove ; pointer to the move just used
 	ld b, BANK(DecrementPP)
 	call Bankswitch
+	ld a, [wPlayerMoveEffect]
+	cp SUCKER_PUNCH_EFFECT
+	jr nz, .checkExpansionEffect
+	callfar ExpansionCanSuckerPunch_
+	jp nc, ExpansionMoveFailedPlayer
+.checkExpansionEffect
 	ld a, [wPlayerMoveEffect] ; effect of the move just used
 	ld hl, ResidualEffects1
 	ld de, 1
@@ -3750,6 +3768,7 @@ PlayerCalcMoveDamage:
 	jp z, PlayerCheckIfFlyOrChargeEffect ; for moves with 0 BP, skip any further damage calculation and, for now, skip MoveHitTest
 	               ; for these moves, accuracy tests will only occur if they are called as part of the effect itself
 	call AdjustDamageForMoveType
+	callfar ExpansionWeatherDamage_
 	call RandomizeDamage
 .moveHitTest
 	call MoveHitTest
@@ -3777,7 +3796,7 @@ PlayPlayerMoveAnimation:
 	pop af
 	ld [wAnimationType], a
 	ld a, [wPlayerMoveNum]
-	call PlayMoveAnimation
+	call PlaySelectedMoveAnimation
 	call HandleExplodingAnimation
 	call DrawPlayerHUDAndHPBar
 	ld a, [wPlayerBattleStatus2]
@@ -3829,6 +3848,7 @@ MirrorMoveCheck:
 	jr z, .notDone
 	jp ExecutePlayerMoveDone ; otherwise, we're done if the move missed
 .moveDidNotMiss
+	call ClearBrickBreakScreens
 	call ApplyAttackToEnemyPokemon
 	call RecordCounterDamage
 	call PrintCriticalOHKOText
@@ -3869,6 +3889,7 @@ MirrorMoveCheck:
 	ld de, 1
 	call IsInArray
 	call nc, JumpMoveEffect ; move effects not included in SpecialEffects or in either of the ResidualEffect arrays,
+	call ApplyFangFlinch
 	; which are the effects not covered yet. Rage effect will be executed for a second time (though it's irrelevant).
 	; Includes side effects that only need to be called if the target didn't faint.
 	; Responsible for executing Twineedle's second side effect (poison).
@@ -4643,6 +4664,9 @@ GetDamageVarsForPlayerAttack:
 	and a
 	ld d, a ; d = move power
 	ret z ; return if move power is zero
+	push hl
+	callfar ExpansionMovePower_
+	pop hl
 	ld a, [hl] ; a = [wPlayerMoveType]
 	cp SPECIAL ; types >= SPECIAL are all special
 	jr nc, .specialAttack
@@ -4651,6 +4675,9 @@ GetDamageVarsForPlayerAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl] ; bc = enemy defense
+	ld a, [wPlayerMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .physicalAttackCritCheck
 	ld a, [wEnemyBattleStatus3]
 	bit HAS_REFLECT_UP, a ; check for Reflect
 	jr z, .physicalAttackCritCheck
@@ -4681,6 +4708,9 @@ GetDamageVarsForPlayerAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl] ; bc = enemy special
+	ld a, [wPlayerMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .specialAttackCritCheck
 	ld a, [wEnemyBattleStatus3]
 	bit HAS_LIGHT_SCREEN_UP, a ; check for Light Screen
 	jr z, .specialAttackCritCheck
@@ -4756,6 +4786,9 @@ GetDamageVarsForEnemyAttack:
 	ld d, a ; d = move power
 	and a
 	ret z ; return if move power is zero
+	push hl
+	callfar ExpansionMovePower_
+	pop hl
 	ld a, [hl] ; a = [wEnemyMoveType]
 	cp SPECIAL ; types >= SPECIAL are all special
 	jr nc, .specialAttack
@@ -4764,6 +4797,9 @@ GetDamageVarsForEnemyAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl] ; bc = player defense
+	ld a, [wEnemyMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .physicalAttackCritCheck
 	ld a, [wPlayerBattleStatus3]
 	bit HAS_REFLECT_UP, a ; check for Reflect
 	jr z, .physicalAttackCritCheck
@@ -4794,6 +4830,9 @@ GetDamageVarsForEnemyAttack:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
+	ld a, [wEnemyMoveEffect]
+	cp BRICK_BREAK_EFFECT
+	jr z, .specialAttackCritCheck
 	ld a, [wPlayerBattleStatus3]
 	bit HAS_LIGHT_SCREEN_UP, a ; check for Light Screen
 	jr z, .specialAttackCritCheck
@@ -5082,158 +5121,16 @@ INCLUDE "data/battle/unused_critical_hit_moves.asm"
 ; Azure Heights claims "the fastest pokémon (who are, not coincidentally,
 ; among the most popular) tend to CH about 20 to 25% of the time."
 CriticalHitTest:
-	xor a
-	ld [wCriticalHitOrOHKO], a
-	ldh a, [hWhoseTurn]
-	and a
-	ld a, [wEnemyMonSpecies]
-	jr nz, .handleEnemy
-	ld a, [wBattleMonSpecies]
-.handleEnemy
-	ld [wCurSpecies], a
-	call GetMonHeader
-	ld a, [wMonHBaseSpeed]
-	ld b, a
-	srl b                        ; (effective (base speed/2))
-	ldh a, [hWhoseTurn]
-	and a
-	ld hl, wPlayerMovePower
-	ld de, wPlayerBattleStatus2
-	jr z, .calcCriticalHitProbability
-	ld hl, wEnemyMovePower
-	ld de, wEnemyBattleStatus2
-.calcCriticalHitProbability
-	ld a, [hld]                  ; read base power from RAM
-	and a
-	ret z                        ; do nothing if zero
-	dec hl
-	ld c, [hl]                   ; read move id
-	ld a, [de]
-	bit GETTING_PUMPED, a        ; test for focus energy
-	jr nz, .focusEnergyUsed      ; bug: using focus energy causes a shift to the right instead of left,
-	                             ; resulting in 1/4 the usual crit chance
-	sla b                        ; (effective (base speed/2)*2)
-	jr nc, .noFocusEnergyUsed
-	ld b, $ff                    ; cap at 255/256
-	jr .noFocusEnergyUsed
-.focusEnergyUsed
-	srl b
-.noFocusEnergyUsed
-	ld hl, HighCriticalMoves     ; table of high critical hit moves
-.Loop
-	ld a, [hli]                  ; read move from move table
-	cp c                         ; does it match the move about to be used?
-	jr z, .HighCritical          ; if so, the move about to be used is a high critical hit ratio move
-	inc a                        ; move on to the next move, FF terminates loop
-	jr nz, .Loop                 ; check the next move in HighCriticalMoves
-	srl b                        ; /2 for regular move (effective (base speed / 2))
-	jr .SkipHighCritical         ; continue as a normal move
-.HighCritical
-	sla b                        ; *2 for high critical hit moves
-	jr nc, .noCarry
-	ld b, $ff                    ; cap at 255/256
-.noCarry
-	sla b                        ; *4 for high critical move (effective (base speed/2)*8))
-	jr nc, .SkipHighCritical
-	ld b, $ff
-.SkipHighCritical
-	call BattleRandom            ; generates a random value, in "a"
-	rlc a
-	rlc a
-	rlc a
-	cp b                         ; check a against calculated crit rate
-	ret nc                       ; no critical hit if no borrow
-	ld a, $1
-	ld [wCriticalHitOrOHKO], a   ; set critical hit flag
-	ret
-
-INCLUDE "data/battle/critical_hit_moves.asm"
+	jpfar ExpansionCriticalHitTest_
 
 ; Save damage from an executed, successful Normal- or Fighting-type attack.
 ; This is called only on the move's target-damage path, excluding recoil and
 ; confusion. Multi-hit moves update the record after each hit.
 RecordCounterDamage:
-	ldh a, [hWhoseTurn]
-	and a
-	ld hl, wPlayerMoveNum
-	jr z, .checkMove
-	ld hl, wEnemyMoveNum
-.checkMove
-	ld a, [hli]
-	cp COUNTER
-	ret z
-	inc hl ; move power
-	ld a, [hli]
-	and a
-	ret z
-	ld a, [hl] ; move type
-	and a
-	jr z, .eligible
-	cp FIGHTING
-	ret nz
-.eligible
-	ld hl, wDamage
-	ld a, [hli]
-	ld b, a
-	ld a, [hl]
-	or b
-	ret z
-	ld a, b
-	ld [wCounterDamage], a
-	ld a, [hl]
-	ld [wCounterDamage + 1], a
-	ldh a, [hWhoseTurn]
-	inc a
-	ld [wCounterDamageSource], a
-	ret
+	jpfar ExpansionRecordCounterDamage_
 
-; Return NZ for a non-Counter move. For Counter, wMoveMissed records the
-; result and Z skips normal damage calculation.
 HandleCounterMove:
-	ldh a, [hWhoseTurn]
-	and a
-	ld a, [wPlayerMoveNum]
-	jr z, .checkCounter
-	ld a, [wEnemyMoveNum]
-.checkCounter
-	cp COUNTER
-	ret nz
-	ld a, 1
-	ld [wMoveMissed], a
-	ldh a, [hWhoseTurn]
-	ld b, a
-	ld a, 2
-	sub b ; expected opposing user
-	ld b, a
-	ld a, [wCounterDamageSource]
-	cp b
-	jr nz, .miss
-	ld hl, wCounterDamage
-	ld a, [hli]
-	ld b, a
-	ld a, [hl]
-	or b
-	jr z, .miss
-; Double the recorded damage, saturating at $ffff.
-	ld a, [hl]
-	add a
-	ld [wDamage + 1], a
-	ld a, b
-	adc a
-	ld [wDamage], a
-	jr nc, .hit
-	ld a, $ff
-	ld [wDamage], a
-	ld [wDamage + 1], a
-.hit
-	xor a
-	ld [wMoveMissed], a
-	call MoveHitTest
-	xor a
-	ret
-.miss
-	xor a
-	ret
+	jpfar ExpansionHandleCounterMove_
 
 ApplyAttackToEnemyPokemon:
 	ld a, [wPlayerMoveEffect]
@@ -5655,9 +5552,10 @@ MetronomePickMove:
 	call BattleRandom
 	and a
 	jr z, .pickMoveLoop
-	cp STRUGGLE
-	ASSERT NUM_ATTACKS == STRUGGLE ; random numbers greater than STRUGGLE are not moves
+	cp NUM_ATTACKS + 1
 	jr nc, .pickMoveLoop
+	cp STRUGGLE
+	jr z, .pickMoveLoop
 	cp METRONOME
 	jr z, .pickMoveLoop
 	ld [hl], a
@@ -5820,42 +5718,15 @@ AdjustDamageForMoveType:
 ; A repeated defender type matches each table entry only once.
 ; Clobbers de and hl.
 GetCombinedTypeEffectiveness:
-	ld d, a
-	ld e, EFFECTIVE
-	ld hl, TypeEffects
-.loop
-	ld a, [hli]
-	cp $ff
-	jr z, .done
-	cp d
-	jr nz, .skipPair
-	ld a, [hli]
-	cp b
-	jr z, .match
-	cp c
-	jr z, .match
-	inc hl
-	jr .loop
-.skipPair
-	inc hl
-	inc hl
-	jr .loop
-.match
-	ld a, [hli]
-	and a
-	ret z
-	cp NOT_VERY_EFFECTIVE
-	ld a, e
-	jr z, .half
-	add a
-	ld e, a
-	jr .loop
-.half
-	srl a
-	ld e, a
-	jr .loop
-.done
-	ld a, e
+	ld [wExpansionArgs], a
+	ld a, b
+	ld [wExpansionArgs + 1], a
+	ld a, c
+	ld [wExpansionArgs + 2], a
+	push bc
+	callfar ExpansionCombinedTypeDispatch_
+	pop bc
+	ld a, [wExpansionResult]
 	ret
 
 ; Fixed-damage moves ignore resistance and weakness but respect immunity.
@@ -5911,7 +5782,7 @@ AIGetTypeEffectiveness:
 	ld [wTypeEffectiveness], a
 	ret
 
-INCLUDE "data/types/type_matchups.asm"
+
 
 ; some tests that need to pass for a move to hit
 MoveHitTest:
@@ -6107,43 +5978,13 @@ CalcHitChance:
 
 ; multiplies damage by a random percentage from ~85% to 100%
 RandomizeDamage:
-	ld hl, wDamage
-	ld a, [hli]
-	and a
-	jr nz, .DamageGreaterThanOne
-	ld a, [hl]
-	cp 2
-	ret c ; return if damage is equal to 0 or 1
-.DamageGreaterThanOne
-	xor a
-	ldh [hMultiplicand], a
-	dec hl
-	ld a, [hli]
-	ldh [hMultiplicand + 1], a
-	ld a, [hl]
-	ldh [hMultiplicand + 2], a
-; loop until a random number greater than or equal to 217 is generated
-.loop
-	call BattleRandom
-	rrca
-	cp 85 percent + 1
-	jr c, .loop
-	ldh [hMultiplier], a
-	call Multiply ; multiply damage by the random number, which is in the range [217, 255]
-	ld a, 255
-	ldh [hDivisor], a
-	ld b, $4
-	call Divide ; divide the result by 255
-; store the modified damage
-	ldh a, [hQuotient + 2]
-	ld hl, wDamage
-	ld [hli], a
-	ldh a, [hQuotient + 3]
-	ld [hl], a
-	ret
+	jpfar ExpansionRandomizeDamage_
 
 ; for more detailed commentary, see equivalent function for player side (ExecutePlayerMove)
 ExecuteEnemyMove:
+	ld a, [wExpansionMoved]
+	or 2
+	ld [wExpansionMoved], a
 	ld a, [wEnemySelectedMove]
 	ASSERT CANNOT_MOVE == $ff
 	inc a
@@ -6201,6 +6042,12 @@ EnemyCanExecuteMove:
 	ld [wMonIsDisobedient], a
 	call DisplayUsedMoveText
 	ld a, [wEnemyMoveEffect]
+	cp SUCKER_PUNCH_EFFECT
+	jr nz, .checkExpansionEffect
+	callfar ExpansionCanSuckerPunch_
+	jp nc, ExpansionMoveFailedEnemy
+.checkExpansionEffect
+	ld a, [wEnemyMoveEffect]
 	ld hl, ResidualEffects1
 	ld de, $1
 	call IsInArray
@@ -6229,6 +6076,7 @@ EnemyCalcMoveDamage:
 	call CalculateDamage
 	jp z, EnemyCheckIfFlyOrChargeEffect
 	call AdjustDamageForMoveType
+	callfar ExpansionWeatherDamage_
 	call RandomizeDamage
 
 EnemyMoveHitTest:
@@ -6264,7 +6112,7 @@ PlayEnemyMoveAnimation:
 	pop af
 	ld [wAnimationType], a
 	ld a, [wEnemyMoveNum]
-	call PlayMoveAnimation
+	call PlaySelectedMoveAnimation
 	call HandleExplodingAnimation
 	call DrawEnemyHUDAndHPBar
 	ld a, [wEnemyBattleStatus2]
@@ -6316,6 +6164,7 @@ EnemyCheckIfMirrorMoveEffect:
 	jr z, .handleExplosionMiss
 	jp ExecuteEnemyMoveDone
 .moveDidNotMiss
+	call ClearBrickBreakScreens
 	call ApplyAttackToPlayerPokemon
 	call RecordCounterDamage
 	call PrintCriticalOHKOText
@@ -6355,6 +6204,7 @@ EnemyCheckIfMirrorMoveEffect:
 	ld de, $1
 	call IsInArray
 	call nc, JumpMoveEffect
+	call ApplyFangFlinch
 	jr ExecuteEnemyMoveDone
 
 HitXTimesText:
@@ -7335,9 +7185,116 @@ HandleExplodingAnimation:
 	ASSERT ANIMATIONTYPE_SHAKE_SCREEN_HORIZONTALLY_LIGHT == MEGA_PUNCH
 	; ld a, MEGA_PUNCH
 ; fallthrough
+; Translate selected move IDs to existing Yellow animations. Other animation
+; callers pass special animation IDs directly to PlayMoveAnimation.
+PlaySelectedMoveAnimation:
+	call TranslateExpansionAnimation
+	jr PlayMoveAnimation
+
+TranslateExpansionAnimation:
+	cp FIRST_EXPANSION_MOVE
+	ret c
+	push hl
+	push de
+	sub FIRST_EXPANSION_MOVE
+	ld e, a
+	ld d, 0
+	ld hl, ExpansionMoveAnimations
+	add hl, de
+	ld a, [hl]
+	pop de
+	pop hl
+	ret
+
+INCLUDE "data/moves/expansion_animations.asm"
+
 PlayMoveAnimation:
 	ld [wAnimationID], a
 	call Delay3
 	predef MoveAnimation
 	callfar SaveScreenTilesAndTransferBGMap
 	ret
+
+ExpansionMoveFailedPlayer:
+	call PrintButItFailedText_
+	jp ExecutePlayerMoveDone
+
+ExpansionMoveFailedEnemy:
+	call PrintButItFailedText_
+	jp ExecuteEnemyMoveDone
+
+ExpansionBattleRandom_::
+	call BattleRandom
+	ld [wExpansionResult], a
+	ret
+
+; Return the turn-order priority of move a. Values preserve Yellow's
+; Quick Attack and Counter ordering and include the expansion's priorities.
+GetMovePriority:
+	cp QUICK_ATTACK
+	jr z, .positive
+	cp MACH_PUNCH
+	jr z, .positive
+	cp SHADOW_SNEAK
+	jr z, .positive
+	cp ICE_SHARD
+	jr z, .positive
+	cp SUCKER_PUNCH
+	jr z, .positive
+	cp BABY_DOLL_EYES
+	jr z, .positive
+	cp DRAGON_TAIL
+	jr z, .phazing
+	cp COUNTER
+	jr z, .counter
+	ld a, 6
+	ret
+.positive
+	ld a, 7
+	ret
+.counter
+	ld a, 5
+	ret
+.phazing
+	xor a
+	ret
+
+; The Fangs independently roll a 10% flinch after their status effect.
+ApplyFangFlinch:
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, [wPlayerMoveNum]
+	jr z, .check
+	ld a, [wEnemyMoveNum]
+.check
+	cp FIRE_FANG
+	jp z, FlinchSideEffect
+	cp THUNDER_FANG
+	jp z, FlinchSideEffect
+	ret
+
+; Brick Break removes screens even when its hit knocks the target out.
+ClearBrickBreakScreens:
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, [wPlayerMoveEffect]
+	ld hl, wEnemyBattleStatus3
+	jr z, .check
+	ld a, [wEnemyMoveEffect]
+	ld hl, wPlayerBattleStatus3
+.check
+	cp BRICK_BREAK_EFFECT
+	ret nz
+	res HAS_REFLECT_UP, [hl]
+	res HAS_LIGHT_SCREEN_UP, [hl]
+	ret
+
+; Select HP after the far-call trampoline has used HL for its address.
+ApplyExpansionWeatherDamage::
+	ld hl, wBattleMonHP
+	ldh a, [hWhoseTurn]
+	and a
+	jr z, .apply
+	ld hl, wEnemyMonHP
+.apply
+	jp HandlePoisonBurnLeechSeed_DecreaseOwnHP

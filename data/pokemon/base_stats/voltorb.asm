@@ -14,10 +14,9 @@
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset
-	tmhm TOXIC,        TAKE_DOWN,    RAGE,         THUNDERBOLT,  THUNDER,      \
-	     TELEPORT,     MIMIC,        DOUBLE_TEAM,  REFLECT,      BIDE,         \
-	     SELFDESTRUCT, SWIFT,        REST,         THUNDER_WAVE, EXPLOSION,    \
-	     SUBSTITUTE,   FLASH
+	tmhm TOXIC, TELEPORT, MIMIC, DOUBLE_TEAM, REFLECT,  \
+	     BIDE, SELFDESTRUCT, SWIFT, REST, THUNDER_WAVE,  \
+	     EXPLOSION, SUBSTITUTE, FLASH, DISCHARGE
 	; end
 
 	db 0 ; padding

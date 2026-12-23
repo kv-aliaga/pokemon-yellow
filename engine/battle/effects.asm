@@ -23,6 +23,68 @@ _JumpMoveEffect:
 
 INCLUDE "data/moves/effects_pointers.asm"
 
+; Roll the secondary effect for the current move. Yellow's existing moves
+; retain the caller's default probability. A zero threshold means guaranteed.
+RollExpansionSecondary:
+	push bc
+	push hl
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, [wPlayerMoveNum]
+	jr z, .find
+	ld a, [wEnemyMoveNum]
+.find
+	ld c, a
+	ld hl, ExpansionSecondaryChances
+.loop
+	ld a, [hli]
+	and a
+	jr z, .roll
+	cp c
+	ld a, [hli]
+	jr nz, .loop
+	ld b, a
+	and a
+	jr z, .guaranteed
+	jr .roll
+.guaranteed
+	pop hl
+	pop bc
+	scf
+	ret
+.roll
+	call BattleRandom
+	cp b
+	pop hl
+	pop bc
+	ret
+
+ExpansionSecondaryChances:
+	db CRUSH_CLAW, 50 percent + 1
+	db SLUDGE_BOMB, 30 percent + 1
+	db POISON_JAB, 30 percent + 1
+	db EARTH_POWER, 10 percent + 1
+	db BULLDOZE, 0
+	db ROCK_TOMB, 0
+	db BUG_BUZZ, 10 percent + 1
+	db SHADOW_BALL, 20 percent + 1
+	db METEOR_MASH, 20 percent + 1
+	db FIRE_FANG, 10 percent + 1
+	db HEAT_WAVE, 10 percent + 1
+	db SCALD, 30 percent + 1
+	db THUNDER_FANG, 10 percent + 1
+	db DISCHARGE, 30 percent + 1
+	db EXTRASENSORY, 10 percent + 1
+	db ZEN_HEADBUTT, 20 percent + 1
+	db ICY_WIND, 0
+	db DRAGON_BREATH, 30 percent + 1
+	db TWISTER, 20 percent + 1
+	db CRUNCH, 20 percent + 1
+	db DARK_PULSE, 20 percent + 1
+	db PLAY_ROUGH, 10 percent + 1
+	db MOONBLAST, 30 percent + 1
+	db 0
+
 SleepEffect:
 	ld de, wEnemyMonStatus
 	ld bc, wEnemyBattleStatus2
@@ -128,8 +190,7 @@ PoisonEffect:
 	jr nz, .didntAffect
 	jr .inflictPoison
 .sideEffectTest
-	call BattleRandom
-	cp b ; was side effect successful?
+	call RollExpansionSecondary
 	ret nc
 .inflictPoison
 	dec hl
@@ -247,8 +308,7 @@ FreezeBurnParalyzeEffect:
 	sub PARALYZE_SIDE_EFFECT2 - PARALYZE_SIDE_EFFECT1 ; treat extra effective as regular from now on
 .regular_effectiveness
 	push af
-	call BattleRandom ; get random 8bit value for probability test
-	cp b
+	call RollExpansionSecondary
 	pop bc
 	ret nc ; do nothing if random value is >= 1A or 4D [no status applied]
 	ld a, b ; what type of effect is this?
@@ -311,8 +371,7 @@ FreezeBurnParalyzeEffect:
 	sub BURN_SIDE_EFFECT2 - BURN_SIDE_EFFECT1 ; treat extra effective as regular from now on
 .regular_effectiveness2
 	push af
-	call BattleRandom
-	cp b
+	call RollExpansionSecondary
 	pop bc
 	ret nc
 	ld a, b
@@ -601,8 +660,8 @@ StatModifierDownEffect:
 	ld a, [de]
 	cp ATTACK_DOWN_SIDE_EFFECT
 	jr c, .nonSideEffect
-	call BattleRandom
-	cp 33 percent + 1 ; chance for side effects
+	ld b, 33 percent + 1
+	call RollExpansionSecondary
 	jp nc, CantLowerAnymore
 	ld a, [de]
 	sub ATTACK_DOWN_SIDE_EFFECT ; map each stat to 0-3
@@ -1031,8 +1090,7 @@ FlinchSideEffect:
 	jr z, .gotEffectChance
 	ld b, 30 percent + 1 ; chance of flinch otherwise
 .gotEffectChance
-	call BattleRandom
-	cp b
+	call RollExpansionSecondary
 	ret nc
 	set FLINCHED, [hl] ; set mon's status to flinching
 	call ClearHyperBeam
@@ -1519,6 +1577,7 @@ PlayCurrentMoveAnimation2:
 .notEnemyTurn
 	and a
 	ret z
+	call TranslateExpansionAnimation
 ; fallthrough
 
 PlayBattleAnimation2:
@@ -1546,6 +1605,7 @@ PlayCurrentMoveAnimation:
 .notEnemyTurn
 	and a
 	ret z
+	call TranslateExpansionAnimation
 ; fallthrough
 
 PlayBattleAnimation:
@@ -1563,3 +1623,7 @@ PlayBattleAnimationGotID:
 	pop de
 	pop hl
 	ret
+
+; Dispatch expansion effects in their own ROM bank.
+ExtendedMoveEffect:
+	jpfar ExtendedMoveEffect_
