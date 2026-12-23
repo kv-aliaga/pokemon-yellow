@@ -321,3 +321,15 @@ A introdução agora termina com `text_waitbutton` antes de `text_end`. O jogado
 O teste `tools/test_tutor_text_render.py` executa o interpretador real e confere os tiles do nome na entrada de `TextCommand_WAIT_BUTTON` para os 48 tutores. Passou nos ROMs normal e debug. O teste intercepta a espera e a atualização gráfica, portanto a confirmação visual no emulador permanece pendente.
 
 Ao encadear chamadas de `PrintText`, confira onde o jogador poderá ler cada mensagem. `text_end` devolve o controle ao chamador sem garantir uma pausa. Uma chamada seguinte pode redesenhar a caixa antes que a mensagem anterior seja legível.
+
+## FAQ: por que os sprites somem ao sair da TM CASE?
+
+A TM CASE seguia o caminho genérico de `UseItem` em `ItemMenuLoop`. Ao abrir a equipe, `ItemUseTMHM` desabilita a atualização dos sprites com `wUpdateSpritesEnabled = $FF`. O caminho genérico voltava à mochila sem restaurar o estado gráfico. A TM CASE agora usa o caminho de itens que abrem a equipe, que recarrega os padrões de sprites e restaura o estado anterior.
+
+O teste `tools/test_tm_case_sprite_restore.py` usa PyBoy com o save estável, adiciona TM01 apenas à SRAM emulada e navega pela interface até cancelar a seleção da equipe e sair dos menus. No ROM anterior ao ajuste, commit `43307241`, os sprites visíveis passaram de 12 para 0 e o sinalizador ficou em `$FF`. Nos ROMs normal e debug corrigidos, permaneceram 12 e o sinalizador voltou a `$01`. As capturas estão em `build/tm-case-sprites/pyboy/`. O save canônico permaneceu intacto.
+
+Para repetir na raiz com PyBoy instalado:
+
+```sh
+python3 tools/test_tm_case_sprite_restore.py pokeyellow.gbc build/tm-case-sprites/pokeyellow-integrated.sym build/saves/pokeyellow.sav
+```

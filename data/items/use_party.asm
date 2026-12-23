@@ -1,5 +1,6 @@
 ; items which bring up the party menu when used
 UsableItems_PartyMenu:
+	db TM_CASE
 	db MOON_STONE
 	db ANTIDOTE
 	db BURN_HEAL
