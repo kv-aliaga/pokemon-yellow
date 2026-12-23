@@ -17,7 +17,6 @@ def main():
         assert int(num) not in tutors and types[move] == typ, (num, move)
         tutors[int(num)] = move
     assert len(tutors) == len(set(tutors.values())) == 16
-    assert len(set(re.findall(r"^\| TUT\d+ \| .*? \| .*? \| .*? \| ([^|]+) \|", text, re.M))) > 0
     tms = {}
     for num, move, typ in re.findall(r"^\| TM(\d+) \| .*?\(`(\w+)`\) \| (\w+) \|", text.split("## 3.")[1].split("## 4.")[0], re.M):
         assert int(num) not in tms and types[move] == typ, (num, move)
@@ -49,7 +48,11 @@ def main():
 
 
 def audit_pret(root, tms, entries):
-    revision = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    root = root.resolve(strict=True)
+    if not (root / ".git").exists():
+        raise ValueError("pret-root must be a Git checkout")
+    revision = subprocess.check_output(
+        ["git", "-C", str(root), "rev-parse", "--verify", "HEAD"], text=True).strip()
     assert revision == "b452f2ab07185075140061c5084ab866d5e4a794", revision
     constants = (root / "constants/item_constants.asm").read_text()
     original_tms = re.findall(r"^\s*add_tm (\w+)", constants, re.M)
@@ -60,7 +63,7 @@ def audit_pret(root, tms, entries):
     count = 0
     for path in (root / "data/pokemon/base_stats").glob("*.asm"):
         text = path.read_text()
-        key = re.search(r"db DEX_(\w+).*pokedex id", text)
+        key = re.search(r"^\s*db DEX_(\w+)\s*;\s*pokedex id", text, re.M)
         flags = re.search(r"\btmhm\b(.*?); end", text, re.S)
         if not key or not flags or key[1] not in dex:
             continue

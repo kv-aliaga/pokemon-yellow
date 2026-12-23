@@ -56,7 +56,7 @@ def source():
     stats = {}
     for path in (ROOT / "data/pokemon/base_stats").glob("*.asm"):
         t = path.read_text()
-        m = re.search(r"db DEX_(\w+).*pokedex id", t)
+        m = re.search(r"^\s*db DEX_(\w+)\s*;\s*pokedex id", t, re.M)
         if m:
             stats[m[1]] = t
     stats["HO_OH"] = read("data/pokemon/base_stats/ho_oh.asm")
@@ -69,8 +69,10 @@ def check(first, last, audit_only, baseline_ref=None):
     dex, mapping, stats, asm = source()
     baseline = None
     if baseline_ref:
+        if not re.fullmatch(r"[0-9a-fA-F]{7,40}(?:[~^][0-9]*)*", baseline_ref):
+            raise ValueError("baseline-ref must be a commit hash with optional ancestry suffixes")
         baseline = subprocess.check_output(
-            ["git", "show", f"{baseline_ref}:data/pokemon/evos_moves.asm"], text=True)
+            ["git", "show", "--end-of-options", f"{baseline_ref}:data/pokemon/evos_moves.asm"], text=True)
     for n in range(first, last + 1):
         name, rows, _ = entries[n]
         key = dex[n - 1]

@@ -131,7 +131,7 @@ RedrawPartyMenu_::
 	; Clear the full label width before redrawing a shorter status.
 	push hl
 	ld b, 8
-	ld a, " "
+	ld a, ' '
 .clearMoveStatus
 	ld [hli], a
 	dec b

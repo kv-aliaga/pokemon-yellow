@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 import re
-from pyboy import PyBoy
+from pyboy_test_helpers import read_symbols, start_routine_test
 from check_learnset_proposal import proposal, source, read, move_ids
 
 
@@ -12,18 +12,9 @@ def main():
     parser.add_argument("rom", type=Path)
     parser.add_argument("symbols", type=Path)
     args = parser.parse_args()
-    symbols = {}
-    for line in args.symbols.read_text().splitlines():
-        m = re.match(r"([\da-fA-F]+):([\da-fA-F]+) ([\w.]+)$", line)
-        if m:
-            symbols[m[3]] = (int(m[1], 16), int(m[2], 16))
+    symbols = read_symbols(args.symbols)
     addr = lambda name: symbols[name][1]
-    game = PyBoy(str(args.rom), window="null", sound_emulated=False)
-    game.tick(1, False)
-    mem, regs = game.memory, game.register_file
-    mem[0xff50] = 1
-    mem[0xffff] = 0
-    mem[0xc000:0xc002] = [0x18, 0xfe]
+    game, mem, regs = start_routine_test(args.rom)
     offered = []
     def intercept(_):
         offered.append(mem[addr("wMoveNum")])
