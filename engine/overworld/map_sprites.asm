@@ -58,6 +58,16 @@ LoadSpriteSetFromMapHeader:
 ; sprite set. The index of the picture ID within the sprite set plus two
 ; (since the Red sprite always has the first VRAM tile pattern slot and the
 ; Pikachu sprite reserves the second slot) is the VRAM tile pattern slot.
+	ld a, [wCurMap]
+	cp VIRIDIAN_GYM
+	jr nz, .normalSprites
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .normalSprites
+	ld a, SPRITE_BLUE
+	ld [wSprite01StateData1 + SPRITESTATEDATA1_PICTUREID], a
+	ld [wSprite01StateData2 + SPRITESTATEDATA2_PICTUREID], a
+.normalSprites
 	ld hl, wSpriteSet
 	ld bc, wSpriteSetID - wSpriteSet
 	xor a
@@ -218,6 +228,17 @@ SpriteVRAMAddresses:
 	dw vChars0 + (10 * 12 + 4) tiles ; 4-tile sprites
 
 ReadSpriteSheetData:
+	ldh a, [hVRAMSlot]
+	and a
+	jr nz, .normal
+	callfar IsStarterRaichuInParty
+	jr nc, .normal
+	ld de, RaichuOverworldSprite
+	ld b, BANK(RaichuOverworldSprite)
+	ld c, 12
+	scf
+	ret
+.normal
 	ldh a, [hVRAMSlot]
 	ld e, a
 	ld d, 0

@@ -951,20 +951,32 @@ OverworldPikachuBallGFX:
 INCBIN "gfx/overworld/pikachu_ball.2bpp"
 
 LoadPikachuSpriteIntoVRAM:
+	callfar IsStarterRaichuInParty
+	jr c, .raichu
 	ld de, PikachuSprite
-	lb bc, BANK(PikachuSprite), (SandshrewSprite - PikachuSprite) / 32
+	ld b, BANK(PikachuSprite)
+	jr .spriteSelected
+.raichu
+	ld de, RaichuOverworldSprite
+	ld b, BANK(RaichuOverworldSprite)
+.spriteSelected
+	ld c, 12
 	ld hl, vNPCSprites + $c * $10
+	push de
 	push bc
 	call CopyVideoDataAlternate
-	ld de, PikachuSprite + $c * $10
+	pop bc
+	pop hl
+	ld de, $c * $10
+	add hl, de
+	ld d, h
+	ld e, l
 	ld hl, vNPCSprites2 + $c * $10
 	ldh a, [hPikachuSpriteVRAMOffset]
 	and a
 	jr z, .load
-	ld de, PikachuSprite + $c * $10
 	ld hl, vNPCSprites2 + $4c * $10
 .load
-	pop bc
 	call CopyVideoDataAlternate
 	call LoadPikachuShadowIntoVRAM
 	call LoadPikachuBallIconIntoVRAM

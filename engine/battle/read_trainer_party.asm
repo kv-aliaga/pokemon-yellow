@@ -14,6 +14,9 @@ ReadTrainer:
 	dec a
 	ld [hl], a
 
+	farcall TryLoadStoryTrainer
+	jp c, .calculatePrize
+
 ; get the pointer to trainer data for this class
 	ld a, [wTrainerClass] ; get trainer class
 	dec a

@@ -181,3 +181,15 @@ MissingNoBaseStats::
 	tmhm PSYCHIC_M, MIMIC
 	db 0
 	assert @ - MissingNoBaseStats == BASE_DATA_SIZE
+
+ArmoredMewtwoBaseStats::
+	db DEX_MEWTWO
+	db 106, 110, 180, 70, 130
+	db PSYCHIC_TYPE, STEEL
+	db 3, 220
+	db $77
+	dw ArmoredMewtwoPic, ArmoredMewtwoPicBack
+	db PSYCHIC_M, ICE_BEAM, THUNDERBOLT, RECOVER
+	db GROWTH_SLOW
+	ds BASE_DATA_SIZE - (@ - ArmoredMewtwoBaseStats), 0
+	assert @ - ArmoredMewtwoBaseStats == BASE_DATA_SIZE

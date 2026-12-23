@@ -163,6 +163,10 @@ GetCryData::
 	jr nz, .notGhostMarowak
 	ld a, MAROWAK
 .notGhostMarowak
+	cp ARMORED_MEWTWO
+	jr nz, .notArmoredMewtwo
+	ld a, MEWTWO
+.notArmoredMewtwo
 	cp MISSINGNO
 	jr nz, .normal
 	ld a, SFX_59 ; reserved for the custom MissingNo. cry
@@ -429,6 +433,8 @@ GetMonHeader::
 	ld b, $66 ; size of Kabutops fossil and Ghost sprites
 	cp GHOST_MAROWAK
 	jr z, .ghostMarowak
+	cp ARMORED_MEWTWO
+	jr z, .armoredMewtwo
 	cp MISSINGNO
 	jr z, .missingno
 	cp FOSSIL_KABUTOPS ; Kabutops fossil
@@ -453,6 +459,9 @@ GetMonHeader::
 	jr .done
 .ghostMarowak
 	ld hl, GhostMarowakBaseStats
+	jr .copyHeader
+.armoredMewtwo
+	ld hl, ArmoredMewtwoBaseStats
 	jr .copyHeader
 .missingno
 	ld hl, MissingNoBaseStats

@@ -37,6 +37,15 @@ SaffronGym_ScriptPointers:
 	dw_const SaffronGymSabrinaPostBattle,           SCRIPT_SAFFRONGYM_SABRINA_POST_BATTLE
 
 SaffronGymSabrinaPostBattle:
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .campaignVictory
+	ld a, [wIsInBattle]
+	cp LOST_BATTLE
+	jp z, SaffronGymResetScripts
+	SetEvent EVENT_REMATCH_SABRINA
+	jp SaffronGymResetScripts
+.campaignVictory
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, SaffronGymResetScripts
@@ -107,6 +116,12 @@ SaffronGymTrainerHeader6:
 
 SaffronGymSabrinaText:
 	text_asm
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .checkCampaign
+	CheckEvent EVENT_REMATCH_SABRINA
+	jp z, .beforeBeat
+.checkCampaign
 	CheckEvent EVENT_BEAT_SABRINA
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM46
@@ -124,8 +139,16 @@ SaffronGymSabrinaText:
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr nz, .rematchEnd
 	ld hl, .ReceivedMarshBadgeText
 	ld de, .ReceivedMarshBadgeText
+	jr .saveEnd
+.rematchEnd
+	ld hl, SaffronGymRematchEndText
+	ld de, SaffronGymRematchEndText
+.saveEnd
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -319,3 +342,8 @@ SaffronGymMoveTutorText:
 	ld [wRelearnerTutorMove], a
 	farcall MoveTutor
 	jp TextScriptEnd
+
+SaffronGymRematchEndText:
+	text "Well fought!"
+	line "Until next time.@"
+	text_end

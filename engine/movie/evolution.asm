@@ -37,7 +37,7 @@ EvolveMon:
 	ld a, $1
 	ldh [hAutoBGTransferEnabled], a
 	ld a, [wEvoOldSpecies]
-	call PlayCry
+	call PlayEvolutionCry
 	call WaitForSoundToFinish
 	ld c, BANK(Music_SafariZone)
 	ld a, MUSIC_SAFARI_ZONE
@@ -67,7 +67,7 @@ EvolveMon:
 	ld [wWholeScreenPaletteMonSpecies], a
 	call StopAllMusic
 	ld a, [wWholeScreenPaletteMonSpecies]
-	call PlayCry
+	call PlayEvolutionCry
 	ld c, 0
 	call EvolutionSetWholeScreenPalette
 	pop af
@@ -154,3 +154,17 @@ Evolution_CheckForCancel:
 	jr nz, .notAllowedToCancel
 	scf
 	ret
+
+; Use the sampled voice for the marked Pikachu during evolution.
+PlayEvolutionCry:
+	cp PIKACHU
+	jr nz, .normal
+	callfar CheckStarterParty
+	jr nc, .pikachuCry
+	ldpikacry e, PikachuCry1
+	callfar PlayPikachuSoundClip
+	ret
+.pikachuCry
+	ld a, PIKACHU
+.normal
+	jp PlayCry

@@ -126,3 +126,5 @@ PikachuCry1Pic::
 INCBIN "gfx/pikachu/pikachu_cry_1.pic"
 PikachuCry2GFX::
 INCBIN "gfx/pikachu/pikachu_cry_2.2bpp"
+
+INCLUDE "gfx/raichu.asm"

@@ -8,6 +8,7 @@ TryLoadSaveFile:
 	jr c, .badsum
 	call LoadPartyAndDexData
 	jr c, .badsum
+	farcall LoadStarterIdentity
 	ld a, $2 ; good checksum
 	jr .done
 .badsum
@@ -286,6 +287,7 @@ SaveGameData::
 	farcall BagSave
 	farcall ExpandedTMSave
 	farcall ReleasedCommitSnapshot
+	farcall SaveStarterIdentity
 	ret
 
 CalcCheckSum:

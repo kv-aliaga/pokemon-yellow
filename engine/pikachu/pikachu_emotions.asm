@@ -92,7 +92,7 @@ StarterPikachuEmotionCommand_pcm:
 PlayPikachuSoundClip_:
 	cp $ff
 	ret z
-	callfar PlayPikachuSoundClip
+	callfar PlayStarterReactionSound
 	ret
 
 StarterPikachuEmotionCommand_emote:

@@ -155,7 +155,7 @@ MonsterNames::
 	dname "BULBASAUR"
 	dname "VENUSAUR"
 	dname "TENTACRUEL"
-	dname "MISSINGNO."
+	dname "MEWTWO"
 	dname "GOLDEEN"
 	dname "SEAKING"
 	dname "MISSINGNO."

@@ -49,7 +49,7 @@ ItemNames::
 	li "LEAF STONE"
 	li "CARD KEY"
 	li "NUGGET"
-	li "PP UP" ; ITEM_32
+	li "SPECIALSTONE" ; SPECIAL_STONE (12 character item name limit)
 	li "POKé DOLL"
 	li "FULL HEAL"
 	li "REVIVE"

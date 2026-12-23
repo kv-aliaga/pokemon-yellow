@@ -452,3 +452,13 @@ INCLUDE "data/moves/tutor_moves.asm"
 SECTION "TM Compatibility", ROMX
 
 INCLUDE "engine/items/tms.asm"
+
+SECTION "Special Stone", ROMX
+
+INCLUDE "engine/items/special_stone.asm"
+
+SECTION "Story Trainer Teams", ROMX
+
+INCLUDE "engine/battle/story_trainer_teams.asm"
+INCLUDE "data/trainers/story_teams.asm"
+INCLUDE "engine/pokemon/starter_identity.asm"

@@ -6,6 +6,10 @@ GetMonSpriteBank::
 	ld a, BANK(GhostMarowakPic)
 	jr z, .gotBank
 	ld a, b
+	cp ARMORED_MEWTWO
+	ld a, BANK(ArmoredMewtwoPic)
+	jr z, .gotBank
+	ld a, b
 	cp MISSINGNO
 	ld a, BANK(MissingNoPicFront)
 	jr z, .gotBank

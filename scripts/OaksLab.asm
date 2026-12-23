@@ -1027,6 +1027,7 @@ OaksLabPlayerReceivedMonText:
 	ld [wPokedexNum], a
 	ld [wCurPartySpecies], a
 	call AddPartyMon
+	farcall InitializeStarterIdentity
 	ld a, LIGHT_BALL_GSC
 	ld [wPartyMon1CatchRate], a
 	call DisablePikachuOverworldSpriteDrawing

@@ -47,6 +47,7 @@ sExpandedTMCounts:: ds EXPANDED_TM_COUNT
 sBagSaved:: ds BAG_ITEM_CAPACITY * 2 + 2 ; version 2 bag
 sOriginalTMHeader:: ds 3
 sOriginalTMSaved:: ds NUM_TMS
+sStarterIdentitySave:: ds 6 ; signature, version, location, index, box, checksum
 ASSERT BANK(sBagSaved) == 1
 
 

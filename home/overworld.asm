@@ -1742,6 +1742,12 @@ LoadSurfingPlayerSpriteGraphicsByState::
 	jr z, LoadSurfingPlayerSpriteGraphics
 	; fallthrough
 LoadSurfingPikachuSpriteGraphics::
+	callfar IsStarterRaichuSurfing
+	jr nc, .pikachu
+	ld b, BANK(RaichuSurfSprite)
+	ld de, RaichuSurfSprite
+	jr LoadPlayerSpriteGraphicsCommon
+.pikachu
 	ld b, BANK(SurfingPikachuSprite)
 	ld de, SurfingPikachuSprite
 	jr LoadPlayerSpriteGraphicsCommon

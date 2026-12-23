@@ -2597,6 +2597,21 @@ wBattleObjPalID:: db
 wBGPPalsBuffer:: ds NUM_ACTIVE_PALS * PAL_SIZE
 
 
+SECTION "Starter identity", WRAM0
+
+; Location is absent, party, box or daycare. Box is the global box number.
+wStarterLocation:: db
+wStarterIndex:: db
+wStarterBox:: db
+wStarterScanKind:: db
+wStarterScanIndex:: db
+wStarterScanCount:: db
+wStarterScanBox:: db
+wStarterMatches:: db
+wStarterCandidateLocation:: db
+wStarterCandidateIndex:: db
+wStarterCandidateBox:: db
+
 SECTION "Stack", WRAM0
 
 ; the stack grows downward

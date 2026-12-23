@@ -129,6 +129,15 @@ ViridianGymPlayerSpinningScript:
 	farjp LoadSpinnerArrowTiles
 
 ViridianGymGiovanniPostBattle:
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .campaignVictory
+	ld a, [wIsInBattle]
+	cp LOST_BATTLE
+	jp z, ViridianGymResetScripts
+	SetEvent EVENT_REMATCH_BLUE
+	jp ViridianGymResetScripts
+.campaignVictory
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, ViridianGymResetScripts
@@ -206,6 +215,9 @@ ViridianGymTrainerHeader7:
 
 ViridianGymGiovanniText:
 	text_asm
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jp nz, ViridianGymBlueText
 	CheckEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM27
@@ -258,6 +270,45 @@ ViridianGymGiovanniText:
 .PostBattleAdviceText:
 	text_far _ViridianGymGiovanniPostBattleAdviceText
 	text_waitbutton
+	text_end
+
+ViridianGymBlueText:
+	CheckEvent EVENT_REMATCH_BLUE
+	jr nz, .after
+	ld hl, .before
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, .defeat
+	ld de, .defeat
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, OPP_RIVAL3
+	ld [wEngagedTrainerClass], a
+	ld a, 1
+	ld [wEngagedTrainerSet], a
+	call InitBattleEnemyParameters
+	ld a, SCRIPT_VIRIDIANGYM_GIOVANNI_POST_BATTLE
+	ld [wViridianGymCurScript], a
+	ld [wCurMapScript], a
+	jp TextScriptEnd
+.after
+	ld hl, .afterText
+	call PrintText
+	jp TextScriptEnd
+.before
+	text "Blue: I finally"
+	line "got this gym!@"
+	text_end
+.defeat
+	text "You win again!@"
+	text_end
+.afterText
+	text "Let's train again"
+	line "after the League.@"
 	text_end
 
 ViridianGymGiovanniEarthBadgeInfoText:

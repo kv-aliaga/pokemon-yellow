@@ -3,8 +3,17 @@ RedsHouse1FPrintMomText::
 	bit BIT_GOT_STARTER, a
 	jp z, .wakeUp
 
+	CheckEvent EVENT_STARTER_EVOLVED_RAICHU
+	jr z, .checkKavhsao
+	CheckEvent EVENT_MOM_STARTER_EVOLUTION_ACK
+	jp z, .starterEvolution
+.checkKavhsao
+	CheckEvent EVENT_BEAT_KAVHSAO
+	jr z, .otherMilestones
+	CheckEvent EVENT_MOM_KAVHSAO_ACK
+	jp z, .kavhsao
+.otherMilestones
 	; Highest completed milestone wins, even when badges are earned out of order.
-	; TODO: add Kavhsao after a permanent victory flag replaces the POC flag.
 	call RedsHouse1FMomCheckDexComplete
 	jp nc, .dex
 	ld hl, wPokedexOwned + (DEX_MEWTWO - 1) / 8
@@ -56,6 +65,42 @@ RedsHouse1FPrintMomText::
 	ld hl, .starterText
 	jp RedsHouse1FMomHealScriptWithText
 
+.starterEvolution
+	SetEvent EVENT_MOM_STARTER_EVOLUTION_ACK
+	CheckEvent EVENT_BEAT_KAVHSAO
+	jr z, .evolutionOnly
+	CheckEvent EVENT_MOM_KAVHSAO_ACK
+	jr nz, .evolutionOnly
+	SetEvent EVENT_MOM_KAVHSAO_ACK
+	ld hl, .combinedText
+	jp RedsHouse1FMomHealScriptWithText
+.evolutionOnly
+	ld hl, .evolutionText
+	jp RedsHouse1FMomHealScriptWithText
+.kavhsao
+	SetEvent EVENT_MOM_KAVHSAO_ACK
+	ld hl, .kavhsaoText
+	jp RedsHouse1FMomHealScriptWithText
+
+.combinedText
+	text "MOM: You beat"
+	line "Kavhsao! Well done!"
+	para "I'm so happy your"
+	line "Pikachu could"
+	cont "evolve!@"
+	text_waitbutton
+	text_end
+.evolutionText
+	text "MOM: I'm so happy"
+	line "your Pikachu could"
+	cont "evolve!@"
+	text_waitbutton
+	text_end
+.kavhsaoText
+	text "MOM: You beat"
+	line "Kavhsao! Well done!@"
+	text_waitbutton
+	text_end
 .wakeUp
 	ld hl, .WakeUpText
 	call PrintText
@@ -202,6 +247,8 @@ RedsHouse1FMomCheckDexComplete:
 
 RedsHouse1FMomHealScriptWithText:
 	call PrintText
+	ld hl, .healPrompt
+	call PrintText
 	call GBFadeOutToWhite
 	call ReloadMapData
 	predef HealParty
@@ -219,6 +266,11 @@ RedsHouse1FMomHealScriptWithText:
 	ld hl, RedsHouse1FMomLookingGreatText
 	call PrintText
 	ret
+.healPrompt
+	text "Let me heal your"
+	line "#MON now!@"
+	text_waitbutton
+	text_end
 
 RedsHouse1FMomYouShouldRestText:
 	text_far _RedsHouse1FMomYouShouldRestText
