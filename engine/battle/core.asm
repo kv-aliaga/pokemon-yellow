@@ -378,27 +378,13 @@ MainInBattleLoop:
 	callfar SwitchEnemyMon
 .noLinkBattle
 	ld a, [wPlayerSelectedMove]
-	cp QUICK_ATTACK
-	jr nz, .playerDidNotUseQuickAttack
+	call GetMovePriority
+	ld b, a
 	ld a, [wEnemySelectedMove]
-	cp QUICK_ATTACK
-	jr z, .compareSpeed  ; if both used Quick Attack
-	jp .playerMovesFirst ; if player used Quick Attack and enemy didn't
-.playerDidNotUseQuickAttack
-	ld a, [wEnemySelectedMove]
-	cp QUICK_ATTACK
-	jr z, .enemyMovesFirst ; if enemy used Quick Attack and player didn't
-	ld a, [wPlayerSelectedMove]
-	cp COUNTER
-	jr nz, .playerDidNotUseCounter
-	ld a, [wEnemySelectedMove]
-	cp COUNTER
-	jr z, .compareSpeed ; if both used Counter
-	jr .enemyMovesFirst ; if player used Counter and enemy didn't
-.playerDidNotUseCounter
-	ld a, [wEnemySelectedMove]
-	cp COUNTER
-	jr z, .playerMovesFirst ; if enemy used Counter and player didn't
+	call GetMovePriority
+	cp b
+	jp c, .playerMovesFirst
+	jp nz, .enemyMovesFirst
 .compareSpeed
 	ld de, wBattleMonSpeed ; player speed value
 	ld hl, wEnemyMonSpeed ; enemy speed value
@@ -5655,9 +5641,10 @@ MetronomePickMove:
 	call BattleRandom
 	and a
 	jr z, .pickMoveLoop
-	cp STRUGGLE
-	ASSERT NUM_ATTACKS == STRUGGLE ; random numbers greater than STRUGGLE are not moves
+	cp NUM_ATTACKS + 1
 	jr nc, .pickMoveLoop
+	cp STRUGGLE
+	jr z, .pickMoveLoop
 	cp METRONOME
 	jr z, .pickMoveLoop
 	ld [hl], a
@@ -7340,4 +7327,35 @@ PlayMoveAnimation:
 	call Delay3
 	predef MoveAnimation
 	callfar SaveScreenTilesAndTransferBGMap
+	ret
+
+; Return the turn-order priority of move a. Values preserve Yellow's
+; Quick Attack and Counter ordering and include the expansion's priorities.
+GetMovePriority:
+	cp QUICK_ATTACK
+	jr z, .positive
+	cp MACH_PUNCH
+	jr z, .positive
+	cp SHADOW_SNEAK
+	jr z, .positive
+	cp ICE_SHARD
+	jr z, .positive
+	cp SUCKER_PUNCH
+	jr z, .positive
+	cp BABY_DOLL_EYES
+	jr z, .positive
+	cp DRAGON_TAIL
+	jr z, .phazing
+	cp COUNTER
+	jr z, .counter
+	ld a, 6
+	ret
+.positive
+	ld a, 7
+	ret
+.counter
+	ld a, 5
+	ret
+.phazing
+	xor a
 	ret
