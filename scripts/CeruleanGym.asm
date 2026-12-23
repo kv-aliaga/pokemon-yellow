@@ -37,6 +37,15 @@ CeruleanGym_ScriptPointers:
 	dw_const CeruleanGymMistyPostBattleScript,      SCRIPT_CERULEANGYM_MISTY_POST_BATTLE
 
 CeruleanGymMistyPostBattleScript:
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .campaignVictory
+	ld a, [wIsInBattle]
+	cp LOST_BATTLE
+	jp z, CeruleanGymResetScripts
+	SetEvent EVENT_REMATCH_MISTY
+	jp CeruleanGymResetScripts
+.campaignVictory
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, CeruleanGymResetScripts
@@ -91,6 +100,12 @@ CeruleanGymTrainerHeader1:
 
 CeruleanGymMistyText:
 	text_asm
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .checkCampaign
+	CheckEvent EVENT_REMATCH_MISTY
+	jp z, .beforeBeat
+.checkCampaign
 	CheckEvent EVENT_BEAT_MISTY
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM11
@@ -108,8 +123,16 @@ CeruleanGymMistyText:
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr nz, .rematchEnd
 	ld hl, CeruleanGymMistyReceivedCascadeBadgeText
 	ld de, CeruleanGymMistyReceivedCascadeBadgeText
+	jr .saveEnd
+.rematchEnd
+	ld hl, CeruleanGymRematchEndText
+	ld de, CeruleanGymRematchEndText
+.saveEnd
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -204,4 +227,9 @@ CeruleanGymGymGuideText:
 
 .BeatMistyText:
 	text_far _CeruleanGymGymGuideBeatMistyText
+	text_end
+
+CeruleanGymRematchEndText:
+	text "Well fought!"
+	line "Until next time.@"
 	text_end

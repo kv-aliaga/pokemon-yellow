@@ -135,6 +135,13 @@ Evolution_PartyMonLoop: ; loop over party mons
 	call ClearSprites
 	callfar EvolveMon
 	jp c, CancelledEvolution
+	ld a, [wEvoNewSpecies]
+	cp RAICHU
+	jr nz, .notStarterEvolution
+	callfar CheckStarterParty
+	jr nc, .notStarterEvolution
+	SetEvent EVENT_STARTER_EVOLVED_RAICHU
+.notStarterEvolution
 	ld hl, EvolvedText
 	call PrintText
 	pop hl

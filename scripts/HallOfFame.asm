@@ -33,7 +33,35 @@ HallOfFameResetEventsAndSaveScript:
 	res BIT_NO_MAP_MUSIC, [hl]
 	ASSERT wStatusFlags7 + 1 == wElite4Flags
 	inc hl
+	bit BIT_UNUSED_BEAT_ELITE_4, [hl]
+	jr z, .firstLeague
+	; Check the completed cycle before making the leaders available again.
+	CheckEvent EVENT_REMATCH_BROCK
+	jr z, .resetRematches
+	CheckEvent EVENT_REMATCH_MISTY
+	jr z, .resetRematches
+	CheckEvent EVENT_REMATCH_SURGE
+	jr z, .resetRematches
+	CheckEvent EVENT_REMATCH_ERIKA
+	jr z, .resetRematches
+	CheckEvent EVENT_REMATCH_KOGA
+	jr z, .resetRematches
+	CheckEvent EVENT_REMATCH_SABRINA
+	jr z, .resetRematches
+	CheckEvent EVENT_REMATCH_BLAINE
+	jr z, .resetRematches
+	CheckEvent EVENT_REMATCH_BLUE
+	jr z, .resetRematches
+	SetEvent EVENT_KAVHSAO_AVAILABLE
+.resetRematches
+	ResetEventRange EVENT_REMATCH_BROCK, EVENT_REMATCH_BLUE
+.firstLeague
+	ld hl, wElite4Flags
 	set BIT_UNUSED_BEAT_ELITE_4, [hl] ; full Elite Four victory
+	ld hl, wToggleableObjectFlags
+	ld c, TOGGLE_VIRIDIAN_GYM_GIOVANNI
+	ld b, FLAG_RESET
+	predef FlagActionPredef
 	call HallOfFameRearmUncaughtLegendaries
 	xor a ; SCRIPT_*_DEFAULT
 	ld hl, wLoreleisRoomCurScript

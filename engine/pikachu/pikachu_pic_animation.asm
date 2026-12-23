@@ -478,9 +478,17 @@ INCLUDE "data/pikachu/pikachu_pic_tilemaps.asm"
 
 LoadPikaPicAnimGFXHeader:
 	push hl
+	push af
+	callfar IsStarterRaichuInParty
+	jr c, .raichu
+	ld hl, PikaPicAnimGFXHeaders
+	jr .selected
+.raichu
+	ld hl, RaichuPicAnimGFXHeaders
+.selected
+	pop af
 	ld e, a
 	ld d, 0
-	ld hl, PikaPicAnimGFXHeaders
 	add hl, de
 	add hl, de
 	add hl, de
@@ -784,7 +792,7 @@ PikaPicAnimCommand_cry:
 	cp $ff
 	ret z
 	ld e, a
-	callfar PlayPikachuSoundClip
+	callfar PlayStarterReactionSound
 	ret
 
 PikaPicAnimCommand_thunderbolt:
@@ -850,3 +858,5 @@ PikaPicAnimCommand_thunderbolt:
 	ret
 
 INCLUDE "data/pikachu/pikachu_pic_animation.asm"
+
+INCLUDE "data/pikachu/raichu_pic_headers.asm"

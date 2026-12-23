@@ -50,9 +50,9 @@ DaycareGentlemanText:
 	ld [wDayCareInUse], a
 	ld a, PARTY_TO_DAYCARE
 	ld [wMoveMonType], a
-	call MoveMon
 	callfar IsThisPartyMonStarterPikachu
 	push af
+	call MoveMon
 	xor a
 	ld [wRemoveMonFromBox], a
 	call RemovePokemon

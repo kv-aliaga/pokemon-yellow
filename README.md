@@ -13,6 +13,18 @@ To set up the repository, see [**docs/engineering/install.md**](docs/engineering
 
 Project documentation is indexed in [docs/README.md](docs/README.md).
 
+## Credits
+
+Raichu reaction and overworld graphics are sourced in part from
+[EvoYellow by longlostsoul](https://github.com/longlostsoul/EvoYellow), at
+[revision fc39e58](https://github.com/longlostsoul/EvoYellow/tree/fc39e58b79e7805480e5b92bda2ad33e937423ff).
+See the upstream [Unlicense](https://github.com/longlostsoul/EvoYellow/blob/fc39e58b79e7805480e5b92bda2ad33e937423ff/LICENSE)
+and [README](https://github.com/longlostsoul/EvoYellow/blob/fc39e58b79e7805480e5b92bda2ad33e937423ff/README.md)
+for its reuse terms and the credit to Dannye's Gen 2 Sprites base.
+Pokémon and related character artwork remain the property of their respective owners.
+Reaction sources are recorded in
+[the sprite mapping](docs/features/raichu/pikachu-raichu-mapping.json).
+
 ## See also
 
 - [**Wiki**][wiki] (includes [tutorials][tutorials])

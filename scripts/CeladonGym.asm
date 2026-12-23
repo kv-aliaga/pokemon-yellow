@@ -37,6 +37,15 @@ CeladonGym_ScriptPointers:
 	dw_const CeladonGymErikaPostBattleScript,       SCRIPT_CELADONGYM_ERIKA_POST_BATTLE
 
 CeladonGymErikaPostBattleScript:
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .campaignVictory
+	ld a, [wIsInBattle]
+	cp LOST_BATTLE
+	jp z, CeladonGymResetScripts
+	SetEvent EVENT_REMATCH_ERIKA
+	jp CeladonGymResetScripts
+.campaignVictory
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, CeladonGymResetScripts
@@ -105,6 +114,12 @@ CeladonGymTrainerHeader6:
 
 CeladonGymErikaText:
 	text_asm
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .checkCampaign
+	CheckEvent EVENT_REMATCH_ERIKA
+	jp z, .beforeBeat
+.checkCampaign
 	CheckEvent EVENT_BEAT_ERIKA
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM21
@@ -122,8 +137,16 @@ CeladonGymErikaText:
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr nz, .rematchEnd
 	ld hl, .ReceivedRainbowBadgeText
 	ld de, .ReceivedRainbowBadgeText
+	jr .saveEnd
+.rematchEnd
+	ld hl, CeladonGymRematchEndText
+	ld de, CeladonGymRematchEndText
+.saveEnd
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -287,4 +310,9 @@ CeladonGymEndBattleText8:
 
 CeladonGymAfterBattleText8:
 	text_far _CeladonGymAfterBattleText8
+	text_end
+
+CeladonGymRematchEndText:
+	text "Well fought!"
+	line "Until next time.@"
 	text_end

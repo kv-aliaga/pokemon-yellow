@@ -39,6 +39,15 @@ FuchsiaGym_ScriptPointers:
 	dw_const FuchsiaGymKogaPostBattleScript,        SCRIPT_FUCHSIAGYM_KOGA_POST_BATTLE
 
 FuchsiaGymKogaPostBattleScript:
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .campaignVictory
+	ld a, [wIsInBattle]
+	cp LOST_BATTLE
+	jp z, FuchsiaGymResetScripts
+	SetEvent EVENT_REMATCH_KOGA
+	jp FuchsiaGymResetScripts
+.campaignVictory
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, FuchsiaGymResetScripts
@@ -105,6 +114,12 @@ FuchsiaGymTrainerHeader5:
 
 FuchsiaGymKogaText:
 	text_asm
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr z, .checkCampaign
+	CheckEvent EVENT_REMATCH_KOGA
+	jp z, .beforeBeat
+.checkCampaign
 	CheckEvent EVENT_BEAT_KOGA
 	jr z, .beforeBeat
 	CheckEventReuseA EVENT_GOT_TM06
@@ -122,8 +137,16 @@ FuchsiaGymKogaText:
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld a, [wElite4Flags]
+	bit BIT_UNUSED_BEAT_ELITE_4, a
+	jr nz, .rematchEnd
 	ld hl, .ReceivedSoulBadgeText
 	ld de, .ReceivedSoulBadgeText
+	jr .saveEnd
+.rematchEnd
+	ld hl, FuchsiaGymRematchEndText
+	ld de, FuchsiaGymRematchEndText
+.saveEnd
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -288,4 +311,9 @@ FuchsiaGymGymGuideText:
 
 .BeatKogaText:
 	text_far _FuchsiaGymGymGuideBeatKogaText
+	text_end
+
+FuchsiaGymRematchEndText:
+	text "Well fought!"
+	line "Until next time.@"
 	text_end

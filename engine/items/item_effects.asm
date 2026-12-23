@@ -66,7 +66,7 @@ ItemUsePtrTable:
 	dw ItemUseEvoStone   ; LEAF_STONE
 	dw ItemUseCardKey    ; CARD_KEY
 	dw UnusableItem      ; NUGGET
-	dw UnusableItem      ; ITEM_32
+	dw ItemUseEvoStone   ; SPECIAL_STONE
 	dw ItemUsePokeDoll   ; POKE_DOLL
 	dw ItemUseMedicine   ; FULL_HEAL
 	dw ItemUseMedicine   ; REVIVE
@@ -863,13 +863,25 @@ ItemUseEvoStone:
 	ld a, [wCurPartySpecies]
 	ld [wLoadedMon], a
 	pop bc
-	jr c, .canceledItemUse
+	jp c, .canceledItemUse
 	ld a, b
 	ld [wCurPartySpecies], a
 	call CheckEvolveWithUsedStone
 	jr nc, .noEffect
 	callfar IsThisPartyMonStarterPikachu
-	jr nc, .notPlayerPikachu
+	jr c, .playerPikachu
+	ld a, [wCurItem]
+	cp SPECIAL_STONE
+	jr z, .noEffect
+	jr .notPlayerPikachu
+.playerPikachu
+	ld a, [wCurItem]
+	cp SPECIAL_STONE
+	jr nz, .refuseStone
+	callfar ConfirmSpecialStone
+	jr nc, .canceledItemUse
+	jr .notPlayerPikachu
+.refuseStone
 	ldpikacry e, PikachuCry28
 	callfar PlayPikachuSoundClip
 	ld a, [wWhichPokemon]
@@ -892,10 +904,18 @@ ItemUseEvoStone:
 	callfar TryEvolvingMon ; try to evolve pokemon
 	pop af
 	ld [wWhichPokemon], a
+	ld a, [wEvoCancelled]
+	and a
+	jr nz, .evolutionCanceled
 	ld hl, wNumBagItems
 	ld a, 1 ; remove 1 stone
 	ld [wItemQuantity], a
 	jp RemoveItemFromInventory
+
+.evolutionCanceled
+	xor a
+	ld [wActionResultOrTookBattleTurn], a
+	ret
 
 .noEffect
 	call ItemUseNoEffect

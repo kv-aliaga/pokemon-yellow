@@ -114,7 +114,7 @@ IsSurfingPikachuInParty::
 .checkForStarter
 	push hl
 	push bc
-	callfar IsStarterPikachuAliveInOurParty
+	callfar CheckStarterAliveAndSurf
 	pop bc
 	pop hl
 	ret nc

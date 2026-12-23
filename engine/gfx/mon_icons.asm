@@ -91,7 +91,7 @@ PartyMonSpeeds:
 LoadMonPartySpriteGfx:
 ; Load mon party sprite tile patterns into VRAM during V-blank.
 	ld hl, MonPartySpritePointers
-	ld a, $1e
+	ld a, $20
 
 LoadAnimSpriteGfx:
 ; Load animated sprite tile patterns into VRAM during V-blank. hl is the address
@@ -130,7 +130,7 @@ LoadMonPartySpriteGfxWithLCDDisabled:
 ; LCD.
 	call DisableLCD
 	ld hl, MonPartySpritePointers
-	ld a, $1e
+	ld a, $20
 	ld bc, $0
 .loop
 	push af
@@ -270,6 +270,11 @@ WriteMonPartySpriteOAM:
 	jp CopyData
 
 GetPartyMonSpriteID:
+	cp RAICHU
+	jr nz, .notRaichu
+	ld a, ICON_RAICHU * 4
+	ret
+.notRaichu
 	cp MISSINGNO
 	jr nz, .normal
 	ld a, ICON_MON * 4

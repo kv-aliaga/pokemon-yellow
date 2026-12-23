@@ -1345,6 +1345,7 @@ NinetalesEvosMoves:
 PikachuEvosMoves:
 ; Evolutions
 	db EVOLVE_ITEM, THUNDER_STONE, 1, RAICHU
+	db EVOLVE_ITEM, SPECIAL_STONE, 1, RAICHU
 	db 0
 ; Learnset
 	db 6, TAIL_WHIP

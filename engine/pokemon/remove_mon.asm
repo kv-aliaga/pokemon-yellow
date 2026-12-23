@@ -1,4 +1,5 @@
 _RemovePokemon::
+	farcall RemoveStarterIdentity
 	ld hl, wPartyCount
 	ld a, [wRemoveMonFromBox]
 	and a

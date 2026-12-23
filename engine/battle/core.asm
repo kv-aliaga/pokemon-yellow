@@ -1084,6 +1084,9 @@ RemoveFaintedPlayerMon:
 	ld [wWhichPokemon], a
 	callfar IsThisPartyMonStarterPikachu
 	jr nc, .notPlayerPikachu
+	ld a, [wBattleMonSpecies]
+	cp PIKACHU
+	jr nz, .notPlayerPikachu
 	ldpikacry e, PikachuCry4
 	callfar PlayPikachuSoundClip
 	jr .printText
@@ -1839,7 +1842,11 @@ SendOutMon:
 	ld hl, wEnemyBattleStatus1
 	res USING_TRAPPING_MOVE, [hl]
 	callfar IsThisPartyMonStarterPikachu
-	jr c, .starterPikachu
+	jr nc, .regularEntrance
+	ld a, [wBattleMonSpecies]
+	cp PIKACHU
+	jr z, .starterPikachu
+.regularEntrance
 	ld a, $1
 	ldh [hWhoseTurn], a
 	xor a
@@ -1880,7 +1887,11 @@ AnimateRetreatingPlayerMon:
 	pop bc
 	ld a, b
 	ld [wWhichPokemon], a
-	jr c, .starterPikachu
+	jr nc, .regularRetreat
+	ld a, [wBattleMonSpecies]
+	cp PIKACHU
+	jr z, .starterPikachu
+.regularRetreat
 	hlcoord 1, 5
 	lb bc, 7, 7
 	call ClearScreenArea

@@ -37,3 +37,5 @@ MonPartySpritePointers:
 	mon_icon_header QuadrupedIconFrame2,  1, 1, ICONOFFSET + ICON_QUADRUPED << 2 + 2
 	mon_icon_header PikachuSprite,       12, 4, ICONOFFSET + ICON_PIKACHU << 2
 	mon_icon_header TradeBubbleIconGFX,   4, 4, ICONOFFSET + ICON_TRADEBUBBLE << 2
+	mon_icon_header RaichuOverworldSprite, 0, 4, ICON_RAICHU << 2
+	mon_icon_header RaichuOverworldSprite, 12, 4, ICONOFFSET + ICON_RAICHU << 2

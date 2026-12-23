@@ -533,5 +533,6 @@ _MoveMon::
 	ld b, $1
 	call CalcStats
 .done
+	farcall MoveStarterIdentity
 	and a
 	ret

@@ -363,6 +363,11 @@ TryStartSurf::
 	ld a, [wCurPartySpecies]
 	cp STARTER
 	jr z, .surfingPikachu
+	cp RAICHU
+	jr nz, .normalSurf
+	callfar IsThisPartyMonStarterPikachu
+	jr c, .surfingPikachu
+.normalSurf
 	ld a, PLAYER_SURF
 	jr .continueSurf
 .surfingPikachu
@@ -822,6 +827,13 @@ SwitchPartyMon_InitVarOrSwapData:
 	ld [wPartyMenuTypeOrMessageID], a
 	ret
 .swappingDifferentMons
+	push bc
+	push de
+	push hl
+	farcall SwapStarterIdentity
+	pop hl
+	pop de
+	pop bc
 	ld a, b
 	ld [wMenuItemToSwap], a
 	push hl

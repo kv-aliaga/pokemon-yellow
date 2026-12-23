@@ -187,8 +187,11 @@ StatusScreen:
 	callfar IsThisBoxMonStarterPikachu
 	jr nc, .playRegularCry
 .playPikachuSoundClip
+	ld a, [wCurPartySpecies]
+	cp RAICHU
+	jr z, .playRegularCry
 	ldpikacry e, PikachuCry17
-	callfar PlayPikachuSoundClip
+	callfar PlayStarterReactionSound
 	jr .continue
 .playRegularCry
 	ld a, [wCurPartySpecies]

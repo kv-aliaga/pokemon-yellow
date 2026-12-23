@@ -357,6 +357,14 @@ LoadOverworldPikachuFrontpicPalettes::
 	ld [hl], a
 	ld hl, wPartyMenuBlkPacket + 2
 	ld a, PAL_PIKACHU_PORTRAIT
+	push af
+	callfar IsStarterRaichuInParty
+	pop bc
+	jr nc, .portrait
+	ld b, PAL_BROWNMON
+.portrait
+	ld a, b
+	ld hl, wPartyMenuBlkPacket + 2
 	ld [hl], a
 	ld hl, wPalPacket
 	ldh a, [hOnCGB]

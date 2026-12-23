@@ -216,7 +216,8 @@ class HealingTests(unittest.TestCase):
                 memory[address("wChannelSoundIDs")] = 0
                 run_routine(game, symbols, "RedsHouse1FPrintMomText", 30)
                 self.assertEqual(calls[0][0], "PrintText")
-                self.assertEqual(calls[1:4], ["GBFadeOutToWhite", "ReloadMapData", "HealParty"])
+                self.assertEqual(calls[1], ("PrintText", address("RedsHouse1FMomHealScriptWithText.healPrompt")))
+                self.assertEqual(calls[2:5], ["GBFadeOutToWhite", "ReloadMapData", "HealParty"])
                 self.assertEqual(calls.count("HealParty"), 1)
                 self.assertEqual(calls[-2], "GBFadeInFromWhite")
                 self.assertEqual(calls[-1], ("PrintText", address("RedsHouse1FMomLookingGreatText")))
