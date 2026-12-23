@@ -1,12 +1,30 @@
 PokemonMansion1F_Script:
 	call Mansion1CheckReplaceSwitchDoorBlocks
 	call EnableAutoTextBoxDrawing
+	call Mansion1DiscoverRuins
 	ld hl, Mansion1TrainerHeaders
 	ld de, PokemonMansion1F_ScriptPointers
 	ld a, [wPokemonMansion1FCurScript]
 	call ExecuteCurMapScriptInTable
 	ld [wPokemonMansion1FCurScript], a
 	ret
+
+; The first visit after the Silph operation reveals the damaged laboratory.
+Mansion1DiscoverRuins:
+	ld a, [wPokemonMansion1FCurScript]
+	and a
+	ret nz
+	CheckEvent EVENT_BEAT_SILPH_CO_GIOVANNI
+	ret z
+	CheckEvent EVENT_MOM_MANSION_RUINS
+	ret nz
+	ld hl, .discoveryText
+	call PrintText
+	SetEvent EVENT_MOM_MANSION_RUINS
+	ret
+.discoveryText
+	text_far _PokemonMansionRuinsDiscoveryText
+	text_end
 
 Mansion1CheckReplaceSwitchDoorBlocks:
 	ld hl, wCurrentMapScriptFlags

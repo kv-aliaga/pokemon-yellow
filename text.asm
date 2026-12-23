@@ -264,3 +264,7 @@ INCLUDE "data/pokemon/dex_text.asm"
 SECTION "Move Names", ROMX
 
 INCLUDE "data/moves/names.asm"
+
+SECTION "Mom Dialogue Text", ROMX
+
+INCLUDE "text/mom_dialogue.asm"
