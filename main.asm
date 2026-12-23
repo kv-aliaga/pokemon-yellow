@@ -75,7 +75,6 @@ INCLUDE "engine/pokemon/status_screen.asm"
 INCLUDE "engine/menus/party_menu.asm"
 INCLUDE "gfx/player.asm"
 INCLUDE "engine/menus/start_sub_menus.asm"
-INCLUDE "engine/items/tms.asm"
 
 
 SECTION "Battle Engine 1", ROMX
@@ -449,3 +448,7 @@ SECTION "Move Tutor Compatibility", ROMX
 
 INCLUDE "engine/events/move_tutor.asm"
 INCLUDE "data/moves/tutor_moves.asm"
+
+SECTION "TM Compatibility", ROMX
+
+INCLUDE "engine/items/tms.asm"

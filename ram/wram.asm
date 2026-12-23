@@ -1307,12 +1307,12 @@ wGymCityName:: ds GYM_CITY_LENGTH
 
 wGymLeaderName:: ds NAME_LENGTH
 
-wItemList:: ds 16
+wItemList:: ds 27
 
 wListPointer:: dw
 
 ; used to store pointers, but never read
-wUnusedNamePointer:: dw
+; Name pointer is unused.
 
 wItemPrices:: dw
 
@@ -1993,7 +1993,8 @@ wPokedexSeenEnd::
 wNumBagItems:: db
 ; Legacy footprint. Bag entries now live in SRAM.
 wListROMBank:: db ; ROM bank containing a shared menu's list
-	ds 20 * 2
+wExpandedTMCounts:: ds EXPANDED_TM_COUNT
+	ds 20 * 2 - EXPANDED_TM_COUNT
 
 wPlayerMoney:: ds 3 ; BCD
 

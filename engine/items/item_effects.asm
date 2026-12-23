@@ -60,7 +60,7 @@ ItemUsePtrTable:
 	dw UnusableItem      ; DOME_FOSSIL
 	dw UnusableItem      ; HELIX_FOSSIL
 	dw UnusableItem      ; SECRET_KEY
-	dw UnusableItem      ; ITEM_2C
+	dw ItemUseTMCase     ; ITEM_2C
 	dw UnusableItem      ; BIKE_VOUCHER
 	dw ItemUseXAccuracy  ; X_ACCURACY
 	dw ItemUseEvoStone   ; LEAF_STONE
@@ -2463,10 +2463,72 @@ PPRestoredText:
 UnusableItem:
 	jp ItemUseNotTime
 
-ItemUseTMHM:
+ItemUseTMCase:
 	ld a, [wIsInBattle]
 	and a
 	jp nz, ItemUseNotTime
+	ld hl, wItemList
+	ld [hl], 0
+	inc hl
+	ld de, wExpandedTMCounts
+	ld b, EXPANDED_TM_COUNT
+	ld c, EXPANDED_TM_FIRST
+.loop
+	ld a, [de]
+	and a
+	jr z, .next
+	ld [hl], c
+	inc hl
+	ld [hli], a
+	push hl
+	ld hl, wItemList
+	inc [hl]
+	pop hl
+.next
+	inc de
+	inc c
+	dec b
+	jr nz, .loop
+	ld [hl], $ff
+	ld a, [wItemList]
+	and a
+	jp z, ItemUseNotTime
+	ld hl, wItemList
+	ld a, l
+	ld [wListPointer], a
+	ld a, h
+	ld [wListPointer + 1], a
+	xor a
+	ld [wListScrollOffset], a
+	ld [wCurrentMenuItem], a
+	ld [wPrintItemPrices], a
+	ld a, ITEMLISTMENU
+	ld [wListMenuID], a
+	call DisplayListMenuID
+	ret c
+	jp ItemUseTMHM
+
+ItemUseTMHM::
+	ld a, [wIsInBattle]
+	and a
+	jp nz, ItemUseNotTime
+	ld a, [wCurItem]
+	cp EXPANDED_TM_FIRST
+	jr c, .physical
+	cp EXPANDED_TM_END
+	jr nc, .physical
+	sub EXPANDED_TM_FIRST
+	add NUM_TM_HM + 1
+	ld [wTempTMHM], a
+	predef TMToMove
+	ld a, [wTempTMHM]
+	ld [wMoveNum], a
+	call GetMoveName
+	call CopyToStringBuffer
+	ld hl, BootedUpTMText
+	call PrintText
+	jr .teach
+.physical
 	ld a, [wCurItem]
 	sub TM01 ; underflows below 0 for HM items (before TM items)
 	push af
@@ -2486,6 +2548,7 @@ ItemUseTMHM:
 	ld hl, BootedUpHMText
 .printBootedUpMachineText
 	call PrintText
+.teach
 	ld hl, TeachMachineMoveText
 	call PrintText
 	hlcoord 14, 7
@@ -2581,6 +2644,19 @@ ItemUseTMHM:
 	pop af
 	ld [wWhichPokemon], a
 
+	ld a, [wCurItem]
+	cp EXPANDED_TM_FIRST
+	jr c, .physicalFinished
+	cp EXPANDED_TM_END
+	jr nc, .physicalFinished
+	sub EXPANDED_TM_FIRST
+	ld e, a
+	ld d, 0
+	ld hl, wExpandedTMCounts
+	add hl, de
+	dec [hl]
+	ret
+.physicalFinished
 	ld a, [wCurItem]
 	call IsItemHM
 	ret c ; HMs are key items and remain reusable.

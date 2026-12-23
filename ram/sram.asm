@@ -39,6 +39,8 @@ sReleasedSnapshotOriginals:: ds RELEASED_RECORD_COUNT
 ; Saved copy of the Bag, committed only when the game is saved.
 sBagSaveHeader:: ds 4 ; signature, version, checksum
 sBagSaved:: ds BAG_ITEM_CAPACITY * 2 + 2
+sExpandedTMHeader:: ds 3 ; signature, version, checksum
+sExpandedTMCounts:: ds EXPANDED_TM_COUNT
 ASSERT BANK(sBagSaved) == 1
 
 
