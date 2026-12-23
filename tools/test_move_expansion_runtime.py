@@ -74,6 +74,22 @@ def main():
     names = re.findall(r'^\s*li "([^"]+)"', (ROOT/"data/moves/names.asm").read_text(), re.M)
     move_data = rom_bytes("Moves", 241 * 6)
     animations = rom_bytes("ExpansionMoveAnimations", 76)
+    effects = {}
+    index = 0
+    for line in (ROOT/"constants/move_effect_constants.asm").read_text().splitlines():
+        match = re.match(r"\s*const(?:\s+(\w+))?\s*(?:;|$)", line)
+        if match:
+            if match[1]:
+                effects[match[1]] = index
+            index += 1
+        elif re.match(r"\s*const_skip\b", line):
+            index += 1
+    types = dict(zip(
+        ("NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG",
+         "GHOST", "STEEL", "FIRE", "WATER", "GRASS", "ELECTRIC", "PSYCHIC_TYPE",
+         "ICE", "DRAGON", "DARK", "FAIRY"),
+        (0, 1, 2, 3, 4, 5, 7, 8, 9, *range(20, 29)),
+    ))
     for row in rows:
         move_id = int(row["id"])
         priority = int(row["priority"])
@@ -84,7 +100,12 @@ def main():
         start = symbols["wNameBuffer"][1]
         assert decode(game.memory[start:start+20]) == names[move_id-1], row
         record = move_data[(move_id-1)*6:move_id*6]
-        assert record[0] == move_id
+        typ = types[row["type"]]
+        power = int(row["power"])
+        category = "status" if not power else "special" if typ >= 20 else "physical"
+        assert row["category"] == category, row
+        assert list(record) == [move_id, effects[row["engine_effect"]], power, typ,
+                                int(row["accuracy"]) * 255 // 100, int(row["pp"])], row
         assert call("TranslateExpansionAnimation", move_id) == animations[move_id-166]
         assert 1 <= animations[move_id-166] <= 165
         for turn, prefix in ((0, "Player"), (1, "Enemy")):
@@ -176,6 +197,32 @@ def main():
         if m:
             original_ids[m[1]] = int(m[2], 16)
     move_ids.update(original_ids)
+    # Resolve every species' level-up table through the ROM's actual lookup.
+    evo_source = (ROOT/"data/pokemon/evos_moves.asm").read_text()
+    blocks = re.split(r"^([A-Za-z0-9_]+)EvosMoves:\s*$", evo_source, flags=re.M)
+    level_tables = {}
+    for species, block in zip(blocks[1::2], blocks[2::2]):
+        level_tables[species.upper().replace("_", "")] = [
+            (int(level), move) for level, move in re.findall(r"^\s*db (\d+), (\w+)", block, re.M)
+        ]
+    checked_levels = 0
+    for species, sid in ids.items():
+        key = species.replace("_", "")
+        if key not in level_tables or not 1 <= order[sid-1] <= 151:
+            continue
+        write("wCurPartySpecies", sid)
+        bank = symbols["GetMonLearnset"][0]
+        call("GetMonLearnset")
+        ptr = regs.HL
+        start = bank * 0x4000 + ptr - 0x4000
+        actual = []
+        while rom[start]:
+            actual.append((rom[start], rom[start+1]))
+            start += 2
+        expected = [(level, move_ids[move]) for level, move in level_tables[key]]
+        assert actual == expected, species
+        checked_levels += 1
+    assert checked_levels == 151, checked_levels
     tutor_rows = re.findall(r"^\s*db (\w+), (.*), 0$", tutor_source, re.M)
     assert tutor_rows
     for species, moves in tutor_rows:
@@ -243,6 +290,31 @@ def main():
         game.hook_deregister(*location)
 
     game.hook_register(*symbols["PrintText"], return_from_call, None)
+    game.hook_register(*symbols["PlayCurrentMoveAnimation"], return_from_call, None)
+    game.hook_register(*symbols["PlayBattleAnimationGotID"], return_from_call, None)
+    def guaranteed_secondary(_):
+        return_from_call(None)
+        regs.F |= 0x10
+    game.hook_register(*symbols["RollExpansionSecondary"], guaranteed_secondary, None)
+    scald = move_data[(207-1)*6:207*6]
+    for turn, attacker, target_status, type_prefix in (
+        (0, "Player", "wEnemyMonStatus", "wEnemyMonType"),
+        (1, "Enemy", "wBattleMonStatus", "wBattleMonType"),
+    ):
+        write("hWhoseTurn", turn)
+        write(f"w{attacker}MoveNum", 207)
+        write(f"w{attacker}MoveType", scald[3])
+        write(f"w{attacker}MoveEffect", scald[1])
+        write("wPlayerBattleStatus2", 0)
+        write("wEnemyBattleStatus2", 0)
+        for target_type, expected_status in ((21, 16), (20, 0)):
+            write(target_status, 0)
+            write(type_prefix + "1", target_type)
+            write(type_prefix + "2", target_type)
+            call("FreezeBurnParalyzeEffect")
+            assert game.memory[address(target_status)] == expected_status, (turn, target_type)
+    game.hook_deregister(*symbols["RollExpansionSecondary"])
+    game.hook_deregister(*symbols["PlayBattleAnimationGotID"])
     game.hook_register(*symbols["MoveHitTest"], hit_test, None)
     write("hWhoseTurn", 1)
     write("wPlayerUsedMove", 1)
@@ -280,8 +352,9 @@ def main():
     assert game.memory[address("wEnemyEncoreTurns")] == 2
     game.hook_deregister(*symbols["MoveHitTest"])
     game.hook_deregister(*symbols["PrintText"])
+    game.hook_deregister(*symbols["PlayCurrentMoveAnimation"])
     game.stop(save=False)
-    print(f"PyBoy: {len(rows)} names, priorities, animations and powers; weather, Charge, Facade, Twister airborne checks, 55 TMs, tutors, Spite and Encore verified")
+    print(f"PyBoy: {len(rows)} names, priorities, animations and powers; weather, Charge, Facade, Twister airborne checks, 55 TMs, 151 level-up tables, tutors, Spite and Encore verified")
 
 
 if __name__ == "__main__":

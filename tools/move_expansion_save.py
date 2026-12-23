@@ -65,8 +65,15 @@ def checksum(data):
 
 def encode_name(name):
     table = {chr(65 + i): 0x80 + i for i in range(26)}
+    table.update({str(i): 0xf6 + i for i in range(10)})
     table.update({" ": 0x7F, "-": 0xE3})
-    return bytes(table[c] for c in name[:10]) .ljust(NAME, b"\x50")
+    assert len(name) <= 10
+    return bytes(table[c] for c in name).ljust(NAME, b"\x50")
+
+
+def test_nickname(number):
+    assert 1 <= number <= 99
+    return f"MOVETEST{number:02d}"
 
 
 def mon_data(species, sid, moves, level=90):
@@ -140,9 +147,10 @@ def generate(base, sym, output, manifest):
             start = 22 + pos * MON
             box[start:start+MON] = mon
             box[682+pos*NAME:682+(pos+1)*NAME] = ot
-            box[902+pos*NAME:902+(pos+1)*NAME] = encode_name(species)
+            nickname = test_nickname(len(records) + 1)
+            box[902+pos*NAME:902+(pos+1)*NAME] = encode_name(nickname)
             records.append({"box": box_no, "position": pos+1, "species": species,
-                            "moves": moves, "struggle_test": struggle_test})
+                            "nickname": nickname, "moves": moves, "struggle_test": struggle_test})
         start = offset(syms, f"sBox{box_no}")
         data[start:start+BOX] = box
         if box_no == 1:
@@ -150,6 +158,13 @@ def generate(base, sym, output, manifest):
             data[cur:cur+BOX] = box
     current = offset(syms, "sMainData") + syms["wCurrentBoxNum"][1] - syms["wMainDataStart"][1]
     data[current] = 0x80
+    party = offset(syms, "sPartyData")
+    party_count = data[party]
+    assert party_count <= 6
+    nick_start = party + syms["wPartyMon1Nick"][1] - syms["wPartyDataStart"][1]
+    for pos in range(party_count):
+        at = nick_start + pos * NAME
+        data[at:at+NAME] = encode_name(test_nickname(len(records) + pos + 1))
     for bank in (2, 3):
         start = (bank-2)*6 + 1
         all_end = offset(syms, f"sBank{bank}AllBoxesChecksum")
@@ -181,11 +196,16 @@ def verify(save, sym, manifest):
     records = json.loads(manifest.read_text())
     covered = set()
     ids = species_ids()
-    for r in records:
+    nicknames = set()
+    for number, r in enumerate(records, 1):
         at = offset(syms, f"sBox{r['box']}")
         pos = r["position"]-1
         assert 0 <= pos < data[at] <= 20
         assert data[at+1+pos] == ids[r["species"]]
+        assert r["nickname"] == test_nickname(number)
+        nick = at + 902 + pos * NAME
+        assert data[nick:nick+NAME] == encode_name(r["nickname"])
+        nicknames.add(r["nickname"])
         mon = data[at+22+pos*MON:at+22+(pos+1)*MON]
         assert mon[0] == ids[r["species"]] and mon[3] == 90
         expected = r["moves"]
@@ -200,6 +220,16 @@ def verify(save, sym, manifest):
             assert mid not in covered or r["struggle_test"]
             covered.add(mid)
     assert covered == set(range(1, 242))
+    party = offset(syms, "sPartyData")
+    party_count = data[party]
+    assert party_count <= 6
+    nick_start = party + syms["wPartyMon1Nick"][1] - syms["wPartyDataStart"][1]
+    for pos in range(party_count):
+        nickname = test_nickname(len(records) + pos + 1)
+        at = nick_start + pos * NAME
+        assert data[at:at+NAME] == encode_name(nickname)
+        assert nickname not in nicknames
+        nicknames.add(nickname)
     assert {m["id"] for r in records if r["box"] == 1 for m in r["moves"]} == set(range(166, 242))
     cur = offset(syms, "sCurBoxData")
     first = offset(syms, "sBox1")
