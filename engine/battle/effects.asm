@@ -1577,6 +1577,7 @@ PlayCurrentMoveAnimation2:
 .notEnemyTurn
 	and a
 	ret z
+	call TranslateExpansionAnimation
 ; fallthrough
 
 PlayBattleAnimation2:
@@ -1604,6 +1605,7 @@ PlayCurrentMoveAnimation:
 .notEnemyTurn
 	and a
 	ret z
+	call TranslateExpansionAnimation
 ; fallthrough
 
 PlayBattleAnimation:

@@ -7327,15 +7327,23 @@ HandleExplodingAnimation:
 ; Translate selected move IDs to existing Yellow animations. Other animation
 ; callers pass special animation IDs directly to PlayMoveAnimation.
 PlaySelectedMoveAnimation:
+	call TranslateExpansionAnimation
+	jr PlayMoveAnimation
+
+TranslateExpansionAnimation:
 	cp FIRST_EXPANSION_MOVE
-	jr c, PlayMoveAnimation
+	ret c
+	push hl
+	push de
 	sub FIRST_EXPANSION_MOVE
 	ld e, a
 	ld d, 0
 	ld hl, ExpansionMoveAnimations
 	add hl, de
 	ld a, [hl]
-	jr PlayMoveAnimation
+	pop de
+	pop hl
+	ret
 
 INCLUDE "data/moves/expansion_animations.asm"
 
