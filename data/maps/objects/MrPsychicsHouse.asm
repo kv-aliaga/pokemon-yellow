@@ -13,6 +13,4 @@ MrPsychicsHouse_Object:
 	def_object_events
 	object_event  5,  3, SPRITE_FISHING_GURU, STAY, LEFT, TEXT_MRPSYCHICSHOUSE_MR_PSYCHIC
 
-	object_event  1,  5, SPRITE_FISHING_GURU, STAY, LEFT, TEXT_MRPSYCHICSHOUSE_MOVE_TUTOR
-
 	def_warps_to MR_PSYCHICS_HOUSE

@@ -18,7 +18,6 @@ Route4_TextPointers:
 	dw_const Route4CooltrainerF1Text, TEXT_ROUTE4_COOLTRAINER_F1
 	dw_const Route4CooltrainerF2Text, TEXT_ROUTE4_COOLTRAINER_F2
 	dw_const PickUpItemText,          TEXT_ROUTE4_TM_WHIRLWIND
-	dw_const Route4MoveTutorText, TEXT_ROUTE4_MOVE_TUTOR
 	dw_const PokeCenterSignText,      TEXT_ROUTE4_POKECENTER_SIGN
 	dw_const Route4MtMoonSignText,    TEXT_ROUTE4_MT_MOON_SIGN
 	dw_const Route4SignText,          TEXT_ROUTE4_SIGN
@@ -58,10 +57,3 @@ Route4MtMoonSignText:
 Route4SignText:
 	text_far _Route4SignText
 	text_end
-
-Route4MoveTutorText:
-	text_asm
-	ld a, HYPER_FANG
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
-	jp TextScriptEnd

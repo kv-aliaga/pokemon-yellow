@@ -7,7 +7,6 @@ CeladonChiefHouse_TextPointers:
 	dw_const CeladonChiefHouseChiefText,  TEXT_CELADONCHIEFHOUSE_CHIEF
 	dw_const CeladonChiefHouseRocketText, TEXT_CELADONCHIEFHOUSE_ROCKET
 	dw_const CeladonChiefHouseSailorText, TEXT_CELADONCHIEFHOUSE_SAILOR
-	dw_const CeladonChiefHouseMoveTutorText, TEXT_CELADONCHIEFHOUSE_MOVE_TUTOR
 
 CeladonChiefHouseChiefText:
 	text_far _CeladonChiefHouseChiefText
@@ -20,10 +19,3 @@ CeladonChiefHouseRocketText:
 CeladonChiefHouseSailorText:
 	text_far _CeladonChiefHouseSailorText
 	text_end
-
-CeladonChiefHouseMoveTutorText:
-	text_asm
-	ld a, FAKE_TEARS
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
-	jp TextScriptEnd

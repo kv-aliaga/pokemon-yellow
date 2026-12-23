@@ -11,7 +11,6 @@ MtMoonPokecenter_TextPointers:
 	dw_const MtMoonPokecenterClipboardText,        TEXT_MTMOONPOKECENTER_CLIPBOARD
 	dw_const MtMoonPokecenterLinkReceptionistText, TEXT_MTMOONPOKECENTER_LINK_RECEPTIONIST
 	dw_const MtMoonPokecenterChanseyText,          TEXT_MTMOONPOKECENTER_CHANSEY
-	dw_const MtMoonPokecenterMoveTutorText, TEXT_MTMOONPOKECENTER_MOVE_TUTOR
 
 MtMoonPokecenterNurseText:
 	script_pokecenter_nurse
@@ -39,11 +38,4 @@ MtMoonPokecenterLinkReceptionistText:
 MtMoonPokecenterChanseyText:
 	text_asm
 	callfar PokecenterChanseyText
-	jp TextScriptEnd
-
-MtMoonPokecenterMoveTutorText:
-	text_asm
-	ld a, DRAGON_BREATH
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
 	jp TextScriptEnd

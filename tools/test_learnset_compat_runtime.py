@@ -48,7 +48,7 @@ def main():
     tm_moves = set(re.findall(r"^\| TM\d+ \| .*?\(`(\w+)`\)", catalog, re.M))
     tm_moves.update(re.findall(r"^\s*add_hm (\w+)", read("constants/item_constants.asm"), re.M))
     tutor_moves = set(re.findall(r"^\| TUT\d+ \| .*?\(`(\w+)`\)", text, re.M))
-    assert len(tm_moves) == 72 and len(tutor_moves) == 48
+    assert len(tm_moves) == 72 and len(tutor_moves) == 16
     dex, mapping, _, _ = source()
     ptrs = re.findall(r"^\s*dw (\w+)EvosMoves", read("data/pokemon/evos_moves.asm")
                       .split("EvosMovesPointerTable:")[1].split("assert_table_length")[0], re.M)

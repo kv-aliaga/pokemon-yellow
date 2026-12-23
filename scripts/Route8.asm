@@ -24,7 +24,6 @@ Route8_TextPointers:
 	dw_const Route8CooltrainerF3Text,   TEXT_ROUTE8_COOLTRAINER_F3
 	dw_const Route8Gambler2Text,        TEXT_ROUTE8_GAMBLER2
 	dw_const Route8CooltrainerF4Text,   TEXT_ROUTE8_COOLTRAINER_F4
-	dw_const Route8MoveTutorText, TEXT_ROUTE8_MOVE_TUTOR
 	dw_const Route8UndergroundSignText, TEXT_ROUTE8_UNDERGROUND_SIGN
 
 Route8TrainerHeaders:
@@ -214,10 +213,3 @@ Route8CooltrainerF4AfterBattleText:
 Route8UndergroundSignText:
 	text_far _Route8UndergroundSignText
 	text_end
-
-Route8MoveTutorText:
-	text_asm
-	ld a, COMET_PUNCH
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
-	jp TextScriptEnd

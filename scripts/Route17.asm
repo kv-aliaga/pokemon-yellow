@@ -25,7 +25,6 @@ Route17_TextPointers:
 	dw_const Route17Biker8Text,              TEXT_ROUTE17_BIKER8
 	dw_const Route17Biker9Text,              TEXT_ROUTE17_BIKER9
 	dw_const Route17Biker10Text,             TEXT_ROUTE17_BIKER10
-	dw_const Route17MoveTutorText, TEXT_ROUTE17_MOVE_TUTOR
 	dw_const Route17NoticeSign1Text,         TEXT_ROUTE17_NOTICE_SIGN1
 	dw_const Route17TrainerTips1Text,        TEXT_ROUTE17_TRAINER_TIPS1
 	dw_const Route17TrainerTips2Text,        TEXT_ROUTE17_TRAINER_TIPS2
@@ -260,10 +259,3 @@ Route17NoticeSign2Text:
 Route17CyclingRoadEndsSignText:
 	text_far _Route17CyclingRoadEndsSignText
 	text_end
-
-Route17MoveTutorText:
-	text_asm
-	ld a, NIGHT_SLASH
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
-	jp TextScriptEnd

@@ -14,7 +14,8 @@ def read(path):
 def main():
     proposal = read("docs/features/move-expansion/learnset-proposal.md")
     moves = {int(i): m for i, m in re.findall(r"^\| TUT(\d+) \| .*?\(`(\w+)`\)", proposal, re.M)}
-    assert set(moves) == set(range(1, 49)) and len(set(moves.values())) == 48
+    assert set(moves) == {18, 19, 21, 22, 23, 26, 28, 29, 30, 33, 34, 36, 37, 40, 42, 47}
+    assert len(set(moves.values())) == len(moves)
     tm_moves = set(re.findall(r"^\| TM\d+ \| .*?\(`(\w+)`\)", proposal, re.M))
     assert not tm_moves.intersection(moves.values()), tm_moves.intersection(moves.values())
     files = re.findall(r'INCLUDE "data/pokemon/base_stats/(\w+)\.asm"', read("data/pokemon/base_stats.asm"))
@@ -43,7 +44,11 @@ def main():
     assert actual == expected, [(n, actual.get(n), expected.get(n)) for n in actual.keys() | expected.keys() if actual.get(n) != expected.get(n)]
     catalog = {m["label"]: m for m in render_map.read_map_catalog()}
     report = json.loads(read("docs/features/move-expansion/tutor-map-inspection.json"))
-    assert len(report) == len({r["map"] for r in report}) == 48
+    assert len(report) == len({r["map"] for r in report}) == len(moves)
+    assert {r["id"] for r in report} == set(moves)
+    event_maps = {p.stem for p in (ROOT / "data/maps/objects").glob("*.asm")
+                  if re.search(r"object_event[^\n]*_MOVE_TUTOR\b", p.read_text())}
+    assert event_maps == {r["map"] for r in report}, event_maps
     collision = {}
     pending = []
     for line in read("data/tilesets/collision_tile_ids.asm").splitlines():
@@ -137,7 +142,7 @@ def main():
                 seen.add(dest)
                 queue.append(dest)
         assert (ax,ay) in seen, (name, "unreachable approach")
-    print(f"Validated {len(actual)} tutor compatibility rows, 48 unique offers and map coordinates.")
+    print(f"Validated {len(actual)} tutor compatibility rows, {len(moves)} unique offers and map coordinates.")
     print("Map checks cover block tiles and event coordinates; gameplay and full collision paths remain pending.")
 
 if __name__ == "__main__":

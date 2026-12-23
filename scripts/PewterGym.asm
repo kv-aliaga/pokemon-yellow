@@ -86,7 +86,6 @@ PewterGym_TextPointers:
 	dw_const PewterGymBrockText,             TEXT_PEWTERGYM_BROCK
 	dw_const PewterGymCooltrainerMText,      TEXT_PEWTERGYM_COOLTRAINER_M
 	dw_const PewterGymGuideText,             TEXT_PEWTERGYM_GYM_GUIDE
-	dw_const PewterGymMoveTutorText, TEXT_PEWTERGYM_MOVE_TUTOR
 	dw_const PewterGymBrockWaitTakeThisText, TEXT_PEWTERGYM_BROCK_WAIT_TAKE_THIS
 	dw_const PewterGymReceivedTM34Text,      TEXT_PEWTERGYM_RECEIVED_TM34
 	dw_const PewterGymTM34NoRoomText,        TEXT_PEWTERGYM_TM34_NO_ROOM
@@ -236,10 +235,3 @@ PewterGymGuidePostBattleText:
 PewterGymGuyPikachuText:
 	text_far _PewterGymGuyPikachuText
 	text_end
-
-PewterGymMoveTutorText:
-	text_asm
-	ld a, MACH_PUNCH
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
-	jp TextScriptEnd

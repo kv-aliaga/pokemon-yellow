@@ -8,7 +8,6 @@ CeruleanBadgeHouse_Script:
 CeruleanBadgeHouse_TextPointers:
 	def_text_pointers
 	dw_const CeruleanBadgeHouseMiddleAgedManText, TEXT_CERULEANBADGEHOUSE_MIDDLE_AGED_MAN
-	dw_const CeruleanBadgeHouseMoveTutorText, TEXT_CERULEANBADGEHOUSE_MOVE_TUTOR
 
 CeruleanBadgeHouseMiddleAgedManText:
 	text_asm
@@ -122,10 +121,3 @@ CeruleanBadgeHouseVolcanoBadgeText:
 CeruleanBadgeHouseEarthBadgeText:
 	text_far _CeruleanBadgeHouseEarthBadgeText
 	text_end
-
-CeruleanBadgeHouseMoveTutorText:
-	text_asm
-	ld a, BUBBLE
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
-	jp TextScriptEnd

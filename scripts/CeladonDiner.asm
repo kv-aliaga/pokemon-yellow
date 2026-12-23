@@ -9,7 +9,6 @@ CeladonDiner_TextPointers:
 	dw_const CeladonDinerMiddleAgedManText,   TEXT_CELADONDINER_MIDDLE_AGED_MAN
 	dw_const CeladonDinerFisherText,          TEXT_CELADONDINER_FISHER
 	dw_const CeladonDinerGymGuideText,        TEXT_CELADONDINER_GYM_GUIDE
-	dw_const CeladonDinerMoveTutorText, TEXT_CELADONDINER_MOVE_TUTOR
 
 CeladonDinerCookText:
 	text_far _CeladonDinerCookText
@@ -30,11 +29,4 @@ CeladonDinerFisherText:
 CeladonDinerGymGuideText:
 	text_asm
 	callfar CeladonDinerPrintGymGuideText
-	jp TextScriptEnd
-
-CeladonDinerMoveTutorText:
-	text_asm
-	ld a, HEADBUTT
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
 	jp TextScriptEnd

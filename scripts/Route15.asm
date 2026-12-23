@@ -26,7 +26,6 @@ Route15_TextPointers:
 	dw_const Route15CooltrainerF3Text, TEXT_ROUTE15_COOLTRAINER_F3
 	dw_const Route15CooltrainerF4Text, TEXT_ROUTE15_COOLTRAINER_F4
 	dw_const PickUpItemText,           TEXT_ROUTE15_TM_RAGE
-	dw_const Route15MoveTutorText, TEXT_ROUTE15_MOVE_TUTOR
 	dw_const Route15SignText,          TEXT_ROUTE15_SIGN
 
 Route15TrainerHeaders:
@@ -228,10 +227,3 @@ Route15CooltrainerF4AfterBattleText:
 Route15SignText:
 	text_far _Route15SignText
 	text_end
-
-Route15MoveTutorText:
-	text_asm
-	ld a, BABY_DOLL_EYES
-	ld [wRelearnerTutorMove], a
-	farcall MoveTutor
-	jp TextScriptEnd

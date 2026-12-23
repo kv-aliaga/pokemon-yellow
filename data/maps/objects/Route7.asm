@@ -13,6 +13,4 @@ Route7_Object:
 
 	def_object_events
 
-	object_event  8,  9, SPRITE_ROCKET, STAY, LEFT, TEXT_ROUTE7_MOVE_TUTOR
-
 	def_warps_to ROUTE_7

@@ -12,7 +12,7 @@
 	const_export POWERPLANT_HP_UP
 	const_export POWERPLANT_RARE_CANDY
 	const_export POWERPLANT_TM_THUNDER
-	const_export POWERPLANT_MOVE_TUTOR
+	const_export POWERPLANT_TM_REFLECT
 
 PowerPlant_Object:
 	db $2e ; border block
@@ -23,7 +23,6 @@ PowerPlant_Object:
 	warp_event  0, 11, LAST_MAP, 4
 
 	def_bg_events
-	bg_event 20, 32, TEXT_POWERPLANT_TM_REFLECT
 
 	def_object_events
 	object_event  9, 20, SPRITE_POKE_BALL, STAY, NONE, TEXT_POWERPLANT_VOLTORB1, VOLTORB, 40
@@ -39,7 +38,6 @@ PowerPlant_Object:
 	object_event 28,  3, SPRITE_POKE_BALL, STAY, NONE, TEXT_POWERPLANT_HP_UP, HP_UP
 	object_event 34,  3, SPRITE_POKE_BALL, STAY, NONE, TEXT_POWERPLANT_RARE_CANDY, RARE_CANDY
 	object_event 26, 32, SPRITE_POKE_BALL, STAY, NONE, TEXT_POWERPLANT_TM_THUNDER, TM_THUNDER
-
-	object_event  2, 34, SPRITE_SCIENTIST, STAY, LEFT, TEXT_POWERPLANT_MOVE_TUTOR
+	object_event 20, 32, SPRITE_POKE_BALL, STAY, NONE, TEXT_POWERPLANT_TM_REFLECT, TM_REFLECT
 
 	def_warps_to POWER_PLANT

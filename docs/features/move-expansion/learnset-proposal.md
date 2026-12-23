@@ -13,64 +13,32 @@ Proposta para revisão humana. Os golpes, tipos e compatibilidades de partida v�
 
 ## 2. Tutores e localização
 
-Cada um dos 48 golpes de tutor recebe um NPC próprio em um mapa distinto. Nenhum mapa recebe dois tutores. Os NPCs externos ficam em áreas abertas das rotas ou cavernas. A posição e a abordagem de cada NPC exigem revisão do mapa e da colisão antes da implementação. Os serviços existentes permanecem disponíveis. Propõe-se cobrar ¥1000 por aprendizagem, sujeito a revisão. O cientista da Safari conserva o serviço de reaprendizagem. A separação dos golpes de tutor desse serviço exige revisão da lógica de candidatos.
+Os 16 golpes selecionados recebem um NPC próprio em um mapa distinto. A seleção privilegia técnicas especiais ou difíceis de distribuir por nível e TM. Nenhum mapa recebe dois tutores. Os NPCs externos ficam em áreas abertas das rotas ou cavernas. A posição e a abordagem de cada NPC exigem revisão do mapa e da colisão antes da implementação. Os serviços existentes permanecem disponíveis. Cada ensino concluído custa ¥1000. O cientista da Safari conserva o serviço de reaprendizagem. A separação dos golpes de tutor desse serviço exige revisão da lógica de candidatos.
 
 | ID | Golpe | Tipo | Localização proposta | Condição de acesso | Justificativa |
 |---|---|---|---|---|---|
-| TUT01 | Quick Attack (`QUICK_ATTACK`) | Normal | Pewter City, Pewter Speech House | Chegar a Pewter pela Viridian Forest | Seleção por aprendizado de nível da espécie. |
-| TUT02 | Headbutt (`HEADBUTT`) | Normal | Celadon City, Celadon Diner | Chegar a Celadon por Route 8 ou Saffron | Seleção por aprendizado de nível da espécie. |
-| TUT03 | Comet Punch (`COMET_PUNCH`) | Normal | Route 8, área externa | Chegar a Lavender e seguir a oeste ou liberar Saffron | Seleção por aprendizado de nível da espécie. |
-| TUT04 | Slam (`SLAM`) | Normal | Saffron City, Fighting Dojo | Liberar os guardas de Saffron com uma bebida | Seleção por aprendizado de nível da espécie. |
-| TUT05 | Fury Swipes (`FURY_SWIPES`) | Normal | Mt. Moon B2F | Entrar em Mt. Moon por Route 3 | Seleção por aprendizado de nível da espécie. |
-| TUT06 | Hyper Fang (`HYPER_FANG`) | Normal | Route 4, área externa | Sair de Mt. Moon para oeste | Seleção por aprendizado de nível da espécie. |
-| TUT07 | Bubble (`BUBBLE`) | Water | Cerulean City, Cerulean Badge House | Chegar a Cerulean após Mt. Moon | Seleção por aprendizado de nível da espécie. |
-| TUT08 | Aurora Beam (`AURORA_BEAM`) | Ice | Seafoam Islands 1F | Surf após Soul Badge | Seleção por aprendizado de nível da espécie. |
-| TUT09 | Waterfall (`WATERFALL`) | Water | Route 24, área externa | Passar pela Nugget Bridge | Seleção por aprendizado de nível da espécie. |
-| TUT10 | Mach Punch (`MACH_PUNCH`) | Fighting | Pewter City, Pewter Gym | Chegar a Pewter pela Viridian Forest | Seleção por aprendizado de nível da espécie. |
-| TUT11 | Low Kick (`LOW_KICK`) | Fighting | Route 11, área externa | Chegar a Vermilion por Route 6 | Seleção por aprendizado de nível da espécie. |
-| TUT12 | Sonic Boom (`SONICBOOM`) | Normal | Route 10, área externa | Cut para sair de Cerulean por Route 9 | Seleção por aprendizado de nível da espécie. |
-| TUT13 | Thunder Punch (`THUNDERPUNCH`) | Electric | Vermilion City, Pokécenter | Chegar a Vermilion por Route 6 | Seleção por aprendizado de nível da espécie. |
-| TUT14 | Thunder Fang (`THUNDER_FANG`) | Electric | Power Plant | Surf após Soul Badge | Seleção por aprendizado de nível da espécie. |
-| TUT15 | Bonemerang (`BONEMERANG`) | Ground | Route 2, entrada de Diglett’s Cave | Acesso por Pewter ou Viridian com Cut | Seleção por aprendizado de nível da espécie. |
-| TUT16 | Mud Sport (`MUD_SPORT`) | Ground | Vermilion City, Old Rod House | Chegar a Vermilion por Route 6 | Seleção por aprendizado de nível da espécie. |
-| TUT17 | Screech (`SCREECH`) | Normal | Viridian City, School House | Chegar a Viridian no início da campanha | Seleção por aprendizado de nível da espécie. |
-| TUT18 | Toxic Spikes (`TOXIC_SPIKES`) | Poison | Fuchsia City, Good Rod House | Passar por Snorlax com Poké Flute ou usar Surf | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT19 | Quiver Dance (`QUIVER_DANCE`) | Bug | Viridian Forest, área externa | Entrar pela Route 2 | Insetos alados, treinamento de dança |
-| TUT20 | Bug Bite (`BUG_BITE`) | Bug | Route 25, área externa | Passar pela Nugget Bridge e Route 24 | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT21 | Ominous Wind (`OMINOUS_WIND`) | Ghost | Lavender Town, Pokémon Tower 1F | Chegar a Lavender por Rock Tunnel | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT22 | Flash Cannon (`FLASH_CANNON`) | Steel | Saffron City, Silph Co. 5F | Liberar Saffron e entrar na Silph Co. | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT23 | Meteor Mash (`METEOR_MASH`) | Steel | Cinnabar Island, Lab | Surf após Soul Badge | Corpos metálicos com membros de impacto |
-| TUT24 | Extrasensory (`EXTRASENSORY`) | Psychic | Saffron City, Mr. Psychic’s House | Liberar os guardas de Saffron | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT25 | Zen Headbutt (`ZEN_HEADBUTT`) | Psychic | Saffron City, Pidgey House | Liberar os guardas de Saffron | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT26 | Calm Mind (`CALM_MIND`) | Psychic | Saffron City, Saffron Gym | Liberar Saffron e a entrada do ginásio | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT27 | Ice Shard (`ICE_SHARD`) | Ice | Route 20, margem de Cinnabar | Surf após Soul Badge | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT28 | Hail (`HAIL`) | Ice | Cinnabar Island, Pokécenter | Surf após Soul Badge | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT29 | Dragon Claw (`DRAGON_CLAW`) | Dragon | Victory Road 1F | Oito insígnias para entrar na Victory Road | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT30 | Dragon Dance (`DRAGON_DANCE`) | Dragon | Route 23, área externa | Surf e insígnias exigidas nos portões da Liga | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT31 | Dragon Breath (`DRAGON_BREATH`) | Dragon | Mt. Moon, Pokécenter | Chegar pela Route 3 | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT32 | Twister (`TWISTER`) | Dragon | Route 10, Rock Tunnel Pokécenter | Cut para sair de Cerulean por Route 9 | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT33 | Outrage (`OUTRAGE`) | Dragon | Indigo Plateau, lobby | Oito insígnias e atravessar Victory Road | Dragons, agressividade tardia |
-| TUT34 | Dragon Tail (`DRAGON_TAIL`) | Dragon | Route 22, área externa | Acesso por Viridian City | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT35 | Crunch (`CRUNCH`) | Dark | Route 7, área externa | Chegar a Celadon por Route 8 ou Saffron | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT36 | Dark Pulse (`DARK_PULSE`) | Dark | Lavender Town, Cubone House | Chegar a Lavender por Rock Tunnel | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT37 | Nasty Plot (`NASTY_PLOT`) | Dark | Lavender Town, Pokécenter | Chegar a Lavender por Rock Tunnel | Usuários psíquicos ou sombrios, preparação tática |
-| TUT38 | Feint Attack (`FEINT_ATTACK`) | Dark | Route 16, área externa | Sair de Celadon pela Route 16 | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT39 | Night Slash (`NIGHT_SLASH`) | Dark | Route 17, Cycling Road | Poké Flute para passar Snorlax na Route 16 | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT40 | Sucker Punch (`SUCKER_PUNCH`) | Dark | Route 18, área externa | Chegar pela Cycling Road com Bicycle | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT41 | Fake Tears (`FAKE_TEARS`) | Dark | Celadon City, Chief House | Chegar a Celadon por Route 8 ou Saffron | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT42 | Play Rough (`PLAY_ROUGH`) | Fairy | Fuchsia City, Bill’s Grandpa’s House | Passar por Snorlax com Poké Flute ou usar Surf | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT43 | Dazzling Gleam (`DAZZLING_GLEAM`) | Fairy | Celadon City, Department Store Roof | Chegar a Celadon por Route 8 ou Saffron | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT44 | Charm (`CHARM`) | Fairy | Celadon City, Mansion Roof House | Chegar a Celadon por Route 8 ou Saffron | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT45 | Fairy Wind (`FAIRY_WIND`) | Fairy | Route 14, área externa | Chegar pela região de Fuchsia | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT46 | Draining Kiss (`DRAINING_KISS`) | Fairy | Route 13, área externa | Passar por Snorlax na Route 12 ou vir de Fuchsia | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
-| TUT47 | Moonblast (`MOONBLAST`) | Fairy | Cerulean City, Melanie’s House | Chegar a Cerulean e acessar a casa junto ao rio | Fadas lunares, técnica especial |
-| TUT48 | Baby Doll Eyes (`BABY_DOLL_EYES`) | Fairy | Route 15, área externa | Chegar pela região de Fuchsia | Compatibilidade existente em MoveTutorCompatibility; preservar a lista por espécie |
+| TUT18 | Toxic Spikes (`TOXIC_SPIKES`) | Poison | Fuchsia City, Good Rod House | Passar por Snorlax com Poké Flute ou usar Surf | Armadilha de entrada, útil em combate prolongado e restrita a poucas famílias. |
+| TUT19 | Quiver Dance (`QUIVER_DANCE`) | Bug | Viridian Forest, área externa | Entrar pela Route 2 | Aumento simultâneo de atributos, restrito a insetos alados. |
+| TUT21 | Ominous Wind (`OMINOUS_WIND`) | Ghost | Lavender Town, Pokémon Tower 1F | Chegar a Lavender por Rock Tunnel | Cobertura Ghost sem TM, disponível a poucas famílias. |
+| TUT22 | Flash Cannon (`FLASH_CANNON`) | Steel | Saffron City, Silph Co. 5F | Liberar Saffron e entrar na Silph Co. | Ataque especial Steel, raro fora de famílias metálicas. |
+| TUT23 | Meteor Mash (`METEOR_MASH`) | Steel | Cinnabar Island, Lab | Surf após Soul Badge | Ataque físico Steel forte, com chance de aumentar Attack. |
+| TUT26 | Calm Mind (`CALM_MIND`) | Psychic | Saffron City, Saffron Gym | Liberar Saffron e a entrada do ginásio | Preparação especial que aumenta dois atributos. |
+| TUT28 | Hail (`HAIL`) | Ice | Cinnabar Island, Pokécenter | Surf após Soul Badge | Clima de granizo, sem TM e com distribuição restrita. |
+| TUT29 | Dragon Claw (`DRAGON_CLAW`) | Dragon | Victory Road 1F | Oito insígnias para entrar na Victory Road | Ataque Dragon direto, forte e sem TM. |
+| TUT30 | Dragon Dance (`DRAGON_DANCE`) | Dragon | Route 23, área externa | Surf e insígnias exigidas nos portões da Liga | Aumenta Attack e Speed para usuários com cobertura física. |
+| TUT33 | Outrage (`OUTRAGE`) | Dragon | Indigo Plateau, lobby | Oito insígnias e atravessar Victory Road | Ataque Dragon potente com risco de bloqueio e confusão. |
+| TUT34 | Dragon Tail (`DRAGON_TAIL`) | Dragon | Route 22, área externa | Acesso por Viridian City | Ataque Dragon que força a troca do adversário. |
+| TUT36 | Dark Pulse (`DARK_PULSE`) | Dark | Lavender Town, Cubone House | Chegar a Lavender por Rock Tunnel | Cobertura especial Dark sem TM. |
+| TUT37 | Nasty Plot (`NASTY_PLOT`) | Dark | Lavender Town, Pokécenter | Chegar a Lavender por Rock Tunnel | Preparação que aumenta muito o ataque especial. |
+| TUT40 | Sucker Punch (`SUCKER_PUNCH`) | Dark | Route 18, área externa | Chegar pela Cycling Road com Bicycle | Prioridade condicional Dark com aplicação tática. |
+| TUT42 | Play Rough (`PLAY_ROUGH`) | Fairy | Fuchsia City, Bill’s Grandpa’s House | Passar por Snorlax com Poké Flute ou usar Surf | Ataque Fairy forte com redução de ataque adversário. No motor local, Fairy usa o atributo Special. |
+| TUT47 | Moonblast (`MOONBLAST`) | Fairy | Cerulean City, Melanie’s House | Chegar a Cerulean e acessar a casa junto ao rio | Ataque especial Fairy forte sem TM. |
 
 ### Critérios de colocação
 
 Os locais percorrem Kanto desde Viridian e Pewter até a Liga. Golpes elementais ficam próximos de áreas temáticas quando possível. Técnicas avançadas recebem acesso tardio. Em casas e prédios compartilhados com personagens existentes, propõe-se adicionar um NPC e preservar os eventos atuais. A disponibilidade de espaço para cada NPC depende de inspeção do mapa.
 
-Os IDs TUT são a referência única de localização dos tutores. Os locais e os NPCs de ensino são propostas, com as condições de acesso indicadas. A compatibilidade de nível permanece disponível independentemente do serviço. A capacidade da lista de candidatos deve ser verificada antes de implementar as ofertas.
+Os IDs TUT são a referência única de localização dos tutores. Os locais e os NPCs de ensino seguem as condições de acesso indicadas. A compatibilidade de nível permanece disponível independentemente do serviço. A capacidade da lista de candidatos deve ser verificada antes de implementar as ofertas.
 
 ## 3. TMs e localização
 
@@ -574,10 +542,8 @@ O ID TUT de cada golpe aponta para a localização e a condição de acesso defi
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
-| Waterfall (`WATERFALL`) | Water | TUT09 |
 
-**Acréscimos propostos** — nível: Aqua Tail, Waterfall; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun; tutor: Bubble, Waterfall.
+**Acréscimos propostos** — nível: Aqua Tail, Waterfall; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #008 — Wartortle
 
@@ -634,9 +600,8 @@ O ID TUT de cada golpe aponta para a localização e a condição de acesso defi
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
 
-**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun; tutor: Bubble.
+**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #009 — Blastoise
 
@@ -696,9 +661,8 @@ O ID TUT de cada golpe aponta para a localização e a condição de acesso defi
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
 
-**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun; tutor: Bubble.
+**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #010 — Caterpie
 
@@ -913,9 +877,8 @@ Nenhum
 | Golpe | Tipo | Tutor |
 |---|---|---|
 | Quiver Dance (`QUIVER_DANCE`) | Bug | TUT19 |
-| Bug Bite (`BUG_BITE`) | Bug | TUT20 |
 
-**Acréscimos propostos** — nível: Bug Buzz, Quiver Dance, Sludge Bomb; TM/HM: Rage, Take Down; tutor: Quiver Dance, Bug Bite.
+**Acréscimos propostos** — nível: Bug Buzz, Quiver Dance, Sludge Bomb; TM/HM: Rage, Take Down; tutor: Quiver Dance.
 
 #### #016 — Pidgey
 
@@ -967,9 +930,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 
-**Acréscimos propostos** — nível: Aerial Ace, Facade, Feather Dance, Ominous Wind, Twister; TM/HM: Rage, Razor Wind, Take Down; tutor: Quick Attack.
+**Acréscimos propostos** — nível: Aerial Ace, Facade, Feather Dance, Ominous Wind, Twister; TM/HM: Rage, Razor Wind, Take Down.
 
 #### #017 — Pidgeotto
 
@@ -1021,9 +983,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 
-**Acréscimos propostos** — nível: Aerial Ace, Facade, Feather Dance, Ominous Wind, Twister; TM/HM: Rage, Razor Wind, Take Down; tutor: Quick Attack.
+**Acréscimos propostos** — nível: Aerial Ace, Facade, Feather Dance, Ominous Wind, Twister; TM/HM: Rage, Razor Wind, Take Down.
 
 #### #018 — Pidgeot
 
@@ -1076,9 +1037,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 
-**Acréscimos propostos** — nível: Facade, Feather Dance, Ominous Wind, Twister; TM/HM: Rage, Razor Wind, Take Down; tutor: Quick Attack.
+**Acréscimos propostos** — nível: Facade, Feather Dance, Ominous Wind, Twister; TM/HM: Rage, Razor Wind, Take Down.
 
 #### #019 — Rattata
 
@@ -1128,10 +1088,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
-| Hyper Fang (`HYPER_FANG`) | Normal | TUT06 |
 
-**Acréscimos propostos** — nível: Crunch, Facade; TM/HM: Blizzard, Bubble Beam, Dig, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Quick Attack, Hyper Fang.
+**Acréscimos propostos** — nível: Crunch, Facade; TM/HM: Blizzard, Bubble Beam, Dig, Rage, Take Down, Thunder, Thunderbolt, Water Gun.
 
 #### #020 — Raticate
 
@@ -1183,10 +1141,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
-| Hyper Fang (`HYPER_FANG`) | Normal | TUT06 |
 
-**Acréscimos propostos** — nível: Crunch, Facade; TM/HM: Blizzard, Bubble Beam, Dig, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Quick Attack, Hyper Fang.
+**Acréscimos propostos** — nível: Crunch, Facade; TM/HM: Blizzard, Bubble Beam, Dig, Rage, Take Down, Thunder, Thunderbolt, Water Gun.
 
 #### #021 — Spearow
 
@@ -1289,9 +1245,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Feint Attack (`FEINT_ATTACK`) | Dark | TUT38 |
 
-**Acréscimos propostos** — nível: Air Cutter, Facade, Feather Dance, Feint Attack, Steel Wing; TM/HM: Rage, Razor Wind, Take Down; tutor: Feint Attack.
+**Acréscimos propostos** — nível: Air Cutter, Facade, Feather Dance, Feint Attack, Steel Wing; TM/HM: Rage, Razor Wind, Take Down.
 
 #### #023 — Ekans
 
@@ -1344,9 +1299,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Constrict, Crunch, Dragon Tail, Sludge, Sludge Bomb, Sucker Punch, Super Fang; TM/HM: Dig, Fissure, Rage, Take Down; tutor: Screech.
+**Acréscimos propostos** — nível: Constrict, Crunch, Dragon Tail, Sludge, Sludge Bomb, Sucker Punch, Super Fang; TM/HM: Dig, Fissure, Rage, Take Down.
 
 #### #024 — Arbok
 
@@ -1398,11 +1352,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Hyper Fang (`HYPER_FANG`) | Normal | TUT06 |
-| Screech (`SCREECH`) | Normal | TUT17 |
-| Crunch (`CRUNCH`) | Dark | TUT35 |
 
-**Acréscimos propostos** — nível: Crunch, Dragon Tail, Hyper Fang, Sucker Punch; TM/HM: Dig, Fissure, Rage, Take Down; tutor: Hyper Fang, Screech, Crunch.
+**Acréscimos propostos** — nível: Crunch, Dragon Tail, Hyper Fang, Sucker Punch; TM/HM: Dig, Fissure, Rage, Take Down.
 
 #### #025 — Pikachu
 
@@ -1461,11 +1412,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
-| Slam (`SLAM`) | Normal | TUT04 |
-| Thunder Fang (`THUNDER_FANG`) | Electric | TUT14 |
 
-**Acréscimos propostos** — nível: Charge, Discharge, Thunder Fang; TM/HM: Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt; tutor: Quick Attack, Slam, Thunder Fang.
+**Acréscimos propostos** — nível: Charge, Discharge, Thunder Fang; TM/HM: Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt.
 
 #### #026 — Raichu
 
@@ -1518,10 +1466,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Thunder Punch (`THUNDERPUNCH`) | Electric | TUT13 |
-| Thunder Fang (`THUNDER_FANG`) | Electric | TUT14 |
 
-**Acréscimos propostos** — nível: Charge, Discharge, Thunder Punch; TM/HM: Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt; tutor: Thunder Punch, Thunder Fang.
+**Acréscimos propostos** — nível: Charge, Discharge, Thunder Punch; TM/HM: Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt.
 
 #### #027 — Sandshrew
 
@@ -1579,10 +1525,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
-| Bonemerang (`BONEMERANG`) | Ground | TUT15 |
 
-**Acréscimos propostos** — nível: Bonemerang, Bone Club, Bulldoze, Crush Claw, Metal Claw, Sharpen; TM/HM: Crush Claw, Dig, Fissure, Rage, Seismic Toss, Take Down; tutor: Fury Swipes, Bonemerang.
+**Acréscimos propostos** — nível: Bonemerang, Bone Club, Bulldoze, Crush Claw, Metal Claw, Sharpen; TM/HM: Crush Claw, Dig, Fissure, Rage, Seismic Toss, Take Down.
 
 #### #028 — Sandslash
 
@@ -1639,10 +1583,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
 
-**Acréscimos propostos** — nível: Bulldoze, Crush Claw, Metal Claw; TM/HM: Crush Claw, Dig, Fissure, Rage, Seismic Toss, Take Down; tutor: Fury Swipes, Mud Sport.
+**Acréscimos propostos** — nível: Bulldoze, Crush Claw, Metal Claw; TM/HM: Crush Claw, Dig, Fissure, Rage, Seismic Toss, Take Down.
 
 #### #029 — Nidoran♀
 
@@ -1688,9 +1630,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
 
-**Acréscimos propostos** — nível: Sludge Bomb; TM/HM: Blizzard, Rage, Take Down, Thunder, Thunderbolt; tutor: Fury Swipes.
+**Acréscimos propostos** — nível: Sludge Bomb; TM/HM: Blizzard, Rage, Take Down, Thunder, Thunderbolt.
 
 #### #030 — Nidorina
 
@@ -1740,9 +1681,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
 
-**Acréscimos propostos** — nível: Sludge Bomb; TM/HM: Blizzard, Bubble Beam, Horn Drill, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Fury Swipes.
+**Acréscimos propostos** — nível: Sludge Bomb; TM/HM: Blizzard, Bubble Beam, Horn Drill, Rage, Take Down, Thunder, Thunderbolt, Water Gun.
 
 #### #031 — Nidoqueen
 
@@ -2039,11 +1979,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Charm (`CHARM`) | Fairy | TUT44 |
-| Fairy Wind (`FAIRY_WIND`) | Fairy | TUT45 |
 | Moonblast (`MOONBLAST`) | Fairy | TUT47 |
 
-**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Draining Kiss, Encore, Fairy Wind, Moonblast, Play Rough; TM/HM: Blizzard, Bubble Beam, Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Charm, Fairy Wind, Moonblast.
+**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Draining Kiss, Encore, Fairy Wind, Moonblast, Play Rough; TM/HM: Blizzard, Bubble Beam, Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Moonblast.
 
 #### #036 — Clefable
 
@@ -2114,13 +2052,10 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fake Tears (`FAKE_TEARS`) | Dark | TUT41 |
 | Play Rough (`PLAY_ROUGH`) | Fairy | TUT42 |
-| Dazzling Gleam (`DAZZLING_GLEAM`) | Fairy | TUT43 |
-| Draining Kiss (`DRAINING_KISS`) | Fairy | TUT46 |
 | Moonblast (`MOONBLAST`) | Fairy | TUT47 |
 
-**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Draining Kiss, Fairy Wind, Fake Tears, Lovely Kiss, Moonblast, Play Rough; TM/HM: Blizzard, Bubble Beam, Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Fake Tears, Play Rough, Dazzling Gleam, Draining Kiss, Moonblast.
+**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Draining Kiss, Fairy Wind, Fake Tears, Lovely Kiss, Moonblast, Play Rough; TM/HM: Blizzard, Bubble Beam, Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Play Rough, Moonblast.
 
 #### #037 — Vulpix
 
@@ -2171,10 +2106,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 | Moonblast (`MOONBLAST`) | Fairy | TUT47 |
 
-**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Fake Tears, Fire Fang, Moonblast; TM/HM: Dig, Rage, Take Down; tutor: Quick Attack, Moonblast.
+**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Fake Tears, Fire Fang, Moonblast; TM/HM: Dig, Rage, Take Down; tutor: Moonblast.
 
 #### #038 — Ninetales
 
@@ -2224,10 +2158,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 | Moonblast (`MOONBLAST`) | Fairy | TUT47 |
 
-**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Fake Tears, Fire Fang, Moonblast; TM/HM: Dig, Rage, Take Down; tutor: Quick Attack, Moonblast.
+**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Fake Tears, Fire Fang, Moonblast; TM/HM: Dig, Rage, Take Down; tutor: Moonblast.
 
 #### #039 — Jigglypuff
 
@@ -2300,9 +2233,8 @@ Nenhum
 | Golpe | Tipo | Tutor |
 |---|---|---|
 | Moonblast (`MOONBLAST`) | Fairy | TUT47 |
-| Baby Doll Eyes (`BABY_DOLL_EYES`) | Fairy | TUT48 |
 
-**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Draining Kiss, Encore, Fairy Wind, Moonblast, Play Rough; TM/HM: Blizzard, Bubble Beam, Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Moonblast, Baby Doll Eyes.
+**Acréscimos propostos** — nível: Baby Doll Eyes, Charm, Dazzling Gleam, Draining Kiss, Encore, Fairy Wind, Moonblast, Play Rough; TM/HM: Blizzard, Bubble Beam, Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Moonblast.
 
 #### #040 — Wigglytuff
 
@@ -2473,9 +2405,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Shadow Sneak, Air Cutter, Crush Claw; TM/HM: Rage, Razor Wind, Take Down; tutor: Screech.
+**Acréscimos propostos** — nível: Shadow Sneak, Air Cutter, Crush Claw; TM/HM: Rage, Razor Wind, Take Down.
 
 #### #043 — Oddish
 
@@ -2721,9 +2652,8 @@ Nenhum
 | Golpe | Tipo | Tutor |
 |---|---|---|
 | Quiver Dance (`QUIVER_DANCE`) | Bug | TUT19 |
-| Bug Bite (`BUG_BITE`) | Bug | TUT20 |
 
-**Acréscimos propostos** — nível: Bug Bite, Bug Buzz, Cotton Spore, Quiver Dance; TM/HM: Dig, Rage, Take Down; tutor: Quiver Dance, Bug Bite.
+**Acréscimos propostos** — nível: Bug Bite, Bug Buzz, Cotton Spore, Quiver Dance; TM/HM: Dig, Rage, Take Down; tutor: Quiver Dance.
 
 #### #048 — Venonat
 
@@ -2879,9 +2809,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
 
-**Acréscimos propostos** — nível: Earth Power, Mud Sport; TM/HM: Dig, Fissure, Rage, Take Down; tutor: Mud Sport.
+**Acréscimos propostos** — nível: Earth Power, Mud Sport; TM/HM: Dig, Fissure, Rage, Take Down.
 
 #### #051 — Dugtrio
 
@@ -2929,77 +2858,76 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
 
-**Acréscimos propostos** — nível: Earth Power, Mud Sport; TM/HM: Dig, Fissure, Rage, Take Down; tutor: Mud Sport.
+**Acréscimos propostos** — nível: Earth Power, Mud Sport; TM/HM: Dig, Fissure, Rage, Take Down.
 
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun.
 #### #052 — Meowth
 
 **Tipagem** — Normal  
@@ -3056,12 +2984,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
-| Hyper Fang (`HYPER_FANG`) | Normal | TUT06 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 | Nasty Plot (`NASTY_PLOT`) | Dark | TUT37 |
 
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Fury Swipes, Hyper Fang, Screech, Nasty Plot.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Feint Attack, Hyper Fang, Nasty Plot, Shadow Claw, Shadow Sneak, Spite, Super Fang; TM/HM: Bubble Beam, Pay Day, Rage, Shadow Claw, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Nasty Plot.
 
 #### #053 — Persian
 
@@ -3120,15 +3045,10 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
-| Screech (`SCREECH`) | Normal | TUT17 |
-| Crunch (`CRUNCH`) | Dark | TUT35 |
 | Nasty Plot (`NASTY_PLOT`) | Dark | TUT37 |
-| Feint Attack (`FEINT_ATTACK`) | Dark | TUT38 |
-| Night Slash (`NIGHT_SLASH`) | Dark | TUT39 |
 | Sucker Punch (`SUCKER_PUNCH`) | Dark | TUT40 |
 
-**Acréscimos propostos** — nível: Charm, Crunch, Crush Claw, Fake Tears, Feint Attack, Nasty Plot, Night Slash, Shadow Sneak, Sucker Punch; TM/HM: Bubble Beam, Pay Day, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Fury Swipes, Screech, Crunch, Nasty Plot, Feint Attack, Night Slash, Sucker Punch.
+**Acréscimos propostos** — nível: Charm, Crunch, Crush Claw, Fake Tears, Feint Attack, Nasty Plot, Night Slash, Shadow Sneak, Sucker Punch; TM/HM: Bubble Beam, Pay Day, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Nasty Plot, Sucker Punch.
 
 #### #054 — Psyduck
 
@@ -3186,9 +3106,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
 
-**Acréscimos propostos** — nível: Aqua Tail, Ice Punch, Rain Dance; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Water Gun; tutor: Fury Swipes.
+**Acréscimos propostos** — nível: Aqua Tail, Ice Punch, Rain Dance; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #055 — Golduck
 
@@ -3247,9 +3166,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
 
-**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Water Gun; tutor: Fury Swipes.
+**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #056 — Mankey
 
@@ -3312,12 +3230,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
-| Low Kick (`LOW_KICK`) | Fighting | TUT11 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Brick Break, Bulk Up, Hi Jump Kick, Jump Kick, Mach Punch, Rolling Kick, Sucker Punch; TM/HM: Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt; tutor: Fury Swipes, Mach Punch, Low Kick, Screech.
+**Acréscimos propostos** — nível: Brick Break, Bulk Up, Hi Jump Kick, Jump Kick, Mach Punch, Rolling Kick, Sucker Punch; TM/HM: Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt.
 
 #### #057 — Primeape
 
@@ -3379,12 +3293,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Fury Swipes (`FURY_SWIPES`) | Normal | TUT05 |
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
-| Low Kick (`LOW_KICK`) | Fighting | TUT11 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Brick Break, Bulk Up, Mach Punch, Sucker Punch; TM/HM: Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt; tutor: Fury Swipes, Mach Punch, Low Kick, Screech.
+**Acréscimos propostos** — nível: Brick Break, Bulk Up, Mach Punch, Sucker Punch; TM/HM: Counter, Dig, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt.
 
 #### #058 — Growlithe
 
@@ -3534,10 +3444,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
 
-**Acréscimos propostos** — nível: Brick Break, Mach Punch, Rolling Kick; TM/HM: Blizzard, Brick Break, Bubble Beam, Rage, Take Down, Water Gun; tutor: Bubble, Mach Punch.
+**Acréscimos propostos** — nível: Brick Break, Mach Punch, Rolling Kick; TM/HM: Blizzard, Brick Break, Bubble Beam, Rage, Take Down, Water Gun.
 
 #### #061 — Poliwhirl
 
@@ -3598,10 +3506,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
 
-**Acréscimos propostos** — nível: Brick Break, Mach Punch; TM/HM: Blizzard, Brick Break, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun; tutor: Bubble, Mach Punch.
+**Acréscimos propostos** — nível: Brick Break, Mach Punch; TM/HM: Blizzard, Brick Break, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #062 — Poliwrath
 
@@ -3662,9 +3568,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
 
-**Acréscimos propostos** — nível: Brick Break, Hi Jump Kick, Jump Kick, Mach Punch; TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun; tutor: Mach Punch.
+**Acréscimos propostos** — nível: Brick Break, Hi Jump Kick, Jump Kick, Mach Punch; TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #063 — Abra
 
@@ -3840,13 +3745,11 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Extrasensory (`EXTRASENSORY`) | Psychic | TUT24 |
-| Zen Headbutt (`ZEN_HEADBUTT`) | Psychic | TUT25 |
 | Calm Mind (`CALM_MIND`) | Psychic | TUT26 |
 | Dark Pulse (`DARK_PULSE`) | Dark | TUT36 |
 | Nasty Plot (`NASTY_PLOT`) | Dark | TUT37 |
 
-**Acréscimos propostos** — nível: Dark Pulse, Encore, Feint Attack, Nasty Plot; TM/HM: Counter, Dig, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Extrasensory, Zen Headbutt, Calm Mind, Dark Pulse, Nasty Plot.
+**Acréscimos propostos** — nível: Dark Pulse, Encore, Feint Attack, Nasty Plot; TM/HM: Counter, Dig, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Calm Mind, Dark Pulse, Nasty Plot.
 
 #### #066 — Machop
 
@@ -3903,11 +3806,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Comet Punch (`COMET_PUNCH`) | Normal | TUT03 |
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
-| Low Kick (`LOW_KICK`) | Fighting | TUT11 |
 
-**Acréscimos propostos** — nível: Brick Break, Bulk Up, Comet Punch, Dizzy Punch, Mach Punch; TM/HM: Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Comet Punch, Mach Punch, Low Kick.
+**Acréscimos propostos** — nível: Brick Break, Bulk Up, Comet Punch, Dizzy Punch, Mach Punch; TM/HM: Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down.
 
 #### #067 — Machoke
 
@@ -3962,10 +3862,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
-| Low Kick (`LOW_KICK`) | Fighting | TUT11 |
 
-**Acréscimos propostos** — nível: Brick Break, Bulk Up, Mach Punch; TM/HM: Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Mach Punch, Low Kick.
+**Acréscimos propostos** — nível: Brick Break, Bulk Up, Mach Punch; TM/HM: Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down.
 
 #### #068 — Machamp
 
@@ -4021,10 +3919,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
-| Low Kick (`LOW_KICK`) | Fighting | TUT11 |
 
-**Acréscimos propostos** — nível: Brick Break, Mach Punch; TM/HM: Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Mach Punch, Low Kick.
+**Acréscimos propostos** — nível: Brick Break, Mach Punch; TM/HM: Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down.
 
 #### #069 — Bellsprout
 
@@ -4072,9 +3968,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
 
-**Acréscimos propostos** — nível: Cotton Spore, Energy Ball, Poison Jab; TM/HM: Rage, Take Down; tutor: Slam.
+**Acréscimos propostos** — nível: Cotton Spore, Energy Ball, Poison Jab; TM/HM: Rage, Take Down.
 
 **Níveis alterados** — Stun Spore de 21 para 54.
 
@@ -4124,9 +4019,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
 
-**Acréscimos propostos** — nível: Cotton Spore, Energy Ball, Poison Jab; TM/HM: Rage, Take Down; tutor: Slam.
+**Acréscimos propostos** — nível: Cotton Spore, Energy Ball, Poison Jab; TM/HM: Rage, Take Down.
 
 #### #071 — Victreebel
 
@@ -4229,10 +4123,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Screech (`SCREECH`) | Normal | TUT17 |
 | Toxic Spikes (`TOXIC_SPIKES`) | Poison | TUT18 |
 
-**Acréscimos propostos** — nível: Rain Dance, Toxic Spikes; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Screech, Toxic Spikes.
+**Acréscimos propostos** — nível: Rain Dance, Toxic Spikes; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Toxic Spikes.
 
 #### #073 — Tentacruel
 
@@ -4287,10 +4180,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Screech (`SCREECH`) | Normal | TUT17 |
 | Toxic Spikes (`TOXIC_SPIKES`) | Poison | TUT18 |
 
-**Acréscimos propostos** — nível: Rain Dance, Toxic Spikes; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Screech, Toxic Spikes.
+**Acréscimos propostos** — nível: Rain Dance, Toxic Spikes; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Toxic Spikes.
 
 #### #074 — Geodude
 
@@ -4643,9 +4535,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
 
-**Acréscimos propostos** — nível: Aqua Tail, Calm Mind; TM/HM: Blizzard, Bubble Beam, Dig, Fissure, Pay Day, Rage, Take Down, Water Gun; tutor: Headbutt.
+**Acréscimos propostos** — nível: Aqua Tail, Calm Mind; TM/HM: Blizzard, Bubble Beam, Dig, Fissure, Pay Day, Rage, Take Down, Water Gun.
 
 #### #080 — Slowbro
 
@@ -4715,10 +4606,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
-| Extrasensory (`EXTRASENSORY`) | Psychic | TUT24 |
 
-**Acréscimos propostos** — nível: Aqua Tail, Calm Mind; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Water Gun; tutor: Headbutt, Extrasensory.
+**Acréscimos propostos** — nível: Aqua Tail, Calm Mind; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #081 — Magnemite
 
@@ -4771,11 +4660,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Sonic Boom (`SONICBOOM`) | Normal | TUT12 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 | Meteor Mash (`METEOR_MASH`) | Steel | TUT23 |
 
-**Acréscimos propostos** — nível: Flash Cannon, Iron Defense, Iron Head, Metal Sound, Meteor Mash; TM/HM: Rage, Take Down, Thunder, Thunderbolt; tutor: Sonic Boom, Screech, Meteor Mash.
+**Acréscimos propostos** — nível: Flash Cannon, Iron Defense, Iron Head, Metal Sound, Meteor Mash; TM/HM: Rage, Take Down, Thunder, Thunderbolt; tutor: Meteor Mash.
 
 #### #082 — Magneton
 
@@ -4830,12 +4717,10 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Sonic Boom (`SONICBOOM`) | Normal | TUT12 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 | Flash Cannon (`FLASH_CANNON`) | Steel | TUT22 |
 | Meteor Mash (`METEOR_MASH`) | Steel | TUT23 |
 
-**Acréscimos propostos** — nível: Flash Cannon, Iron Defense, Iron Head, Meteor Mash; TM/HM: Rage, Take Down, Thunder, Thunderbolt; tutor: Sonic Boom, Screech, Flash Cannon, Meteor Mash.
+**Acréscimos propostos** — nível: Flash Cannon, Iron Defense, Iron Head, Meteor Mash; TM/HM: Rage, Take Down, Thunder, Thunderbolt; tutor: Flash Cannon, Meteor Mash.
 
 #### #083 — Farfetch’d
 
@@ -5042,10 +4927,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
-| Aurora Beam (`AURORA_BEAM`) | Ice | TUT08 |
 
-**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Horn Drill, Pay Day, Rage, Take Down, Water Gun; tutor: Headbutt, Aurora Beam.
+**Acréscimos propostos** — nível: Aqua Tail; TM/HM: Blizzard, Bubble Beam, Horn Drill, Pay Day, Rage, Take Down, Water Gun.
 
 #### #087 — Dewgong
 
@@ -5100,12 +4983,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
-| Aurora Beam (`AURORA_BEAM`) | Ice | TUT08 |
-| Ice Shard (`ICE_SHARD`) | Ice | TUT27 |
 | Hail (`HAIL`) | Ice | TUT28 |
 
-**Acréscimos propostos** — nível: Aqua Tail, Hail, Ice Shard, Icy Wind; TM/HM: Blizzard, Bubble Beam, Horn Drill, Pay Day, Rage, Take Down, Water Gun; tutor: Headbutt, Aurora Beam, Ice Shard, Hail.
+**Acréscimos propostos** — nível: Aqua Tail, Hail, Ice Shard, Icy Wind; TM/HM: Blizzard, Bubble Beam, Horn Drill, Pay Day, Rage, Take Down, Water Gun; tutor: Hail.
 
 #### #088 — Grimer
 
@@ -5150,9 +5030,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Toxic Spikes; TM/HM: Rage, Thunder, Thunderbolt; tutor: Screech.
+**Acréscimos propostos** — nível: Toxic Spikes; TM/HM: Rage, Thunder, Thunderbolt.
 
 #### #089 — Muk
 
@@ -5198,9 +5077,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Toxic Spikes; TM/HM: Rage, Thunder, Thunderbolt; tutor: Screech.
+**Acréscimos propostos** — nível: Toxic Spikes; TM/HM: Rage, Thunder, Thunderbolt.
 
 #### #090 — Shellder
 
@@ -5252,9 +5130,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Aurora Beam (`AURORA_BEAM`) | Ice | TUT08 |
 
-**Acréscimos propostos** — nível: Iron Defense; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Aurora Beam.
+**Acréscimos propostos** — nível: Iron Defense; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun.
 
 #### #091 — Cloyster
 
@@ -5308,10 +5185,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Aurora Beam (`AURORA_BEAM`) | Ice | TUT08 |
-| Ice Shard (`ICE_SHARD`) | Ice | TUT27 |
 
-**Acréscimos propostos** — nível: Ice Shard, Icy Wind, Iron Defense; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Aurora Beam, Ice Shard.
+**Acréscimos propostos** — nível: Ice Shard, Icy Wind, Iron Defense; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun.
 
 #### #092 — Gastly
 
@@ -5549,12 +5424,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 | Meteor Mash (`METEOR_MASH`) | Steel | TUT23 |
 
-**Acréscimos propostos** — nível: Bulldoze, Glare, Mud Sport, Power Gem, Rock Blast, Rock Polish, Stone Edge; TM/HM: Dig, Fissure, Rage, Take Down; tutor: Slam, Mud Sport, Screech, Meteor Mash.
+**Acréscimos propostos** — nível: Bulldoze, Glare, Mud Sport, Power Gem, Rock Blast, Rock Polish, Stone Edge; TM/HM: Dig, Fissure, Rage, Take Down; tutor: Meteor Mash.
 
 #### #096 — Drowzee
 
@@ -5616,10 +5488,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
 | Nasty Plot (`NASTY_PLOT`) | Dark | TUT37 |
 
-**Acréscimos propostos** — nível: Calm Mind, Dark Pulse, Kinesis, Nasty Plot, Night Shade, Shadow Ball, Spite; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Headbutt, Nasty Plot.
+**Acréscimos propostos** — nível: Calm Mind, Dark Pulse, Kinesis, Nasty Plot, Night Shade, Shadow Ball, Spite; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Nasty Plot.
 
 #### #097 — Hypno
 
@@ -5679,11 +5550,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
-| Zen Headbutt (`ZEN_HEADBUTT`) | Psychic | TUT25 |
 | Nasty Plot (`NASTY_PLOT`) | Dark | TUT37 |
 
-**Acréscimos propostos** — nível: Calm Mind, Dark Pulse, Nasty Plot, Spite; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Headbutt, Zen Headbutt, Nasty Plot.
+**Acréscimos propostos** — nível: Calm Mind, Dark Pulse, Nasty Plot, Spite; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Nasty Plot.
 
 #### #098 — Krabby
 
@@ -5737,9 +5606,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
 
-**Acréscimos propostos** — nível: Clamp, Crush Claw, X Scissor; TM/HM: Blizzard, Bubble Beam, Crush Claw, Rage, Take Down, Water Gun, X Scissor; tutor: Bubble.
+**Acréscimos propostos** — nível: Clamp, Crush Claw, X Scissor; TM/HM: Blizzard, Bubble Beam, Crush Claw, Rage, Take Down, Water Gun, X Scissor.
 
 #### #099 — Kingler
 
@@ -5793,9 +5661,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
 
-**Acréscimos propostos** — nível: Crush Claw, X Scissor; TM/HM: Blizzard, Bubble Beam, Crush Claw, Rage, Take Down, Water Gun, X Scissor; tutor: Bubble.
+**Acréscimos propostos** — nível: Crush Claw, X Scissor; TM/HM: Blizzard, Bubble Beam, Crush Claw, Rage, Take Down, Water Gun, X Scissor.
 
 #### #100 — Voltorb
 
@@ -5844,11 +5711,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Sonic Boom (`SONICBOOM`) | Normal | TUT12 |
-| Thunder Fang (`THUNDER_FANG`) | Electric | TUT14 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Metal Sound, Thunder Fang; TM/HM: Rage, Take Down, Thunder, Thunderbolt; tutor: Sonic Boom, Thunder Fang, Screech.
+**Acréscimos propostos** — nível: Metal Sound, Thunder Fang; TM/HM: Rage, Take Down, Thunder, Thunderbolt.
 
 #### #101 — Electrode
 
@@ -5899,11 +5763,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Sonic Boom (`SONICBOOM`) | Normal | TUT12 |
-| Thunder Fang (`THUNDER_FANG`) | Electric | TUT14 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Metal Sound, Thunder Fang; TM/HM: Rage, Take Down, Thunder, Thunderbolt; tutor: Sonic Boom, Thunder Fang, Screech.
+**Acréscimos propostos** — nível: Metal Sound, Thunder Fang; TM/HM: Rage, Take Down, Thunder, Thunderbolt.
 
 #### #102 — Exeggcute
 
@@ -6063,11 +5924,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
-| Bonemerang (`BONEMERANG`) | Ground | TUT15 |
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
 
-**Acréscimos propostos** — nível: Barrage, Earth Power, Mud Sport; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun; tutor: Headbutt, Bonemerang, Mud Sport.
+**Acréscimos propostos** — nível: Barrage, Earth Power, Mud Sport; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun.
 
 #### #105 — Marowak
 
@@ -6127,11 +5985,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
-| Bonemerang (`BONEMERANG`) | Ground | TUT15 |
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
 
-**Acréscimos propostos** — nível: Earth Power, Mud Sport; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun; tutor: Headbutt, Bonemerang, Mud Sport, Bonemerang, Ominous Wind, Dark Pulse, Nasty Plot, Sucker Punch.
+**Acréscimos propostos** — nível: Earth Power, Mud Sport; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Water Gun.
 
 ##### Variante de encontro — Ghost Marowak
 
@@ -6197,7 +6052,6 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bonemerang (`BONEMERANG`) | Ground | TUT15 |
 | Ominous Wind (`OMINOUS_WIND`) | Ghost | TUT21 |
 | Dark Pulse (`DARK_PULSE`) | Dark | TUT36 |
 | Nasty Plot (`NASTY_PLOT`) | Dark | TUT37 |
@@ -6253,9 +6107,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Low Kick (`LOW_KICK`) | Fighting | TUT11 |
 
-**Acréscimos propostos** — nível: Brick Break, Bulk Up, Low Kick; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Low Kick.
+**Acréscimos propostos** — nível: Brick Break, Bulk Up, Low Kick; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down.
 
 #### #107 — Hitmonchan
 
@@ -6308,11 +6161,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Comet Punch (`COMET_PUNCH`) | Normal | TUT03 |
-| Mach Punch (`MACH_PUNCH`) | Fighting | TUT10 |
-| Thunder Punch (`THUNDERPUNCH`) | Electric | TUT13 |
 
-**Acréscimos propostos** — nível: Bulk Up, Dizzy Punch, Karate Chop; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down; tutor: Comet Punch, Mach Punch, Thunder Punch.
+**Acréscimos propostos** — nível: Bulk Up, Dizzy Punch, Karate Chop; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down.
 
 #### #108 — Lickitung
 
@@ -6374,10 +6224,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Lick; TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Slam, Screech.
+**Acréscimos propostos** — nível: Lick; TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun.
 
 **Níveis alterados** — Slam de 31 para 54; Screech de 39 para 58.
 
@@ -6472,9 +6320,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Sonic Boom (`SONICBOOM`) | Normal | TUT12 |
 
-**Acréscimos propostos** — nível: Flash Cannon, Metal Sound, Sonic Boom, Toxic Spikes; TM/HM: Rage, Thunder, Thunderbolt; tutor: Sonic Boom.
+**Acréscimos propostos** — nível: Flash Cannon, Metal Sound, Sonic Boom, Toxic Spikes; TM/HM: Rage, Thunder, Thunderbolt.
 
 #### #111 — Rhyhorn
 
@@ -6537,10 +6384,9 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
 | Meteor Mash (`METEOR_MASH`) | Steel | TUT23 |
 
-**Acréscimos propostos** — nível: Bone Club, Bulldoze, Iron Head, Meteor Mash, Mud Sport, Rock Blast, Rock Polish, Rock Throw, Sandstorm; TM/HM: Dig, Fissure, Horn Drill, Iron Head, Rage, Take Down, Thunder, Thunderbolt; tutor: Mud Sport, Meteor Mash.
+**Acréscimos propostos** — nível: Bone Club, Bulldoze, Iron Head, Meteor Mash, Mud Sport, Rock Blast, Rock Polish, Rock Throw, Sandstorm; TM/HM: Dig, Fissure, Horn Drill, Iron Head, Rage, Take Down, Thunder, Thunderbolt; tutor: Meteor Mash.
 
 #### #112 — Rhydon
 
@@ -6613,10 +6459,9 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Mud Sport (`MUD_SPORT`) | Ground | TUT16 |
 | Meteor Mash (`METEOR_MASH`) | Steel | TUT23 |
 
-**Acréscimos propostos** — nível: Bulldoze, Iron Head, Meteor Mash, Mud Sport, Rock Blast, Rock Polish, Sandstorm; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Horn Drill, Iron Head, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Mud Sport, Meteor Mash.
+**Acréscimos propostos** — nível: Bulldoze, Iron Head, Meteor Mash, Mud Sport, Rock Blast, Rock Polish, Sandstorm; TM/HM: Blizzard, Bubble Beam, Counter, Dig, Fissure, Horn Drill, Iron Head, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Meteor Mash.
 
 #### #113 — Chansey
 
@@ -6736,9 +6581,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
 
-**Acréscimos propostos** — nível: Energy Ball, Leaf Blade; TM/HM: Rage, Take Down; tutor: Slam.
+**Acréscimos propostos** — nível: Energy Ball, Leaf Blade; TM/HM: Rage, Take Down.
 
 #### #115 — Kangaskhan
 
@@ -6798,9 +6642,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Comet Punch (`COMET_PUNCH`) | Normal | TUT03 |
 
-**Acréscimos propostos** — TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Comet Punch.
+**Acréscimos propostos** — TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun.
 
 #### #116 — Horsea
 
@@ -6850,10 +6693,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
-| Waterfall (`WATERFALL`) | Water | TUT09 |
 
-**Acréscimos propostos** — nível: Barrage, Pin Missile, Scald, Waterfall; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Bubble, Waterfall.
+**Acréscimos propostos** — nível: Barrage, Pin Missile, Scald, Waterfall; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun.
 
 #### #117 — Seadra
 
@@ -6903,9 +6744,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bubble (`BUBBLE`) | Water | TUT07 |
 
-**Acréscimos propostos** — nível: Crabhammer, Scald, Spike Cannon; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Bubble.
+**Acréscimos propostos** — nível: Crabhammer, Scald, Spike Cannon; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun.
 
 #### #118 — Goldeen
 
@@ -6955,9 +6795,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Waterfall (`WATERFALL`) | Water | TUT09 |
 
-**Acréscimos propostos** — nível: Scald; TM/HM: Blizzard, Bubble Beam, Horn Drill, Rage, Take Down, Water Gun; tutor: Waterfall.
+**Acréscimos propostos** — nível: Scald; TM/HM: Blizzard, Bubble Beam, Horn Drill, Rage, Take Down, Water Gun.
 
 #### #119 — Seaking
 
@@ -7008,9 +6847,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Waterfall (`WATERFALL`) | Water | TUT09 |
 
-**Acréscimos propostos** — nível: Scald; TM/HM: Blizzard, Bubble Beam, Horn Drill, Rage, Take Down, Water Gun; tutor: Waterfall.
+**Acréscimos propostos** — nível: Scald; TM/HM: Blizzard, Bubble Beam, Horn Drill, Rage, Take Down, Water Gun.
 
 #### #120 — Staryu
 
@@ -7247,10 +7085,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
-| Night Slash (`NIGHT_SLASH`) | Dark | TUT39 |
 
-**Acréscimos propostos** — nível: Aerial Ace, Bug Bite, Guillotine, Metal Claw, Night Slash, Shadow Claw, X Scissor; TM/HM: Rage, Shadow Claw, Take Down; tutor: Quick Attack, Night Slash.
+**Acréscimos propostos** — nível: Aerial Ace, Bug Bite, Guillotine, Metal Claw, Night Slash, Shadow Claw, X Scissor; TM/HM: Rage, Shadow Claw, Take Down.
 
 #### #124 — Jynx
 
@@ -7373,12 +7209,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
-| Thunder Punch (`THUNDERPUNCH`) | Electric | TUT13 |
-| Thunder Fang (`THUNDER_FANG`) | Electric | TUT14 |
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Charge, Discharge, Thunder Fang; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt; tutor: Quick Attack, Thunder Punch, Thunder Fang, Screech.
+**Acréscimos propostos** — nível: Charge, Discharge, Thunder Fang; TM/HM: Counter, Mega Kick, Mega Punch, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt.
 
 #### #126 — Magmar
 
@@ -7483,9 +7315,8 @@ Ghost Marowak tem tipagem Ghost / Ground e aprendizado próprio por nível, TM e
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bug Bite (`BUG_BITE`) | Bug | TUT20 |
 
-**Acréscimos propostos** — nível: Bug Bite, X Scissor; TM/HM: Rage, Seismic Toss, Take Down; tutor: Bug Bite.
+**Acréscimos propostos** — nível: Bug Bite, X Scissor; TM/HM: Rage, Seismic Toss, Take Down.
 
 #### #128 — Tauros
 
@@ -7694,9 +7525,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Ice Shard (`ICE_SHARD`) | Ice | TUT27 |
 
-**Acréscimos propostos** — nível: Hail, Icy Wind, Rain Dance, Scald; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Horn Drill, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Ice Shard.
+**Acréscimos propostos** — nível: Hail, Icy Wind, Rain Dance, Scald; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Horn Drill, Rage, Take Down, Thunder, Thunderbolt, Water Gun.
 
 #### #132 — Ditto
 
@@ -7764,9 +7594,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 
-**Acréscimos propostos** — TM/HM: Rage, Take Down; tutor: Quick Attack.
+**Acréscimos propostos** — TM/HM: Rage, Take Down.
 
 #### #134 — Vaporeon
 
@@ -7820,10 +7649,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
-| Aurora Beam (`AURORA_BEAM`) | Ice | TUT08 |
 
-**Acréscimos propostos** — TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun; tutor: Quick Attack, Aurora Beam.
+**Acréscimos propostos** — TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun.
 
 #### #135 — Jolteon
 
@@ -7876,9 +7703,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 
-**Acréscimos propostos** — nível: Charge, Discharge; TM/HM: Rage, Take Down, Thunder, Thunderbolt; tutor: Quick Attack.
+**Acréscimos propostos** — nível: Charge, Discharge; TM/HM: Rage, Take Down, Thunder, Thunderbolt.
 
 #### #136 — Flareon
 
@@ -7928,9 +7754,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Quick Attack (`QUICK_ATTACK`) | Normal | TUT01 |
 
-**Acréscimos propostos** — nível: Heat Wave, Will-O-Wisp; TM/HM: Rage, Take Down; tutor: Quick Attack.
+**Acréscimos propostos** — nível: Heat Wave, Will-O-Wisp; TM/HM: Rage, Take Down.
 
 #### #137 — Porygon
 
@@ -8158,9 +7983,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Bonemerang (`BONEMERANG`) | Ground | TUT15 |
 
-**Acréscimos propostos** — nível: Bonemerang, Crabhammer, Iron Defense, Metal Claw, Night Slash, Power Gem, Rock Polish, Rock Tomb, Stone Edge, X Scissor; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun, X Scissor; tutor: Bonemerang.
+**Acréscimos propostos** — nível: Bonemerang, Crabhammer, Iron Defense, Metal Claw, Night Slash, Power Gem, Rock Polish, Rock Tomb, Stone Edge, X Scissor; TM/HM: Blizzard, Bubble Beam, Rage, Take Down, Water Gun, X Scissor.
 
 #### #141 — Kabutops
 
@@ -8355,9 +8179,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Headbutt (`HEADBUTT`) | Normal | TUT02 |
 
-**Acréscimos propostos** — TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Headbutt.
+**Acréscimos propostos** — TM/HM: Blizzard, Bubble Beam, Counter, Fissure, Mega Kick, Mega Punch, Pay Day, Rage, Seismic Toss, Take Down, Thunder, Thunderbolt, Water Gun.
 
 #### #144 — Articuno
 
@@ -8467,9 +8290,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Thunder Fang (`THUNDER_FANG`) | Electric | TUT14 |
 
-**Acréscimos propostos** — nível: Charge, Discharge, Thunder Fang; TM/HM: Rage, Razor Wind, Take Down, Thunder, Thunderbolt; tutor: Thunder Fang.
+**Acréscimos propostos** — nível: Charge, Discharge, Thunder Fang; TM/HM: Rage, Razor Wind, Take Down, Thunder, Thunderbolt.
 
 #### #146 — Moltres
 
@@ -8581,10 +8403,9 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
 | Outrage (`OUTRAGE`) | Dragon | TUT33 |
 
-**Acréscimos propostos** — nível: Dragon Breath, Dragon Claw, Dragon Dance, Dragon Pulse, Dragon Tail, Glare, Outrage, Twister; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Slam, Outrage.
+**Acréscimos propostos** — nível: Dragon Breath, Dragon Claw, Dragon Dance, Dragon Pulse, Dragon Tail, Glare, Outrage, Twister; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Outrage.
 
 #### #148 — Dragonair
 
@@ -8645,13 +8466,10 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
-| Dragon Breath (`DRAGON_BREATH`) | Dragon | TUT31 |
-| Twister (`TWISTER`) | Dragon | TUT32 |
 | Outrage (`OUTRAGE`) | Dragon | TUT33 |
 | Dragon Tail (`DRAGON_TAIL`) | Dragon | TUT34 |
 
-**Acréscimos propostos** — nível: Dragon Breath, Dragon Claw, Dragon Dance, Dragon Pulse, Dragon Tail, Outrage, Twister; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Horn Drill, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Slam, Dragon Breath, Twister, Outrage, Dragon Tail.
+**Acréscimos propostos** — nível: Dragon Breath, Dragon Claw, Dragon Dance, Dragon Pulse, Dragon Tail, Outrage, Twister; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Horn Drill, Rage, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Outrage, Dragon Tail.
 
 #### #149 — Dragonite
 
@@ -8718,15 +8536,12 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Slam (`SLAM`) | Normal | TUT04 |
 | Dragon Claw (`DRAGON_CLAW`) | Dragon | TUT29 |
 | Dragon Dance (`DRAGON_DANCE`) | Dragon | TUT30 |
-| Dragon Breath (`DRAGON_BREATH`) | Dragon | TUT31 |
-| Twister (`TWISTER`) | Dragon | TUT32 |
 | Outrage (`OUTRAGE`) | Dragon | TUT33 |
 | Dragon Tail (`DRAGON_TAIL`) | Dragon | TUT34 |
 
-**Acréscimos propostos** — nível: Dragon Breath, Dragon Claw, Dragon Dance, Dragon Pulse, Dragon Tail, Outrage, Twister; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Horn Drill, Rage, Razor Wind, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Slam, Dragon Claw, Dragon Dance, Dragon Breath, Twister, Outrage, Dragon Tail.
+**Acréscimos propostos** — nível: Dragon Breath, Dragon Claw, Dragon Dance, Dragon Pulse, Dragon Tail, Outrage, Twister; TM/HM: Blizzard, Bubble Beam, Dragon Rage, Horn Drill, Rage, Razor Wind, Take Down, Thunder, Thunderbolt, Water Gun; tutor: Dragon Claw, Dragon Dance, Outrage, Dragon Tail.
 
 #### #150 — Mewtwo
 
@@ -8973,9 +8788,8 @@ Nenhum
 
 | Golpe | Tipo | Tutor |
 |---|---|---|
-| Screech (`SCREECH`) | Normal | TUT17 |
 
-**Acréscimos propostos** — nível: Crunch, Dark Pulse, Fake Tears, Feint Attack, Nasty Plot, Night Slash, Sucker Punch; tutor: Screech.
+**Acréscimos propostos** — nível: Crunch, Dark Pulse, Fake Tears, Feint Attack, Nasty Plot, Night Slash, Sucker Punch.
 
 ## 5. Cobertura dos 241 golpes por linhagem
 
@@ -8987,15 +8801,15 @@ Cada coluna de método conta linhagens distintas. Uma mesma linhagem pode aparec
 | Karate Chop (`KARATE_CHOP`) | Normal | 3 | 3 | 0 | 0 |
 | Double Slap (`DOUBLESLAP`) | Fairy | 6 | 6 | 0 | 0 |
 | Comet Punch (`COMET_PUNCH`) | Normal | 3 | 3 | 0 | 0 |
-| Mega Punch (`MEGA_PUNCH`) | Normal | 30 | 3 | 30 | 30 |
-| Pay Day (`PAY_DAY`) | Normal | 11 | 1 | 11 | 11 |
+| Mega Punch (`MEGA_PUNCH`) | Normal | 30 | 3 | 30 | 0 |
+| Pay Day (`PAY_DAY`) | Normal | 11 | 1 | 11 | 0 |
 | Fire Punch (`FIRE_PUNCH`) | Fire | 3 | 3 | 0 | 0 |
 | Ice Punch (`ICE_PUNCH`) | Ice | 3 | 3 | 0 | 0 |
 | Thunder Punch (`THUNDERPUNCH`) | Electric | 3 | 3 | 0 | 0 |
 | Scratch (`SCRATCH`) | Normal | 9 | 9 | 0 | 0 |
 | Vice Grip (`VICEGRIP`) | Steel | 3 | 3 | 0 | 0 |
 | Guillotine (`GUILLOTINE`) | Normal | 3 | 3 | 0 | 0 |
-| Razor Wind (`RAZOR_WIND`) | Normal | 14 | 0 | 14 | 14 |
+| Razor Wind (`RAZOR_WIND`) | Normal | 14 | 0 | 14 | 0 |
 | Swords Dance (`SWORDS_DANCE`) | Normal | 16 | 3 | 16 | 0 |
 | Cut (`CUT`) | Normal | 17 | 0 | 17 | 0 |
 | Gust (`GUST`) | Normal | 3 | 3 | 0 | 0 |
@@ -9007,18 +8821,18 @@ Cada coluna de método conta linhagens distintas. Uma mesma linhagem pode aparec
 | Vine Whip (`VINE_WHIP`) | Grass | 3 | 3 | 0 | 0 |
 | Stomp (`STOMP`) | Normal | 6 | 6 | 0 | 0 |
 | Double Kick (`DOUBLE_KICK`) | Fighting | 4 | 4 | 0 | 0 |
-| Mega Kick (`MEGA_KICK`) | Normal | 31 | 1 | 31 | 31 |
+| Mega Kick (`MEGA_KICK`) | Normal | 31 | 1 | 31 | 0 |
 | Jump Kick (`JUMP_KICK`) | Fighting | 3 | 3 | 0 | 0 |
 | Rolling Kick (`ROLLING_KICK`) | Fighting | 3 | 3 | 0 | 0 |
 | Sand Attack (`SAND_ATTACK`) | Normal | 5 | 5 | 0 | 0 |
 | Headbutt (`HEADBUTT`) | Normal | 5 | 5 | 0 | 0 |
 | Horn Attack (`HORN_ATTACK`) | Normal | 4 | 4 | 0 | 0 |
 | Fury Attack (`FURY_ATTACK`) | Normal | 7 | 7 | 0 | 0 |
-| Horn Drill (`HORN_DRILL`) | Normal | 11 | 3 | 11 | 11 |
+| Horn Drill (`HORN_DRILL`) | Normal | 11 | 3 | 11 | 0 |
 | Tackle (`TACKLE`) | Normal | 19 | 19 | 0 | 0 |
 | Body Slam (`BODY_SLAM`) | Normal | 57 | 6 | 57 | 0 |
 | Wrap (`WRAP`) | Normal | 5 | 5 | 0 | 0 |
-| Take Down (`TAKE_DOWN`) | Normal | 77 | 7 | 77 | 77 |
+| Take Down (`TAKE_DOWN`) | Normal | 77 | 7 | 77 | 0 |
 | Thrash (`THRASH`) | Normal | 4 | 4 | 0 | 0 |
 | Double Edge (`DOUBLE_EDGE`) | Normal | 76 | 3 | 76 | 0 |
 | Tail Whip (`TAIL_WHIP`) | Normal | 14 | 14 | 0 | 0 |
@@ -9037,21 +8851,21 @@ Cada coluna de método conta linhagens distintas. Uma mesma linhagem pode aparec
 | Ember (`EMBER`) | Fire | 6 | 6 | 0 | 0 |
 | Flamethrower (`FLAMETHROWER`) | Fire | 6 | 6 | 0 | 0 |
 | Mist (`MIST`) | Ice | 4 | 4 | 0 | 0 |
-| Water Gun (`WATER_GUN`) | Water | 33 | 9 | 33 | 33 |
+| Water Gun (`WATER_GUN`) | Water | 33 | 9 | 33 | 0 |
 | Hydro Pump (`HYDRO_PUMP`) | Water | 11 | 11 | 0 | 0 |
 | Surf (`SURF`) | Water | 24 | 0 | 24 | 0 |
 | Ice Beam (`ICE_BEAM`) | Ice | 34 | 4 | 34 | 0 |
-| Blizzard (`BLIZZARD`) | Ice | 34 | 2 | 34 | 34 |
+| Blizzard (`BLIZZARD`) | Ice | 34 | 2 | 34 | 0 |
 | Psybeam (`PSYBEAM`) | Psychic | 5 | 5 | 0 | 0 |
-| Bubble Beam (`BUBBLEBEAM`) | Water | 33 | 0 | 33 | 33 |
+| Bubble Beam (`BUBBLEBEAM`) | Water | 33 | 0 | 33 | 0 |
 | Aurora Beam (`AURORA_BEAM`) | Ice | 3 | 3 | 0 | 0 |
 | Hyper Beam (`HYPER_BEAM`) | Normal | 75 | 4 | 75 | 0 |
 | Peck (`PECK`) | Flying | 7 | 7 | 0 | 0 |
 | Drill Peck (`DRILL_PECK`) | Flying | 3 | 3 | 0 | 0 |
 | Submission (`SUBMISSION`) | Fighting | 34 | 1 | 34 | 0 |
 | Low Kick (`LOW_KICK`) | Fighting | 3 | 3 | 0 | 0 |
-| Counter (`COUNTER`) | Fighting | 29 | 1 | 29 | 29 |
-| Seismic Toss (`SEISMIC_TOSS`) | Fighting | 34 | 3 | 34 | 34 |
+| Counter (`COUNTER`) | Fighting | 29 | 1 | 29 | 0 |
+| Seismic Toss (`SEISMIC_TOSS`) | Fighting | 34 | 3 | 34 | 0 |
 | Strength (`STRENGTH`) | Normal | 36 | 0 | 36 | 0 |
 | Absorb (`ABSORB`) | Grass | 3 | 3 | 0 | 0 |
 | Mega Drain (`MEGA_DRAIN`) | Grass | 15 | 0 | 15 | 0 |
@@ -9064,16 +8878,16 @@ Cada coluna de método conta linhagens distintas. Uma mesma linhagem pode aparec
 | Sleep Powder (`SLEEP_POWDER`) | Grass | 7 | 7 | 0 | 0 |
 | Petal Dance (`PETAL_DANCE`) | Grass | 3 | 3 | 0 | 0 |
 | String Shot (`STRING_SHOT`) | Bug | 3 | 3 | 0 | 0 |
-| Dragon Rage (`DRAGON_RAGE`) | Dragon | 7 | 2 | 7 | 7 |
+| Dragon Rage (`DRAGON_RAGE`) | Dragon | 7 | 2 | 7 | 0 |
 | Fire Spin (`FIRE_SPIN`) | Fire | 5 | 5 | 0 | 0 |
 | Thundershock (`THUNDERSHOCK`) | Electric | 5 | 5 | 0 | 0 |
-| Thunderbolt (`THUNDERBOLT`) | Electric | 30 | 1 | 30 | 30 |
+| Thunderbolt (`THUNDERBOLT`) | Electric | 30 | 1 | 30 | 0 |
 | Thunder Wave (`THUNDER_WAVE`) | Electric | 18 | 4 | 18 | 0 |
-| Thunder (`THUNDER`) | Electric | 30 | 4 | 30 | 30 |
+| Thunder (`THUNDER`) | Electric | 30 | 4 | 30 | 0 |
 | Rock Throw (`ROCK_THROW`) | Rock | 3 | 3 | 0 | 0 |
 | Earthquake (`EARTHQUAKE`) | Ground | 20 | 3 | 20 | 0 |
-| Fissure (`FISSURE`) | Ground | 19 | 0 | 19 | 19 |
-| Dig (`DIG`) | Ground | 19 | 1 | 19 | 19 |
+| Fissure (`FISSURE`) | Ground | 19 | 0 | 19 | 0 |
+| Dig (`DIG`) | Ground | 19 | 1 | 19 | 0 |
 | Toxic (`TOXIC`) | Poison | 79 | 0 | 79 | 0 |
 | Confusion (`CONFUSION`) | Psychic | 9 | 9 | 0 | 0 |
 | Psychic (`PSYCHIC_M`) | Psychic | 22 | 7 | 22 | 0 |
@@ -9081,7 +8895,7 @@ Cada coluna de método conta linhagens distintas. Uma mesma linhagem pode aparec
 | Meditate (`MEDITATE`) | Psychic | 3 | 3 | 0 | 0 |
 | Agility (`AGILITY`) | Psychic | 19 | 19 | 0 | 0 |
 | Quick Attack (`QUICK_ATTACK`) | Normal | 7 | 7 | 0 | 0 |
-| Rage (`RAGE`) | Normal | 79 | 8 | 79 | 79 |
+| Rage (`RAGE`) | Normal | 79 | 8 | 79 | 0 |
 | Teleport (`TELEPORT`) | Psychic | 21 | 1 | 21 | 0 |
 | Night Shade (`NIGHT_SHADE`) | Ghost | 4 | 4 | 0 | 0 |
 | Mimic (`MIMIC`) | Normal | 80 | 1 | 80 | 0 |
@@ -9172,7 +8986,7 @@ Cada coluna de método conta linhagens distintas. Uma mesma linhagem pode aparec
 | X Scissor (`X_SCISSOR`) | Bug | 8 | 4 | 8 | 0 |
 | Bug Buzz (`BUG_BUZZ`) | Bug | 4 | 4 | 0 | 0 |
 | Quiver Dance (`QUIVER_DANCE`) | Bug | 4 | 4 | 0 | 4 |
-| Bug Bite (`BUG_BITE`) | Bug | 5 | 4 | 0 | 3 |
+| Bug Bite (`BUG_BITE`) | Bug | 4 | 4 | 0 | 0 |
 | Shadow Ball (`SHADOW_BALL`) | Ghost | 4 | 4 | 0 | 0 |
 | Shadow Claw (`SHADOW_CLAW`) | Ghost | 4 | 4 | 4 | 0 |
 | Spite (`SPITE`) | Ghost | 4 | 4 | 0 | 0 |
@@ -9197,41 +9011,41 @@ Cada coluna de método conta linhagens distintas. Uma mesma linhagem pode aparec
 | Thunder Fang (`THUNDER_FANG`) | Electric | 4 | 4 | 0 | 0 |
 | Discharge (`DISCHARGE`) | Electric | 6 | 4 | 6 | 0 |
 | Charge (`CHARGE`) | Electric | 5 | 5 | 0 | 0 |
-| Extrasensory (`EXTRASENSORY`) | Psychic | 6 | 4 | 0 | 2 |
-| Zen Headbutt (`ZEN_HEADBUTT`) | Psychic | 6 | 4 | 0 | 2 |
+| Extrasensory (`EXTRASENSORY`) | Psychic | 4 | 4 | 0 | 0 |
+| Zen Headbutt (`ZEN_HEADBUTT`) | Psychic | 4 | 4 | 0 | 0 |
 | Calm Mind (`CALM_MIND`) | Psychic | 6 | 4 | 0 | 2 |
-| Ice Shard (`ICE_SHARD`) | Ice | 5 | 4 | 0 | 3 |
+| Ice Shard (`ICE_SHARD`) | Ice | 4 | 4 | 0 | 0 |
 | Icy Wind (`ICY_WIND`) | Ice | 5 | 4 | 5 | 0 |
 | Hail (`HAIL`) | Ice | 4 | 4 | 0 | 2 |
 | Dragon Claw (`DRAGON_CLAW`) | Dragon | 4 | 4 | 0 | 1 |
 | Dragon Pulse (`DRAGON_PULSE`) | Dragon | 3 | 3 | 3 | 0 |
 | Dragon Dance (`DRAGON_DANCE`) | Dragon | 3 | 3 | 0 | 2 |
-| Dragon Breath (`DRAGON_BREATH`) | Dragon | 3 | 3 | 0 | 1 |
-| Twister (`TWISTER`) | Dragon | 4 | 4 | 0 | 1 |
+| Dragon Breath (`DRAGON_BREATH`) | Dragon | 3 | 3 | 0 | 0 |
+| Twister (`TWISTER`) | Dragon | 4 | 4 | 0 | 0 |
 | Outrage (`OUTRAGE`) | Dragon | 3 | 3 | 0 | 3 |
 | Dragon Tail (`DRAGON_TAIL`) | Dragon | 3 | 3 | 0 | 1 |
-| Crunch (`CRUNCH`) | Dark | 5 | 5 | 0 | 2 |
+| Crunch (`CRUNCH`) | Dark | 5 | 5 | 0 | 0 |
 | Dark Pulse (`DARK_PULSE`) | Dark | 6 | 5 | 0 | 3 |
 | Nasty Plot (`NASTY_PLOT`) | Dark | 6 | 5 | 0 | 5 |
-| Feint Attack (`FEINT_ATTACK`) | Dark | 4 | 4 | 0 | 2 |
-| Night Slash (`NIGHT_SLASH`) | Dark | 4 | 4 | 0 | 2 |
+| Feint Attack (`FEINT_ATTACK`) | Dark | 4 | 4 | 0 | 0 |
+| Night Slash (`NIGHT_SLASH`) | Dark | 4 | 4 | 0 | 0 |
 | Sucker Punch (`SUCKER_PUNCH`) | Dark | 6 | 5 | 0 | 2 |
-| Fake Tears (`FAKE_TEARS`) | Dark | 4 | 4 | 0 | 1 |
+| Fake Tears (`FAKE_TEARS`) | Dark | 4 | 4 | 0 | 0 |
 | Play Rough (`PLAY_ROUGH`) | Fairy | 3 | 3 | 0 | 1 |
-| Dazzling Gleam (`DAZZLING_GLEAM`) | Fairy | 4 | 4 | 0 | 1 |
-| Charm (`CHARM`) | Fairy | 4 | 4 | 0 | 1 |
-| Fairy Wind (`FAIRY_WIND`) | Fairy | 3 | 3 | 0 | 1 |
-| Draining Kiss (`DRAINING_KISS`) | Fairy | 3 | 3 | 0 | 1 |
+| Dazzling Gleam (`DAZZLING_GLEAM`) | Fairy | 4 | 4 | 0 | 0 |
+| Charm (`CHARM`) | Fairy | 4 | 4 | 0 | 0 |
+| Fairy Wind (`FAIRY_WIND`) | Fairy | 3 | 3 | 0 | 0 |
+| Draining Kiss (`DRAINING_KISS`) | Fairy | 3 | 3 | 0 | 0 |
 | Moonblast (`MOONBLAST`) | Fairy | 3 | 3 | 0 | 3 |
-| Baby Doll Eyes (`BABY_DOLL_EYES`) | Fairy | 3 | 3 | 0 | 1 |
+| Baby Doll Eyes (`BABY_DOLL_EYES`) | Fairy | 3 | 3 | 0 | 0 |
 
 ## 6. Resultados da validação
 
 - 153 registros locais únicos, mais a variante Ghost Marowak vinculada a #105. 241 golpes inventariados, 240 com ensino e 236 com pelo menos três linhagens.
-- 50 TMs originais e 17 novas propostas, total de 67. Os números novos são lógicos e exigem o estojo. Duas técnicas novas de tutor e revisão de três já presentes, distribuídas em 48 mapas distintos. 48 golpes distintos na lista de ofertas, incluindo os já presentes na tabela de compatibilidade.
-- Acesso proposto antes de Sabrina de 49/67 TMs (73,1%). Verificação de progressão por inspeção, sem execução de eventos.
-- Novas atribuições em relação ao checkout, por par espécie e método, contam 536 por nível, 910 por TM/HM e 30 por tutor. As mudanças de TM incluem restauração de flags antigas. Entre atribuições de golpes da expansão, nível: 474, TM: 21, tutor: 30. A participação de nível nesses golpes é 90.3%. A contagem exclui os iniciais já existentes e a variante Ghost Marowak, cujo conjunto é informado separadamente abaixo.
-- Ghost Marowak foi conferido separadamente com tipagem Ghost / Ground, 13 golpes por nível, 29 compatibilidades de TM/HM e 15 de tutor. A progressão chega ao nível 54. Os tutores usam as localizações do catálogo.
+- 50 TMs originais e 17 novas, total de 67. A revisão dos tutores mantém 16 ofertas em mapas distintos. Os IDs de tutor preservam a numeração histórica.
+- Acesso proposto antes de Sabrina de 49/67 TMs (73,1%). Verificação de progressão por inspeção.
+- Os aprendizados por nível e TM permanecem disponíveis após a retirada dos tutores. A tabela de cobertura da seção 5 reflete as ofertas atuais.
+- Ghost Marowak mantém tipagem Ghost / Ground e aprendizado próprio por nível, TM e tutor. A progressão chega ao nível 54.
 - O validador leu as tabelas de espécies, evoluções, golpes, TMs e tutores e verificou nomes válidos, unicidade por categoria, referências e cobertura. A proposta não foi montada nem testada em jogo.
 - Critérios de revisão de níveis novos incluem distância mínima de quatro níveis entre golpes após o nível 1 e respeito ao nível mínimo da evolução. Intervalos acima de 18, níveis originais abaixo da evolução e menos de dois tipos de golpe são sinalizados abaixo. A presença de dois tipos é um indicador parcial de variedade. Funções e identidade exigem revisão humana.
 
@@ -9331,9 +9145,9 @@ Os casos abaixo incluem dados herdados. Golpes de nível 1 são excluídos do te
 
 ### Auditoria integral da proposta
 
-A checagem automatizada percorreu os 153 registros de espécies, a variante Ghost Marowak, as 241 linhas de cobertura, as 67 TMs e os 48 tutores. Conferiu identificadores e tipos contra `data/moves/moves.asm`, cada TM contra seu número, cada tutor contra o catálogo único, duplicações por categoria, níveis válidos e contagem de linhagens. Os 49 itens marcados antes de Sabrina foram confrontados com os locais propostos. Todos os 50 golpes das TMs originais e todos os golpes de nível presentes no código continuam representados.
+A checagem automatizada percorreu os 153 registros de espécies, a variante Ghost Marowak, as 241 linhas de cobertura, as 67 TMs e os 16 tutores. Conferiu identificadores e tipos contra `data/moves/moves.asm`, cada TM contra seu número, cada tutor contra o catálogo único, duplicações por categoria, níveis válidos e contagem de linhagens. Os 49 itens marcados antes de Sabrina foram confrontados com os locais propostos. Todos os 50 golpes das TMs originais e todos os golpes de nível presentes no código continuam representados.
 
-A revisão editorial corrigiu a localização da TM67, que agora concorda com a classificação anterior a Sabrina. Também corrigiu a primeira obtenção de Porygon na Route 7, o nível variável de Mew e a ausência de captura definida para Ho-Oh. Foram reduzidos aprendizados redundantes em Meowth, Clefairy, Jigglypuff, Persian e Onix. O maior learnset de uma espécie regular contém agora 16 golpes por nível. As 48 localizações de tutores constam somente no catálogo da seção 2. Os learnsets usam seus IDs.
+A revisão editorial corrigiu a localização da TM67, que agora concorda com a classificação anterior a Sabrina. Também corrigiu a primeira obtenção de Porygon na Route 7, o nível variável de Mew e a ausência de captura definida para Ho-Oh. Foram reduzidos aprendizados redundantes em Meowth, Clefairy, Jigglypuff, Persian e Onix. O maior learnset de uma espécie regular contém agora 16 golpes por nível. As 16 localizações de tutores constam somente no catálogo da seção 2. Os learnsets usam seus IDs.
 
 As exceções de espaçamento e evolução abaixo continuam indicadas para revisão de balanceamento. Os locais de NPC, estojo de TMs e variante Ghost Marowak seguem como decisões de design ainda sem implementação ou teste em jogo.
 
@@ -9360,4 +9174,4 @@ Os dados e serviços foram implementados nos tickets #86–#100, com a variante 
 
 ### Revisão de exclusividade dos tutores
 
-As 67 TMs mantêm seus números. TUT01–TUT17 oferecem técnicas sem TM. Para esses tutores, a elegibilidade acompanha os golpes de nível da espécie. TUT18–TUT48 mantêm a distribuição anterior. O jogador começa com o estojo na mochila. Ao carregar um save antigo, o jogo adiciona o estojo se estiver ausente. O estojo não é vendido. As TMs adquiridas entram no estojo em ordem numérica de TM01 a TM67. As TMs originais permanecem reutilizáveis e as novas são consumidas após ensino concluído.
+As 67 TMs mantêm seus números. A revisão reduziu os 48 tutores a 16. Os IDs restantes preservam a identificação histórica. Quick Attack, Headbutt, Slam e golpes semelhantes perderam o tutor porque já aparecem por nível ou têm distribuição ampla. Os demais golpes retirados continuam disponíveis pelos métodos registrados nas espécies. O jogador começa com o estojo na mochila. Ao carregar um save antigo, o jogo adiciona o estojo se estiver ausente. O estojo não é vendido. As TMs adquiridas entram no estojo em ordem numérica de TM01 a TM67. As TMs originais permanecem reutilizáveis e as novas são consumidas após ensino concluído.

@@ -16,7 +16,7 @@ def main():
     for num, move, typ in re.findall(r"^\| TUT(\d+) \| .*?\(`(\w+)`\) \| (\w+) \|", text, re.M):
         assert int(num) not in tutors and types[move] == typ, (num, move)
         tutors[int(num)] = move
-    assert set(tutors) == set(range(1, 49)) and len(set(tutors.values())) == 48
+    assert len(tutors) == len(set(tutors.values())) == 16
     assert len(set(re.findall(r"^\| TUT\d+ \| .*? \| .*? \| .*? \| ([^|]+) \|", text, re.M))) > 0
     tms = {}
     for num, move, typ in re.findall(r"^\| TM(\d+) \| .*?\(`(\w+)`\) \| (\w+) \|", text.split("## 3.")[1].split("## 4.")[0], re.M):
@@ -79,4 +79,4 @@ if __name__ == "__main__":
     tms, entries = main()
     if args.pret_root:
         audit_pret(args.pret_root, tms, entries)
-    print("241 move IDs/types, 153 species, 67 TMs and 48 tutor references checked")
+    print("241 move IDs/types, 153 species, 67 TMs and 16 tutor references checked")

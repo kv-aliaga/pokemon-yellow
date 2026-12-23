@@ -45,7 +45,7 @@ def main():
     game.hook_register(*symbols["YesNoChoice"], stop, None)
     ids = move_ids()
     moves = re.findall(r"^\| TUT\d+ \| .*?\(`(\w+)`\)", read("docs/features/move-expansion/learnset-proposal.md"), re.M)
-    assert len(moves) == 48
+    assert len(moves) == 16
     for move in moves:
         snapshots.clear()
         mem[addr("wRelearnerTutorMove")] = ids[move]
@@ -64,7 +64,7 @@ def main():
         assert len(snapshots) == 1, (move, "missing display pause", len(snapshots))
         assert snapshots[0].startswith(expected), (move, snapshots[0], expected)
     game.stop(save=False)
-    print("48 tutor names written to the tilemap before the display pause")
+    print("16 tutor names written to the tilemap before the display pause")
 
 
 if __name__ == "__main__":
