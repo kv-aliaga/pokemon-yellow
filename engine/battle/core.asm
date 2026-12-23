@@ -3855,6 +3855,7 @@ MirrorMoveCheck:
 	ld de, 1
 	call IsInArray
 	call nc, JumpMoveEffect ; move effects not included in SpecialEffects or in either of the ResidualEffect arrays,
+	call ApplyFangFlinch
 	; which are the effects not covered yet. Rage effect will be executed for a second time (though it's irrelevant).
 	; Includes side effects that only need to be called if the target didn't faint.
 	; Responsible for executing Twineedle's second side effect (poison).
@@ -6342,6 +6343,7 @@ EnemyCheckIfMirrorMoveEffect:
 	ld de, $1
 	call IsInArray
 	call nc, JumpMoveEffect
+	call ApplyFangFlinch
 	jr ExecuteEnemyMoveDone
 
 HitXTimesText:
@@ -7373,4 +7375,18 @@ GetMovePriority:
 	ret
 .phazing
 	xor a
+	ret
+
+; The Fangs independently roll a 10% flinch after their status effect.
+ApplyFangFlinch:
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, [wPlayerMoveNum]
+	jr z, .check
+	ld a, [wEnemyMoveNum]
+.check
+	cp FIRE_FANG
+	jp z, FlinchSideEffect
+	cp THUNDER_FANG
+	jp z, FlinchSideEffect
 	ret

@@ -109,10 +109,14 @@ def generate(base, sym, output, manifest):
     end = offset(syms, "sGameDataEnd")
     assert data[end] == checksum(data[main:end]), "invalid base main checksum"
     old = [m for m in rows[:165] if m["name"] != "STRUGGLE"]
+    # Struggle is selected automatically when every slot has zero PP.
+    # Repeat three already-covered moves to fill the final Pokémon's slots.
+    old_tail = old[:3]
     old.append(next(m for m in rows if m["name"] == "STRUGGLE"))
     groups = [rows[i:i+4] for i in range(165, 241, 4)]
     boxes = [groups]
     old_groups = [old[i:i+4] for i in range(0, len(old), 4)]
+    old_groups[-1] = old_tail + old_groups[-1]
     boxes.extend(old_groups[i:i+20] for i in range(0, len(old_groups), 20))
     assert len(boxes) == 4 and len(boxes[0]) == 19
     ot = bytes(data[main:main+NAME])
@@ -129,13 +133,16 @@ def generate(base, sym, output, manifest):
             sid = ids[species]
             box[1+pos] = sid
             mon = mon_data(species, sid, moves)
+            struggle_test = any(m["name"] == "STRUGGLE" for m in moves)
+            if struggle_test:
+                mon[29:33] = bytes(4)
             mon[12:14] = otid
             start = 22 + pos * MON
             box[start:start+MON] = mon
             box[682+pos*NAME:682+(pos+1)*NAME] = ot
             box[902+pos*NAME:902+(pos+1)*NAME] = encode_name(species)
             records.append({"box": box_no, "position": pos+1, "species": species,
-                            "moves": moves})
+                            "moves": moves, "struggle_test": struggle_test})
         start = offset(syms, f"sBox{box_no}")
         data[start:start+BOX] = box
         if box_no == 1:
@@ -189,8 +196,8 @@ def verify(save, sym, manifest):
                 continue
             assert 1 <= mid <= 241 and mid == expected[slot]["id"]
             assert expected[slot] == rows[mid-1]
-            assert mon[29+slot] == (0 if mid == 165 else rows[mid-1]["pp"])
-            assert mid not in covered
+            assert mon[29+slot] == (0 if r["struggle_test"] else rows[mid-1]["pp"])
+            assert mid not in covered or r["struggle_test"]
             covered.add(mid)
     assert covered == set(range(1, 242))
     assert {m["id"] for r in records if r["box"] == 1 for m in r["moves"]} == set(range(166, 242))
