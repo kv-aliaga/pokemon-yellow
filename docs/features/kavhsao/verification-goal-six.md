@@ -19,9 +19,10 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
   cobre a conversa inicial nem a sequência completa de desbloqueio e recompensa.
 - `tools/test_kavhsao_interaction.py` passou nos dois builds. O teste entrou
   em Indigo Plateau, interagiu com o NPC pela direção e botão A, verificou a
-  espera antes do desbloqueio, venceu os seis oponentes, recebeu uma pedra e
-  confirmou que a segunda conversa não duplicou o item. O teste fornece a
-  flag de desbloqueio e acelera texto e dano. A progressão da Liga foi
+  espera antes do desbloqueio, venceu os seis oponentes, tentou receber com
+  a Bag cheia e recebeu uma pedra na tentativa seguinte. A segunda conversa
+  não duplicou o item. O teste fornece a flag de desbloqueio e uma Bag cheia,
+  e acelera texto e dano. A progressão da Liga foi
   verificada separadamente por `tools/test_raichu.py`.
 - `tools/test_kavhsao_progression.py` passou nos dois builds em uma sessão
   PyBoy por build. Partindo de uma Liga inicial já concluída, o teste venceu

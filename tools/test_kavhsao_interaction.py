@@ -19,7 +19,8 @@ def test(rom, sym, save):
         read = lambda name: mem[addr(name)]
         write = lambda name, value: mem.__setitem__(addr(name), value)
         state = {"entered": False, "waiting": 0, "faints": 0, "victory": 0,
-                 "reward": 0}
+                 "reward": 0, "full": False, "restored": False}
+        saved_bag = []
 
         def flag(bit, value=None):
             pos = addr("wEventFlags") + bit // 8
@@ -37,6 +38,7 @@ def test(rom, sym, save):
 
         def enter(_):
             if state["entered"]:
+                restore_bag(None)
                 return
             state["entered"] = True
             for name, value in (("wCurMap", 9), ("wXCoord", 8), ("wYCoord", 7),
@@ -67,12 +69,35 @@ def test(rom, sym, save):
                 state[key] += 1
             return callback
 
+        def reward(_):
+            state["reward"] += 1
+            if saved_bag:
+                return
+            pos = addr("sBagWorking")
+            saved_bag.extend(mem[0, pos:pos + 204])
+            items = [item for item in range(1, 103) if item != 0x32]
+            assert len(items) == 101
+            entries = [value for item in items for value in (item, 1)]
+            mem[0, pos:pos + 204] = [101] + entries + [255]
+            write("wNumBagItems", 101)
+
+        def full(_):
+            state["full"] = True
+
+        def restore_bag(_):
+            if state["full"] and not state["restored"]:
+                pos = addr("sBagWorking")
+                mem[0, pos:pos + 204] = saved_bag
+                write("wNumBagItems", saved_bag[0])
+                state["restored"] = True
+
         for label, callback in (("OverworldLoop", enter), ("PrintText", skip_text),
                                 ("PrintEmptyString", skip_text), ("ExecutePlayerMove", move),
                                 ("FaintEnemyPokemon", count("faints")),
                                 ("TrainerBattleVictory", count("victory")),
                                 ("IndigoPlateauKavhsaoText.waiting", count("waiting")),
-                                ("IndigoPlateauGiveStone", count("reward"))):
+                                ("IndigoPlateauGiveStone.full", full),
+                                ("IndigoPlateauGiveStone", reward)):
             game.hook_register(*symbols[label], callback, None)
 
         def press(key, frames=15):
@@ -98,6 +123,11 @@ def test(rom, sym, save):
             initial_stones = stone_quantity()
             flag(0x9fb, True)
             for _ in range(600):
+                if state["restored"]:
+                    break
+                press("a")
+            assert state["full"] and state["restored"] and not flag(0x9fc), state
+            for _ in range(600):
                 if flag(0x9fc):
                     break
                 press("a")
@@ -114,7 +144,7 @@ def test(rom, sym, save):
                     break
             assert state["reward"] > previous and read("wNumBagItems") == bag_count, state
             assert stone_quantity() == initial_stones + 1
-            print("Kavhsao: waiting, six-opponent victory, reward and repeat conversation passed")
+            print("Kavhsao: waiting, victory, full-bag retry and unique reward passed")
         finally:
             game.stop(save=False)
 
