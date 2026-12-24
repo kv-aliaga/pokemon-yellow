@@ -318,6 +318,16 @@ def main():
         assert events == ["TryEvolvingMon"], events
         put("wEvoCancelled", 0)
         print("Cancelling the evolution animation preserves the stone")
+        # The lost-battle branch must leave both victory and reward unset.
+        for bit in (0x9fa, 0x9fc):
+            pos = event + bit // 8
+            mem[pos] = mem[pos] & ~(1 << (bit % 8))
+        put("wIsInBattle", 0xff)  # LOST_BATTLE
+        run("IndigoPlateauKavhsaoEndBattle")
+        for bit in (0x9fa, 0x9fc):
+            assert not mem[event + bit // 8] & (1 << (bit % 8))
+        put("wIsInBattle", 0)
+        print("Kavhsao loss leaves victory and reward available for retry")
         # Reward delivery can be retried after a full bag and is issued once.
         received_bit = 0x9fc
         received_byte = event + received_bit // 8

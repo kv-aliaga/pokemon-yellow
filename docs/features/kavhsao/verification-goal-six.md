@@ -8,8 +8,8 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
 - `make -B yellow yellow_debug` concluiu os dois alvos.
 - `tools/test_raichu.py` passou nos dois builds em PyBoy. Verificou as equipes,
   golpes e PP, ciclos da Liga, liberação permanente, entrega única com retry
-  de bolsa cheia, cancelamento e recusa da pedra, evolução e identidade em
-  equipe, caixa, creche e SRAM.
+  de bolsa cheia, ramo de derrota sem recompensa, cancelamento e recusa da
+  pedra, evolução e identidade em equipe, caixa, creche e SRAM.
 - `tools/test_raichu_graphics.py` conferiu 62 cabeçalhos gráficos em cada build.
 - `tools/test_raichu_map.py` conferiu colisão da aproximação e dos dois warps
   de Indigo Plateau.
