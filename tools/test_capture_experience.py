@@ -19,28 +19,35 @@ def test(rom, sym, save, scenario):
             game.button(key, 2)
             game.tick(frames, False)
 
-        def jump_far(name, destination):
-            bank, target = symbols[name]
-            switch = addr("Bankswitch")
-            code = [0x06, bank, 0x21, target & 255, target >> 8,
-                    0xcd, switch & 255, switch >> 8,
-                    0xc3, destination & 255, destination >> 8]
-            mem[0xc100:0xc100+len(code)] = code
-            regs.PC = 0xc100
-
         state = {"started": False, "capture": False, "awards": 0}
+        rom_data = rom.read_bytes()
+        dex_bank, dex_address = symbols["PokedexOrder"]
+        dex_offset = dex_bank * 0x4000 + dex_address - 0x4000
+
+        def dex_bit(name, dex):
+            index = dex - 1
+            return bool(mem[addr(name) + index // 8] & (1 << (index % 8)))
+
         def start(_):
             if state["started"]:
+                if state.get("done") and read("wIsInBattle") == 0:
+                    state["world"] = True
                 return
             state["started"] = True
             write("wCurOpponent", 1)
             write("wCurEnemyLevel", 10)
-            jump_far("NewBattle", 0x0242)
 
         def menu(_):
             if state["capture"]:
+                if state.get("done") or state.get("box_full"):
+                    state["continued"] = True
                 return
             state["capture"] = True
+            state["species"] = read("wEnemyMonSpecies2")
+            state["dex"] = rom_data[dex_offset + state["species"] - 1]
+            dex_index = state["dex"] - 1
+            owned = addr("wPokedexOwned") + dex_index // 8
+            mem[owned] = mem[owned] & ~(1 << (dex_index % 8))
             # Use a non-max-level recipient from the strong-team save.
             write("wPartyMon1Level", 50)
             mem[addr("wPartyMon1Exp"):addr("wPartyMon1Exp")+3] = [1, 0x86, 0xa0]
@@ -63,22 +70,16 @@ def test(rom, sym, save, scenario):
                 write("wBoxCount", 20)
             state["count"] = read("wPartyCount")
             state["box_count"] = read("wBoxCount")
+            state["box_first"] = mem[addr("wBoxSpecies")]
             state["flags"] = read("wPartyGainExpFlags")
             state["levels"] = [read(f"wPartyMon{i}Level") for i in range(1, 7)]
             state["item"] = read("wCurItem")
             if scenario == "defeat":
-                hp = addr("wEnemyMonHP")
-                mem[hp:hp+2] = [0, 0]
-                jump_far("FaintEnemyPokemon", 0xc120)
                 return
             ball = 4 if scenario == "failed" else 1
             bag = addr("sBagWorking")
             mem[0, bag:bag+4] = [1, ball, 2, 255]
             write("wNumBagItems", 1)
-            write("wCurItem", ball)
-            write("wWhichPokemon", 0)
-            jump_far("ItemUseBall", 0xc120)
-            mem[0xc120:0xc122] = [0x18, 0xfe]
 
         def skip(_):
             if not state["capture"]:
@@ -89,6 +90,8 @@ def test(rom, sym, save, scenario):
 
         def award(_):
             state["awards"] += 1
+            if scenario == "defeat":
+                state["done"] = True
             state["award_options"] = read("wOptions")
             state["fought"] = read("wPartyFoughtCurrentEnemyFlags")
 
@@ -107,29 +110,50 @@ def test(rom, sym, save, scenario):
                 regs.B = 0x20
 
         def box_full(_):
-            state["done"] = True
+            state["box_full"] = True
+
+        def defeat_move(_):
+            hp = addr("wEnemyMonHP")
+            mem[hp:hp+2] = [0, 0]
 
         game.hook_register(*symbols["ItemUseBall.setAnimData"], force_failure, None)
         game.hook_register(*symbols["BoxFullCannotThrowBall"], box_full, None)
         game.hook_register(*symbols["ItemUseBall.done"], completed, None)
+        if scenario == "defeat":
+            game.hook_register(*symbols["ExecutePlayerMove"], defeat_move, None)
         try:
             game.tick(350, False)
             press("start", 90)
-            for _ in range(15):
-                press("a", 90)
+            for _ in range(100):
+                if state["capture"]:
+                    break
+                press("a", 30)
+            assert state["capture"], state
+            if scenario != "defeat":
+                press("down")
+                press("a", 60)
+                press("a", 60)
             for _ in range(400):
                 game.tick(15, False)
                 if scenario == "defeat" and state["awards"]:
                     current = bytes(mem[addr("wPartyMon1Exp"):addr("wPartyMon1Exp")+3])
                     if current != state["before"]:
                         state["done"] = True
-                if state.get("done"):
+                if (state.get("world") or
+                    scenario in ("failed", "box-full") and state.get("continued")):
                     break
                 if state["capture"]:
-                    game.button("a", 2)
+                    game.button("b" if state.get("box_full") else "a", 2)
             else:
                 raise AssertionError(("capture timed out", state, hex(regs.PC), read("hLoadedROMBank")))
             after = bytes(mem[addr("wPartyMon1Exp"):addr("wPartyMon1Exp")+3])
+            if scenario in ("failed", "box-full"):
+                assert state["continued"] and read("wIsInBattle") == 1
+                assert read("wCapturedMonSpecies") == 0
+            else:
+                assert state["world"] and read("wIsInBattle") == 0
+                assert read("wCapturedMonSpecies") == 0
+                assert read("wBattleResult") == (0 if scenario == "defeat" else 2)
             if scenario in ("failed", "box-full", "max", "no-recipient"):
                 assert state["awards"] == (1 if scenario == "max" else 0), state
                 assert after == state["before"], (state, after)
@@ -147,6 +171,18 @@ def test(rom, sym, save, scenario):
                 assert mem[0, addr("sBagWorking") + 2] == 1, (scenario, "ball not consumed")
             if scenario in ("capture", "max", "no-recipient"):
                 assert read("wBoxCount") == state["box_count"] + 1, (scenario, "box placement")
+            if scenario in ("capture", "party", "share", "max", "no-recipient"):
+                assert dex_bit("wPokedexOwned", state["dex"]), (scenario, "owned")
+                assert dex_bit("wPokedexSeen", state["dex"]), (scenario, "seen")
+                if scenario in ("party", "share"):
+                    assert mem[addr("wPartySpecies") + state["count"]] == state["species"]
+                else:
+                    box_species = addr("wBoxSpecies")
+                    assert mem[box_species] == state["species"]
+                    if state["box_count"]:
+                        assert mem[box_species + 1] == state["box_first"]
+            elif scenario in ("failed", "box-full"):
+                assert not dex_bit("wPokedexOwned", state["dex"]), (scenario, "unexpected ownership")
             print(scenario, "passed", state["before"].hex(), after.hex())
             return int.from_bytes(after, "big") - int.from_bytes(state["before"], "big")
         finally:

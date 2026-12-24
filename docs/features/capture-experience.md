@@ -16,7 +16,10 @@ de captura, derrota, bola falha, equipe cheia, PC cheio, nível máximo, ausênc
 de destinatários e EXP SHARE ligada. O teste usa uma cópia lógica do save
 em memória, controla o resultado da bola falha e omite parte da interface e
 do áudio. Compara a EXP de captura à de derrota e confere a divisão com
-um reserva, a quantidade da bola e a colocação na equipe ou PC.
+um reserva, a quantidade da bola, a espécie, a colocação na equipe ou PC e os
+indicadores de visto e possuído da Pokédex. Nos casos de sucesso e derrota,
+aguarda o retorno à exploração e confere a limpeza da batalha. Na falha ou
+com o PC cheio, verifica que a batalha continua.
 
 Para testar visualmente, copie um save com uma equipe abaixo do nível 100.
 Capture um selvagem comum e confira a EXP antes e depois. Repita contra
