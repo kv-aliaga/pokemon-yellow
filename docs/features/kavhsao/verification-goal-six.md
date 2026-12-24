@@ -43,7 +43,10 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
   campo de Raichu. `KAVHSAO_FOLLOWER_SCREENSHOTS` permite gravar quadros
   após a evolução e movimentos direcionais. Os quadros dos dois builds
   foram inspecionados em `build/goal-six/screens/follower-yellow/` e
-  `build/goal-six/screens/follower-debug/`.
+  `build/goal-six/screens/follower-debug/`. O teste percorreu as quatro
+  direções, orientou o jogador para o seguidor adjacente e confirmou a
+  entrada na rotina de reação pela interação com A. A orientação é controlada
+  pelo teste. A audição das vozes permanece pendente.
 - O save canônico de seis Pokémon foi preservado. SHA-256
   `5520f780bbe8aa3d5aa4436fede5528f229db9fabba8fd936a692c0127b8c278`.
 

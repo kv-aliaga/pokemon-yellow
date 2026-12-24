@@ -144,11 +144,14 @@ def test(rom, sym, save):
             if state["evolving"]:
                 state["returned"] = True
 
+        def reaction(_):
+            state["reaction"] = True
+
         for label, callback in (("OverworldLoop", enter_map), ("PrintText", skip_text),
                                 ("PrintEmptyString", skip_text), ("ExecutePlayerMove", move),
                                 ("TrainerBattleVictory", victory),
                                 ("ConfirmSpecialStone", confirm), ("TryEvolvingMon", evolve),
-                                ("DrawBagTab", bag_draw),
+                                ("DrawBagTab", bag_draw), ("TalkToPikachu", reaction),
                                 ("HallOfFameResetEventsAndSaveScript.delayLoop", hall_complete)):
             game.hook_register(*symbols[label], callback, None)
         try:
@@ -220,15 +223,29 @@ def test(rom, sym, save):
             offset = bank * 0x4000 + sprite - 0x4000
             expected = rom.read_bytes()[offset:offset + 0xc0]
             assert bytes(mem[0x80c0:0x8180]) == expected, "Raichu follower VRAM"
-            if os.environ.get("KAVHSAO_FOLLOWER_SCREENSHOTS"):
-                directory = Path(os.environ["KAVHSAO_FOLLOWER_SCREENSHOTS"])
+            screenshots = os.environ.get("KAVHSAO_FOLLOWER_SCREENSHOTS")
+            if screenshots:
+                directory = Path(screenshots)
                 directory.mkdir(parents=True, exist_ok=True)
                 game.tick(1, True)
                 game.screen.image.save(directory / "00-evolved.png")
-                for step, direction in enumerate(("down", "left", "right", "up"), 1):
-                    game.button(direction, 12)
-                    game.tick(35, True)
+            for step, direction in enumerate(("down", "left", "right", "up"), 1):
+                game.button(direction, 12)
+                game.tick(35, bool(screenshots))
+                if screenshots:
                     game.screen.image.save(directory / f"{step:02d}-{direction}.png")
+            player = addr("wSpritePlayerStateData1")
+            follower = addr("wSpritePikachuStateData1")
+            delta = (mem[follower + 6] - mem[player + 6], mem[follower + 4] - mem[player + 4])
+            facing = {(0, -16): 4, (0, 16): 0, (-16, 0): 8, (16, 0): 12}
+            assert delta in facing, ("follower not adjacent", delta)
+            mem[player + 9] = facing[delta]
+            game.button("a", 3)
+            for frame in range(4):
+                game.tick(30, bool(screenshots))
+                if screenshots:
+                    game.screen.image.save(directory / f"reaction-{frame + 1}.png")
+            assert state.get("reaction"), "follower interaction did not start"
             print("Eight rematches, League, Kavhsao, reward and starter evolution passed")
         finally:
             game.stop(save=False)
