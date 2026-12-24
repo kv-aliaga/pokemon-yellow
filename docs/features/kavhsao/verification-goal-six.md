@@ -24,6 +24,12 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
   não duplicou o item. O teste fornece a flag de desbloqueio e uma Bag cheia,
   e acelera texto e dano. A progressão da Liga foi
   verificada separadamente por `tools/test_raichu.py`.
+- Com `KAVHSAO_SCREENSHOTS` apontando para um diretório, o teste de interação
+  preserva a impressão de texto e grava quadros do mapa, espera, Bag cheia e
+  recompensa. Os quadros de ambos os builds foram inspecionados no PyBoy.
+  Nesta sessão estão em `build/goal-six/screens/kav-yellow/` e
+  `build/goal-six/screens/kav-debug/`. Os quadros mostram o texto visível
+  na tela, sem comprovar áudio ou animação em tempo real.
 - `tools/test_kavhsao_progression.py` passou nos dois builds em uma sessão
   PyBoy por build. Partindo de uma Liga inicial já concluída, o teste venceu
   os oito líderes, a Elite Four e o campeão, executou a rotina do Hall da

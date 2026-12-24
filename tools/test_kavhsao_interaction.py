@@ -4,6 +4,7 @@ The unlock flag is supplied by the test. Enemy HP is reduced on attack and
 text presentation is accelerated. League progression is tested separately.
 """
 import argparse
+import os
 from pathlib import Path
 
 from pyboy import PyBoy
@@ -21,6 +22,14 @@ def test(rom, sym, save):
         state = {"entered": False, "waiting": 0, "faints": 0, "victory": 0,
                  "reward": 0, "full": False, "restored": False}
         saved_bag = []
+        screenshots = os.environ.get("KAVHSAO_SCREENSHOTS")
+
+        def capture(name):
+            if screenshots:
+                directory = Path(screenshots)
+                directory.mkdir(parents=True, exist_ok=True)
+                game.tick(300, True)
+                game.screen.image.save(directory / (name + ".png"))
 
         def flag(bit, value=None):
             pos = addr("wEventFlags") + bit // 8
@@ -91,8 +100,10 @@ def test(rom, sym, save):
                 write("wNumBagItems", saved_bag[0])
                 state["restored"] = True
 
-        for label, callback in (("OverworldLoop", enter), ("PrintText", skip_text),
-                                ("PrintEmptyString", skip_text), ("ExecutePlayerMove", move),
+        if not screenshots:
+            for label in ("PrintText", "PrintEmptyString"):
+                game.hook_register(*symbols[label], skip_text, None)
+        for label, callback in (("OverworldLoop", enter), ("ExecutePlayerMove", move),
                                 ("FaintEnemyPokemon", count("faints")),
                                 ("TrainerBattleVictory", count("victory")),
                                 ("IndigoPlateauKavhsaoText.waiting", count("waiting")),
@@ -113,24 +124,30 @@ def test(rom, sym, save):
                 press("a", 30)
             assert state["entered"]
             game.tick(120, False)
+            capture("01-map")
             press("up")
             for _ in range(20):
                 if state["waiting"]:
                     break
                 press("a", 45)
             assert state["waiting"] and not state["victory"] and not flag(0x9fc), state
+            capture("02-waiting")
             game.tick(120, False)
             initial_stones = stone_quantity()
             flag(0x9fb, True)
             for _ in range(600):
                 if state["restored"]:
                     break
+                if state["full"] and not state.get("full_captured"):
+                    capture("03-full-bag")
+                    state["full_captured"] = True
                 press("a")
             assert state["full"] and state["restored"] and not flag(0x9fc), state
             for _ in range(600):
                 if flag(0x9fc):
                     break
                 press("a")
+            capture("04-reward")
             assert state["faints"] == 6 and state["victory"] == 1, state
             assert flag(0x9fa) and flag(0x9fc), state
             assert read("wTrainerClass") == 0x30
