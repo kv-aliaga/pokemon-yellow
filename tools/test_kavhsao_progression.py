@@ -1,7 +1,7 @@
 """Exercise rematches, League battles and Kavhsao in one PyBoy session.
 
 The harness starts after the first League, teleports between maps, accelerates
-text and attacks, and invokes the Hall of Fame reset after the Champion win.
+text and attacks, and enters the Hall of Fame after the Champion scene.
 It does not verify walking routes, presentation or a natural Hall of Fame exit.
 """
 import argparse
@@ -36,7 +36,9 @@ def test(rom, sym, save):
         read = lambda name: mem[addr(name)]
         write = lambda name, value: mem.__setitem__(addr(name), value)
         state = {"stage": -1, "pending": True, "hall": False, "done": False,
-                 "victories": 0}
+                     "world": False, "ui": False, "confirm": False,
+                     "evolving": False, "returned": False, "evolved": False,
+                     "victories": 0}
 
         def flag(bit, value=None):
             pos, mask = addr("wEventFlags") + bit // 8, 1 << (bit % 8)
@@ -51,7 +53,7 @@ def test(rom, sym, save):
                        if entries[i] == 0x32)
 
         def skip_text(_):
-            if state["stage"] >= 0:
+            if state["stage"] >= 0 and not state["world"]:
                 sp = regs.SP
                 regs.PC = mem[sp] | mem[sp + 1] << 8
                 regs.SP = (sp + 2) & 65535
@@ -64,6 +66,11 @@ def test(rom, sym, save):
             state["victories"] += 1
 
         def enter_map(_):
+            if state["done"]:
+                if state["ui"] and state["evolving"]:
+                    state["evolved"] = True
+                state["world"] = True
+                return
             i = state["stage"]
             if i >= 0 and not state["pending"]:
                 if i < 8 and flag(0x9f2 + i):
@@ -71,11 +78,11 @@ def test(rom, sym, save):
                     state["stage"] += 1
                     state["pending"] = True
                     i += 1
-                elif 8 <= i <= 12 and flag(ELITE[i - 8][5]):
+                elif 8 <= i <= 12 and flag(ELITE[i - 8][5]) and (i != 12 or read("wChampionsRoomCurScript") == 9):
                     state["stage"] += 1
                     state["pending"] = True
                     i += 1
-                elif i == 13 and flag(0x9fc):
+                elif i == 14 and flag(0x9fc):
                     state["done"] = True
                     return
             if not state["pending"]:
@@ -89,20 +96,13 @@ def test(rom, sym, save):
                     flag(bit, False)
                 for bit in range(0x8e0, 0x908):
                     flag(bit, False)
-            if i == 13 and not state["hall"]:
+            if i == 13:
                 assert all(flag(bit) for bit in range(0x9f2, 0x9fa))
                 assert all(flag(row[5]) for row in ELITE)
                 assert not flag(0x9fb)
-                state["hall"] = True
-                # Call the real event-reset routine after the Champion victory.
-                bank, target = symbols["HallOfFameResetEventsAndSaveScript"]
-                switch, loop = addr("Bankswitch"), addr("OverworldLoop")
-                code = [0x06, bank, 0x21, target & 255, target >> 8,
-                        0xcd, switch & 255, switch >> 8, 0xc3, loop & 255, loop >> 8]
-                mem[0xc100:0xc100 + len(code)] = code
-                regs.PC = 0xc100
-                return
-            if i == 13:
+                mid, width, x, y = 0x76, 5, 4, 6
+                write("wHallOfFameCurScript", 0)
+            elif i == 14:
                 assert flag(0x9fb), "League did not unlock Kavhsao"
                 mid, width, x, y = 9, 10, 8, 6
                 state["initial_stones"] = stone_quantity()
@@ -124,9 +124,31 @@ def test(rom, sym, save):
             state["pending"] = False
             regs.PC = addr("EnterMap")
 
+        def hall_complete(_):
+            assert flag(0x9fb), "Hall did not unlock Kavhsao"
+            state["hall"] = True
+            state["stage"] = 14
+            state["pending"] = True
+            regs.PC = addr("OverworldLoop")
+
+        def confirm(_):
+            if state["ui"]:
+                state["confirm"] = True
+
+        def evolve(_):
+            if state["ui"]:
+                state["evolving"] = True
+
+        def bag_draw(_):
+            if state["evolving"]:
+                state["returned"] = True
+
         for label, callback in (("OverworldLoop", enter_map), ("PrintText", skip_text),
                                 ("PrintEmptyString", skip_text), ("ExecutePlayerMove", move),
-                                ("TrainerBattleVictory", victory)):
+                                ("TrainerBattleVictory", victory),
+                                ("ConfirmSpecialStone", confirm), ("TryEvolvingMon", evolve),
+                                ("DrawBagTab", bag_draw),
+                                ("HallOfFameResetEventsAndSaveScript.delayLoop", hall_complete)):
             game.hook_register(*symbols[label], callback, None)
         try:
             game.tick(350, False)
@@ -137,7 +159,7 @@ def test(rom, sym, save):
                     break
                 game.button("a", 2)
                 game.tick(30, False)
-            for frame in range(6000):
+            for frame in range(8000):
                 if state["done"]:
                     break
                 game.button("up" if frame % 8 == 0 else "a", 2)
@@ -145,7 +167,55 @@ def test(rom, sym, save):
             assert state["done"] and state["hall"] and flag(0x9fb), state
             assert flag(0x9fa) and stone_quantity() == state["initial_stones"] + 1
             assert state["victories"] >= 14, state
-            print("Eight rematches, Elite Four, Champion, unlock and reward passed")
+            for _ in range(40):
+                if state["world"]:
+                    break
+                game.button("a", 3)
+                game.tick(30, False)
+            assert state["world"], state
+            index = read("wStarterIndex")
+            assert read("wStarterLocation") == 1
+            mon = addr("wPartyMons") + index * 44
+            assert mem[mon] == 0x54
+            identity = bytes(mem[mon + 12:mon + 14]) + bytes(mem[mon + 27:mon + 29])
+            state["ui"] = True
+
+            def press(key, frames=40):
+                game.button(key, 3)
+                game.tick(frames, False)
+
+            press("start", 60)
+            press("down")
+            press("down")
+            press("a", 90)
+            assert read("wBagTabActive")
+            for _ in range(3):
+                press("right")
+            assert read("wBagTab") == 3
+            view = addr("sBagViewIndices")
+            bag = addr("sBagWorking")
+            indices = mem[0, view:view + read("wListCount")]
+            items = [mem[0, bag + 1 + 2 * slot] for slot in indices]
+            for _ in range(items.index(0x32)):
+                press("down")
+            press("a", 60)
+            assert read("wCurItem") == 0x32
+            press("a", 90)
+            press("a", 90)
+            assert state["confirm"], state
+            for _ in range(100):
+                if state["returned"]:
+                    break
+                press("a", 60)
+            assert state["returned"], state
+            for _ in range(20):
+                if state["evolved"]:
+                    break
+                press("b", 40)
+            assert state["evolved"] and mem[mon] == 0x55, state
+            assert bytes(mem[mon + 12:mon + 14]) + bytes(mem[mon + 27:mon + 29]) == identity
+            assert stone_quantity() == state["initial_stones"]
+            print("Eight rematches, League, Kavhsao, reward and starter evolution passed")
         finally:
             game.stop(save=False)
 

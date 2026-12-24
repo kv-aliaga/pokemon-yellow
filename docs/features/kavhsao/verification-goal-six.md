@@ -27,9 +27,11 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
   PyBoy por build. Partindo de uma Liga inicial já concluída, o teste venceu
   os oito líderes, a Elite Four e o campeão, executou a rotina do Hall da
   Fama, verificou a liberação e recebeu uma Special Stone de Kavhsao.
-  O teste usa teleporte entre mapas, acelera texto e dano e chama a rotina
-  do Hall da Fama diretamente após a vitória. O percurso natural, a cena
-  do campeão e a evolução na mesma sessão permanecem por verificar.
+  O teste usa teleporte entre mapas e acelera texto e dano. Após a cena do
+  campeão, entra no Hall da Fama pelo mapa e verifica o desbloqueio durante
+  a execução do script. Depois seleciona a pedra na Bag, confirma a evolução
+  do inicial pela interface e confere o consumo, OT e DVs. O percurso natural
+  e a apresentação visual e sonora permanecem por verificar.
 - O save canônico de seis Pokémon foi preservado. SHA-256
   `5520f780bbe8aa3d5aa4436fede5528f229db9fabba8fd936a692c0127b8c278`.
 
