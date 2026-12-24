@@ -39,6 +39,11 @@ da identidade do inicial, da batalha e da entrega da Special Stone.
   a execução do script. Depois seleciona a pedra na Bag, confirma a evolução
   do inicial pela interface e confere o consumo, OT e DVs. O percurso natural
   e a apresentação visual e sonora permanecem por verificar.
+- O teste também comparou os 12 tiles carregados na VRAM com o sprite de
+  campo de Raichu. `KAVHSAO_FOLLOWER_SCREENSHOTS` permite gravar quadros
+  após a evolução e movimentos direcionais. Os quadros dos dois builds
+  foram inspecionados em `build/goal-six/screens/follower-yellow/` e
+  `build/goal-six/screens/follower-debug/`.
 - O save canônico de seis Pokémon foi preservado. SHA-256
   `5520f780bbe8aa3d5aa4436fede5528f229db9fabba8fd936a692c0127b8c278`.
 

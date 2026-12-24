@@ -5,6 +5,7 @@ text and attacks, and enters the Hall of Fame after the Champion scene.
 It does not verify walking routes, presentation or a natural Hall of Fame exit.
 """
 import argparse
+import os
 from pathlib import Path
 
 from pyboy import PyBoy
@@ -215,6 +216,19 @@ def test(rom, sym, save):
             assert state["evolved"] and mem[mon] == 0x55, state
             assert bytes(mem[mon + 12:mon + 14]) + bytes(mem[mon + 27:mon + 29]) == identity
             assert stone_quantity() == state["initial_stones"]
+            bank, sprite = symbols["RaichuOverworldSprite"]
+            offset = bank * 0x4000 + sprite - 0x4000
+            expected = rom.read_bytes()[offset:offset + 0xc0]
+            assert bytes(mem[0x80c0:0x8180]) == expected, "Raichu follower VRAM"
+            if os.environ.get("KAVHSAO_FOLLOWER_SCREENSHOTS"):
+                directory = Path(os.environ["KAVHSAO_FOLLOWER_SCREENSHOTS"])
+                directory.mkdir(parents=True, exist_ok=True)
+                game.tick(1, True)
+                game.screen.image.save(directory / "00-evolved.png")
+                for step, direction in enumerate(("down", "left", "right", "up"), 1):
+                    game.button(direction, 12)
+                    game.tick(35, True)
+                    game.screen.image.save(directory / f"{step:02d}-{direction}.png")
             print("Eight rematches, League, Kavhsao, reward and starter evolution passed")
         finally:
             game.stop(save=False)
