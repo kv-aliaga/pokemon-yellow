@@ -34,12 +34,14 @@ def test(rom, sym, save, scenario):
                     state["world"] = True
                 return
             state["started"] = True
-            write("wCurOpponent", 1)
+            write("wCurOpponent", 0xc9 if scenario == "trainer" else 1)
+            if scenario == "trainer":
+                write("wTrainerNo", 1)
             write("wCurEnemyLevel", 10)
 
         def menu(_):
             if state["capture"]:
-                if state.get("done") or state.get("box_full"):
+                if state.get("done") or state.get("box_full") or state.get("refused"):
                     state["continued"] = True
                 return
             state["capture"] = True
@@ -112,12 +114,21 @@ def test(rom, sym, save, scenario):
         def box_full(_):
             state["box_full"] = True
 
+        def trainer_refusal(_):
+            state["refused"] = True
+
+        def special_ball(_):
+            if scenario == "special":
+                write("wBattleType", 4)  # Pikachu's scripted capture tutorial
+
         def defeat_move(_):
             hp = addr("wEnemyMonHP")
             mem[hp:hp+2] = [0, 0]
 
         game.hook_register(*symbols["ItemUseBall.setAnimData"], force_failure, None)
         game.hook_register(*symbols["BoxFullCannotThrowBall"], box_full, None)
+        game.hook_register(*symbols["ThrowBallAtTrainerMon"], trainer_refusal, None)
+        game.hook_register(*symbols["ItemUseBall"], special_ball, None)
         game.hook_register(*symbols["ItemUseBall.done"], completed, None)
         if scenario == "defeat":
             game.hook_register(*symbols["ExecutePlayerMove"], defeat_move, None)
@@ -140,13 +151,29 @@ def test(rom, sym, save, scenario):
                     if current != state["before"]:
                         state["done"] = True
                 if (state.get("world") or
-                    scenario in ("failed", "box-full") and state.get("continued")):
+                    scenario in ("failed", "box-full", "trainer") and state.get("continued")):
                     break
                 if state["capture"]:
                     game.button("b" if state.get("box_full") else "a", 2)
             else:
                 raise AssertionError(("capture timed out", state, hex(regs.PC), read("hLoadedROMBank")))
             after = bytes(mem[addr("wPartyMon1Exp"):addr("wPartyMon1Exp")+3])
+            if scenario == "trainer":
+                assert state.get("refused") and state["continued"]
+                assert state["awards"] == 0 and after == state["before"]
+                assert read("wIsInBattle") == 2
+                assert mem[0, addr("sBagWorking") + 2] == 1
+                print("trainer refusal passed")
+                return 0
+            if scenario == "special":
+                assert state["world"] and state["awards"] == 0
+                assert after == state["before"]
+                assert read("wIsInBattle") == 0
+                assert read("wPartyCount") == state["count"]
+                assert read("wBoxCount") == state["box_count"]
+                assert mem[0, addr("sBagWorking") + 2] == 2
+                print("scripted capture passed")
+                return 0
             if scenario in ("failed", "box-full"):
                 assert state["continued"] and read("wIsInBattle") == 1
                 assert read("wCapturedMonSpecies") == 0
@@ -196,7 +223,8 @@ if __name__ == "__main__":
     parser.add_argument("save", type=Path)
     args = parser.parse_args()
     results = {}
-    for scenario in ("capture", "party", "share", "failed", "box-full", "defeat", "max", "no-recipient"):
+    for scenario in ("capture", "party", "share", "failed", "box-full", "defeat",
+                     "max", "no-recipient", "special", "trainer"):
         results[scenario] = test(args.rom, args.sym, args.save, scenario)
     assert results["capture"] == results["party"] == results["defeat"]
     assert abs(results["capture"] - 2 * results["share"]) <= 2, results

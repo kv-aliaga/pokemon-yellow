@@ -20,6 +20,9 @@ um reserva, a quantidade da bola, a espécie, a colocação na equipe ou PC e os
 indicadores de visto e possuído da Pokédex. Nos casos de sucesso e derrota,
 aguarda o retorno à exploração e confere a limpeza da batalha. Na falha ou
 com o PC cheio, verifica que a batalha continua.
+Também verifica a recusa de bolas contra treinadores e o caminho de captura
+roteirizada com o tipo de batalha de treinamento de Pikachu aplicado no teste.
+Ambos preservam a EXP e o comportamento de consumo correspondente.
 
 Para testar visualmente, copie um save com uma equipe abaixo do nível 100.
 Capture um selvagem comum e confira a EXP antes e depois. Repita contra
